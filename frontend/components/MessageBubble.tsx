@@ -170,9 +170,11 @@ export default function MessageBubble({
             grounded answer from a degraded one at a glance. */}
         {!isError && (degraded || withheld > 0 || nSources > 0) && (
           <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.72rem]">
+            {/* A count of cited sources, not a check that each claim is in one:
+                the numeric guard confirms a value anywhere in the context. */}
             {nSources > 0 && (
               <span className="text-ink-faint">
-                Grounded in {nSources} source{nSources === 1 ? "" : "s"}
+                Cites {nSources} source{nSources === 1 ? "" : "s"}
               </span>
             )}
             {withheld > 0 && (
