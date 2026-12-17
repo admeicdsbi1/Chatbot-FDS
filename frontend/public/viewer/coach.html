@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vande Bharat Train 18 Coaches — 3D Anatomy (DTC, MC, TC, NDTC) | RS-HSRA</title>
+<link rel="stylesheet" href="coach/coach.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* phones and small screens: do not load the 3D viewer at all; show a notice and send the visitor to the documentation */
+(function () {
+  var small = Math.min(screen.width || 9999, window.innerWidth || 9999) < 900, ua = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
+  if (!small && !ua) return;
+  window.__NO3D = true;
+  var css = '#app,#modal{display:none!important}html,body{margin:0;min-height:100%;background:#F4F7FB;font-family:Inter,system-ui,sans-serif;color:#0B1A2E}#nomob{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}#nomob .c{background:#fff;border:1px solid #C8D4E8;border-top:4px solid #1A5FBF;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:22px 20px;max-width:440px;width:100%;box-sizing:border-box;text-align:center}#nomob .lg{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}#nomob .lg img{height:52px;width:52px;object-fit:contain}#nomob .lg i{width:1px;height:32px;background:#C8D4E8}#nomob .org{font:500 11.5px/1.4 Inter,system-ui,sans-serif;color:#1A5FBF;margin-bottom:8px}#nomob h1{font-size:19px;margin:0 0 4px}#nomob .sub{font-size:12.5px;color:#3A5270;margin-bottom:14px}#nomob h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#3A5270;margin:14px 0 6px;text-align:left}#nomob ul{margin:0;padding-left:18px;text-align:left;font-size:13px;line-height:1.5;color:#0B1A2E}#nomob p{font-size:13px;line-height:1.55;color:#3A5270;text-align:left;margin:0}#nomob .nt{background:#EEF4FF;border:1px solid #C8D8F5;border-radius:6px;padding:10px 12px;margin-top:14px}#nomob a{display:block;background:#1A5FBF;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px;border-radius:6px;margin-top:16px}';
+  var html = '<div id="nomob"><div class="c"><div class="lg"><img src="images/indian-railways-logo.png" alt="Indian Railways"><i></i><img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Emblem of India"></div><div class="org">Ministry of Railways, Government of India<br>Student led research project undertaken at IRIMEE, Jamalpur</div><h1>Vande Bharat (Train 18) Coaches</h1><div class="sub">Interactive 3D technical reference</div>'
+    + '<h2>What it has</h2><ul><li>Four coach types (DTC, MC, TC, NDTC) in a 16-car formation</li><li>117 explained parts: roof, body, saloon, underframe, propulsion, bogies and overhead line</li><li>Exploded, X-ray and blueprint views, bogie and gear-drive labs, and a power-flow diagram</li><li>Run mode with the full train, track, overhead line and night lighting</li></ul>'
+    + '<div class="nt"><p><b>Why it is not available on phones:</b> the viewer draws a detailed 3D model of the whole train in real time. This needs a larger screen, a graphics-capable browser and enough memory, and its part list and explanation panels do not fit a phone screen. On a phone it runs poorly or fails to load.</p></div>'
+    + '<p style="margin-top:12px"><b>Please open it on a laptop or PC.</b> The documentation describes everything it contains.</p><a href="documentation.html#coach3d">Read the documentation</a></div></div>';
+  document.write('<style>' + css + '</style>' + html);
+})();
+</script>
+<script>if(!window.__NO3D)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brandwrap">
+      <img src="images/indian-railways-logo.png" alt="Indian Railways" class="brandlogo">
+      <div class="brand"><b>Vande Bharat (Train 18) Coaches</b><span id="brandSub">Ministry of Railways<br>Student led research project at IRIMEE · 16-car trainset · based on IRIMEE and SSB depot material</span></div>
+    </div>
+    <nav class="topnav">
+      <a href="index.html">Platform</a>
+      <a href="documentation.html">Docs</a>
+      <a href="learn/index.html">Learning Modules</a>
+      <a href="coach.html" class="cur">Coach 3D</a>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="callouts"></canvas>
+    <canvas id="ga"></canvas>
+    <div id="nogl">WebGL is not available in this browser. The reference tables on the right still work.</div>
+
+    <div id="rake"></div>
+    <div id="dock">
+      <div class="dk-h">Coach type</div>
+      <div class="seg" id="coachSel">
+        <button data-type="DTC" class="on">DTC · cab + nose</button><button data-type="MC">MC · motors</button><button data-type="TC">TC · pantograph</button><button data-type="NDTC">NDTC · plain</button>
+      </div>
+      <div id="coachBlurb"></div>
+      <div class="dk-h">Explode <span id="exv">80%</span></div>
+      <input type="range" id="explode" min="0" max="100" value="80">
+      <div class="dk-h">Appearance</div>
+      <div class="seg" id="modes">
+        <button data-mode="classic" class="on">Classic</button><button data-mode="saffron">Saffron</button><button data-mode="xray">X-ray</button><button data-mode="blueprint">Blueprint</button>
+      </div>
+      <div class="dk-h" id="varh">Interior</div>
+      <div class="seg" id="variants"><button data-var="cc" class="on">CC 78 seats</button><button data-var="ec">EC 52 seats</button></div>
+      <div class="dk-h">Lights &amp; motion</div>
+      <div class="seg" id="scene"><button data-sc="day" class="on">Day</button><button data-sc="night">Night</button></div>
+      <div class="chips"><label><input type="checkbox" id="tLights" checked> Lights on</label><label id="lLead"><input type="checkbox" id="tLead" checked> Leading end</label></div>
+      <button class="wide" id="btnRun">&#9654; Run train (assembled view)</button>
+      <div id="runctl"><div class="dk-h">Speed <span id="spv">90 km/h</span></div><input type="range" id="runSpeed" min="0" max="130" value="90"></div>
+      <div class="dk-h">Layers <small>click: show/hide · ISO: isolate</small></div>
+      <div id="layers"></div>
+      <div class="dk-h">Camera</div>
+      <div class="grid3" id="cams">
+        <button data-cam="iso">Exploded</button><button data-cam="assembled">Assembled</button><button data-cam="side">Elevation</button>
+        <button data-cam="under">Underframe</button><button data-cam="bogie">Bogie</button><button data-cam="interior">Saloon</button>
+        <button data-cam="nose">Cab nose</button><button data-cam="roof">Roof</button><button data-cam="plan">Plan</button>
+      </div>
+      <div class="chips">
+        <label><input type="checkbox" id="tLabels" checked> Callouts</label>
+        <label><input type="checkbox" id="tGuides" checked> Guide lines</label>
+        <label><input type="checkbox" id="tSim" checked> Motion</label>
+        <label><input type="checkbox" id="tEdges"> Edges</label>
+        <label><input type="checkbox" id="tTheme"> Dark</label>
+        <label id="lPanto" style="display:none"><input type="checkbox" id="tPanto" checked> Pantograph up</label>
+      </div>
+      <button class="wide" id="btnGA">2D GA drawing view</button>
+    </div>
+
+    <div id="insets">
+      <button class="inset" id="openBogie"><b>Motor bogie lab</b><span>3D · explode · speed</span></button>
+      <button class="inset" id="openGear"><b>19:98 gear drive</b><span>cutaway · rpm</span></button>
+      <button class="inset" id="openNS"><b>Power &amp; neutral section</b><span>what stays on</span></button>
+    </div>
+    <button id="sideToggle" title="Hide or show the information panel (I)" aria-label="Hide information panel">&#10095;</button>
+    <div id="spd"><b id="spdv">90</b> km/h<span>assembled view only</span></div>
+    <div id="hint">Drag: orbit · Wheel: zoom · Shift-drag: pan · Click a part: explain · Esc / empty space: deselect · I: info panel</div>
+    <div id="tip"><div class="tc"></div><div class="tn"></div></div>
+  </main>
+
+  <aside id="side">
+    <div class="tabs">
+      <button data-tab="inspect" class="on">Inspector</button><button data-tab="parts">Parts</button><button data-tab="train">Train</button><button data-tab="specs">Specs</button><button data-tab="field">Field notes</button><button data-tab="src">Sources</button>
+    </div>
+    <div class="tbody">
+      <section id="tab-inspect" class="pane on"></section>
+      <section id="tab-train" class="pane"></section>
+      <section id="tab-parts" class="pane"><div id="pcount"></div><input id="q" type="search" placeholder="Search parts, e.g. brake, converter, door"><div id="partlist"></div></section>
+      <section id="tab-specs" class="pane"></section>
+      <section id="tab-field" class="pane"></section>
+      <section id="tab-src" class="pane"></section>
+    </div>
+  </aside>
+</div>
+
+<div id="modal"><div class="mbox">
+  <div class="mh"><h2 id="mt"></h2><div class="mc" id="mctl"></div><button id="mx">Close</button></div>
+  <div class="mb"><div class="mcv"><canvas id="mgl"></canvas><canvas id="m2d"></canvas></div><div class="mi" id="mi"></div></div>
+</div></div>
+
+<script>if(!window.__NO3D)document.write('<script src="coach/data.js"><\/script><script src="coach/data2.js"><\/script><script src="coach/coach.js"><\/script>');</script>
+</body>
+</html>
