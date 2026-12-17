@@ -116,14 +116,23 @@ export interface HealthResponse {
 }
 
 /** Coach scope chip. Empty string means "all coaches" (default behaviour). */
-export type CoachScope = "" | "LHB" | "ICF" | "Vande Bharat" | "Amrit Bharat";
+export type CoachScope =
+  | ""
+  | "LHB"
+  | "ICF"
+  | "Vande Bharat"
+  | "Vande Bharat Sleeper"
+  | "Amrit Bharat"
+  | "Vande Metro";
 
 export const COACH_SCOPES: { value: CoachScope; label: string; short: string }[] = [
   { value: "", label: "All coaches", short: "All" },
   { value: "LHB", label: "LHB", short: "LHB" },
   { value: "ICF", label: "ICF", short: "ICF" },
   { value: "Vande Bharat", label: "Vande Bharat", short: "VB" },
+  { value: "Vande Bharat Sleeper", label: "VB Sleeper", short: "VBS" },
   { value: "Amrit Bharat", label: "Amrit Bharat", short: "AB" },
+  { value: "Vande Metro", label: "Vande Metro", short: "VM" },
 ];
 
 export type Theme = "light" | "dark" | "system";

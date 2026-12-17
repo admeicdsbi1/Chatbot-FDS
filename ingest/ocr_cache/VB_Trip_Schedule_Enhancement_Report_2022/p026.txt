@@ -1,0 +1,15 @@
+Based on the provided image, here is the structured data representing the distribution of maintenance categories:
+
+### Maintenance Category Distribution
+
+| Category | Percentage |
+| :--- | :--- |
+| Direct interface | 46.8% |
+| Externally | 26.9% |
+| Indirect | 18.0% |
+| Others | 4.2% |
+| Material | 2.3% |
+| Operations | 1.9% |
+
+**Document Reference:**
+*   Page: 3 of 31

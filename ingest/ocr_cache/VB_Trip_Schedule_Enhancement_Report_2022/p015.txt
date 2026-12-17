@@ -1,0 +1,40 @@
+### Document Metadata
+*   **Subject:** Pertinent items to ensure reliability and availabilities of Vande Bharat Express rakes
+*   **Reference:** No.2017/M(C)/137/4 TrainSet Dated on 26.07.2022
+*   **Document Number:** 25.2.T-18/6
+*   **Date:** 10.08.2022
+
+### Maintenance Observations Table
+
+| S.No | Observations | Remarks |
+| :--- | :--- | :--- |
+| 1 | Design changes to be incorporated in existing 2 rakes to improve its reliability | • Vide letter no 25.2.T-18/1 on dated 23.01.2020, TSD/SSB has already suggested the improvements based on experience in maintaining the existing trainset rakes and same is annexed (Annexure -1) |
+| 1a | Design changes which can be got done by SSB immediately | |
+| 1b | Design changes to be done during SS-II schedule which is due in Dec’22 | |
+| 2 | Forecast of spares and consumables ( | • Availability and purchase of major sub |
+
+***
+
+**Note:** The text in the image cuts off at the end of the table. No further technical values, part numbers, or component designations are visible in the provided snippet.
+
+Based on the provided document, here is the extracted technical information:
+
+### Table: Maintenance Requirements
+
+| S.No. | Requirement | Details |
+| :--- | :--- | :--- |
+| 4 | AMC, Operation and maintenance contract required by SSB. | • Critical sub assemblies have been covered under AMC for the trainsets. |
+| 5 | Any other requirement foreseen by SSB depot which may adversely affect reliability and availability of existing rakes.. | • Spare rake is required to ensure maximum availability of existing rakes<br>• The primary spring breakage issue is to be addressed on priority.<br>• Frequent breakage of FRP sidewalls and couplers cover needs to be addressed. |
+
+### Document Metadata
+*   **Date:** 10/08/2022
+*   **Designation:** Sr. DME/TSD/SSB
+*   **Copy to:** CME/IT
+
+### Technical Components/Issues Identified
+*   **Trainsets:** Subject to AMC (Operation and maintenance contract).
+*   **Critical sub assemblies:** Covered under AMC.
+*   **Spare rake:** Required for maximum availability.
+*   **Primary spring:** Identified as a breakage issue (to be addressed on priority).
+*   **FRP sidewalls:** Identified as a frequent breakage issue.
+*   **Couplers cover:** Identified as a frequent breakage issue.

@@ -1,0 +1,24 @@
+### Document Metadata
+*   **Subject:** SEEKING CLARIFICATION ON A- DIMENSION OF TRAINSET BOGIES
+*   **Reference:** Maintenance Manual of VBE Trainset (V2.0) (IRCAMTECH/GWL/2022-23/T-18/MM/2.0)
+*   **Date:** 27-09-2024
+*   **Document Number:** RSB 35/VB Maintenance
+
+### Technical Data Table: Various Clearance and height adjustment
+
+| Wheel tread dia. & range of dia. | Brake caliper mounting surface from RL 'A' in mm | Air spring seating 'C' in mm | Shim thickness below air spring in mm | Air spring height (with air) + shim thickness (Machined area of bogie frame to machined area of body bolster) | Coupler height from RL in mm | CBC height from RL in mm (for driving end of DTC only) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| At 952 (New wheel) (above 932 to 952) | 701 ±3 | 688 ±3 | NIL | 300 +5/-0 | 940 +0/-5 | 1105 +0/-10 |
+| At 932 (above 912upto 932) | 601 ±3 | 678 ±3 | 10 | (300 air spring height + 10 shim) 310 +5/-0 | 940 +0/-5 | 1105 +0/-10 |
+| At 912 (above 892 upto 912) | 591 ±3 | 668 ±3 | 20 | (300 air spring height + 20 shim) 320 +5/-0 | 940 +0/-5 | 1105 +0/-10 |
+| At 892 (above 877 upto 892) | 591 ±3 | 668 ±3 | 30 | (300 air spring height + 30 shim) 330 +5/-0 | 940 +0/-5 | 1105 +0/-10 |
+
+### Technical Specifications and Notes
+*   **Component/Dimension:** 'A' Dimension (Brake caliper mounting surface from RL)
+*   **Component/Dimension:** 'C' Dimension (Air spring seating from RL)
+*   **Component/Dimension:** Shim thickness below air spring
+*   **Component/Dimension:** Air spring height (with air) + shim thickness
+*   **Component/Dimension:** Coupler height from RL
+*   **Component/Dimension:** CBC height from RL (for driving end of DTC only)
+*   **Maintenance Logic:** As the radius of the wheel decreases by 10mm, the height of the air spring seating (C Dimension) decreases by 10mm; a 10mm thick shim is inserted below the air spring mounting surface to compensate for the height drop.
+*   **Standard Heights:** Coupler and CBC heights from the RL are maintained at 940±5 and 1105±10, respectively.

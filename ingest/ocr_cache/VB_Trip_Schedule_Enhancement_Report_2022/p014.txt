@@ -1,0 +1,22 @@
+### Document Identification & Subject
+
+* **File No. / E-File No.:** No. 2017/M(C)/137/4TrainSet / (E-File No.3324136)
+* **Location & Date:** New Delhi, Dated 26.07.2022
+* **Subject:** Maintenance Schedule of Vande-Bharat Trains.
+
+---
+
+### Reference Letters & Dates
+
+1. **RB letter no.** `2017/M(C)/137/4 Trainsets` dated **02.05.2022**, **13.05.2022** and **16.06.2022**
+2. **CPLE ICF letter no.** `M(Plg.)/Vande Bharat/TS/53` dated **06.07.2022**
+3. **CAMTECH letter no.** `IRCAMTECH/M/GWL/T-18` dated **28.06.2022**
+4. **NR letter no.** `516-M/T-18/Maintenance policy/ML-3` dt. **08.07.2022**
+5. **Sr.DME/TSD/SSB Detailed analysis report** dated **07.07.2022**
+
+---
+
+### Technical Directives & Deadlines
+
+* **CAMTECH** is requested to examine **NR's report** considering comments of OEM (i.e. **ICF**) and submit detailed report with remarks and recommendations in consultation with **ED/carriage/RDSO**.
+* **Submission Deadline:** **26 July 2022**

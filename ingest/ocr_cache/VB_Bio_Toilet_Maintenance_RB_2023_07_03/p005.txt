@@ -1,0 +1,25 @@
+### Document Metadata
+*   **Subject:** Maintenance of Bio-Toilets
+*   **Reference i:** Railway Board letter No. 2021/M(C)/141/2Pt2 Dated 15.12.2022
+*   **Reference ii:** IRCAMTECH/MECH/GWL/ COMPENDIUM on IR-DRDO Bio-toilet/1.0/Rev-I September-2018
+*   **Document Number:** 2021/M(C)/141/2Pt.-2
+*   **Date:** 26.05.2023
+
+### Technical Requirements and Specifications
+
+| Requirement | Specification |
+| :--- | :--- |
+| **Anaerobic Microbial Inoculum Charge** | 10 liters per quarter |
+| **Applicability** | ICF/LHB/Vande Bharat/all other coaches equipped with Bio Tank |
+| **Vande Bharat Coaches Testing Frequency** | At least once in a month |
+| **Other Coaches Testing Frequency** | As per Railway Board guidelines (Ref i) |
+
+### Maintenance Instructions
+*   **Cleaning:** Each Bio-Toilet of every coach must be cleaned thoroughly only with prescribed cleaning materials.
+*   **Inoculum Management:** Mandatory charging of 10 liters of Anaerobic Microbial Inoculums per quarter, in addition to existing guidelines for topping up/replacement.
+*   **Testing:** 
+    *   Vande Bharat Coaches: Sample testing of each toilet at least once a month.
+    *   Other Coaches: Sample testing of bio tanks as per referenced guidelines.
+*   **Infrastructure:** Zonal Railways may develop/upgrade testing infrastructure or utilize outside agencies.
+*   **Documentation:** Proper records must be maintained for testing of samples and topping up of inoculum. Monthly reports must be submitted to the Railway Board.
+*   **System Integration:** GM/CRIS is directed to make provisions for entry of testing records and topping up of inoculum in CMMS and create a dashboard item for progress monitoring.

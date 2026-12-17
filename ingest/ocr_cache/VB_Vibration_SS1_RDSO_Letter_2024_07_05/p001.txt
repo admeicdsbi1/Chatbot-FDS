@@ -1,0 +1,41 @@
+भारत सरकार - रेल मंत्रालय
+अनुसंधान अभिकल्प और मानक संगठन
+लखनऊ - 226 011
+EPBX (0522) 2451200
+Fax (0522) 2458500
+
+Government of India - Ministry of Railways
+Research Designs & Standards Organisation
+Lucknow - 226 011
+DID (0522) 2450115
+DID (0522) 2465310
+
+No:TS/BD
+Date: 05.07.2024
+
+Principal Chief Mechanical Engineer,
+Western Railway,
+Mumbai
+
+Sub:-Vibration in Vande Bharat coaches after SS-I schedule.
+
+Ref:- i) This office letter of even number dated 28.06.2024.
+ii) This office letter of even number dated 01-07-2024.
+iii) Joint note dated 04-07-2024.
+
+In follow-up of action plan communicated vide letters under reference i) & ii), 04 wheels removed from TC Coach no. 226439 (C-12) of MMCT-GNC Vande Bharat train, which was experiencing vibrations after SS-I were jointly examined by officials of WR, RDSO, M/s SMH & M/s Medha on 03-07-2024 and 04-07-2024 at Lower Parel Workshop, W.R. Copy of joint note is enclosed. It was brought out in joint note that axial run out, radial run out and imbalance in these wheel-sets were beyond permissible limits. Root cause for these issues was identified as supply of wheel-sets having 60° axle end centering holes in initial 02 Vande Bharat (Ver 2.0) rakes, instead of 90° axle end centering holes as specified in drawings, which resulted in re-profiling of these wheel sets having 60° axle end centering holes on surface wheel lathe having 90° center, leading to improper centering, run-outs and imbalances in such wheel sets.
+
+In view of above, it is requested for earliest possible replacement of wheel sets which were re-profiled on surface wheel lathe having 90° center at Matunga workshop, C.R with new wheelsets. Priority may be given to the coaches having maximum vibrations. Moreover, coaches having vibrations, for which wheel replacement might take time, should be planned for re-profiling on underfloor wheel lathe. Repairing procedure for removed wheel shall be communicated at the earliest possible. During SS-I of further Vande Bharat coaches in Railways, wheelsets shall be re-profiled on underfloor wheel lathe till further advice.
+
+Further, M/s Medha has also been advised to microscopically examine 08 bearings removed from above mentioned 04 wheelsets with OEM & submit the report at the earliest. May kindly spare the bearing for the examination. Bearings shall be returned after examination. It is also requested that dampers of removed bogies of TC Coach no. 226439 (C-12) may also be checked at calibrated testing machines at workshop for reference to firm up future course of action.
+
+(Shobhit Pratap Singh)
+Director/VDG/Carriage
+for Director General/Carriage
+
+PCME,
+ICF/Chennai
+
+For kind information and provision of bogie-wise and coach-wise
+traceability of axles with 60° axle end centering holes and axles with 90°
+axle end centering holes.

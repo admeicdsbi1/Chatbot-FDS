@@ -1,0 +1,8 @@
+Troubleshooting Manual for Vande Bharat Trains
+
+| | | |
+| :--- | :--- | :--- |
+| | | Bush 310008<br>M6x20<br>Lever<br><br>3. Untighten the bolt No 218 085 and disassemble the fasteners.<br>4. Remove backrest and replace it with the new one.<br>5. Place the backrest according to illustration using spare parts set: 218 085, 310 031, 410 162, 311 012, 410 160<br>6. Add thread locker (Loctite 278) on the tip of the screw and tighten to torque 45N<br><br>218085<br>310 031<br>410162<br>311 012<br>410160 |
+| Parts are scratched, burned, deformed, broken due to vandalism | Train can continue operation without correction.<br><br>If structural damage is suspected, the parts shall not be used or operated by anyone | If after cleaning, the considered area still shows structural damage (and/ or aesthetically unacceptable traces), then replace the part. |
+
+IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0 Page 10 of 31

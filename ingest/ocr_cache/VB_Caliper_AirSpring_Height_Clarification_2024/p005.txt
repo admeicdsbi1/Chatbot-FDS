@@ -1,0 +1,54 @@
+A.P. TIRUNAAGA SENTIL KUMAR
+Dy.CME/D-I
+
+INTEGRAL COACH FACTORY
+CHENNAI 600 038.
+Rly. No. 060 - 46802
+Tele/Fax No. 044 - 26261872
+Mobile No. +91 - 9003141399
+Email: dycmedicf@gmail.com
+
+महा प्र./यां.(अभिकल्प) का कार्यालय
+O/o. General Manager/Mech. Design
+तारीख / Date:10.04.2024
+
+सं/No. MD/D/BOG/41
+
+Director / Mechanical
+Centre for Advanced Maintenance Technology
+Ministry of Railways
+DD Nagar, Maharajapur
+Gwalior 474 005
+
+Email: dirmec@gmail.com
+
+विषय/Sub: Updation in Vande Bharat Maintenance Manual – V.2.0.
+संदर्भ/Ref: 1. Letter No. IRCAMTECH/M/GWL/Vande Bharat Trainset dated 09.4.2024
+2. Vande Bharat Maintenance Manual V.20.
+
+---------------------------
+
+1. Clarification on measurements of brake caliper mounting surface and air spring seating from rail level
+a. Packing / shims for wheel wear are provided below the air springs. Hence, bogie frame’s height from rail level will reduce / vary according to wheel diameter.
+b. Hence, values ‘A’ and ‘C’ in Para 5.1.10 – Table-2 (Page 205, vide Ref-2) may be corrected as below:
+
+| Wheel tread dia in mm | Brake caliper mounting surface from RL ‘A’ in mm | Air spring seating from RL ‘C’ in mm |
+| :--- | :--- | :--- |
+| At 952 | 701±3 | 688±3 |
+| At 932 | 691±3 | 678±3 |
+| At 912 | 681±3 | 668±3 |
+| At 892 | 671±3 | 658±3 |
+
+2. Details & procedures for static load test for trainset bogie
+a. In ICF, trainset bogies are subjected to static load testing as per enclosed Drg. No. TS/MC-9-0-005, Alt. ‘f’.
+b. Copy of the work instructions and check list for bogie load testing in enclosed.
+c. A photograph of bogie load testing is enclosed.
+
+संलग्न/Encl: As above
+
+(A.P. TIRUNAAGA SENTIL KUMAR)
+उप. मु.यां.इं./अभिकल्प-I / Dy. CME/Design-I
+कृते महा प्र./यां.(अभिकल्प)/for GM/Mech.Design
+
+प्रतिलिपि /Copy to:
+CDE/Mech. – for kind information

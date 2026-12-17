@@ -1,0 +1,45 @@
+उच्च अनुरक्षण प्रौद्योगिकी केन्द्र
+रेल मंत्रालय
+डी.डी. नगर, महाराजपुर, ग्वालियर-474005
+(आई.एस.ओ. 9001-2015 प्रमाणित संस्थान)
+CENTRE FOR ADVANCED MAINTENANCE TECHNOLOGY
+Ministry of Railways
+DD Nagar, Maharajpur, Gwalior - 474005
+(ISO 9001-2015 Certified Organisation)
+
+No. IRCAMTECH/M/GWL/Vande Bharat Trainset 
+Date: 10/10/2024
+
+PCMEs
+All Zonal Railways & PUs
+
+Sub:- Clarification on measurements of brake caliper mounting surface and air spring seating from rail level.
+Ref:- ICF letter no. MD/D/Bog/41 dated. 09.10.2024
+
+Vide reference above; ICF has advised to revise the Vande Bharat Maintenance Manual V2.0, for revising the measurement of brake caliper mounting surface and air spring seating from rail level as CDO/CBE/SR has indicated an error in the values of brake caliper mounting surface from rail level.
+
+The value of Brake Caliper Mounting Surface from rail level ‘A’ and Air Spring Seating from rail level ‘C’ (as previously mentioned in Chapter 5: Bogie, Page 16 of 23) is revised and mentioned in the table below as advised by the ICF.
+
+| Wheel Tread Dia. in mm | Brake Caliper Mounting Surface from rail level ‘A’ in mm | Air Spring Seating from rail level ‘C’ in mm |
+| :--- | :--- | :--- |
+| At 952 | 701 ± 3 | 688 ± 3 |
+| At 932 | 691 ± 3 | 678 ± 3 |
+| At 912 | 681 ± 3 | 668 ± 3 |
+| At 892 | 671 ± 3 | 658 ± 3 |
+
+The same will be updated in the Vande Bharat trainset revised maintenance manual.
+
+DA: As above
+
+For Principal Executive Director
+IRCAMTECH / Gwalior
+उच्च अनुरक्षण प्रौद्योगिकी केन्द्र
+CAMTECH
+डी.डी. महाराजपुर ग्वालियर
+IR Maharajpur, Gwalior
+
+C/c – CDE / Mech / ICF : For information, please.
+CWM / All Zonal Railways: For information, and necessary action, please.
+Director / VDG / Carriage Directorate / RDSO: For information, please.
+SME / D / ICF: For information, please.
+CDO/CBE/SR: For information, please.

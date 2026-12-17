@@ -1,0 +1,23 @@
+The two friction rings are both marked at the imbalance position with the serial number (0000), max imbalance value in gm (000GM), drawing number (POLI-00000), month and year of manufacture (MM/AA) (see Figure 2).
+
+Serial number
+Imbalance position
+Static imbalance value max. 15gm
+POLI marking and drawing number
+Month and year of manufacture
+
+Figure 2
+
+0000 | 00GM POLI - 00000 MM/AA
+0000 | 00GM POLI - 00000 MM/AA
+
+MM1-29003-01-EN-00.
+Date/Date: 15/07/2019 - Issue/Revision: 00
+POLI.
+This document contains legally privileged, confidential, proprietary or
+otherwise private information. Any unauthorized use, reproduction, dissemination,
+distribution or other disclosure of the contents is strictly prohibited
+page 7/25
+Faiveley
+Transport
+A Wabtec Company

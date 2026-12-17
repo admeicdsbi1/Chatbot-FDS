@@ -1,7 +1,7 @@
 {
   "name": "Coach Maintenance Assistant · ICD Sabarmati",
   "short_name": "Coach Maint",
-  "description": "Maintenance knowledge for LHB, ICF, Vande Bharat and Amrit Bharat coaches — fire safety, brakes, running gear, electrical, HVAC, interiors and shop schedules. Voice and text, Hindi and English.",
+  "description": "Maintenance knowledge for LHB, ICF, Vande Bharat (chair car and sleeper), Amrit Bharat and Vande Metro coaches —fire safety, brakes, running gear, electrical, HVAC, interiors and shop schedules. Voice and text, Hindi and English.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f6fa",

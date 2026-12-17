@@ -1,0 +1,25 @@
+To ensure correct installation of the Brake Disc on the wheel, the operators must proceed in accordance with the instructions provided herein and the European state of the art, regarding Brake Discs of similar engineering and performance. The procedure described below, must be adopted bearing in mind that positions of components refer to POLI wheel mounted disc drawing.
+
+NOTE: Before removing the wheel mounted disc, take note of the position of its imbalance point respect to that of the wheel for correct assembly of the new disc.
+
+1. Place the wheel, with the vertical axis and flange (inside of wheel) facing upward, on the workbench POLI16939, with the locator pins fitted and secured in place using the M12 bolts provided (see Figure 10).
+
+Figure 10
+
+2. Put three spacers on the bench, under the wheel, to support the internal ring (see Figure 11).
+
+Spacers
+Figure 11
+
+MM1-29003-01-EN-00.
+Date/Date: 15/07/2019 - Issue/Revision: 00
+POLI.
+This document contains legally privileged, confidential, proprietary or
+otherwise private information. Any unauthorized use, reproduction, dissemination,
+distribution or other disclosure of the contents is strictly prohibited
+
+page 16/25
+
+Faiveley
+Transport
+A Wabtec Company

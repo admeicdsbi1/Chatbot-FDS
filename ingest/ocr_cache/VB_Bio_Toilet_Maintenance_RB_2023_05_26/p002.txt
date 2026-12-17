@@ -1,0 +1,9 @@
+Dashboard for testing of Bio toilet for the month of ......
+
+| S.No. | Name of Depot | Type of coach (Vande Bharat /LHB) | Total Coach Holding | Total No. of Bio toilets | Total No. of Bio Toilets checked during the month | Total No. of samples checked during the month | Total No. of samples failed | Reason for failure | Action Taken | No. of Bio Toilets topped up | Whether entry made in CMM | Remarks |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | | | | | | | | | | | | |
+| 2 | | | | | | | | | | | | |
+| 3 | | | | | | | | | | | | |
+
+Zonal Railway:-

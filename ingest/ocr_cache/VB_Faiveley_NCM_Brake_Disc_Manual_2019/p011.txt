@@ -1,0 +1,21 @@
+Figure 3
+
+3. Using hoist and band (able to support the weight of the whole assembly wheel and disc), place the wheel, with the vertical axis and flange (internal side of wheel) facing upward, on the workbench POLI16939 (Figure 4).
+
+Figure 4
+
+4. Use a Go/No-go gauge to check that all the wheel holes are within the tolerance stated in the Poli wheel interface drawing, especially the holes Ø 25 mm H8.
+5. Lubricate the holes Ø 25 mm in the wheel with grease Molykote GN-Plus and, using a copper hammer, insert main pins (3) into the hole seats, so that they project by the same amount on both sides of the wheel; they must mate with just a little friction due to the O-Ring (8) mounted on the pins (3, see Figure 5).
+
+MM1-29003-01-EN-00.
+Date/Date: 15/07/2019 - Issue/Revision: 00
+POLI.
+This document contains legally privileged, confidential, proprietary or
+otherwise private information. Any unauthorized use, reproduction, dissemination,
+distribution or other disclosure of the contents is strictly prohibited
+
+page 11/25
+
+Faiveley
+Transport
+A Wabtec Company

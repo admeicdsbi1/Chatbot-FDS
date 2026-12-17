@@ -1,0 +1,8 @@
+Current Operational Mandate :
+
+| S. No. | Route | Kilometers earned/day | Kilometers earned between Trip Schedules | Days between Trip Schedules |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | NDLS-BSB-NDLS | 1520 | 4560 | 3 |
+| 2 | NDLS-SVDK-NDLS | 1310 | 7860 | 6 |
+
+3

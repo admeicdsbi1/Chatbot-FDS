@@ -1,0 +1,18 @@
+### Document Information
+**Subject:** Introduction to Trainset Depot Shakurbasti maintenance schedule
+
+### Technical Values
+*   **Periodicity of trip schedule:** 5000 km or 3 days, whichever is earlier.
+
+### Component Designations and Descriptions
+*   **Icon (Factory symbol):** Trip maintenance in shed
+*   **Icon (Train symbol):** Service
+
+### Maintenance Schedule Table
+
+| Service | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| New Delhi - Varanasi 22435-22436 | 🏭 | 🚆 | 🚆 | 🏭 | 🚆 | 🚆 | 🚆 |
+| New Delhi - Shri Mata Vaishno Devi Katra 22439-22440 | 🚆 | 🏭 | 🚆 | 🚆 | 🚆 | 🚆 | 🚆 |
+
+*(Note: 🏭 represents "Trip maintenance in shed", 🚆 represents "Service")*

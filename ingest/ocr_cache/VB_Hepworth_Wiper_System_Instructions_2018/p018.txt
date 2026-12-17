@@ -1,0 +1,43 @@
+ELECTRICAL CONNECTIONS
+
+Figure – Electrical Connections
+
+31
+SELF PARK REVERSAL FEED
+31b
+M
+53
+SLOW
+53b
+FAST
+(+ve) & SELF PARK FEED
+53a
+
+31
+0v DC SUPPLY
++ve DC SUPPLY
+
+SHOWN IN OFF/PARK CONFIGURATION
+
+300mm LEAD FROM MOTOR TO DEUTSCH CONNECTOR
+
+ENLARGED VIEW
+8 way DEUTSCH CONNECTOR (REAR VIEW - No Clip shown)
+1 8
+2 7
+3 6
+4 5
+
+| Pin | Core | Signal | Description |
+| :--- | :--- | :--- | :--- |
+| Pin 1 | - | CPS | CENTRE |
+| Pin 2 | Core 3 | 0V | CENTRE PARK 0V |
+| Pin 3 | - | 53A | + VE DC SUPPLY |
+| Pin 4 | Core 2 | 50 | SELF PARK FEED |
+| Pin 5 | Core 4 | 53 | SLOW SPEED |
+| Pin 6 | Core 5 | 53B | FAST SPEED |
+| Pin 7 | Core 1 | 31 | MOTOR 0V DC |
+| Pin 8 | | | |
+
+1036446 Train 18– 1036446 – Issue 3
+Page 18 of 44

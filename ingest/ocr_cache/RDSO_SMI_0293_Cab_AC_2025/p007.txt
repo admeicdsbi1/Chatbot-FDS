@@ -1,0 +1,16 @@
+Page 6 of 6 SMI No.RDSO/2016/EL/SMI/0293 Rev-'1'dated 25.02.2025 Issued in 2025
+
+| | | |
+| :--- | :--- | :--- |
+| 5.6 | Over Current | solutionor HLD if available. Attend any leakage and recharge with refrigerant as indicated in the number plate. <br> • Check that supply and return air filter are clean. <br> • Check that the suction pressure is between 60 and 65 psi |
+
+6.0 Application to Class of Locomotives:
+All Electric locomotives and EMU/Vande Bharat trains fitted with cab AC units.
+
+7.0 Agency of Implementation:
+All Electric Loco sheds
+POH workshops
+
+(Nirdosh Kumar Gupta)
+for Director General/Electrical
+25.02.25

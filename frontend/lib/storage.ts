@@ -11,6 +11,7 @@
  * broken history must never stop the app from answering a question.
  */
 import type { CoachScope, Message, SavedAnswer, Theme, Thread } from "./types";
+import { COACH_SCOPES } from "./types";
 
 const NS = "cma.v1.";
 /** Read by the pre-paint bootstrap script in app/layout.tsx — keep in sync. */
@@ -121,7 +122,7 @@ export function persistSaved(items: SavedAnswer[]): void {
 
 export function loadScope(): CoachScope {
   const v = read<string>(K.scope, "");
-  const allowed = ["", "LHB", "ICF", "Vande Bharat", "Amrit Bharat"];
+  const allowed: string[] = COACH_SCOPES.map((c) => c.value);
   return (allowed.includes(v) ? v : "") as CoachScope;
 }
 

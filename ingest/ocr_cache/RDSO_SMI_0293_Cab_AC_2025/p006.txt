@@ -1,0 +1,20 @@
+Page 5 of 6 SMI No.RDSO/2016/EL/SMI/0293 Rev-1 dated 25.02.2025 Issued in 2025
+
+| | | | | |
+| :--- | :--- | :--- | :--- | :--- |
+| 4.6.4 | Clean the evaporator and condenser fins with pressurized water and blow dry with moisture free air at 10-15 psi. | ✔ | ✔ | ✔ |
+| 4.7 | OHP (Over heat protection), HP (High pressure), LP (Low pressure) Cut-outs: | | | |
+| 4.7.1 | Disconnect blower motor through MPCB to cause compressor tripping on low pressure (LP) 30±5 psi. Disconnect condenser fan motor through MPCB to cause compressor tripping in (HP) 450±15 psi. | ✔ | ✔ | ✔ |
+| 4.7.2 | Check the tripping of heater through OHP by switching off the blower. The probe of digital thermometer should be placed near the OHP sensor and the heater should trip at 65°C. | ✔ | ✔ | ✔ |
+| 4.8 | Time Delay Relay (TDR) | | | |
+| 4.8.1 | Check the time setting on test bench. (180±15 sec.) | ✔ | ✔ | ✔ |
+
+5.0 Trouble Shooting
+
+| SN | Fault/Indication | Examine / Trouble shoot |
+| :--- | :--- | :--- |
+| 5.1 | HP Trip- Glows when the pressure of compressor is high (Max 450±15 psi). | • Ensure 3-phase supply. <br> • Check that all MCBs are ON <br> • Ensure availability of 110V supply. <br> • Check and ensure that condenser inlet and outlet air opening are not obstructed or blocked. <br> • Check Condenser Motor Operation ( Working ) <br> • Check air flow of condenser fan. It should be in upward direction. <br> • Check the condenser fan blade defective/broken. <br> • Check the dust on surface of condenser coil |
+| 5.2 | LP Trip - Glows when the pressure of compressor is Low (Min. 30±5 psi). | • Check all MCBs and ensure 3-phase supply. <br> • Check availability of 110V supply. <br> • Check and ensure that return & supply air opening are not obstructed or blocked. <br> • Air flow of blower fan motor should be in downward direction. <br> • Feel the cooling coil by hand when compressor is running <br> • Check the suction pressure by pressure gauge and ensure it is between 60 to 70 psi when compressor is running. <br> • Working of Condenser Motor |
+| 5.3 | Compressor trip- Glows when compressor trips. | • Check all MCBs and ensure 3-phase supply. <br> • Check that supply and return air filter are clean. <br> • Check the current of compressor (2.0-4.0 Amp.) |
+| 5.4 | OHP trip-Glow when there is excess of heat through heater. (65±5°C) | • Check all MCBs and ensure 3-phase supply <br> • Check and tighten all power lead connections at terminals. <br> • Air flow of blower fan motor should be in Clockwise direction. <br> • Check the setting of OHP. |
+| 5.5 | Less Cooling | • Check that return air filter is not blocked <br> • Check that the current of compressor is not less than 2.0 Amp. <br> • If the suction pressure is less than 80 psi, when compressor is OFF and steady state is achieved, check leakage from joint of compressor, HP/LP cut-outs and filter drier with soap |

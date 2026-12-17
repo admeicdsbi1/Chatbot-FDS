@@ -8,7 +8,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "Coach Maintenance Assistant · ICD Sabarmati",
   description:
-    "Maintenance knowledge for LHB, ICF, Vande Bharat and Amrit Bharat coaches — " +
+    "Maintenance knowledge for LHB, ICF, Vande Bharat (chair car and sleeper), Amrit Bharat " +
+    "and Vande Metro coaches — " +
     "fire safety, brakes, running gear, electrical, HVAC, interiors and shop schedules. " +
     "Voice and text, Hindi and English.",
   manifest: "/manifest.json",

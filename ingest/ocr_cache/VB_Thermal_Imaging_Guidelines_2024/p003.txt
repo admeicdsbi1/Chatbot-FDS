@@ -1,0 +1,34 @@
+File No. 2017/M(C)/137/4Trainset-Part(1) (Computer No. 3410163)
+1963361/2024/Mechanical Engineering Dte
+
+➢ Thermal scanning of battery and battery box equipment to be done during commissioning, Quarterly, Nine Monthly, Shop Schedule (SS1, SS2 & SS3) of maintenance by Production Units /Zonal Railways.
+
+➢ Acceptance criteria for temperature rise from ambient is as given below:
+
+| SN | Temperature Rise | Acceptance Criteria |
+| :--- | :--- | :--- |
+| 1 | >25°C | The specific terminal/switchgears need to be properly investigated and attended. Thereafter, Thermal imaging to be repeated. In case, value is still in this range, then same is to be replaced. |
+| 2 | ≤25°C | Acceptable value |
+
+C. Power cable connections using Temper Check Marker:
+Since the train would be standing in the shed and hence not be loaded from Traction point of view, Thermal scanning of High power Traction circuit will not be able to detect heat generation due to loose connections.
+Hence use of temper check markers for power cables to be adopted. For this Power cables should be properly tightened during commissioning and Shop Schedules (SS1, SS2 & SS3). After tightening of these cables, it should always be provided with temper check marker provided with special paste as indicated below. Only breakage of these markings indicates loosening of nut bolts at terminal. And so, tightness of cable to be checked only in case of overheating and condition of temper check marker provided with special paste. In case if re-tightening is required, these terminals shall invariably be re-provided with temper check marker.
+
+[Image: A bolt with a red temper check marker paste applied across the nut and bolt head.]
+Temper Check Marker
+
+(Signature) 16/12/24
+(गौरव माथुर)
+(Gaurav Mathur)
+कार्यकारी निदेशक/ईएमयू
+Executive Director/EMU
+कृते महानिदेशक/पीएस एण्ड ईएमयू
+For Director General/PS & EMU
+
+Copy to:
+ई.डी.एम.ई. (कोचिंग), EDME (Coaching), रेलवे बोर्ड, रेल भवन, रेल मंत्रालय,
+Railway Board, Rail Bhawan, Ministry of Railways,
+नयी दिल्ली-110001, New Delhi – 110001
+
+2
+Generated from eOffice by AMIT GOEL, JE(M)II/AG, JR. ENGGR. (MECH.)II, Mechanical Engineering Dte on 02/01/2025 11:35 am

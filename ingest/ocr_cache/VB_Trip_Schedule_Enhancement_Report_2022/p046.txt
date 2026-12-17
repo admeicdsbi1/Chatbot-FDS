@@ -1,0 +1,16 @@
+| S.No. | Proposed Modification | Existing Status / Reason |
+| :--- | :--- | :--- |
+| 20 | Marker light unit should be separated from nose cone base so it can be easily replaced. | In current configuration, marker light cannot be replaced without opening coupler cover. |
+| 21 | In case of ground of any 415V equipment that equipment should be auto isolated from circuit with it's isolation reason to be displayed on DDU as fault message. | This will prevent AUX from getting isolated. |
+| 22 | ACU fault can be resetted without any speed restrictions. | This will enable fault resetting of ACU even in running train. |
+| 23 | IV couplers should be waterproof and should be easily accessible for maintenance and cleaning. | In present case outer fairing of gangway has to be removed to access IV Couplers. |
+
+**Technical Values:**
+*   415V
+
+**Component Designations:**
+*   **Marker light unit:** Lighting component located on the nose cone base.
+*   **DDU:** Display unit for fault messages.
+*   **AUX:** Auxiliary equipment/circuit.
+*   **ACU:** Air Conditioning Unit (or similar control unit).
+*   **IV Couplers:** Inter-Vehicle electrical couplers.

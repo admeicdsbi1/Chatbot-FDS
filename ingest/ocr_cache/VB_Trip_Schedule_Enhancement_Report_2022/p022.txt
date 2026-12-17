@@ -1,0 +1,50 @@
+Annexure-2
+
+| Sr No | Items |
+| :--- | :--- |
+| 1 | Delner Coupler |
+| 2 | Seats CC |
+| 3 | Seat EC (executive chair) |
+| 4 | Lateral Damper |
+| 5 | Secondary Yaw Damper |
+| 6 | Secondary Vertical Damper |
+| 7 | In coach Displays + Side Displays |
+| 8 | External Doors |
+| 9 | Primary Vertical Damper |
+| 10 | Gangway |
+| 11 | Pantographs |
+| 12 | Auxiliary Converter Unit |
+| 13 | RMPU units |
+| 14 | Diffuse LED Lights |
+| 15 | Driver Desk |
+| 16 | Pantry Equipment all equipment |
+| 17 | Nose Cone Arrangement |
+| 18 | HT Cable BU Set |
+| 19 | HV Jumper |
+| 20 | Cab AC |
+| 21 | IV Coupler + Power Coupler BU Set |
+| 22 | ERCU |
+| 23 | ERCU Carbon Brush |
+| 25 | Motorized wheel set |
+| 26 | Motorized Bogie with wheel set* |
+| 27 | Non Motorized Bogie with wheel set* |
+| 28 | Non Motorized wheel set |
+| 29 | Pantry Equipment |
+| 30 | PIS |
+| 31 | Gear Box |
+| 32 | LP Seat |
+| 33 | Reading Lights BU Set |
+| 34 | Disabled Toilet Door |
+| 35 | Disabled Toilet Door+ Control Unit |
+| 36 | Side Wall & Roof Panel for T18 MC |
+| 37 | Vacuum Toilets |
+| 38 | IC Door |
+| 39 | Phonic Wheel |
+| 40 | Wheel Set MC |
+| 41 | Wheel Set TC |
+| 42 | Brake Caliper |
+| 43 | Wheel Mounted Brake Disc |
+| 44 | Gear Drive Unit |
+| 45 | Traction Motors with Gear Drive Unit |
+
+Scanned with CamScanner

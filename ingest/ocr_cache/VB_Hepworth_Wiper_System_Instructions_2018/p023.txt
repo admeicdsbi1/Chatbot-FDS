@@ -1,0 +1,20 @@
+### Document Information
+*   **Subject:** ADJUSTING THE FORCE ON THE BLADE
+*   **Document Reference:** 1036446 Train 18– 1036446 – Issue 3
+*   **Page Number:** Page 23 of 44
+
+### Component Table
+| Item | Description | QTY (per Arm) |
+| :--- | :--- | :--- |
+| 1 | Spring | 2 |
+| 2 | Spring Retention Plate | 2 |
+| 3a | Retention Plate Nut | 2 |
+| 3b | Head Nut | 2 |
+| 4 | Arm Head | 2 |
+| 5 | Adjustment Spanners | 2 |
+
+### Technical Instructions & Notes
+*   **Adjustment Principle:** Moving the nuts upwards to compress the wiper arm spring increases the pressure on the wiper blade.
+*   **Torque Setting:** Due to space restriction it is not possible to torque set the nuts once reset.
+*   **Testing Procedure:** To test spring pressure – use spring balance on centre of blade clip till blade begins to lift off glass.
+*   **Warning:** DO NOT wind linkage liner/spindles in or out to adjust spring tension, they are set to tolerance. THIS MAY INVALIDATE FUTURE WARRANTY CLAIMS, as adjustment may cause damage to the linkage/motor, increased stresses in arm and give premature wear on bearings.

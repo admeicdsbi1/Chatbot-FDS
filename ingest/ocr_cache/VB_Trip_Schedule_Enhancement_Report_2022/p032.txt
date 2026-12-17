@@ -1,0 +1,25 @@
+### Engineering Maintenance Data: Indirect Interface
+
+**Subject:** Indirect Interface Performance Analysis
+
+**Performance Data (2019–2022)**
+
+| Year | No. of Trips | No. of Faults |
+| :--- | :--- | :--- |
+| 2019 | 302 | 217 |
+| 2020 | 209 | 151 |
+| 2021 | 465 | 82 |
+| 2022 | 233 | 35 |
+
+**Mitigated Failure Areas (First Year of Running)**
+*   Pantry Items
+*   IC Door
+*   Reading Lights
+*   *Reference:* Details of steps taken for mitigation are placed at Annex 5-A
+
+**Areas of Concern**
+*   Gangway
+*   *Reference:* Details of steps taken for mitigation and further action plan are placed at Annex 5-B
+
+**Document Reference**
+*   Page 9 of 31

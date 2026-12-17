@@ -1,0 +1,30 @@
+### Document Metadata
+*   **Subject:** Maintenance of Bio-Toilets
+*   **Reference i:** Railway Board letter No. 2021/M(C)/141/2Pt2 Dated 15.12.2022
+*   **Reference ii:** IRCAMTECH/MECH/GWL/ COMPENDIUM on IR-DRDO Bio-toilet/1.0/Rev-I September-2018
+*   **Document Number:** 2021/M(C)/141/2Pt.-2
+*   **Date:** 26.05.2023
+
+### Technical Specifications and Requirements
+
+| Requirement Category | Specification / Value |
+| :--- | :--- |
+| **Inoculum Quantity** | 10 liters of Anaerobic Microbial Inoculums |
+| **Inoculum Frequency** | Every quarter |
+| **Applicable Coaches** | ICF, LHB, Vande Bharat, and all other coaches equipped with Bio Tank |
+| **Vande Bharat Testing Frequency** | At least once in a month |
+| **Other Coaches Testing Frequency** | As per Railway Board guidelines (Ref i) |
+
+### Component Designations
+*   **Bio-Toilet:** Waste management system installed on coaches.
+*   **Bio-Toilet Tank:** Storage and treatment vessel for waste.
+*   **Anaerobic Microbial Inoculums:** Biological agent used for waste treatment.
+*   **CMMS:** Computerized Maintenance Management System (referenced for data entry and dashboard monitoring).
+
+### Maintenance Directives
+1.  **Cleaning:** Each Bio-Toilet of every coach must be cleaned thoroughly using only prescribed cleaning materials.
+2.  **Topping/Replacement:** In addition to the 10-liter quarterly charge, Zonal Railways must follow existing guidelines for topping up or replacing the anaerobic microbial inoculums.
+3.  **Testing Infrastructure:** Zonal Railways may develop/upgrade testing infrastructure or utilize outside agencies.
+4.  **Record Keeping:** Proper records must be maintained for sample testing and inoculum topping up.
+5.  **Reporting:** Monthly reports must be submitted to the Railway Board in the prescribed format.
+6.  **System Integration:** GM/CRIS is directed to make provisions for entering testing records and inoculum topping-up data into CMMS and create a dashboard for progress monitoring.

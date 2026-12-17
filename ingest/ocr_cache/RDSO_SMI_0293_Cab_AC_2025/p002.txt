@@ -1,0 +1,53 @@
+Page 1 of 6 SMI No.RDSO/2016/EL/SMI/0293 Rev-‘1’dated 25.02.2025 Issued in 2025
+
+भारत सरकार-रेल मंत्रालय
+अनुसंधान अभिकल्प औरमानक संगठन
+लखनऊ- 226011
+Government of India - Ministry of Railways
+Research, Designs & Standards Organization,
+LUCKNOW – 226011
+अअमासंRDSO
+रेल अग्रदूत
+
+E-mail: dse4group@gmail.com
+Telephone :
+2465754 & 42226(Rly)
+
+No. EL/3.1.10/2 (Cab AC) Date: 25.02.2025
+
+Principal Chief Electrical Engineer,
+
+1. Central Railway, Mumbai, CST-400 001.
+2. East Central Railway, Hazipur-844101.
+3. East Coast Railway, Chandrashekharpur, Bhubaneshwar-751016.
+4. Eastern Railway, Fairlie Place, Calcutta-700001.
+5. North Central Railway, Block-A, Subedarganj, Allahabad- 211033.
+6. Northern Railway, Baroda House, New Delhi-110001.
+7. North Eastern Railway, Gorakhpur-273001.
+8. South Central Railway, Secunderabad-500 071.
+9. South East Central Railway, Bilaspur-495004.
+10. South Eastern Railway, Garden Reach, Calcutta-700 043.
+11. Southern Railway, Park Town, Chennai-600 003.
+12. South Western Railway, Hubli-580020.
+13. West Central Railway, Jabalpur-482001.
+14. Western Railway, Churchgate, Mumbai-400 020
+15. North East Frontier Railway, Maligaon, Guwahati-781011
+16. North Western Railway, Jaipur- 302 006
+
+SPECIAL MAINTENANCE INSTRUCTION No. RDSO/2016/EL/SMI/0293 Rev. ‘1’
+Dated: 25.02.2025
+
+1.0 Title:
+Maintenance instructions for roof mounted air conditioning system for cabs of Electric Locomotives and EMU/Vande Bharat.
+
+2.0 Object:
+Roof mounted cab AC units are being provided on the electric locomotives and in EMU/Vande Bharat trains. Based on the field experience, it has been observed that there is a need to revise the Special maintenance instruction keeping in view of reliability, performance, maintenance of the Roof Mounted AC Package Unit. The SMI has been revised to follow guidelines/instructions for maintenance of cab ACs.
+
+3.0 Maintenance activities during minor schedules:-
+
+| SN | Activities | IT | IA | IB | IC |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 3.1 | General | | | | |
+| 3.1.1 | Check the loco logbook and attend the defects recorded. | ✔ | ✔ | ✔ | ✔ |
+| 3.1.2 | Run the AC unit in (Off, Auto, Manual cooling) all modes. Attend to any abnormalities observed. | ✔ | ✔ | ✔ | ✔ |
+| 3.1.3 | Clean dust from control panel by compressed air or vacuum cleaner and tighten the cable terminals. | | ✔ | ✔ | ✔ |

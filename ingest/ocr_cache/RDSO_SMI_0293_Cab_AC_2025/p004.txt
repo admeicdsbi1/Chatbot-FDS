@@ -1,0 +1,39 @@
+Page 3 of 6 | SMI No.RDSO/2016/EL/SMI/0293 Rev-'1'dated 25.02.2025 | Issued in 2025
+
+| | than 2 MΩ | | | |
+| :--- | :--- | :--- | :--- | :--- |
+| 3.3.6 | Check motors for any abnormal sound while running. | | ✔ | ✔ | ✔ |
+| 3.4 | Compressor | | | | |
+| 3.4.1 | Check and ensure mounting fasteners are properly tightened. | | ✔ | ✔ | ✔ |
+| 3.4.2 | Check electrical terminal box is properly tightened and cables are terminated with lugs. | | ✔ | ✔ | ✔ |
+| 3.4.3 | In case of abnormal sound: • Check the sequence of electric connection. • Ensure that the winding resistances of compressor motor between R, Y & B phases are balanced ± 3%. | | ✔ | ✔ | ✔ |
+| 3.5 | Heater | | | | |
+| 3.5.1 | Ensure proper mounting of heater without touching side bodies. | | ✔ | ✔ | ✔ |
+| 3.5.2 | Ensure proper clamping of electric wires to heater. | | ✔ | ✔ | ✔ |
+| 3.5.3 | Remove dust accumulation on heating element gently by soft brush/dry air. | | ✔ | ✔ | ✔ |
+| 3.5.4 | Clean thermostat temperature probe (OHP). Replace if cracked or broken. | | ✔ | ✔ | ✔ |
+| 3.5.5 | Check heater at the beginning of winter season by checking current drawn at control panel by clamp tester. (Nominal 2.0 - 3.0 Amp.) | | ✔ | ✔ | ✔ |
+| 3.6 | Trough | | | | |
+| 3.6.1 | Make sure condensate/rain water drains properly. This can be checked by opening the evaporator top and condenser top of the system by pouring water into the trough and clean the trough pipe by adequate size of round brush. It should be assured that there is no blockage in drain pipes. | | ✔ | ✔ | ✔ |
+| 3.6.2 | Ensure that there is no leakage of water to cab. | | ✔ | ✔ | ✔ |
+| 3.7 | OHP (Over heat protection), HP (High pressure), LP Low pressure) | | | | |
+| 3.7.1 | Check the mounting fasteners are properly tighten. | | ✔ | ✔ | ✔ |
+| 3.7.2 | Ensure that control wires to HP/LP/OHP cut-out are properly clamped. | | ✔ | ✔ | ✔ |
+| 3.8 | Time Delay Relay (TDR) | | | | |
+| 3.8.1 | Clean the complete assembly by compressed dry air jet. | | ✔ | ✔ | ✔ |
+| 3.8.2 | Check the condition of the TDR for physical damage. | | ✔ | ✔ | ✔ |
+| 3.8.3 | Tighten terminal & mounting screws. | | ✔ | ✔ | ✔ |
+| 3.8.4 | Replace damage thimbles/lugs. | | ✔ | ✔ | ✔ |
+| 3.9 | MCBs (Miniature circuit breaker) & MPCB (Motor protection circuit breaker) | | | | |
+| 3.9.1 | Clean the MCSs and MPCS with dry compressed air. | | ✔ | ✔ | ✔ |
+| 3.9.2 | Check the condition of MCBs and MPCB for physical damage. | | ✔ | ✔ | ✔ |
+| 3.9.3 | Ensure that end locks are provided. | | ✔ | ✔ | ✔ |
+| 3.9.4 | Tighten electric cable connections and DIN rail screws. | | ✔ | ✔ | ✔ |
+| 3.10 | Contactors | | | | |
+| 3.10.1 | Clean the contactors with dry compressed air. | | ✔ | ✔ | ✔ |
+| 3.10.2 | Check continuity between the incoming and outgoing terminals. | | ✔ | ✔ | ✔ |
+| 3.10.3 | Ensure tightness of connection. | | ✔ | ✔ | ✔ |
+| 3.11 | Connector | | | | |
+| 3.11.1 | Open the connectors and check for flash marks/damage to pins. | | ✔ | ✔ | ✔ |
+| 3.11.2 | Ensure that they are tightened properly. | | ✔ | ✔ | ✔ |
+| 3.11.3 | Remove moisture by blowing air through hot air gun. | | ✔ | ✔ | ✔ |

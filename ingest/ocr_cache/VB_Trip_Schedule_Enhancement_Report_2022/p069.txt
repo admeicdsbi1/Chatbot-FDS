@@ -1,0 +1,25 @@
+Category deep-dive: Material Constraints (1 of 3)
+
+Sub-categorization of faults was done with an analysis of year-on-year fault frequency since induction of Rakes
+
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| MC1 | Windshield Cracked | 23 | 17 | 1 | 0 | 41 |
+| MC2 | Line & Traction Converter Isolated | 0 | 13 | 0 | 0 | 13 |
+| MC3 | Main Air Compressor Isolated | 8 | 1 | 0 | 0 | 9 |
+| **Total** | | **31** | **31** | **1** | **0** | **63** |
+| **Total No. of Trips** | | 302 | 209 | 465 | 233 | — |
+| **Fault/Trip Ratio** | | 0.102 | 0.148 | 0.002 | 0 | — |
+| **YoY Change** | | — | **(+)71.42%** | **(-) 75%** | **(-)100%** | — |
+
+No. of Faults Vs No. of Trips
+- No. of Faults
+- No. of Trips
+
+(Chart data points)
+2019: No. of Trips 302, No. of Faults 31
+2020: No. of Trips 209, No. of Faults 31
+2021: No. of Trips 465, No. of Faults 1
+2022: No. of Trips 233, No. of Faults 0
+
+15

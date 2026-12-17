@@ -1,0 +1,46 @@
+File No. 2017/M(C)/137/4Trainset-Part(1) (Computer No. 341063)
+Government of India - Ministry of Railways
+Research, Designs & Standards Organization,
+LUCKNOW – 226011
+Telegram : ‘RAILMANAK’, Lucknow
+E-mail : edemurdso.trainset@gmail.com
+
+No. 1.3.17.1/Train Set
+Dated As signed
+
+PCMEs/PCEE
+All Zonal Railways, RCF, ICF & MCF
+
+Sub: Guidelines for Thermal imaging of Vande Bharat coaches.
+
+Ref:
+i) Railway Board letter no. 2017/M(C)/137/4TrainSet dated 28.11.2024.
+ii) RDSO letter No. EL/4.6.1/3 Phase dated 06.07.2024
+iii) RDSO letter No. EL/7.1.108/SBC/Main dated 26.11.2024
+
+1. Railway Board vide letter referred above, has advised to issue detailed instruction and guidelines regarding thermal imaging/scanning of various electrical equipment and panels in Vande Bharat rakes to be followed during maintenance schedules.
+
+2. The same has been examined in continuation to earlier guidelines issued by RDSO for LHB AC coaches and Final Committee Report on maintenance schedule activities of Conventional & 3 Phase EMU/MEMUs, referred at (ii) & (iii) above.
+
+3. Considering the above, the guidelines for Thermal imaging/scanning of the electrical equipment and panels in Vande Bharat rakes to be followed during maintenance schedules:
+* Thermal vision camera with Thermal sensitivity (Noise Equivalent Temperature Difference) of 80mK (maximum) for accurate measurement of variation in temperature across the terminals, should be used.
+* The Measurement of Thermal vision to be carried out at an approx. distance of 30 cm from the switch gears
+
+A. Guidelines for Onboard Electrical Cabinets, RMPU panel, Pantry switchgear:
+* The power supply of the train is Switched ON for 30 mins on full operating (Auxiliary) load, with all electrical equipment’s/fittings like lights, water pump, both Roof Mounted AC Package Units (RMPU), pantry etc. in working condition.
+* Thermal images of all the MPCBs, MCBs, Contactors, fuses, rotary switches, relays etc. to be captured properly by scanning the terminals & body temperature.
+* Thermal Scanning of end wall panels/electrical cabinets (CRW, ECC), RMPU Panels, Pantry switchgear to be carried out during commissioning, Monthly, Quarterly, Nine Monthly, Shop Schedule (SS1, SS2 & SS3) of maintenance by Production Units /Zonal Railways.
+* Acceptance criteria for temperature rise from ambient is as given below:
+
+| SN | Temperature Rise | Acceptance Criteria |
+| :--- | :--- | :--- |
+| 1 | >25°C | The specific switchgears need to be properly investigated and attended. Thereafter, Thermal imaging to be repeated. In case, value is still in this range, then same is to be replaced. |
+| 2 | ≤25°C | Acceptable value |
+
+B. Guidelines for Battery and Battery Box equipment:
+* The VCB of the train is Switched OFF for 30 mins on full operating (Auxiliary) battery load, with all electrical equipment’s/fittings like lights, water pump, etc. in working condition.
+* Battery box door to be opened and cradle to be pulled out after isolation (Battery selector off).
+* Thermal images of all the terminals, Contactors, fuses, rotary switches, relays etc. to be captured properly by scanning the terminals & body temperature.
+
+1
+Generated from eOffice by AMIT GOEL, JE(M)II/AG, JR. ENGGR. (MECH.)II, Mechanical Engineering Dte on 02/01/2025 11:35 am

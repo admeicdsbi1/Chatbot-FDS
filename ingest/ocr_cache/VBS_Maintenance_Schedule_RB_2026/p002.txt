@@ -1,0 +1,24 @@
+Annexure-A to letter no. 2017/M(C)/137/4TrainSet-Part(2) dated 05.01.2026
+
+| S.N. as per RPC-4 | Category of Train | Preventive maintenance schedules including maintenance of electrical & mechanical items of trip schedule | Undergear examination and brake system maintenance including maintenance of electrical & mechanical items * $mechanical schedule@ at pit line | Internal cleaning passenger amenity attention and watering | External cleaning on nominated line with proper facilities | Enroute/ terminating examination | Brake system check prior to start at platform at the other end | Remarks |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1(c) | Vande Bharat Sleeper | At Primary end | At both the ends | At both the ends | At both the ends | Enroute Examination After every 250 to 350 Kms of run, or at the next nominated TXR point at stopping Locations to be decided by the Railway for each train. Terminating Exam at Terminating station. | Complete air brake with testing BPC at both ends. | (Provided the maintenance of item, of daily safety Examination at Secondary end and items of DAILY Safety Examination schedule at Primary end as mentioned in CAMTECH maintenance manual of VBE Trainset (V2.0) per Maintenance Schedule below. | "Rolling-in" and "Rolling - out" examination shall be conducted for each of the Vande Bharat Sleeper Trains at the respective operational halts and also at terminals. Similar to the Railway Board Letter No. 2009/M(C)/141/2 dated 25.08.2009. |
+
+**Schedule Maintenance of Vande Bharat Sleeper**
+
+| Maintenance Schedules | Periodicity | Schedule Time |
+| :--- | :--- | :--- |
+| Trip/Depot Examination | 06 days or 10,000 Km (whichever is earlier) | 6 hours |
+| Monthly | 30 days + 2 days | 6 hours |
+| Quarterly | 90 days + 3 days | 8 hours |
+| 9 monthly | 270 days + 3 days | 1 day |
+| Shop Schedule-1 (SS-1) | 18 months + 45 days | 15 to 20 days |
+| Shop Schedule-2 (SS-2) | 36 months + 45 days | |
+| Shop Schedule-3 (SS-3) | 72 months + 45 days | |
+
+@→ All items covered in daily maintenance schedule activities of Chair Car Vande Bharat Train set mentioned in CAMTECH Maintenance manual and schedule for electrical equipment.
+$→ All items covered in trip maintenance schedule activities of Chair Car Vande Bharat Train set mentioned in CAMTECH Maintenance manual and schedule for electrical equipment.
+*→ After pit line examination at secondary end, next pit line examination to be done at primary end invariably.
+
+20.सचाक
+05/01/26

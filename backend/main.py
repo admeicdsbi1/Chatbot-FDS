@@ -76,7 +76,8 @@ class ChatRequest(BaseModel):
     question: str
     history: list[Turn] = []
     # Optional coach scope set in the UI ("LHB" / "ICF" / "Vande Bharat" /
-    # "Amrit Bharat"). Absent or empty means today's exact behaviour.
+    # "Vande Bharat Sleeper" / "Amrit Bharat" / "Vande Metro"). Absent or empty
+    # means today's exact behaviour.
     coach: str | None = None
 
 

@@ -1,0 +1,23 @@
+Figure 14
+
+8. Using hoist and band (able to support the weight of the whole assembly wheel and disc), turn the assembly upside down, supporting it from the assembled friction ring surface. Don't make the supports touch the friction ring on the holes, in order to have access for screws assembly.
+9. Remove the 3 temporary bolts M12x130.
+10. Remove the last piece of friction ring (2)
+11. Now is possible to remove all pins (3, see Figure 15).
+
+3
+
+Figure 15
+
+NOTE: Screw and pin once used must be always replaced, they must never be reused.
+
+MM1-29003-01-EN-00.
+Date/Date: 15/07/2019 - Issue/Revision: 00
+POLI.
+This document contains legally privileged, confidential, proprietary or
+otherwise private information. Any unauthorized use, reproduction, dissemination,
+distribution or other disclosure of the contents is strictly prohibited
+page 19/25
+Faiveley
+Transport
+A Wabtec Company

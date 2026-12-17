@@ -63,19 +63,56 @@ def guard_check(gold, wrong, ctx):
 LEDGER = os.path.join(os.path.dirname(__file__), "results.tsv")
 LEDGER_COLUMNS = [
     "timestamp", "commit", "k", "rerank", "recall", "mrr", "value_retrieved",
-    "guard", "ctx_chars_mean", "cases", "status", "description",
+    "guard", "ctx_chars_mean", "cases", "status", "description", "eval_set", "kb",
 ]
 
 
 def _git_commit():
+    """HEAD, suffixed -dirty when tracked files differ from it.
+
+    A bare HEAD names code the run may not have measured: two 28 Aug rows share
+    cbc01b2 but scored 60 and 62 cases, so the set changed between commits.
+    """
     try:
         import subprocess
-        return subprocess.run(
+        here = os.path.dirname(__file__)
+        head = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
-            cwd=os.path.dirname(__file__), capture_output=True, text=True, timeout=5,
-        ).stdout.strip() or "unknown"
+            cwd=here, capture_output=True, text=True, timeout=5,
+        ).stdout.strip()
+        if not head:
+            return "unknown"
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=here, capture_output=True, text=True, timeout=5,
+        ).stdout.strip()
+        return head + "-dirty" if dirty else head
     except Exception:                                       # noqa: BLE001
         return "unknown"
+
+
+def _digest(path):
+    """First 8 hex of the file's sha256: which eval set / KB a score was measured on."""
+    import hashlib
+    try:
+        with open(path, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()[:8]
+    except OSError:
+        return "missing"
+
+
+def _widen_ledger():
+    """Pad rows written before a column existed with "unknown", not blank, which reads as nothing."""
+    with open(LEDGER, encoding="utf-8", newline="") as f:
+        lines = f.read().splitlines()
+    have = lines[0].split("\t") if lines else []
+    if have == LEDGER_COLUMNS:
+        return
+    assert LEDGER_COLUMNS[:len(have)] == have, f"unexpected ledger header: {have}"
+    pad = "\t".join(["unknown"] * (len(LEDGER_COLUMNS) - len(have)))
+    out = ["\t".join(LEDGER_COLUMNS)] + [ln + "\t" + pad for ln in lines[1:] if ln]
+    with open(LEDGER, "w", encoding="utf-8", newline="") as f:
+        f.write("\n".join(out) + "\n")
 
 
 def append_ledger(row):
@@ -88,6 +125,8 @@ def append_ledger(row):
     in it cannot tell you whether the search is finding anything.
     """
     new = not os.path.exists(LEDGER)
+    if not new:
+        _widen_ledger()
     with open(LEDGER, "a", encoding="utf-8", newline="") as f:
         if new:
             f.write("\t".join(LEDGER_COLUMNS) + "\n")
@@ -235,6 +274,8 @@ def main():
             "cases": n,
             "status": args.status,
             "description": args.note.replace("\t", " ") or "(no note)",
+            "eval_set": _digest(args.set),
+            "kb": _digest(rag.JSONL),
         })
         print(f"logged to {os.path.relpath(LEDGER)} as status={args.status}")
 

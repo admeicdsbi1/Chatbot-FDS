@@ -1,0 +1,27 @@
+Fault category deep-dive: Operations (1 of 3)
+
+Sub-categorization of faults was done with an analysis of year-on-year fault frequency since induction of Rakes
+
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| OP1 | Bogie | 6 | 13 | 11 | 3 | 30 |
+| OP2 | Braking | 5 | 1 | 0 | 0 | 6 |
+| OP3 | Propulsion | 5 | 6 | 0 | 0 | 11 |
+| OP4 | Shell/Body | 0 | 0 | 0 | 0 | 0 |
+| OP5 | Incidental | 1 | 0 | 0 | 0 | 1 |
+| **Total** | | **17** | **20** | **11** | **3** | **51** |
+| **Total No. of Trips** | | 302 | 209 | 465 | 233 | — |
+| **Fault/Trip Ratio** | | 0.056 | 0.096 | 0.024 | 0.012 | — |
+| **YoY Change** | | — | (+) 71.42% | (-) 75.00% | (-) 50.00% | — |
+
+No. of Faults Vs No. of Trips
+- No. of Faults
+- No. of Trips
+
+(Chart data points)
+2019: 302 (Trips), 17 (Faults)
+2020: 209 (Trips), 20 (Faults)
+2021: 465 (Trips), 11 (Faults)
+2022: 233 (Trips), 3 (Faults)
+
+11
