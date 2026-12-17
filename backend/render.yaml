@@ -35,5 +35,18 @@ services:
                       # prod could rank differently with nothing to show for it
       - key: PDF_BUCKET_BASE
         sync: false   # R2 public base URL; build-time only, but kept visible
+      # Nidaan case store (case_store.py): D1 "nidaan" + private R2 "nidaan-cases"
+      - key: CF_ACCOUNT_ID
+        value: "d3005ca79420a934ca080d9e43084739"
+      - key: D1_DATABASE_ID
+        value: "92e59c62-d406-4208-abb4-d7885510c9d6"
+      - key: CF_API_TOKEN
+        sync: false   # D1 Edit only
+      - key: S3_ENDPOINT
+        sync: false
+      - key: NIDAAN_S3_ACCESS_KEY_ID
+        sync: false   # R2 key scoped to nidaan-cases only
+      - key: NIDAAN_S3_SECRET_ACCESS_KEY
+        sync: false
       - key: PYTHON_VERSION
         value: "3.11.9"
