@@ -1,0 +1,226 @@
+{
+ "schema_version": "1.0",
+ "case_id": "VB-CASE-2026-000",
+ "title": "SAMPLE: Axle-box temperature alarm on MC coach during run",
+ "summary": "FICTIONAL TEST CASE. TCMS raised an axle-box temperature alarm on coach C4 (MC), bogie 2, axle 3, left side. The crew reduced speed and the train was examined at the next stop. The investigation pointed to a bearing problem. Used only to test the casebook player.",
+ "tags": [
+  "sample",
+  "CTRB",
+  "thermal"
+ ],
+ "classification": {
+  "system": "Wheels & Bearings",
+  "severity": "detention",
+  "failure_mode": "Axle-box temperature high (sample)"
+ },
+ "incident": {
+  "date": "2026-01-01",
+  "depot": "Sample Depot",
+  "zone": "Sample Zone",
+  "train_no": null,
+  "rake_id": null,
+  "coach_position": "C4",
+  "coach_type": "MC",
+  "section": null,
+  "speed_kmph": null,
+  "km_since_last_schedule": null,
+  "last_schedule": null,
+  "detection_method": "TCMS fault",
+  "punctuality_loss_min": null
+ },
+ "parts": [
+  {
+   "part_id": "VB-5.8",
+   "role": "failed",
+   "location": {
+    "coach_position": "C4",
+    "bogie": 2,
+    "axle": 3,
+    "side": "L"
+   },
+   "note": "Sample"
+  },
+  {
+   "part_id": "VB-5.31",
+   "role": "inspected-ok",
+   "location": {
+    "coach_position": "C4",
+    "bogie": 2,
+    "axle": 3,
+    "side": "L"
+   }
+  },
+  {
+   "part_id": "VB-5.5",
+   "role": "inspected-ok",
+   "location": {
+    "coach_position": "C4",
+    "bogie": 2,
+    "axle": 3
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "time": "10:00",
+   "event": "TCMS axle-box temperature alarm",
+   "actor": "TCMS"
+  },
+  {
+   "time": "10:05",
+   "event": "Speed reduced, control informed",
+   "actor": "LP"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "phase": "symptom",
+   "title": "Alarm on the driver's display",
+   "narrative_md": "Sample text. The TCMS shows a temperature alarm for one axle box on coach C4. This step shows where that axle box sits on the rake and on the bogie.",
+   "view": {
+    "coach_type": "MC",
+    "coach_position": "C4",
+    "camera": "assembled",
+    "highlight": [
+     {
+      "part_id": "VB-5.8",
+      "tone": "suspect"
+     }
+    ]
+   },
+   "evidence": []
+  },
+  {
+   "id": "s2",
+   "phase": "detection",
+   "title": "Which sensor raised it",
+   "narrative_md": "Sample text. The axle-bearing temperature probe on bogie 2, axle 3, left side reported the rise. The step isolates the bogie layer.",
+   "view": {
+    "coach_type": "MC",
+    "camera": "bogie",
+    "isolate_layers": [
+     5
+    ],
+    "focus_part": "VB-5.31",
+    "highlight": [
+     {
+      "part_id": "VB-5.31",
+      "tone": "info"
+     },
+     {
+      "part_id": "VB-5.8",
+      "tone": "suspect"
+     }
+    ]
+   },
+   "evidence": [
+    "R1"
+   ]
+  },
+  {
+   "id": "s3",
+   "phase": "root-cause",
+   "title": "Bearing found defective (sample)",
+   "narrative_md": "Sample text. The bearing was examined after removal. This step marks the axle box as the failed part and the wheelset as checked OK.",
+   "view": {
+    "coach_type": "MC",
+    "camera": "bogie",
+    "isolate_layers": [
+     5
+    ],
+    "focus_part": "VB-5.8",
+    "explode": 60,
+    "highlight": [
+     {
+      "part_id": "VB-5.8",
+      "tone": "fault"
+     },
+     {
+      "part_id": "VB-5.5",
+      "tone": "ok"
+     }
+    ]
+   },
+   "evidence": [
+    "R1"
+   ]
+  }
+ ],
+ "analysis": {
+  "why_chain": [
+   "Sample why 1",
+   "Sample why 2",
+   "Sample why 3"
+  ],
+  "fishbone": {
+   "machine": [
+    "Sample"
+   ],
+   "method": [
+    "Sample"
+   ]
+  },
+  "root_cause": "Sample root cause for testing.",
+  "contributing_factors": [],
+  "confidence": "hypothesis",
+  "open_questions": [
+   "Sample open question"
+  ]
+ },
+ "actions": {
+  "immediate": [
+   {
+    "action": "Sample immediate action",
+    "owner_role": "SSE/C&W",
+    "status": "done"
+   }
+  ],
+  "corrective": [
+   {
+    "action": "Sample corrective action",
+    "owner_role": "SSE/C&W",
+    "status": "in-progress",
+    "ref_ids": [
+     "R1"
+    ]
+   }
+  ],
+  "preventive": [
+   {
+    "action": "Sample preventive action",
+    "owner_role": "Depot",
+    "status": "proposed"
+   }
+  ]
+ },
+ "references": [
+  {
+   "ref_id": "R1",
+   "doc_id": "VB_CTRB_Vibration_Temperature_Monitoring_2026",
+   "title": "RDSO: Monitoring of Vibration and Temperature of CTRB in Existing Vande Bharat Trains",
+   "issuer": "RDSO",
+   "letter_no": "MC/CTRB/VB/Defects",
+   "date": "2026-03-06",
+   "pages": [
+    1
+   ],
+   "clause": null,
+   "relevance": "Sample link to a library document; replace with the real clause and page."
+  }
+ ],
+ "media": [],
+ "lessons": [
+  "Sample lesson"
+ ],
+ "provenance": {
+  "prepared_by_role": "Sample",
+  "analysis_tool": "Claude analysis session",
+  "source_basis": [
+   "sample"
+  ],
+  "reviewed_by_role": null,
+  "review_date": null,
+  "redaction_done": true
+ }
+}

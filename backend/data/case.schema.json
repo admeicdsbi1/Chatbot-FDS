@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nidaan.local/schema/case-1.0.json",
+  "title": "Nidaan – Case Study v1.0",
+  "type": "object",
+  "required": ["schema_version", "case_id", "title", "summary", "classification", "incident", "parts", "steps", "analysis", "actions", "references", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "case_id": { "type": "string", "pattern": "^VB-CASE-[0-9]{4}-[0-9]{3}$", "description": "e.g. VB-CASE-2026-001" },
+    "title": { "type": "string", "maxLength": 140 },
+    "summary": { "type": "string", "maxLength": 800, "description": "3-5 sentence plain-English summary shown on the case card" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+
+    "classification": {
+      "type": "object",
+      "required": ["system", "severity", "failure_mode"],
+      "additionalProperties": false,
+      "properties": {
+        "system": { "enum": ["Bogie & Suspension", "Wheels & Bearings", "Brakes & WSP", "Propulsion & Traction", "Electrical & TCMS", "Pantograph & OHE", "HVAC", "Doors & Interiors", "Fire Detection & Suppression", "Couplers & Gangway", "Toilets & Water", "Body & Underframe"] },
+        "severity": { "enum": ["observation", "detention", "en-route failure", "safety-critical"] },
+        "failure_mode": { "type": "string", "description": "short, e.g. 'CTRB overheating', 'VCB not closing'" }
+      }
+    },
+
+    "incident": {
+      "type": "object",
+      "required": ["date", "depot", "coach_position", "coach_type", "detection_method"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "depot": { "type": "string", "description": "Owning/maintaining depot" },
+        "zone": { "type": "string" },
+        "train_no": { "type": ["string", "null"], "description": "null if redacted" },
+        "rake_id": { "type": ["string", "null"] },
+        "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-6])$" },
+        "coach_type": { "enum": ["DTC", "MC", "TC", "NDTC"] },
+        "section": { "type": ["string", "null"], "description": "Block section / station where it occurred" },
+        "speed_kmph": { "type": ["number", "null"] },
+        "km_since_last_schedule": { "type": ["number", "null"] },
+        "last_schedule": {
+          "type": ["object", "null"],
+          "properties": { "type": { "enum": ["Trip exam", "SS-1", "SS-2", "SS-3", "POH", "Other"] }, "date": { "type": "string", "format": "date" } }
+        },
+        "detection_method": { "enum": ["crew report", "TCMS fault", "HBD / hot box detector", "thermal imaging", "OBMS / online monitoring", "pit inspection", "passenger complaint", "other"] },
+        "punctuality_loss_min": { "type": ["number", "null"] }
+      }
+    },
+
+    "parts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["part_id", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "part_id": { "type": "string", "pattern": "^VB-[1-6]\\.[0-9]{1,2}$", "description": "ID from the 3D viewer parts list, e.g. VB-5.8" },
+          "role": { "enum": ["failed", "contributing", "inspected-ok", "replaced", "modified"] },
+          "location": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-6])$" },
+              "bogie": { "enum": [1, 2] },
+              "axle": { "enum": [1, 2, 3, 4] },
+              "side": { "enum": ["L", "R", "centre"] }
+            }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["time", "event"], "additionalProperties": false,
+        "properties": { "time": { "type": "string", "description": "ISO datetime or HH:MM" }, "event": { "type": "string" }, "actor": { "type": "string", "description": "Role only (LP, TXR, SSE), never a person's name" } }
+      }
+    },
+
+    "steps": {
+      "type": "array", "minItems": 3,
+      "description": "The story the case player walks through. Each step drives the visuals.",
+      "items": {
+        "type": "object",
+        "required": ["id", "phase", "title", "narrative_md", "view"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "phase": { "enum": ["symptom", "detection", "isolation", "investigation", "root-cause", "corrective", "preventive", "lesson"] },
+          "title": { "type": "string", "maxLength": 80 },
+          "narrative_md": { "type": "string", "description": "Markdown, 40-180 words" },
+          "view": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "coach_type": { "enum": ["DTC", "MC", "TC", "NDTC"] },
+              "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-6])$" },
+              "camera": { "enum": ["exploded", "assembled", "elevation", "underframe", "bogie", "saloon", "cab-nose", "roof", "plan"] },
+              "isolate_layers": { "type": "array", "items": { "enum": [1, 2, 3, 4, 5, 6] } },
+              "focus_part": { "type": "string", "pattern": "^VB-[1-6]\\.[0-9]{1,2}$" },
+              "highlight": {
+                "type": "array",
+                "items": { "type": "object", "required": ["part_id", "tone"], "properties": { "part_id": { "type": "string" }, "tone": { "enum": ["fault", "suspect", "ok", "info"] } } }
+              },
+              "explode": { "type": "number", "minimum": 0, "maximum": 100 },
+              "appearance": { "enum": ["classic", "saffron", "xray", "blueprint"] }
+            }
+          },
+          "evidence": { "type": "array", "items": { "type": "string" }, "description": "ref_id values from references[] or media ids" }
+        }
+      }
+    },
+
+    "analysis": {
+      "type": "object",
+      "required": ["why_chain", "root_cause", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "why_chain": { "type": "array", "minItems": 3, "maxItems": 7, "items": { "type": "string" } },
+        "fishbone": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "man": { "type": "array", "items": { "type": "string" } },
+            "machine": { "type": "array", "items": { "type": "string" } },
+            "method": { "type": "array", "items": { "type": "string" } },
+            "material": { "type": "array", "items": { "type": "string" } },
+            "measurement": { "type": "array", "items": { "type": "string" } },
+            "environment": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "root_cause": { "type": "string" },
+        "contributing_factors": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "enum": ["confirmed", "probable", "hypothesis"] },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "actions": {
+      "type": "object",
+      "required": ["immediate", "corrective", "preventive"],
+      "additionalProperties": false,
+      "properties": {
+        "immediate": { "$ref": "#/$defs/actionList" },
+        "corrective": { "$ref": "#/$defs/actionList" },
+        "preventive": { "$ref": "#/$defs/actionList" }
+      }
+    },
+
+    "references": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref_id", "title", "relevance"],
+        "additionalProperties": false,
+        "properties": {
+          "ref_id": { "type": "string", "description": "local id used in steps[].evidence, e.g. R1" },
+          "doc_id": { "type": ["string", "null"], "description": "id in the shared document registry (chatbot library). null = document not in library yet" },
+          "title": { "type": "string" },
+          "issuer": { "type": "string", "description": "RDSO, Railway Board, ICF, IRCAMTECH, OEM, Depot..." },
+          "letter_no": { "type": ["string", "null"] },
+          "date": { "type": ["string", "null"] },
+          "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+          "clause": { "type": ["string", "null"], "description": "para / clause / table number" },
+          "relevance": { "type": "string", "description": "one line: what this document says that matters for the case (paraphrase)" }
+        }
+      }
+    },
+
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "type", "file", "caption"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["photo", "pdf", "video", "thermal", "tcms-log", "drawing"] },
+          "file": { "type": "string", "description": "filename inside the uploaded case bundle" },
+          "caption": { "type": "string" },
+          "redacted": { "type": "boolean" }
+        }
+      }
+    },
+
+    "lessons": { "type": "array", "items": { "type": "string" } },
+
+    "check_questions": {
+      "type": "array",
+      "description": "optional self-test for staff training",
+      "items": {
+        "type": "object", "required": ["q", "options", "answer_index", "why"],
+        "properties": { "q": { "type": "string" }, "options": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "string" } }, "answer_index": { "type": "integer" }, "why": { "type": "string" } }
+      }
+    },
+
+    "provenance": {
+      "type": "object",
+      "required": ["prepared_by_role", "source_basis", "redaction_done"],
+      "additionalProperties": false,
+      "properties": {
+        "prepared_by_role": { "type": "string", "description": "e.g. SSE/C&W ICD Sabarmati" },
+        "analysis_tool": { "type": "string", "description": "e.g. Claude analysis session" },
+        "source_basis": { "type": "array", "items": { "type": "string" }, "description": "what the analysis was built from: JIR, TCMS dump, RDSO letter..." },
+        "reviewed_by_role": { "type": ["string", "null"] },
+        "review_date": { "type": ["string", "null"] },
+        "redaction_done": { "type": "boolean", "description": "true only after names/phone numbers/staff IDs are removed" }
+      }
+    }
+  },
+
+  "$defs": {
+    "actionList": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["action"], "additionalProperties": false,
+        "properties": {
+          "action": { "type": "string" },
+          "owner_role": { "type": "string" },
+          "status": { "enum": ["done", "in-progress", "proposed"] },
+          "ref_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
