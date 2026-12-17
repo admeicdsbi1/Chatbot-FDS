@@ -1,0 +1,2333 @@
+[
+ {
+  "doc_id": "IRCAMTECH_FSDS_FDSS_Vol2",
+  "title": "Maintenance Manual for FSDS and FDSS Volume-2 (LHB & ICF Coaches)",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/M/FSDS/FDSS/1.0",
+  "issue_date": "2024-10",
+  "revision": "1.0",
+  "source": "IRCAMTECH/GWL/M/FSDS/FDSS/1.0, October 2024",
+  "coach_type": [
+   "LHB",
+   "ICF"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 64,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/Manual/ICF%20LHB%20FDSS%20%20FSDS%20Maintenance%20Manual%20Volume-2.pdf"
+ },
+ {
+  "doc_id": "IRCAMTECH_FSDS_FDSS_Vol1",
+  "title": "Maintenance Manual for FSDS and FDSS Volume-1 (Vande Bharat & Amrit Bharat Coaches)",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/M/FSDS/FDSS/1.0",
+  "issue_date": "2024-10",
+  "revision": "1.0",
+  "source": "IRCAMTECH/GWL/M/FSDS/FDSS/1.0, October 2024",
+  "coach_type": [
+   "Vande Bharat",
+   "Amrit Bharat"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 87,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/Manual/VB%20%20for%20FDSS%20FSDS%20Maintenance%20Manual%20Volume-1.pdf"
+ },
+ {
+  "doc_id": "MC_ACF_MCB_2A_Standardization",
+  "title": "RDSO Circular: Standardization of 2A MCB in FSDS System",
+  "doc_type": "circular",
+  "letter_no": "RDSO MC/ACF/Fire Detection/AC",
+  "issue_date": "2024-10-01",
+  "revision": "",
+  "source": "RDSO MC/ACF/Fire Detection/AC, 01.10.2024 & 12.08.2024",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/MC%20ACF%20Fire%20detection%20AC_Standardise%20MCB%202A_1%2010%2024.pdf"
+ },
+ {
+  "doc_id": "MC_ACF_FSDS_Guideline",
+  "title": "RDSO Guideline: FSDS Fire Detection System (PED EN HM Project)",
+  "doc_type": "circular",
+  "letter_no": "RDSO MC/ACF/Fire Detection/AC",
+  "issue_date": "",
+  "revision": "",
+  "source": "RDSO MC/ACF/Fire Detection/AC",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/MC%20ACF%20Fire%20Detection%20AC_PED%20EN%20HM%20Proj_Guideline%20FSDS.pdf"
+ },
+ {
+  "doc_id": "FSDS_Dead_Attach_Operationalisation",
+  "title": "Operationalisation of FSDS during Dead Attach Movement of Coaches",
+  "doc_type": "circular",
+  "letter_no": "",
+  "issue_date": "2024-06-06",
+  "revision": "",
+  "source": "Railway circular, 06.06.2024",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/Operationalisation%20of%20FSDS%20during%20dead%20attach%20movement%20of%20coaches%20dated%2006.06.2024.pdf"
+ },
+ {
+  "doc_id": "RDSO_Fire_Properties_Testing",
+  "title": "RDSO: Testing of Fire Properties for Coach Furnishing Materials",
+  "doc_type": "circular",
+  "letter_no": "RDSO Lucknow MC/Testing",
+  "issue_date": "2022-06-24",
+  "revision": "",
+  "source": "RDSO Lucknow MC/Testing, 24.06.2022",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire properties testing",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/Testing%20of%20Fire%20Properties%20for%20coach%20furnishing%20materials%20dated%2024.06.2022.pdf"
+ },
+ {
+  "doc_id": "IRCAMTECH_WSP_Handbook",
+  "title": "Handbook on Wheel Slide Protection Device (WSP)",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/2011/Mech/WSP/1.0",
+  "issue_date": "2011-08",
+  "revision": "1.0",
+  "source": "IRCAMTECH/2011/Mech/WSP/1.0, August 2011",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 40,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/1469096933210-WSP%20Handbook%20CAMTECH.pdf"
+ },
+ {
+  "doc_id": "Faiveley_AEF_G2_WSP",
+  "title": "AEF G2 WSP Maintenance/Use Manual - LHB Coaches Indian Railways",
+  "doc_type": "oem_manual",
+  "letter_no": "FT0027800-003 E00 MUM",
+  "issue_date": "2019-02-26",
+  "revision": "A01",
+  "source": "FT0027800-003 E00 MUM Rev A01, 26/02/2019, Faiveley/Wabtec",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "FAIVELEY",
+  "status": "",
+  "page_count": 54,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Faiveley%20FT.pdf"
+ },
+ {
+  "doc_id": "KB_CMG_WSP_Presentation",
+  "title": "Knorr-Bremse WSP Device - 14th CMG Meeting Presentation (LHB Coaches)",
+  "doc_type": "oem_presentation",
+  "letter_no": "",
+  "issue_date": "2014-09",
+  "revision": "",
+  "source": "Knorr-Bremse Group, 14th CMG Meeting PURI, September 2014, Rajiv Agarwal",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "KNORR BREMSE",
+  "status": "",
+  "page_count": 58,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/KB%20WSP%20full.pdf"
+ },
+ {
+  "doc_id": "Escorts_Kubota_WSP_GUI",
+  "title": "Escorts Kubota WSP GUI Application Rev 4.1 - User Manual",
+  "doc_type": "oem_manual",
+  "letter_no": "",
+  "issue_date": "2024",
+  "revision": "4.1",
+  "source": "Escorts Kubota Limited (Railway Equipment Division), 2024",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "ESCORTS KUBOTA",
+  "status": "",
+  "page_count": 17,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/DOC-20240502-WA0048.pdf"
+ },
+ {
+  "doc_id": "FDSS_Pantry_Power_Functionality_2024",
+  "title": "Functionality of Automatic FDSS fitted in Pantry & Power Cars",
+  "doc_type": "circular",
+  "letter_no": "",
+  "issue_date": "2024-06-06",
+  "revision": "",
+  "source": "Railway circular, 06.06.2024",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/Functionality%20of%20automatic%20FDSS%20fitted%20in%20Pantry%20%26%20Power%20cars%20dated%2006.06.2024.pdf"
+ },
+ {
+  "doc_id": "FDSS_Guidelines_22001_Amend1_2024",
+  "title": "RDSO Guidelines for FDSS Upgradation — Amendment-1 of IS/RDSO/CG/S/22001 (Pantry Cars & Generator-cum-Brake Vans, ICF & LHB)",
+  "doc_type": "circular",
+  "letter_no": "MC/ACF/Fire Supprn/PC",
+  "issue_date": "2024-11-29",
+  "revision": "Amendment 1",
+  "source": "RDSO MC/ACF/Fire Supprn/PC, 29.11.2024",
+  "coach_type": [
+   "ICF",
+   "LHB"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/Guidlines%20of%20FDSS%20as%20per%2022001_Amendment%201_PED%20EnHM_30%2011%2024.pdf"
+ },
+ {
+  "doc_id": "FDSS_PowerSupply_GaribRath",
+  "title": "Letter to ZRs: Power Supply for FDSS in Garib Rath Coaches",
+  "doc_type": "circular",
+  "letter_no": "MC/ACF/Fire Detection/AC",
+  "issue_date": "",
+  "revision": "",
+  "source": "RDSO MC/ACF/Fire Detection/AC (letter to ZRs)",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/letter%20to%20ZRs_Power%20supply%20for%20Garib%20Rath.pdf"
+ },
+ {
+  "doc_id": "MC_ACF_Impl_Modification_2025",
+  "title": "RDSO to PCMEs: Implementation Modification of FSDS Fire Detection",
+  "doc_type": "circular",
+  "letter_no": "MC/ACF/Fire Detection/AC",
+  "issue_date": "2025-02-04",
+  "revision": "",
+  "source": "RDSO MC/ACF/Fire Detection/AC, 04.02.2025",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/MC%20ACF%20Fire%20Detection%20AC%20to%20PCMEs_Implementation%20modification%20dated%2004.02.2025.pdf"
+ },
+ {
+  "doc_id": "MC_ACF_PowerSupply_MCB",
+  "title": "RDSO to PCMEs: Power Supply MCB for FSDS Fire Detection",
+  "doc_type": "circular",
+  "letter_no": "MC/ACF/Fire Detection/AC",
+  "issue_date": "",
+  "revision": "",
+  "source": "RDSO MC/ACF/Fire Detection/AC",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/MC%20ACF%20Fire%20Detection%20AC_PCMEs_Power%20supply%20MCB.pdf"
+ },
+ {
+  "doc_id": "FSDS_Overheated_Wire_Test_2024",
+  "title": "Over-heated Wire Test for FSDS fitted in IR AC Coaches",
+  "doc_type": "circular",
+  "letter_no": "",
+  "issue_date": "2024-06-13",
+  "revision": "",
+  "source": "Railway circular, 13.06.2024",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/over%20heated%20wire%20test%20for%20FSDS%20fitted%20in%20IR%20AC%20Coaches%20dated%2013.06.2024.pdf"
+ },
+ {
+  "doc_id": "FSDS_Compliance_RDSO2008CG04_2024",
+  "title": "RDSO: Compliance of Specification RDSO/2008/CG-04 & FSDS Guidelines (MCB / control supply from TB X1 of SBC)",
+  "doc_type": "circular",
+  "letter_no": "MC/ACF/Fire Detection/AC",
+  "issue_date": "2024-11-27",
+  "revision": "",
+  "source": "RDSO MC/ACF/Fire Detection/AC, 27.11.2024 (spec RDSO/2008/CG-04)",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/5.%20Compliance%20of%20RDSO%20specification%20no.%20RDSO2008CG-04%20and%20guidelines%20for%20FSDS%20system%20dated%2027.11.2024.pdf"
+ },
+ {
+  "doc_id": "FSDS_Aerosol_Pin_Removal_2023",
+  "title": "Aerosol Pin Removal Guidelines (FSDS Aerosol Generator)",
+  "doc_type": "circular",
+  "letter_no": "EL/7.1.108/MSSBC",
+  "issue_date": "2023-02-07",
+  "revision": "",
+  "source": "RDSO EL/7.1.108/MSSBC, 07.02.2023",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "fire suppression",
+  "oem": "",
+  "status": "",
+  "page_count": 6,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/Aerosol%20Pin%20removal%20guidelines%2007-02-2023.pdf"
+ },
+ {
+  "doc_id": "CAI_RCF_MECH_LHB_064",
+  "title": "RCF Coach Alteration Instruction CAI/RCF/MECH/LHB/064: Locking of Isolating Cock, Aspiration Fire Detection (LHB AC Coaches)",
+  "doc_type": "maintenance_instruction",
+  "letter_no": "CAI/RCF/MECH/LHB/064",
+  "issue_date": "2024-05-22",
+  "revision": "",
+  "source": "RCF Kapurthala CAI/RCF/MECH/LHB/064 (No. MD46111), 22.05.2024",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "fire detection",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Fire%20system/CAI_RCF_MECH_LHB_064.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_AirGap_SpeedSensor_2012",
+  "title": "RDSO: Air Gap Setting between Phonic Wheel and WSP Speed Sensor — standardised 0.9–1.4 mm for both makes",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2012-02-15",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 15.02.2012",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/20-Air%20Gap%20setting%20between%20phonic%20wheel%20and%20WSP%20speed%20sensor%20dated%2015_02_2012.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_FT_Equipment_Approval_2016",
+  "title": "RDSO: Wheel Slide Protection (WSP) Equipment of Faiveley Transport make for LHB Coaches (AEFG2 approval)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2016-03-17",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 17.03.2016",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "FAIVELEY",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/23-Wheel%20Slide%20protection%20%28WSP%29%20Equipment%20of%20FT%20make%20for%20LHB%20Coaches%20dated-17_03_2016.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Performance_Feedback_2017",
+  "title": "RDSO: Performance of WSP in LHB Coaches — failure-reporting proforma (Annexure-I)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2017-07-12",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 12.07.2017",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/27-Performance%20of%20WSP%20in%20LHB%20Coaches%20dated%2012_07_2017.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Maintenance_2018",
+  "title": "RDSO: Maintenance of WSP of LHB Coaches — reiterated maintenance instructions",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2018-01-15",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 15.01.2018",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/30-%20Maintenance%20of%20WSP%20of%20LHB%20Coaches%20dated-15_01_2018.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Choke_Sizes_DumpValve_2018",
+  "title": "RDSO: Modification in Choke Sizes of Dump Valves of WSP System in LHB Coaches (charging choke 9 mm, exhaust 'No Choke')",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2018-11-19",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 19.11.2018 (ref CRR report RDSO/CG/CRR-18002)",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/6-%20Modification%20in%20choke%20sizes%20of%20Dump%20Valves%20of%20WSP%20system%20in%20LHB%20coaches%20dated-19_11_2018.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Revised_Wiring_Scheme_2019",
+  "title": "RDSO: Revised Wiring Scheme for WSP System of LHB Coaches — modified junction box drawing CG-19005 Alt.1 (6 JB → 4 JB)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2019-02-27",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 27.02.2019",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/7-%20Revised%20wiring%20scheme%20for%20WSP%20system%20of%20LHB%20Coaches_%20dated-27_02_2019.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Choke_Sizes_AEFG2_2019",
+  "title": "RDSO: Choke Sizes for AEFG2 Model of WSP (Faiveley Transport make) for LHB Coaches — Dump Valve DV12",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2019-06-10",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 10.06.2019 (ref even no. 15.04.2019)",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "FAIVELEY",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/8-Choke%20sizes%20for%20AEFG2%20model%20of%20WSP%20%28Ms%20Faiveley%20Transport%20make%29%20for%20LHB%20Coaches_%20dated%2010_06_19.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_SpeedSensor_Numbering_2019",
+  "title": "RDSO: Standardization of Numbering for WSP Speed Sensors in LHB Coaches (SS-1..SS-4, axle numbering from brake panel)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2019-07-25",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 25.07.2019",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/9-Standardization%20of%20numbering%20for%20speed%20sensors%20in%20LHB%20dated%2025_07_19.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Electrical_Integrity_2019",
+  "title": "RDSO: Ensuring Integrity of Electrical Connections of WSP System (intermittent short-circuit / broken-cable faults)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2019-09-27",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 27.09.2019",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/12-Ensuring%20Integrity%20of%20electrical%20connections%20of%20WSP%20System%20dated%2027.09.2019.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Wrong_Connections_2019",
+  "title": "RDSO: Wheel Shelling — Wrong Electrical Connections in WSP System of LHB Coaches (sleep mode after 15–20 min; wiring diagrams Annexure A–F)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2019-12-17",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 17.12.2019 (19th CMG)",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 10,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/13-Wheel%20Shelling-Wrong%20electrical%20connections%20in%20WSP%20system%20of%20LHB%20Coaches.%20dated%2017.12.2019.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_SpeedSensor_FS01A_2020",
+  "title": "RDSO: Procurement of Speed Sensor FS01A (Knorr-Bremse make) for WSP System of LHB Coaches — Part No. STN 31450/250A18U, UIC 541-05 Appendix F3",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2020-03-04",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 04.03.2020",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "KNORR BREMSE",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/39-Issue%20of%20procurement%20of%20Speed%20Sensor%20FS01A%20Ms%20Knorr-Bremse%20make%20WSP%20system%20of%20LHB%20dated-04_03_2020.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_CB12_Card_Config_2024",
+  "title": "RDSO to PUs: Configuring of CB-12 Card in Knorr-Bremse (KBI) make WSP — required for error/event data logging",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2024-05-03",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 03.05.2024",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "KNORR BREMSE",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/Letter%20to%20PUS_WSP%20CB-12%20Card%20Configure_dated%2003.05.2024.pdf"
+ },
+ {
+  "doc_id": "RDSO_WSP_Junction_Box_Installation_2024",
+  "title": "RDSO: Standardised Installation of WSP Junction Box & Speed Sensor in LHB Coaches (installation method, cable routing)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/LHB/Brake",
+  "issue_date": "2024-05-21",
+  "revision": "",
+  "source": "RDSO MC/LHB/Brake, 21.05.2024 (ref 27.02.2019 & 08.05.2024)",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "wheel slide protection",
+  "oem": "",
+  "status": "",
+  "page_count": 9,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/wsp/Instruction%20letter/RDSO%20letter%20dated%2021.05.2024_Junction%20Box.pdf"
+ },
+ {
+  "doc_id": "VB_Wheel_Reprofiling_2024",
+  "title": "RDSO: Re-profiling of Wheels of Vande Bharat Coaches (criteria and periodicity)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/EMU/WTA",
+  "issue_date": "2024-01-11",
+  "revision": "",
+  "source": "RDSO MC/EMU/WTA, 11.01.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2024_01_11%20Re-profiling%20of%20wheels%20of%20vande%20bharat%20trains%20%281%29.pdf"
+ },
+ {
+  "doc_id": "VB_Wheel_Diameter_Difference_2025",
+  "title": "RDSO: Permissible Difference in Wheel Diameter for Vande Bharat Trains",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/EMU/WTA",
+  "issue_date": "2025-01-29",
+  "revision": "",
+  "source": "RDSO MC/EMU/WTA, 29.01.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_01_29_Difference%20in%20wheel%20diameter%20for%20Vande%20Bharat%20Trains.pdf"
+ },
+ {
+  "doc_id": "VB_Wheel_Marking_Update_2025",
+  "title": "RDSO: Updating of Marking/Stamping Particulars on Wheels (per IRS R-19/93 Pt-II Rev.6, Sketch-92114 alt.11)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/WA/Genl",
+  "issue_date": "2025-05-23",
+  "revision": "",
+  "source": "RDSO MC/WA/Genl, 23.05.2025 (ref 29.05.2024 & 13.09.2024)",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_05_23%20letter%20to%20ZRs%20reg%20updated%20marking%20on%20wheels.pdf"
+ },
+ {
+  "doc_id": "VB_Wheel_KLW_Serial_Format_2025",
+  "title": "RDSO: Serial Number Format for M/s KLW Wheels in CMM Portal for Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/WA/Genl",
+  "issue_date": "2025-05-23",
+  "revision": "",
+  "source": "RDSO MC/WA/Genl, 23.05.2025 (to CRSE/WCR Jabalpur)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_05_23_letter%20to%20ZRs%20reg%20marking%20on%20wheels%20%281%29.pdf"
+ },
+ {
+  "doc_id": "VB_Wheel_Reprofiling_2025",
+  "title": "RDSO to Zonal Railways: Re-profiling of Wheels of Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/EMU/WTA",
+  "issue_date": "2025-05-28",
+  "revision": "",
+  "source": "RDSO MC/EMU/WTA, 28.05.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_05_28%20Letter%20to%20ZRs%20for%20re-profiling%20of%20VB%20wheels.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_Bearing_Maintenance_2025",
+  "title": "RDSO: CTRB Failures in Vande Bharat Coaches — Maintenance of Bearings",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/WA/Genl",
+  "issue_date": "2025-07-04",
+  "revision": "",
+  "source": "RDSO MC/WA/Genl, 04.07.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_07_04_letter%20to%20ZRs%20on%20maintenance%20of%20Vande%20Bharat%20Bearings.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_SKF_Withholding_2025",
+  "title": "RDSO: Withholding of SKF make CTRB in Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/WA/Genl",
+  "issue_date": "2025-07-17",
+  "revision": "",
+  "source": "RDSO MC/WA/Genl, 17.07.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_07_17_Withholding%20SKF%20CTRB%20in%20Vande%20Bharat.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_Guidelines_2025",
+  "title": "RDSO Guidelines for Controlling Vande Bharat CTRB Failures",
+  "doc_type": "circular",
+  "letter_no": "MC/CTRB/Defect",
+  "issue_date": "2025-08-11",
+  "revision": "",
+  "source": "RDSO MC/CTRB/Defect, 11.08.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Guidelines%20for%20Vande%20Bharat%20CTRB%20issues%2011082025%20%281%29.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_Central_Sleeve_Lubricant_2025",
+  "title": "RDSO: Alternative Lubricant / Rust Preventive Paste for Central Sleeves in Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/CTRB/Defect",
+  "issue_date": "2025-09-10",
+  "revision": "",
+  "source": "RDSO MC/CTRB/Defect, 10.09.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_09_10_Alternative%20Lubricant%20%20Rust%20preventive%20Paste%20for%20Central%20Sleeves%20in%20VB%20Coaches%20%282%29.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_SKF_Replacement_SS2_2025",
+  "title": "RDSO to ICF: Replacement of SKF make CTRBs during SS-2 Schedule in Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/WA/Genl",
+  "issue_date": "2025-10-25",
+  "revision": "",
+  "source": "RDSO MC/WA/Genl, 25.10.2025 (ref 17.07.2025, 26.09.2025 & 14.10.2025)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2025_10_25_Replacement%20of%20SKF%20Bearing%20during%20SS2%20Schedule.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_Refurbishment_Periodicity_2024",
+  "title": "RDSO: Periodicity of Refurbishment of CTRBs",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/CTRB/General",
+  "issue_date": "2024-07-09",
+  "revision": "",
+  "source": "RDSO MC/CTRB/General, 09.07.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CTRB%20Refurbishment%20schedule.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_Refurbishment_RCNK_Reply_2025",
+  "title": "RDSO to RCNK Jhansi: Periodicity of Refurbishment of CTRB (Timken make, SS-1 schedule)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/CTRB/VB/Defects",
+  "issue_date": "2025-08-05",
+  "revision": "",
+  "source": "RDSO MC/CTRB/VB/Defects, 05.08.2025 (ref RCNK/JHS 29.07.2025 & MC/CTRB/General 09.07.2024)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CTRB%20reply%20RCNK%20Jhansi.pdf"
+ },
+ {
+  "doc_id": "VB_CTRB_Vibration_Temperature_Monitoring_2026",
+  "title": "RDSO: Monitoring of Vibration and Temperature of CTRB in Existing Vande Bharat Trains",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/CTRB/VB/Defects",
+  "issue_date": "2026-03-06",
+  "revision": "",
+  "source": "RDSO MC/CTRB/VB/Defects, 06.03.2026 (ref MC/WA/Genl 04.07.2025 & MC/CTRB/Defect 11.08.2025)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Monitoring%20of%20vibration%20and%20temperature%20of%20CTRB%20in%20existing%20Vande%20Bharat%20Trains.pdf"
+ },
+ {
+  "doc_id": "VB_Vibration_Report_SS1_2024",
+  "title": "RDSO Report: Vibration in Vande Bharat Coaches after SS-1 Schedule",
+  "doc_type": "report",
+  "letter_no": "MC/TSBD",
+  "issue_date": "2024-07-31",
+  "revision": "",
+  "source": "RDSO MC/TSBD, 31.07.2024 (circulated 08.08.2024)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 64,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2024-08-08-Report%20on%20Vibrations%20in%20Vande%20Bharat%20Train-31.07.24.pdf"
+ },
+ {
+  "doc_id": "VB_Wheel_Vibration_After_SS1_2025",
+  "title": "Vibration in Vande Bharat Wheels after SS-1 Schedule",
+  "doc_type": "report",
+  "letter_no": "",
+  "issue_date": "2025-09-25",
+  "revision": "",
+  "source": "25.09.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 13,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/25_09_2025%20Vibration%20in%20VB%20wheels%20after%20SS1.pdf"
+ },
+ {
+  "doc_id": "VB_Primary_Coil_Spring_Failure_2024",
+  "title": "RDSO: Failure of Primary Coil Springs in Vande Bharat Trains",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/TS/BD",
+  "issue_date": "2024-01-15",
+  "revision": "",
+  "source": "RDSO MC/TS/BD, 15.01.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/MC-TS-BD%20dated%2015%2001%202024_to%20Railways%20Fialure%20of%20VB%20Springs.pdf"
+ },
+ {
+  "doc_id": "ICF_Wheel_Last_Shop_Issue_Size_2020",
+  "title": "RDSO: Last Shop Issue Size of Wheels of ICF Design BG Main Line Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/WA/Genl",
+  "issue_date": "2020-10-23",
+  "revision": "",
+  "source": "RDSO MC/WA/Genl, 23.10.2020",
+  "coach_type": [
+   "ICF"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/MC-WA-Genl.%20dated%2023.10.2020.pdf"
+ },
+ {
+  "doc_id": "VB_Shop_Schedule_SS1_SS2_Report_2025",
+  "title": "Railway Board Committee Report: Maintenance Activities for SS-1 and SS-2 Schedules of Vande Bharat Rakes",
+  "doc_type": "report",
+  "letter_no": "Railway Board E-Office No. 3450123",
+  "issue_date": "2025-08-20",
+  "revision": "",
+  "source": "Railway Board, New Delhi, 20.08.2025 (ref CAMTECH IRCAMTECH/GWL/M/Trainset/SS-I&SS-II dt 24.07.2025)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 361,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Report%20on%20Shop%20Schedule%20Activities%20for%20Vande%20Bharat%20Trainset%20%28Ver_%202%29.pdf"
+ },
+ {
+  "doc_id": "VB_Trainset_Manual_V2_CS1_2026",
+  "title": "IRCAMTECH Correction Slip-1: VBE Trainset (V2.0) Maintenance Manual Vol-II — Ch.3 Maintenance Schedule & Ch.4 Tools",
+  "doc_type": "correction_slip",
+  "letter_no": "IRCAMTECH/GWL/MECH/Train-set/Manual/2.0",
+  "issue_date": "2026-04-09",
+  "revision": "Correction Slip-1",
+  "source": "IRCAMTECH/GWL/MECH/Train-set/Manual/2.0, 09.04.2026",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 234,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Correction%20Slip-1%20VBE%20Trainset%20Manual%20V2.0%20Vol-II%20%2809.04.2026%29.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol1_Management",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol I — Maintenance Management",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 28,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/VBE_Trainset%28V2%29_Maintenance_Manual_Volume_I_MaintenanceManagement.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch1_Introduction",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.1 Introduction",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   1,
+   33
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch2_Cleaning",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.2 Cleaning",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   34,
+   48
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch3_Schedule",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.3 Schedule",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   49,
+   172
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch4_Tools",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.4 Tools and Equipment",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   173,
+   187
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch5_Bogie",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.5 Maintenance – Bogie",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "draft",
+  "page_count": 571,
+  "page_range": [
+   190,
+   212
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch5_Semi_Permanent_Coupler",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.5 Maintenance – Semi Permanent Coupler",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   213,
+   217
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch5_Gangway",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.5 Maintenance – Gangway",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   218,
+   230
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch5_Seats",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.5 Maintenance – Seats",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   231,
+   249
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch5_Doors",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.5 Maintenance – Automatic Doors",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   250,
+   262
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch5_Vacuum_Toilet",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.5 Maintenance – Vacuum Bio-toilet",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   263,
+   280
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch5_Traction_Control",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.5 Maintenance – Traction and Control",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/EL/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/EL/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   281,
+   403
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch7_General_Information",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.7 General Information",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   540,
+   546
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch8_Troubleshooting",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.8 Trouble Shooting",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "draft",
+  "page_count": 571,
+  "page_range": [
+   547,
+   571
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol2_Ch6_Drawing_Index",
+  "title": "VBE Trainset (V2.0) Maintenance Manual Vol II — Ch.6 Drawing Index",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0",
+  "issue_date": "2022-09",
+  "revision": "Version 2.0",
+  "source": "IRCAMTECH/GWL/2022-23/T-18/MM/2.0, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 571,
+  "page_range": [
+   404,
+   539
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Trainset%28V2%29_Maintenance_Manual_Volume_II_System_Documentation.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Enroute_Troubleshooting_18",
+  "title": "En-route Trouble Shooting Procedure for Vande Bharat Trainset (VB/SMI/E/18)",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/18",
+  "issue_date": "",
+  "revision": "",
+  "source": "ICF VB/SMI/E/18",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 90,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/En-route%20trouble%20shooting%20procedure%20VB.pdf"
+ },
+ {
+  "doc_id": "VB_IWWP_Worn_Wheel_Profile_2023",
+  "title": "RDSO: Use of Intermediate Worn Wheel Profile (IWWP) for Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/EMU/WTA",
+  "issue_date": "2023-12-29",
+  "revision": "",
+  "source": "RDSO MC/EMU/WTA, 29.12.2023",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "wheels",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2023_12_29%20IWWP%20for%20Vande%20Bharat%20Coaches%20%281%29.pdf"
+ },
+ {
+  "doc_id": "VB_AS_Leakage_Test_2023",
+  "title": "RDSO: Air Suspension System of Vande Bharat Trains (leakage test)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/TS/BD",
+  "issue_date": "2023-12-27",
+  "revision": "",
+  "source": "RDSO MC/TS/BD, 27.12.2023",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "air suspension",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/MC%20TS%20BD%20dated%2027%2012%202023%20to%20PUs%20and%20ZR%20for%20AS%20leakage%20test%20in%20VB%20coaches%20%282%29.pdf"
+ },
+ {
+  "doc_id": "VB_AS_Leakage_ZR_Instruction_2024",
+  "title": "Attention to Arrest Leakages in Air Suspension System of Vande Bharat Coaches (probable leakage sources, RKMP depot findings)",
+  "doc_type": "instruction_letter",
+  "letter_no": "SV.AS.VB",
+  "issue_date": "2024-08-08",
+  "revision": "",
+  "source": "08.08.2024, circulated 19.09.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "air suspension",
+  "oem": "",
+  "status": "",
+  "page_count": 9,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2024-09-19-Instruction%20to%20ZR_leakage%20VB2%20L%20no%20SV%20AS%20VB%20dated%2008%2008%202024.pdf"
+ },
+ {
+  "doc_id": "VB_ASDIS_Protocol_2024",
+  "title": "Air Spring Deflation Indication System (ASDIS) in Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "SV.AS.VB",
+  "issue_date": "2024-08-07",
+  "revision": "",
+  "source": "07.08.2024, circulated 19.09.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "air suspension",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/2024-09-19-SV%20AS%20VB%20dated%2007%2008%202024%20to%20ZRs%20and%20PUs%20for%20ASDIS_Protocol.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_ADCR_Operating_2023",
+  "title": "VB/SMI/E/01: Operating Procedure and Instructions for ADCR in Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/01",
+  "issue_date": "2023-07-07",
+  "revision": "",
+  "source": "ICF VB/SMI/E/01, 07.07.2023",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Instruction%20of%20ADCR%20VB_SMI_E_01_07.07.2023%20%281%29.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_VCB_Check_Drive_2024",
+  "title": "VB/SMI/E/02: Special Drive to Check VCB TRIP Train Line (Basic Unit Level) for Vande Bharat Train Set",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/02",
+  "issue_date": "2024-03-12",
+  "revision": "",
+  "source": "ICF VB/SMI/E/02, 12.03.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 13,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Drive%20to%20check%20VCB%20VB_SMI_E_02_12.03.2024.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Power_Connector_Failure_2024",
+  "title": "VB/SMI/E/03: Incidence of Failure of Power Connectors in Vande Bharat Trains",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/03",
+  "issue_date": "2024-06-13",
+  "revision": "",
+  "source": "ICF VB/SMI/E/03, 13.06.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 9,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/failure%20of%20power%20connectors%20letter%20VB_SMI_E_03_13.06.2024.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Battery_Deep_Discharge_2024",
+  "title": "VB/SMI/E/04: Instruction Procedure to Avoid Deep Discharge of Battery System in Vande Bharat Trainset Coaches",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/04",
+  "issue_date": "2024-09-07",
+  "revision": "",
+  "source": "ICF VB/SMI/E/04, 07.09.2024 (ref M/s Medha MAE675UV2:ICF:4650:2024 dt 23.08.2024)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 6,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Battery%20deep%20discharge%20instructions%20VB_SMI_E_04_07.09.2024.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Shielding_Connections_2024",
+  "title": "VB/SMI/E/05: Modification in Shielding Connections in Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/05",
+  "issue_date": "2024-10-29",
+  "revision": "",
+  "source": "ICF VB/SMI/E/05, 29.10.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 6,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Modification%20in%20shielding%20connections%20VB_SMI_E_05_29.10.2024.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_VCB_Isolation_2024",
+  "title": "VB/SMI/E/06: VCB Isolation Procedure in Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/06",
+  "issue_date": "2024-11-06",
+  "revision": "",
+  "source": "ICF VB/SMI/E/06, 06.11.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 9,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/VCB%20isolation%20VB_SMI_E_06_06.11.2024.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Winter_Preparedness_2024",
+  "title": "VB/SMI/E/07: Winter Preparedness Drive for Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/07",
+  "issue_date": "2024-11-14",
+  "revision": "",
+  "source": "ICF VB/SMI/E/07, 14.11.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 1,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/winter%20preparedness%20drive%20.VB_SMI_E_07_14.11.2024.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_CPA_RMPU_2024",
+  "title": "VB/SMI/E/08: CPA (Condenser/Compressor Protection) in RMPUs of Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/08",
+  "issue_date": "2024-11-20",
+  "revision": "",
+  "source": "ICF VB/SMI/E/08, 20.11.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "HVAC",
+  "oem": "",
+  "status": "",
+  "page_count": 9,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CPA%20in%20RMPUs%20.VB_SMI_E_08_20.11.2024.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Light_Dimming_2025",
+  "title": "VB/SMI/E/12: Procedure for Dimming of Light in Vande Bharat Coaches",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/12",
+  "issue_date": "2025-02-08",
+  "revision": "",
+  "source": "ICF VB/SMI/E/12, 08.02.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Procedure%20for%20dimming%20of%20light%20in%20VB.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Traction_Prohibition_Isolation_2025",
+  "title": "VB/SMI/E/13: Revised Isolation Procedure for Traction Prohibition in Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/13",
+  "issue_date": "2025-03-11",
+  "revision": "",
+  "source": "ICF VB/SMI/E/13, 11.03.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 41,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Revised%20isolation%20procedure%20for%20traction%20phohibition%20in%20trainset.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Summer_Preparedness_2025",
+  "title": "VB/SMI/E/15: Instruction on Summer Preparedness for Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/15",
+  "issue_date": "2025-03-26",
+  "revision": "",
+  "source": "ICF VB/SMI/E/15, 26.03.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Instruction%20on%20summer%20preparedness.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Jumper_Cable_Inspection_2025",
+  "title": "VB/SMI/E/17: Cycle Check Inspection of Jumper Cables in Vande Bharat Trainset (incl. TE Connectivity HVJL manual)",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/17",
+  "issue_date": "2025-04-29",
+  "revision": "",
+  "source": "ICF VB/SMI/E/17, 29.04.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 28,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/cycle%20check%20inpsetion%20of%20jumper%20cables%20VB_SMI_E_17_29.04.2025.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Digital_TW_IV_Coupler_2025",
+  "title": "VB/SMI/E/19: Use of Digital Torque Wrench for Inter-Vehicle (IV) Coupler in Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/19",
+  "issue_date": "2025-07-02",
+  "revision": "",
+  "source": "ICF VB/SMI/E/19, 02.07.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 11,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/19.VB_SMI_E_use%20of%20digital%20tw%20for%20IV%20coupler%2019_02.07.2025.pdf"
+ },
+ {
+  "doc_id": "VB_CPA_VCD_Foot_Switch_Removal",
+  "title": "Implementation of CPA in Vande Bharat Trainset Rakes — Removal of VCD Foot Operated Switch",
+  "doc_type": "instruction_letter",
+  "letter_no": "",
+  "issue_date": "",
+  "revision": "",
+  "source": "ICF",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 8,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Removal%20of%20VCD%20foot%20operated%20switch.pdf"
+ },
+ {
+  "doc_id": "VB_Master_Controller_SB_Failure_ICF9",
+  "title": "Failure of Vande Bharat Express due to Master Controller Malfunctioning (ICF-9)",
+  "doc_type": "instruction_letter",
+  "letter_no": "",
+  "issue_date": "",
+  "revision": "",
+  "source": "ICF-9",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Failure%20of%20SB%20due%20to%20master%20controller%20malfuncitoning%20%28ICF-9%29.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Drain_Hole_2023",
+  "title": "ICF Coach Alteration Instruction A-2023/06: CAI for Drain hole provision in sidewall of Vande Bharat Coaches",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2023/06",
+  "issue_date": "2023",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2023/06",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A%20drain%20hole%20provision-2023-06.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Footrest_Extension_2023",
+  "title": "ICF Coach Alteration Instruction A-2023/12: Footrest Extension (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2023/12",
+  "issue_date": "2023",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2023/12",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A%20footrest%20extension-2023-12.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Improved_Sealing_2023",
+  "title": "ICF Coach Alteration Instruction A-2023/14: Improved Sealing Arrangement (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2023/14",
+  "issue_date": "2023",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2023/14",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 10,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A%20improved%20sealing%20-2023-14.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Cab_Door_Louvre_DTC_2023",
+  "title": "ICF Coach Alteration Instruction A-2023/08: Closing of louvre of cab door in DTC of Vande Bharat, to prevent entry of outside air",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2023/08",
+  "issue_date": "2023",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2023/08",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A%20louvre%20of%20cab%20door%20in%20DTC-2023-08.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Wiper_Assembly_2023",
+  "title": "ICF Coach Alteration Instruction A-2023/16: Issue with Wiper Assembly (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2023/16",
+  "issue_date": "2023",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2023/16",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A-issue%20with%20wiper%20assembly%202023-16.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Closing_Of_Holes_2023",
+  "title": "ICF Coach Alteration Instruction B-2023/11: Closing of holes around plumbing pipeline in Underframe for modular toilet and pantry equipments",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2023/11",
+  "issue_date": "2023",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2023/11",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B%202023%20closing%20of%20holes-11.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Door_Handle_Set_2023",
+  "title": "ICF Coach Alteration Instruction B-2023/03: Door handle set & Latch Indicators arrangement replacement work in all lavatory doors",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2023/03",
+  "issue_date": "2023",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2023/03",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 8,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B%20door%20handle%20set-2023-03.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Aux_Compressor_Bracket_2023",
+  "title": "ICF Coach Alteration Instruction B-2023/05: Modification of Auxiliary Compressor Mounting Bracket (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2023/05",
+  "issue_date": "2023-04-10",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2023/05",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "brakes",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20for%20Aux%20Comp-for%20Issue.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Serving_Trolley_Space_2024",
+  "title": "ICF Coach Alteration Instruction A-2024/01: Provision of Space for Parking of Serving Trolley Arrangement (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2024/01",
+  "issue_date": "2024-01-12",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2024/01",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A-2024-01.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Prefilter_2024",
+  "title": "ICF Coach Alteration Instruction A-2024/02: Inclusion of pre filter in Vande Bharat Pantry",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2024/02",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2024/02",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "HVAC",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A%20inclusion%20of%20pre-filter-2024-02.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Plumbing_Isolating_Cock_2024",
+  "title": "ICF Coach Alteration Instruction A-2024/04: Provision of isolation cock in plumbing lines of FRP modular toilet.",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2024/04",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2024/04",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20isolating%20cock%20in%20plumbing%20lines%20A-2024-04.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Polycarbonate_Glass_2024",
+  "title": "ICF Coach Alteration Instruction B-2024/05: Change of fixed polycarbonate glass to Hinged glass door for Fire extinguisher.",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2024/05",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2024/05",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B%20change%20of%20fix%20polycarbonate%20glass-2024-05.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Emergency_Hammer_Acrylic_2024",
+  "title": "ICF Coach Alteration Instruction B-2024/06: Acrylic Sheet for Emergency Hammer (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2024/06",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2024/06",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Acrylic%20sheet%20for%20energency%20hammer%20CAI%20B-2024-06.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Additional_Lifting_Pad_2024",
+  "title": "ICF Coach Alteration Instruction B-2024/07: Additional Lifting Pad (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2024/07",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2024/07",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 6,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-Additional%20lifting%20pad%202024-07.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Modified_Door_Assembly_2024",
+  "title": "ICF Coach Alteration Instruction B-2024/10: Replacement of existing door with modified door assembly with louver in Trainset coaches",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2024/10",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2024/10",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Replacement%20of%20existing%20door%20with%20modified%20door%20assembly%20CAI%20B-2024-10.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Driver_Seat_Fixing_2024",
+  "title": "ICF Coach Alteration Instruction B-2024/11: Modified fixing arrangement of Driver seat (For Retro fitment)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2024/11",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2024/11",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Modified%20fixing%20arrangement%20of%20driver%20seat%20CAI%20B-2024-11.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Sliding_Ramp_Assembly_2024",
+  "title": "ICF Coach Alteration Instruction B-2024/15: SLIDING RAMP ASSEMBLY FOR WHEEL CHAIR",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2024/15",
+  "issue_date": "2024",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2024/15",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B%20sliding%20ramp%20assembly-2024-15.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Wheelchair_Locking_Handle_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/01: Wheel Chair Locking Handle (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/01",
+  "issue_date": "2025",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/01",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20wheel%20chair%20locking%20handle%20B-2025-01_acfugrss.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Nose_Cone_Sealing_2025",
+  "title": "ICF Coach Alteration Instruction A-2025/03: Nosecone sealing work in DTC of Vande Bharat",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2025/03",
+  "issue_date": "2025",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2025/03",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 20,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20nose%20cone%20sealing%20A-2025-03_z4qakqja.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Closing_Of_Louvre_2025",
+  "title": "ICF Coach Alteration Instruction A-2025/04: Closing of Louvre (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2025/04",
+  "issue_date": "2025",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2025/04",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "HVAC",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20closing%20of%20louvre%20A-2025-04_zrqf3mkr.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Wash_Basin_Replacement_2025",
+  "title": "ICF Coach Alteration Instruction A-2025/06: 1. Replacement of existing wash basin drain pipe with modified wash basin drain pipe in Trainset coaches",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2025/06",
+  "issue_date": "2025",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2025/06",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 14,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A-2025-06%20replacement%20of%20wash%20basin_ovgz6fa4.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Hatch_Door_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/07: Hatch Door (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/07",
+  "issue_date": "2025",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/07",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 9,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-2025%20hatch%20door-07_6r80y8iz.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Duct_Scoop_2025",
+  "title": "ICF Coach Alteration Instruction A-2025/09: Scoop inside Main Duct (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2025/09",
+  "issue_date": "2025",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2025/09",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "HVAC",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20scoop%20inside%20main%20duct-A-2025-09_85uney8v.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Air_Ducts_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/14: Modified Supply and Return Air Ducts (uniform cross section) (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/14",
+  "issue_date": "2025-10-16",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/14",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "HVAC",
+  "oem": "",
+  "status": "",
+  "page_count": 60,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-2025-14%20%281%29.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_IC_Door_Periphery_Sealing_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/15: Sealing Arrangement all around IC Door Periphery in Vande Bharat Chair Car Coaches (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/15",
+  "issue_date": "2025-10-16",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/15",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "doors",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-2025-15%20%281%29.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Upper_Trim_Panels_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/16: Replacement of FRP Upper Trim Panels with Aluminium Upper Trim Panels (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/16",
+  "issue_date": "2025-04-16",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/16",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-2025-16%20upper%20trim%20panels.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_FRP_Panel_Rectification_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/17: FRP Panel Rectification / Cleaning (Vande Bharat)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/17",
+  "issue_date": "2025",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/17",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 8,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-2025-17%20FRP%20panel%20rectification.pdf"
+ },
+ {
+  "doc_id": "LHB_Manual_Vol2_Correction_Slip_11_2025",
+  "title": "IRCAMTECH 11th Correction Slip: LHB Maintenance Manual v1.1 (July 2022) Vol-II — Ch.13 Maintenance Schedules of Cummins and KOEL Diesel Engines (CPCB-4+ / CPCB-2)",
+  "doc_type": "correction_slip",
+  "letter_no": "IRCAMTECH/El/GWL/LHB Manual-2022",
+  "issue_date": "2025-10-07",
+  "revision": "",
+  "source": "IRCAMTECH/El/GWL/LHB Manual-2022, 07.10.2025",
+  "coach_type": [
+   "LHB"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 16,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2025-10-07_11_th_Correction_slip_of_LHB_Maintenance_Manual_version_1_1_July_2022.pdf"
+ },
+ {
+  "doc_id": "RDSO_SMI_0293_Cab_AC_2025",
+  "title": "RDSO SMI RDSO/2016/EL/SMI/0293 Rev.1: Roof Mounted Air Conditioning System for Cabs (Electric Loco / EMU / Vande Bharat)",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "RDSO/2016/EL/SMI/0293",
+  "issue_date": "2025-02-25",
+  "revision": "Rev.1",
+  "source": "RDSO EL/3.1.10/2 (Cab AC), 25.02.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "HVAC",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2025-02-24_Special_Maintenance_Instructions_No_RDSO_2016_EL_SMI_0293_Rev_1_2025_D.pdf"
+ },
+ {
+  "doc_id": "VB_Thermal_Imaging_Guidelines_2024",
+  "title": "Railway Board: Guidelines for Thermal Imaging of Vande Bharat Coaches",
+  "doc_type": "instruction_letter",
+  "letter_no": "2017/M(C)/137/4TrainSet-Part(1)",
+  "issue_date": "2025-01-01",
+  "revision": "",
+  "source": "Railway Board 2017/M(C)/137/4TrainSet-Part(1), 01.01.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2024-12-31_Guidelines_for_Thermal_Imaging_of_Vande_Bharat_Coaches.pdf"
+ },
+ {
+  "doc_id": "VB_Caliper_AirSpring_Height_Clarification_2024",
+  "title": "IRCAMTECH: Clarification on Measurement of Brake Caliper Mounting Surface and Air Spring Seating from Rail Level (Vande Bharat Trainset Bogie)",
+  "doc_type": "instruction_letter",
+  "letter_no": "IRCAMTECH/M/GWL/Vande Bharat Trainset",
+  "issue_date": "2024-10-10",
+  "revision": "",
+  "source": "IRCAMTECH/M/GWL/Vande Bharat Trainset, 10.10.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2024-10-09_Clarification_on_measurement_of_brake_caliper_mounting_surface_and_air.pdf"
+ },
+ {
+  "doc_id": "VB_Troubleshooting_Manual_Vol2_2023",
+  "title": "IRCAMTECH Troubleshooting Manual for Vande Bharat Trains, Vol-2 (chair car, Medha propulsion)",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0",
+  "issue_date": "2023-08-01",
+  "revision": "1.0",
+  "source": "IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0, August 2023",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 31,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2023-08-01_Troubleshooting_Manual_for_Vande_Bharat_Trains_Vol_2.pdf"
+ },
+ {
+  "doc_id": "VB_Hepworth_Wiper_System_Instructions_2018",
+  "title": "Hepworth Rail International: Performance Designed Wiper Systems — Train 18 Instructions (1036446 Issue 3)",
+  "doc_type": "oem_manual",
+  "letter_no": "1036446",
+  "issue_date": "2018-11-01",
+  "revision": "Issue 3",
+  "source": "Hepworth Rail International, 1036446 Issue 3, 01.11.2018",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 44,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2018-11-01_PERFORMANCE_DESIGNED_WIPER_SYSTEMS.pdf"
+ },
+ {
+  "doc_id": "VBS_Maintenance_Schedule_RB_2026",
+  "title": "Railway Board: Maintenance Schedule of Vande Bharat Sleeper Trains",
+  "doc_type": "circular",
+  "letter_no": "2017/M(C)/137/4TrainSet-Part(2)",
+  "issue_date": "2026-01-05",
+  "revision": "",
+  "source": "Railway Board 2017/M(C)/137/4TrainSet-Part(2), 05.01.2026",
+  "coach_type": [
+   "Vande Bharat Sleeper"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/schedule/2026-01-05_Maintenance_Schedule_of_Vande_Bharat_Sleeper_Trains.pdf"
+ },
+ {
+  "doc_id": "VB_Vibration_SS1_RDSO_Letter_2024_07_05",
+  "title": "RDSO: Vibration in Vande Bharat Coaches after SS-1 Schedule (letter of 05.07.2024)",
+  "doc_type": "instruction_letter",
+  "letter_no": "TS/BD",
+  "issue_date": "2024-07-05",
+  "revision": "",
+  "source": "RDSO TS/BD, 05.07.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 11,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/schedule/2024-07-05_Vibration_in_Vande_Bharat_Coaches_after_SS_I_schedule.pdf"
+ },
+ {
+  "doc_id": "VB_SS1_Attention_MOM_MX_2024",
+  "title": "WR Minutes of Meeting: Attention to be given during SS-1 in Coaches of MMCT Vande Bharat Rake at MX Workshop (held 07.02.2024)",
+  "doc_type": "circular",
+  "letter_no": "M/443/73/Vande Bharat",
+  "issue_date": "2024-02-09",
+  "revision": "",
+  "source": "CWE/WR M/443/73/Vande Bharat, 09.02.2024",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/schedule/2024-02-09_Minutes_of_Meeting_regarding_Attention_to_be_given_during_SS_1_in_Coac.pdf"
+ },
+ {
+  "doc_id": "VB_Trip_Schedule_Enhancement_Report_2022",
+  "title": "IRCAMTECH Report on Enhancement of Trip Schedule for Vande Bharat Express Trainsets (T-18)",
+  "doc_type": "report",
+  "letter_no": "IRCAMTECH/M/GWL/T-18",
+  "issue_date": "2022-08",
+  "revision": "",
+  "source": "IRCAMTECH/M/GWL/T-18, August 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "maintenance schedule",
+  "oem": "",
+  "status": "",
+  "page_count": 95,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/schedule/2022-08-01_Report_on_Enhancement_of_Trip_Schedule_for_Vande_Bharat_Express_Trains.pdf"
+ },
+ {
+  "doc_id": "VB_Faiveley_NCM_Brake_Disc_Manual_2019",
+  "title": "Faiveley Transport: Trainset 18 Wheel Mounted Brake Disc in NCM Cast Iron — Maintenance Instructions",
+  "doc_type": "oem_manual",
+  "letter_no": "MM1-29003-01-EN-00",
+  "issue_date": "2019-07-15",
+  "revision": "",
+  "source": "Faiveley MM1-29003-01-EN-00, 15.07.2019",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "brakes",
+  "oem": "FAIVELEY",
+  "status": "",
+  "page_count": 25,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/wheel_axle/2019-07-15_Trainset18_Wheel_mounted_brake_disc_in_NCM_cast_iron.pdf"
+ },
+ {
+  "doc_id": "VB_Bio_Toilet_Maintenance_RB_2023_07_03",
+  "title": "Railway Board: Maintenance of Bio-Toilets in Vande Bharat Trains (letter of 03.07.2023)",
+  "doc_type": "instruction_letter",
+  "letter_no": "2017/M(C)/137/4(Trainset)",
+  "issue_date": "2023-07-03",
+  "revision": "",
+  "source": "Railway Board 2017/M(C)/137/4(Trainset), 03.07.2023",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "toilets",
+  "oem": "",
+  "status": "",
+  "page_count": 6,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/bio_vacuum/2023-07-03_Maintenance_of_Bio_Toilets_in_Vande_Bharat_Trains.pdf"
+ },
+ {
+  "doc_id": "VB_Bio_Toilet_Maintenance_RB_2023_05_29",
+  "title": "Railway Board: Maintenance of Bio-Toilets in Vande Bharat Trains (letter of 29.05.2023)",
+  "doc_type": "instruction_letter",
+  "letter_no": "2017/M(C)/137/4(Trainset)",
+  "issue_date": "2023-05-29",
+  "revision": "",
+  "source": "Railway Board 2017/M(C)/137/4(Trainset), 29.05.2023",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "toilets",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/bio_vacuum/2023-05-29_Maintenance_of_Bio_Toilets_in_Vande_Bharat_Trains.pdf"
+ },
+ {
+  "doc_id": "VB_Bio_Toilet_Maintenance_RB_2023_05_26",
+  "title": "Railway Board: Maintenance of Bio-Toilets — all coaches with bio-tanks, incl. Vande Bharat (letter of 26.05.2023)",
+  "doc_type": "instruction_letter",
+  "letter_no": "2021/M(C)/141/2Pt.-2",
+  "issue_date": "2023-05-26",
+  "revision": "",
+  "source": "Railway Board 2021/M(C)/141/2Pt.-2, 26.05.2023",
+  "coach_type": [
+   "common"
+  ],
+  "subsystem": "toilets",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/bio_vacuum/2023-05-26_Maintenance_of_Bio_Toilets.pdf"
+ }
+]
