@@ -29,7 +29,7 @@ def check(name, cond, detail=None):
 
 
 def fresh_db():
-    db = sqlite3.connect(":memory:")
+    db = sqlite3.connect(":memory:", check_same_thread=False)   # API tests call it from worker threads
     db.row_factory = sqlite3.Row
     with open(os.path.join(HERE, "nidaan_schema.sql"), encoding="utf-8") as f:
         db.executescript(f.read())

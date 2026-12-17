@@ -48,5 +48,12 @@ services:
         sync: false   # R2 key scoped to nidaan-cases only
       - key: NIDAAN_S3_SECRET_ACCESS_KEY
         sync: false
+      # Nidaan login (nidaan.py)
+      - key: NIDAAN_STAFF_PASSWORD
+        sync: false
+      - key: NIDAAN_ADMIN_PASSWORD
+        sync: false
+      - key: NIDAAN_SESSION_SECRET
+        sync: false   # long random string; changing it logs everyone out
       - key: PYTHON_VERSION
         value: "3.11.9"

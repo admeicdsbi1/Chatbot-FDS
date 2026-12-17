@@ -32,6 +32,7 @@ import llm
 import stt
 import tts
 import verify
+import nidaan
 from voice_text import detect_language
 
 # CORS: comma-separated origins via env, default allow-all for easy local dev.
@@ -53,6 +54,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(nidaan.router)   # Nidaan case studies: /api/auth, /api/cases, /api/admin/cases
 
 
 # ---- usage logging (stdout — Render disk is ephemeral) ----
