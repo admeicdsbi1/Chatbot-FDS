@@ -1,0 +1,171 @@
+import { test, expect, type Frame, type Page } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+
+// Globals of the viewer page, referenced inside frame.evaluate callbacks.
+declare const COMPONENTS: { id: string; code: string }[];
+
+const SAMPLE = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "..", "..", "backend", "test_fixtures", "case_sample.json"), "utf8")
+);
+const SHOTS = path.join(__dirname, "..", "e2e-shots");   // test-results/ is wiped on every run
+
+// A same-origin parent page, as the case player will be. 760 px is narrower than the
+// viewer's own 900 px phone gate, which used to measure the iframe instead of the device.
+const HARNESS = `<!doctype html><body style="margin:0">
+<iframe id="v" src="/viewer/coach.html?ui=min" style="width:760px;height:520px;border:0"></iframe>
+<script>
+  window.msgs = [];
+  addEventListener('message', e => { if (e.origin === location.origin) msgs.push(e.data); });
+  window.send = d => document.getElementById('v').contentWindow.postMessage(d, location.origin);
+</script></body>`;
+
+async function openHarness(page: Page): Promise<Frame> {
+  await page.route("**/__harness.html", (r) => r.fulfill({ contentType: "text/html", body: HARNESS }));
+  await page.goto("/__harness.html");
+  await page.waitForFunction(() => (window as any).msgs.some((m: any) => m.type === "vb:ready"), null, { timeout: 60_000 });
+  const frame = page.frame({ url: /coach\.html/ })!;
+  expect(await page.evaluate(() => (window as any).msgs.find((m: any) => m.type === "vb:ready").no3d)).toBeFalsy();
+  return frame;
+}
+
+// The viewer's state plus every tinted mesh as {code, tone, world x, world z}.
+function probe(frame: Frame) {
+  return frame.evaluate(() => {
+    const V = (window as any).__coach, B = (window as any).__vb, S = V.state;
+    const code: Record<string, string> = {};
+    COMPONENTS.forEach((c) => (code[c.id] = c.code));
+    const tints: { code: string; tone: string; x: number; z: number }[] = [];
+    B.tint.forEach((tone: string, mesh: any) => {
+      const p = mesh.getWorldPosition(new mesh.position.constructor());
+      tints.push({ code: code[mesh.userData.comp], tone, x: +p.x.toFixed(2), z: +p.z.toFixed(2) });
+    });
+    return {
+      type: S.type, pos: S.pos, preset: S.preset, mode: S.mode, explode: S.target,
+      visible: [1, 2, 3, 4, 5, 6].filter((L) => S.vis[L]), sel: S.sel ? code[S.sel] : null, tints,
+      camZ: V.camera.position.z,
+    };
+  });
+}
+
+async function settle(frame: Frame) {
+  await frame.waitForFunction(() => {
+    const V = (window as any).__coach;
+    return Math.abs(V.cam.dist - V.cam.tDist) < 0.05 && Math.abs(V.state.explode - V.state.target) < 0.01;
+  }, null, { timeout: 30_000 });
+}
+
+const context = { case_id: SAMPLE.case_id, parts: SAMPLE.parts };
+const toneOf = (s: Awaited<ReturnType<typeof probe>>, code: string) => [...new Set(s.tints.filter((t) => t.code === code).map((t) => t.tone))];
+
+test("the viewer opened with no parameters behaves as before (rebranded)", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  await page.goto("/viewer/coach.html");
+  await page.waitForFunction(() => (window as any).__vb, null, { timeout: 60_000 });
+  const frame = page.mainFrame();
+  await settle(frame);
+  const s = await probe(frame);
+  expect(s).toMatchObject({ type: "DTC", pos: 1, preset: "iso", mode: "classic", sel: "VB-2.9", tints: [] });
+  expect(s.visible).toEqual([1, 2, 3, 4, 5, 6]);
+  await expect(page.locator("#top")).toContainText("Nidaan");
+  await expect(page.locator("#top")).not.toContainText(/IRIMEE|Student/);
+  await expect(page.locator("#dock")).toBeVisible();
+  await expect(page.locator("#rake")).toBeVisible();
+  await expect(page.locator("#vbcase")).toBeHidden();
+  await page.screenshot({ path: path.join(SHOTS, "viewer-standalone.png") });
+  expect(errors).toEqual([]);
+});
+
+test("steps through the sample case's views", async ({ page }) => {
+  const frame = await openHarness(page);
+  await expect(frame.locator("#nomob")).toHaveCount(0);   // 3D runs in a 760 px iframe
+  await expect(frame.locator("#top")).toBeHidden();        // ui=min
+  await expect(frame.locator("#dock")).toBeHidden();
+  const gl = (await frame.locator("#gl").boundingBox())!;  // the 3D canvas fills the embed
+  expect(gl.width).toBeGreaterThan(700);
+  expect(gl.height).toBeGreaterThan(480);
+
+  const expected = [
+    { preset: "assembled", visible: [1, 2, 3, 4, 5, 6], sel: null },
+    { preset: "bogie", visible: [5], sel: "VB-5.31" },
+    { preset: "bogie", visible: [5], sel: "VB-5.8" },
+  ];
+  for (const [i, step] of SAMPLE.steps.entries()) {
+    await page.evaluate((m) => (window as any).send(m), { type: "vb:view", ...step.view, context });
+    await settle(frame);
+    const s = await probe(frame);
+    await page.screenshot({ path: path.join(SHOTS, `viewer-step-${step.id}.png`) });
+
+    expect(s, step.id).toMatchObject({ type: "MC", pos: 4, mode: "classic", ...expected[i] });
+    expect(s.visible, step.id).toEqual(expected[i].visible);
+    if (step.view.explode != null) expect(s.explode).toBeCloseTo(step.view.explode / 100);
+    for (const h of step.view.highlight) expect(toneOf(s, h.part_id), `${step.id} ${h.part_id}`).toEqual([h.tone]);
+
+    // VB-5.8 is located at bogie 2, axle 3, left in the case: only that axle box (box + WSP sensor),
+    // i.e. the +x axle of the -x bogie (world x ~ -7.45 + 1.35), on the -z side.
+    const box = s.tints.filter((t) => t.code === "VB-5.8");
+    expect(box.length, step.id).toBe(2);
+    expect(s.camZ, `${step.id} camera looks from the L (-z) side`).toBeLessThan(0);
+    for (const t of box) {
+      expect(t.x).toBeGreaterThan(-6.3);
+      expect(t.x).toBeLessThan(-5.9);
+      expect(t.z).toBeLessThan(0);
+    }
+  }
+  // the last step's ok wheelset is bogie 2 axle 3 (no side): the axle and both wheels only
+  const wheels = (await probe(frame)).tints.filter((t) => t.code === "VB-5.5");
+  expect(wheels.length).toBe(3);
+  wheels.forEach((t) => expect(Math.abs(t.x + 6.1)).toBeLessThan(0.2));
+});
+
+test("clicking a part in a case posts vb:partSelected and shows it in the case", async ({ page }) => {
+  const frame = await openHarness(page);
+  const last = SAMPLE.steps[SAMPLE.steps.length - 1];
+  await page.evaluate((m) => (window as any).send(m), { type: "vb:view", ...last.view, context });
+  await settle(frame);
+  // screen point of the red axle box inside the iframe
+  const pt = await frame.evaluate(() => {
+    const V = (window as any).__coach, B = (window as any).__vb;
+    const mesh = [...B.tint.entries()].find(([, tone]: any) => tone === "fault")![0];
+    const v = mesh.getWorldPosition(new mesh.position.constructor()).project(V.camera);
+    const r = document.getElementById("gl")!.getBoundingClientRect();
+    return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
+  });
+  const box = (await page.locator("#v").boundingBox())!;
+  await page.mouse.click(box.x + pt.x, box.y + pt.y);
+  await page.waitForFunction(() => (window as any).msgs.some((m: any) => m.type === "vb:partSelected"));
+  const msg = await page.evaluate(() => (window as any).msgs.find((m: any) => m.type === "vb:partSelected"));
+  expect(msg).toEqual({ type: "vb:partSelected", part: "VB-5.8" });
+  const card = frame.locator("#vbcase");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("This part in this case");
+  await expect(card).toContainText("Failed · C4, bogie 2, axle 3, L");
+  await expect(card.locator("a")).toHaveAttribute("href", "/cases?part=VB-5.8");
+  await page.screenshot({ path: path.join(SHOTS, "viewer-part-card.png") });
+});
+
+test("deep link sets coach, camera, layers, explode, look and highlights", async ({ page }) => {
+  await page.goto("/viewer/coach.html?coach=MC&pos=C4&part=VB-5.8&cam=bogie&iso=5&explode=60&look=xray"
+    + "&hl=VB-5.8:fault:B2-A3-L,VB-5.7:suspect&ui=min");
+  await page.waitForFunction(() => (window as any).__vb, null, { timeout: 60_000 });
+  await settle(page.mainFrame());
+  const s = await probe(page.mainFrame());
+  expect(s).toMatchObject({ type: "MC", pos: 4, preset: "bogie", mode: "xray", sel: "VB-5.8", visible: [5] });
+  expect(s.explode).toBeCloseTo(0.6);
+  expect(toneOf(s, "VB-5.8")).toEqual(["fault"]);
+  expect(s.tints.filter((t) => t.code === "VB-5.8").length).toBe(2);
+  expect(toneOf(s, "VB-5.7")).toEqual(["suspect"]);
+  await page.screenshot({ path: path.join(SHOTS, "viewer-deeplink.png") });
+});
+
+test("on a phone the embed shows the notice instead of 3D", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile" });
+  const page = await ctx.newPage();
+  await page.goto("/viewer/coach.html?ui=min");
+  await expect(page.locator("#nomob")).toContainText("3D coach view needs a laptop or PC");
+  await expect(page.locator("#nomob")).not.toContainText(/IRIMEE|Ministry/);
+  expect(await page.evaluate(() => typeof (window as any).__coach)).toBe("undefined");
+  await ctx.close();
+});

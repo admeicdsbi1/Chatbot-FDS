@@ -10,5 +10,7 @@ Railways depot use. The depot owner of this app authorised the fork and its
 modification on 2026-12-17 on that basis.
 
 Upstream files copied: coach.html, coach/{coach.css,coach.js,data.js,data2.js},
-images/indian-railways-logo.png. Nidaan changes are in viewer-bridge.js plus
-small marked hooks in the original files (search for "NIDAAN").
+images/indian-railways-logo.png (removed again in the Nidaan rebrand). Nidaan
+changes are in viewer-bridge.js plus small marked hooks in the original files
+(search for "NIDAAN"). The Sources/Specs tabs still cite the IRIMEE and SSB
+presentations, because they are the source of the technical data.

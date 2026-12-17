@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vande Bharat Train 18 Coaches — 3D Anatomy (DTC, MC, TC, NDTC) | RS-HSRA</title>
+<title>Coach 3D · Nidaan</title>
 <link rel="stylesheet" href="coach/coach.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-/* phones and small screens: do not load the 3D viewer at all; show a notice and send the visitor to the documentation */
+/* phones and small screens: do not load the 3D viewer at all; show a notice instead.
+   NIDAAN: embedded with ui=min, the iframe is narrower than the window, so only the
+   device's own screen width counts; the notice is Nidaan's, without upstream branding. */
 (function () {
-  var small = Math.min(screen.width || 9999, window.innerWidth || 9999) < 900, ua = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
+  var min = /[?&]ui=min(&|$)/.test(location.search);
+  if (min) document.documentElement.classList.add('vb-min');
+  var small = (min ? (screen.width || 9999) : Math.min(screen.width || 9999, window.innerWidth || 9999)) < 900, ua = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
   if (!small && !ua) return;
   window.__NO3D = true;
-  var css = '#app,#modal{display:none!important}html,body{margin:0;min-height:100%;background:#F4F7FB;font-family:Inter,system-ui,sans-serif;color:#0B1A2E}#nomob{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}#nomob .c{background:#fff;border:1px solid #C8D4E8;border-top:4px solid #1A5FBF;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:22px 20px;max-width:440px;width:100%;box-sizing:border-box;text-align:center}#nomob .lg{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}#nomob .lg img{height:52px;width:52px;object-fit:contain}#nomob .lg i{width:1px;height:32px;background:#C8D4E8}#nomob .org{font:500 11.5px/1.4 Inter,system-ui,sans-serif;color:#1A5FBF;margin-bottom:8px}#nomob h1{font-size:19px;margin:0 0 4px}#nomob .sub{font-size:12.5px;color:#3A5270;margin-bottom:14px}#nomob h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#3A5270;margin:14px 0 6px;text-align:left}#nomob ul{margin:0;padding-left:18px;text-align:left;font-size:13px;line-height:1.5;color:#0B1A2E}#nomob p{font-size:13px;line-height:1.55;color:#3A5270;text-align:left;margin:0}#nomob .nt{background:#EEF4FF;border:1px solid #C8D8F5;border-radius:6px;padding:10px 12px;margin-top:14px}#nomob a{display:block;background:#1A5FBF;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px;border-radius:6px;margin-top:16px}';
-  var html = '<div id="nomob"><div class="c"><div class="lg"><img src="images/indian-railways-logo.png" alt="Indian Railways"><i></i><img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Emblem of India"></div><div class="org">Ministry of Railways, Government of India<br>Student led research project undertaken at IRIMEE, Jamalpur</div><h1>Vande Bharat (Train 18) Coaches</h1><div class="sub">Interactive 3D technical reference</div>'
-    + '<h2>What it has</h2><ul><li>Four coach types (DTC, MC, TC, NDTC) in a 16-car formation</li><li>117 explained parts: roof, body, saloon, underframe, propulsion, bogies and overhead line</li><li>Exploded, X-ray and blueprint views, bogie and gear-drive labs, and a power-flow diagram</li><li>Run mode with the full train, track, overhead line and night lighting</li></ul>'
-    + '<div class="nt"><p><b>Why it is not available on phones:</b> the viewer draws a detailed 3D model of the whole train in real time. This needs a larger screen, a graphics-capable browser and enough memory, and its part list and explanation panels do not fit a phone screen. On a phone it runs poorly or fails to load.</p></div>'
-    + '<p style="margin-top:12px"><b>Please open it on a laptop or PC.</b> The documentation describes everything it contains.</p><a href="documentation.html#coach3d">Read the documentation</a></div></div>';
+  var css = '#app,#modal{display:none!important}html,body{margin:0;min-height:100%;background:#F4F6FA;font-family:Inter,system-ui,sans-serif;color:#0D1726}#nomob{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}#nomob .c{background:#fff;border:1px solid rgba(13,23,38,.14);border-top:3px solid #0E7490;border-radius:12px;padding:18px;max-width:420px;width:100%;box-sizing:border-box}#nomob h1{font-size:16px;margin:0 0 6px}#nomob p{font-size:13px;line-height:1.55;color:#43536B;margin:0}';
+  var html = '<div id="nomob"><div class="c"><h1>3D coach view needs a laptop or PC</h1><p>It draws the whole coach in real time, which needs a larger screen and a graphics-capable browser. '
+    + (min ? 'The location strip and the step text show where the fault is.' : 'Open this page on a laptop or PC.') + '</p></div></div>';
   document.write('<style>' + css + '</style>' + html);
 })();
 </script>
@@ -26,15 +28,8 @@
 <div id="app">
   <header id="top">
     <div class="brandwrap">
-      <img src="images/indian-railways-logo.png" alt="Indian Railways" class="brandlogo">
-      <div class="brand"><b>Vande Bharat (Train 18) Coaches</b><span id="brandSub">Ministry of Railways<br>Student led research project at IRIMEE · 16-car trainset · based on IRIMEE and SSB depot material</span></div>
+      <div class="brand"><b>Nidaan · Vande Bharat coach 3D</b><span id="brandSub">16-car trainset</span></div>
     </div>
-    <nav class="topnav">
-      <a href="index.html">Platform</a>
-      <a href="documentation.html">Docs</a>
-      <a href="learn/index.html">Learning Modules</a>
-      <a href="coach.html" class="cur">Coach 3D</a>
-    </nav>
   </header>
 
   <main id="stage">
@@ -114,5 +109,6 @@
 </div></div>
 
 <script>if(!window.__NO3D)document.write('<script src="coach/data.js"><\/script><script src="coach/data2.js"><\/script><script src="coach/coach.js"><\/script>');</script>
+<script src="viewer-bridge.js"></script><!-- NIDAAN: deep links, postMessage, highlight tones -->
 </body>
 </html>

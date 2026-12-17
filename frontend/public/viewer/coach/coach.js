@@ -943,6 +943,7 @@ function matFor(mesh) {
   if (state.mode === 'blueprint') m = variant(m, 'bp');
   else if (state.mode === 'xray' && (layer <= 2 || id === 'floor' || id === 'underframe' || id === 'cover_sheet')) m = variant(m, 'xr');
   if (id === state.sel) m = variant(m, 'hi'); else if (id === state.hov) m = variant(m, 'hv');
+  if (window.__vbTint) m = window.__vbTint(mesh, m);   // NIDAAN: case highlight tones (viewer-bridge.js)
   return m;
 }
 let edgesBuilt = false;
@@ -1136,11 +1137,13 @@ function pickAt(e) {
   ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
   const hit = ray.intersectObjects(picks.filter(m => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), false);
+  const top = window.__vbOnTop && hit.find(h => window.__vbOnTop(h.object)); if (top) return top.object.userData.comp;   // NIDAAN: a fault/suspect part drawn on top is picked first
   for (const h of hit) { const mat = h.object.material; if (mat && mat.transparent && mat.opacity < 0.2) continue; return h.object.userData.comp; }
   return null;
 }
 function onHover(e) { pendingHover = e; }
-function onClick(e) { const id = pickAt(e); if (!id) { if (state.sel) deselect(); } else if (id === state.sel) deselect(); else select(id, true); }   // click empty space or the selected part again to clear
+function onClick(e) { const id = pickAt(e); if (id && window.__vbOnClick) window.__vbOnClick(id);   // NIDAAN: case card + vb:partSelected
+  if (!id) { if (state.sel) deselect(); } else if (id === state.sel) deselect(); else select(id, true); }   // click empty space or the selected part again to clear
 function processHover() {
   if (!pendingHover) return; const e = pendingHover; pendingHover = null;
   const id = pickAt(e), tip = $('tip'), r = $('stage').getBoundingClientRect();
@@ -1209,7 +1212,7 @@ function renderStatic() {
   $('tab-src').innerHTML = `<div class="hd"><span class="tag">PROVENANCE</span><div class="ttl">Where each fact comes from</div></div>
     <p class="t"><span class="conf S">Source</span> stated in the IRIMEE or SSB slides. <span class="conf D">Drawing</span> read from the GA drawings inside them. <span class="conf G">General</span> from public supplier information or engineering convention; not in either PDF.</p>
     <h4>Documents</h4><ul class="pl">${SOURCES.map(s => `<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ul>
-    <h4>Status</h4><ul class="pl"><li>Ministry of Railways, Government of India.<br>A student led research project undertaken at IRIMEE, Jamalpur.</li></ul><h4>Limits of this model</h4><ul class="pl"><li>Positions of underframe equipment are read from the GA side view and are approximate.</li><li>The presentations do not give kVA, DC-link voltage, motor kW, bearing type or brake-chopper resistance, so none are shown as facts. Public figures for motor power range from 210 to 252 kW.</li><li>Bogie parts are modelled to be plausible and in proportion; the bogie slide photographs show the real arrangement.</li><li>The cab nose is modelled from photographs of the train (short blunt fibre-reinforced-plastic nose, wide windscreen, blue cheek swoosh) and public reports; the PDFs give no drawings of the cab end, so its exact curves and length are approximate. The pantograph design, lights and cab desk are likewise general.</li><li>Equipment positions under the DTC, TC and NDTC follow the SSB equipment table (what is fitted) but their exact order and sizes are approximate.</li><li>Coach numbers, the zone code, the train number and the destination board are illustrative and editable; the PDFs do not give real coach numbers.</li></ul>`;
+    <h4>Limits of this model</h4><ul class="pl"><li>Positions of underframe equipment are read from the GA side view and are approximate.</li><li>The presentations do not give kVA, DC-link voltage, motor kW, bearing type or brake-chopper resistance, so none are shown as facts. Public figures for motor power range from 210 to 252 kW.</li><li>Bogie parts are modelled to be plausible and in proportion; the bogie slide photographs show the real arrangement.</li><li>The cab nose is modelled from photographs of the train (short blunt fibre-reinforced-plastic nose, wide windscreen, blue cheek swoosh) and public reports; the PDFs give no drawings of the cab end, so its exact curves and length are approximate. The pantograph design, lights and cab desk are likewise general.</li><li>Equipment positions under the DTC, TC and NDTC follow the SSB equipment table (what is fitted) but their exact order and sizes are approximate.</li><li>Coach numbers, the zone code, the train number and the destination board are illustrative and editable; the PDFs do not give real coach numbers.</li></ul>`;
 }
 function renderLayers() {
   $('layers').innerHTML = '';
@@ -1521,7 +1524,7 @@ function updateCoachUI() {
   document.querySelectorAll('#variants button').forEach(b => b.classList.toggle('on', b.dataset.var === state.variant));
   document.querySelector('[data-cam="nose"]').style.display = T === 'DTC' ? '' : 'none';
   vis('openGear', T === 'MC'); $('openBogie').querySelector('b').textContent = T === 'MC' ? 'Motor bogie lab' : 'Trailer bogie lab';
-  $('brandSub').innerHTML = `Ministry of Railways<br>Student led research project at IRIMEE · Coach ${state.pos} of 16 · ${CT.name}`;
+  $('brandSub').textContent = `Coach ${state.pos} of 16 · ${CT.name}`;   // NIDAAN: rebrand
   renderRake(); renderTrain();
 }
 
@@ -1570,7 +1573,8 @@ function init() {
   buildTrack(); attachOrbit($('gl'), cam, onHover, onClick);
   const q = new URLSearchParams(location.search), qt = (q.get('coach') || '').toUpperCase();
   setCoach(COACH_TYPES[qt] ? qt : 'DTC'); setMode('classic');
-  window.__coach = { state, parts, cam, select, deselect, preset, setMode, setCoach, setScene, setRun, applyLights, scene, renderer };
+  window.__coach = { state, parts, cam, select, deselect, preset, setMode, setCoach, setScene, setRun, applyLights, scene, renderer,
+    applyMaterials, setExplode, renderLayers, updateCoachUI, setDark, camera };   // NIDAAN: used by viewer-bridge.js
   requestAnimationFrame(frame);
 }
 init();

@@ -95,3 +95,16 @@ body.night{--stage:#02050B;--stage2:#0B1526}
 .desel{float:right;border:1px solid var(--line);background:var(--surf);color:var(--tx2);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:3px;cursor:pointer;margin-left:8px}.desel:hover{border-color:var(--blue);color:var(--blue)}
 @media(max-width:1000px){#sideToggle{display:none}}
 
+
+/* ───────── NIDAAN: palette of the Coach Maintenance Assistant, ui=min embed, case card ───────── */
+body{--blue:#0E7490;--blue-dk:#155E75;--blue-mid:#0891B2;--blue-pale:#E6F4F7;--bg:#F4F6FA;--tx:#0D1726;--tx2:#43536B;--tx3:#5D6D84;--sans:'Inter','Segoe UI',Arial,sans-serif}
+body.dark{--blue:#22D3EE;--blue-dk:#0E7490;--blue-mid:#38BDF8;--blue-pale:#10273A;--bg:#070B14;--surf:#0D1424;--tx:#E6EDF7;--tx2:#9FB0C8;--tx3:#8496B0}
+html.vb-min #top,html.vb-min #dock,html.vb-min #insets,html.vb-min #hint,html.vb-min #rake{display:none}
+html.vb-min #app{grid-template-rows:1fr}
+#vbcase{position:absolute;left:12px;bottom:12px;z-index:9;width:min(320px,calc(100% - 24px));background:var(--surf);color:var(--tx);border:1px solid var(--line);border-left:4px solid var(--vb-tone,var(--blue));border-radius:8px;padding:10px 12px;font:12px/1.5 var(--sans);box-shadow:0 6px 24px rgba(10,30,70,.16)}
+#vbcase[hidden]{display:none}
+#vbcase .k{font:600 10px var(--mono);color:var(--tx3);text-transform:uppercase;letter-spacing:.05em}
+#vbcase b{display:block;font-size:13px;margin:2px 0 4px}
+#vbcase p{margin:4px 0 0;color:var(--tx2)}
+#vbcase a{display:inline-block;margin-top:6px;color:var(--blue);font-weight:600;text-decoration:none}
+#vbcase button{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--tx3);font-size:14px;cursor:pointer}
