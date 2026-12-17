@@ -1,5 +1,6 @@
 "use client";
 import {
+  ClipboardList,
   Clock,
   Library,
   Plus,
@@ -101,6 +102,12 @@ export default function Rail({
       </p>
 
       <SectionLabel>Browse</SectionLabel>
+      <a
+        href="/cases"
+        className="flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 text-left text-[0.85rem] text-ink-dim transition hover:bg-line/5 hover:text-accent"
+      >
+        <ClipboardList size={16} aria-hidden /> Nidaan case studies
+      </a>
       <button
         type="button"
         onClick={onOpenLibrary}

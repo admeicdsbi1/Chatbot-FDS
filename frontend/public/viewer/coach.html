@@ -16,7 +16,8 @@
   var small = (min ? (screen.width || 9999) : Math.min(screen.width || 9999, window.innerWidth || 9999)) < 900, ua = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
   if (!small && !ua) return;
   window.__NO3D = true;
-  var css = '#app,#modal{display:none!important}html,body{margin:0;min-height:100%;background:#F4F6FA;font-family:Inter,system-ui,sans-serif;color:#0D1726}#nomob{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}#nomob .c{background:#fff;border:1px solid rgba(13,23,38,.14);border-top:3px solid #0E7490;border-radius:12px;padding:18px;max-width:420px;width:100%;box-sizing:border-box}#nomob h1{font-size:16px;margin:0 0 6px}#nomob p{font-size:13px;line-height:1.55;color:#43536B;margin:0}';
+  var css = '#app,#modal{display:none!important}html,body{margin:0;min-height:100%;background:#F4F6FA;font-family:Inter,system-ui,sans-serif;color:#0D1726}#nomob{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}#nomob .c{background:#fff;border:1px solid rgba(13,23,38,.14);border-top:3px solid #0E7490;border-radius:12px;padding:18px;max-width:420px;width:100%;box-sizing:border-box}#nomob h1{font-size:16px;margin:0 0 6px}#nomob p{font-size:13px;line-height:1.55;color:#43536B;margin:0}'
+    + (min ? '#nomob{min-height:0;padding:8px}#nomob .c{padding:10px 12px}#nomob h1{font-size:14px;margin-bottom:2px}#nomob p{font-size:12px;line-height:1.4}' : '');
   var html = '<div id="nomob"><div class="c"><h1>3D coach view needs a laptop or PC</h1><p>It draws the whole coach in real time, which needs a larger screen and a graphics-capable browser. '
     + (min ? 'The location strip and the step text show where the fault is.' : 'Open this page on a laptop or PC.') + '</p></div></div>';
   document.write('<style>' + css + '</style>' + html);
