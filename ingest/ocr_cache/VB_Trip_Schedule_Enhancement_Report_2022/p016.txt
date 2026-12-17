@@ -1,0 +1,22 @@
+| Sr No | Items | Imported | High lead-time |
+| :--- | :--- | :--- | :--- |
+| 1 | Seats CC | Imported | v |
+| 2 | Seat EC (executive chair) | Imported | v |
+| 3 | External Doors | Imported | v |
+| 4 | Primary Vertical Damper | Imported | v |
+| 5 | Pantry Equipment all equipment | | v |
+| 6 | HT Cable BU Set | | v |
+| 7 | IV Coupler + Power Coupler BU Set | | v |
+| 8 | ERCU | Imported | v |
+| 9 | ERCU Carbon Brush | Imported | v |
+| 10 | Motorized wheel set | Imported | v |
+| 11 | Motorized Bogie with wheel set* | Imported | v |
+| 12 | Non Motorized Bogie with wheel set* | Imported | v |
+| 13 | Non Motorized wheel set | Imported | v |
+| 14 | Disabled Toilet Door+ Control Unit | Imported | v |
+| 15 | Side Wall & Roof Panel for T18 MC | | v |
+| 16 | Vacuum Toilets | Imported | v |
+| 17 | Brake Caliper | Imported | v |
+| 18 | Wheel Mounted Brake Disc | Imported | v |
+
+Scanned with CamScanner

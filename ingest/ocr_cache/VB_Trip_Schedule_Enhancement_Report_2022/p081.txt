@@ -1,0 +1,25 @@
+Category deep-dive: Externally Motivated (1 of 3)
+
+Sub-categorization of faults was done with an analysis of year-on-year fault frequency since induction of Rakes
+
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| EM1 | Cattle Run Over | 74 | 44 | 75 | 21 | 214 |
+| EM2 | Stone Pelting Incidents | 79 | 99 | 218 | 106 | 502 |
+| EM3 | Tampering | 1 | 6 | 2 | - | 9 |
+| **Total** | | **154** | **149** | **295** | **127** | **725** |
+| **Total No. of Trips** | | 302 | 209 | 465 | 233 | — |
+| **Fault/Trip Ratio** | | 0.510 | 0.712 | 0.634 | 0.545 | — |
+| **YoY Change** | | — | **(+) 39.60%** | **(-) 10.96%** | **(-) 14.04%** | — |
+
+No. of Faults & No. of Trips
+- No. of Faults
+- No. of Trips
+
+[Chart Data Points]
+2019: No. of Faults = 154, No. of Trips = 302
+2020: No. of Faults = 149, No. of Trips = 209
+2021: No. of Faults = 295, No. of Trips = 465
+2022: No. of Faults = 127, No. of Trips = 233
+
+27

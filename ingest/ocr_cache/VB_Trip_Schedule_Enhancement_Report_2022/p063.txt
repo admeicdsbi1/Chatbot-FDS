@@ -1,0 +1,23 @@
+Category wise Breakup
+
+Category wise Distribution
+
+Others
+4.2%
+
+Indirect
+18.0%
+
+Externally
+26.9%
+
+Operations
+1.9%
+
+Material
+2.3%
+
+Direct interface
+46.8%
+
+9

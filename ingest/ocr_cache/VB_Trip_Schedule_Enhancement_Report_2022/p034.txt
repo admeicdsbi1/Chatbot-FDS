@@ -1,0 +1,29 @@
+### 7. Analysis of faults categorized as “Others”
+
+**Fault Frequency Table**
+
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| OT1 | Transformer Blowers | 23 | 1 | 2 | 0 | 27 |
+| OT2 | Control Desk Issues | 5 | 3 | 7 | 1 | 16 |
+| OT3 | PA PIS | 0 | 4 | 7 | 3 | 14 |
+| OT5 | Exterior Lights(HL/FL/ML) | 1 | 6 | 0 | 0 | 7 |
+| OT6 | Water Supply System | 2 | 3 | 0 | 2 | 7 |
+| OT7 | Others | 14 | 14 | 9 | 5 | 33 |
+| | **Total** | 45 | 31 | 25 | 11 | 112 |
+| | **Total No. of Trips** | 302 | 209 | 465 | 233 | — |
+| | **Fault/Trip Ratio** | 0.149 | 0.148 | 0.054 | 0.047 | — |
+| | **YoY Change** | — | (-) 0.67% | (-) 63.51% | (-) 12.96% | — |
+
+**Technical Data Points (Graph Values)**
+
+*   **No. of Trips:**
+    *   2019: 302
+    *   2020: 209
+    *   2021: 465
+    *   2022: 233
+*   **No. of Faults:**
+    *   2019: 45
+    *   2020: 31
+    *   2021: 25
+    *   2022: 11

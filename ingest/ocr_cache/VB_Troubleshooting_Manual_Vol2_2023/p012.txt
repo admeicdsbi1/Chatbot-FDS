@@ -1,0 +1,8 @@
+Troubleshooting Manual for Vande Bharat Trains
+
+| | | |
+| :--- | :--- | :--- |
+| | 3. Release the pedal. <br> 4. Rotate the seat to 180 degrees until the mechanism locks itself. | |
+| Executive class seat central console table can't be opened | Train can continue operation without correction. <br><br> Follow the below mentioned OEM Instructions: <br> 1. Open the armrest. <br> 2. Pull the table and rotate until blocked in longitudinal direction. <br><br> 3. Rotate the table in lateral direction. <br> 4. Close the armrest | Exchange the corresponding part |
+
+IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0 Page 12 of 31

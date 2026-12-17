@@ -1,0 +1,22 @@
+Page 4 of 6 SMI No.RDSO/2016/EL/SMI/0293 Rev-‘1’dated 25.02.2025 Issued in 2025
+
+4.0 Maintenance activities during major schedules:-
+
+| SN | Activities | TOH | IOH | POH |
+| :--- | :--- | :---: | :---: | :---: |
+| 4.1 | All items of IC schedule | ✔ | ✔ | ✔ |
+| 4.2 | General | | | |
+| 4.2.1 | Replace the return air filters by opening the grill. | Replace | | |
+| 4.2.2 | Ensure proper locking of top cover of AC unit and provision of gasket. Replace gasket. | Replace | | |
+| 4.2.3 | Replace gasket provided at bottom of Cab AC unit. | Replace | | |
+| 4.4 | Condenser motor and Blower motor | | | |
+| 4.4.1 | Run motor on no load for 15 minutes and check the following: <br> • Bearing noise- Normal noise. <br> • Bearing temperature rise above ambient should not more than 10°C. <br> • SPM (Shock pulse meter) reading - 20 dB max. (Green zone). Replace bearings if defective. <br> • Check the setting of MPCB for current rating, if the rating is below the blower and condenser motor maximum current rating then increase it up to the maximum value. | ✔ | ✔ | ✔ |
+| 4.4.2 | Overhauling of blower and condenser fan motor: <br> • Measure Insulation Resistance (IR) between motor terminals and frame before and after overhauling. The value should not be less than 100MΩ when the measured with 1000 V DC megger. <br> • Check terminal block and connecting lead for any physical damage or any flash mark. <br> • Perform HV (Di-electric) test on stator by applying 1.5 kV AC apply for one minute. The leakage current which should not exceed 1.0 mA. <br> • SCT (Surge comparison test) of stator at 1 kV. <br> • Measure starting current of motors on no load. It should not exceed 14A. No load current of motors should not exceed 1.4A. <br> • Measure winding resistance of motors between UV, VW and WU phases. Ensure that they are balanced ± 10%. <br> • Spray water over running motor by jet having 10 mm dia from all side. After spray check IR value. It should not be less than 100MΩ. | ✔ | ✔ | ✔ |
+| 4.5 | Refrigerant pipe line /Thermostatic expansion Valve | | | |
+| 4.5.1 | Check visually for proper clamping/support and use tube type clamping on the copper line. | ✔ | ✔ | ✔ |
+| 4.5.2 | Ensure that thermostatic expansion valve of distributors to evaporator coil does not have any sharp bend or kinks. | ✔ | ✔ | ✔ |
+| 4.5.3 | Ensure the proper clamping of the sensor bulb of the thermostatic valve on the suction pipe at 3 o'clock position. | ✔ | ✔ | ✔ |
+| 4.6 | Evaporator/Condenser Fins | | | |
+| 4.6.1 | Check that the mounting fasteners are properly tightened. | ✔ | ✔ | ✔ |
+| 4.6.2 | Ensure that there is no damage to fins. | ✔ | ✔ | ✔ |
+| 4.6.3 | Proper combing should be done on evaporator and condenser fins. | ✔ | ✔ | ✔ |

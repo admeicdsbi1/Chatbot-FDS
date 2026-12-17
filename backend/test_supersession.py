@@ -47,6 +47,21 @@ check("correction slip counts as an instruction for recency",
       > rag._recency_factor({"issue_date": "2026-04-09", "doc_type": "report"}))
 rag.superseded_by = {}
 
+# ---- page-scoped supersession ("doc_id@p<first>[-<last>]") ----
+letter = {"doc_id": "LETTER", "issue_date": "2024-10-10", "supersedes": ["CH5@p205"]}
+span = {"doc_id": "SPAN", "issue_date": "2024-01-01", "supersedes": ["CH9@p10-12"]}
+m3 = rag._build_superseded_by([letter, span])
+check("page entry keyed per page", set(m3) == {"CH5@p205", "CH9@p10", "CH9@p11", "CH9@p12"})
+rag.superseded_by = m3
+check("the corrected page is demoted",
+      rag._supersession_factor({"doc_id": "CH5", "page_num": 205}) == rag.SUPERSEDED_PENALTY)
+check("other pages of the same document untouched",
+      rag._supersession_factor({"doc_id": "CH5", "page_num": 206}) == 1.0)
+check("range end is inclusive", rag._superseder({"doc_id": "CH9", "page_num": 12}) is span)
+check("whole-document entries still work",
+      rag._build_superseded_by([cs1, old])["REPORT"]["doc_id"] == "CS1")
+rag.superseded_by = {}
+
 # ---- counterpart pull (rag._with_amendments) ----
 OLD_T = "Shop Schedule-1 SS-1 18 Months 5 Days Shop Schedule-2 36 Months Monthly 30 Days Quarterly 90"
 rep = {"doc_id": "REPORT", "chunk_id": "c0", "text": OLD_T}

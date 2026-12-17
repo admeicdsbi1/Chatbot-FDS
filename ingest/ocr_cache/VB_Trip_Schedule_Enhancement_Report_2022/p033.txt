@@ -1,0 +1,23 @@
+### Subject
+**6. Analysis of faults categorized as “Externally Motivated”**
+
+### Fault Category Definitions
+| Fault Code | Fault Category |
+| :--- | :--- |
+| EM1 | Cattle Run Overs |
+| EM2 | Stone Pelting Incidents |
+| EM3 | Tampering |
+
+### Fault Frequency Table
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| EM1 | Cattle Run Overs | 74 | 44 | 75 | 21 | 214 |
+| EM2 | Stone Pelting Incidents | 79 | 99 | 218 | 106 | 502 |
+| EM3 | Tampering | 1 | 6 | 2 | - | 9 |
+| **Total** | | **154** | **149** | **295** | **127** | **725** |
+| **Total No. of Trips** | | 302 | 209 | 465 | 233 | — |
+| **Fault/Trip Ratio** | | 0.510 | 0.712 | 0.634 | 0.545 | — |
+| **YoY Change** | | — | (+) 39.60% | (-) 10.96% | (-) 14.04% | — |
+
+### Document Reference
+*   **Page Number:** 10 of 31

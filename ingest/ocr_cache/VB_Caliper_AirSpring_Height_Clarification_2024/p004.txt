@@ -1,0 +1,67 @@
+CBC
+COUPLER
+X
+Safety Wire
+BRAKE CALIPER
+MOUNTING SURFACE
+G
+SEE NOTE-3
+F
+SEE NOTE-3
+A
+SEE NOTE-1
+RAIL LEVEL
+A
+
+Figure 6
+
+However, an irregularity has been observed in the height of
+the brake caliper mounting surface from RL (A Dimension). If
+the radius is reduced by 10 mm, the prescribed A Dimension
+is 601±3mm.
+a 100 mm reduction in bogie frame height.
+
+The only variable we could identify to accomplish the
+necessary A dimension was the compensating rings on the
+Primary Spring suspension.
+
+The Compensating rings are of 1 mm and 5 mm thickness.
+
+The anomaly persists; a further reduction in wheel radius by
+10 mm reduces the A Dimension by 10 mm only.
+
+As a result, I respectfully urge that you shed light on the adjustment of A Dimension on Trainset bogies
+and the values to be adopted.
+
+For your kind information and necessary action please.
+
+SEE NOTE-12
+6 7 8 10 9
+5
+4
+3
+2
+1
+[SEE ASSEMBLY
+INSTRUCTION]
+(182)
+[34 - BUMP STOP]
+[SPRING HEIGHT]
+(SEE NOTE-10, TABLE-1)
+[COMPENSATING RING]
+(SEE NOTE-10, TABLE-1)
+[SPRING PAD]
+[S - SPRING PAD]
+
+DETAIL B
+SCALE 1 : 5
+(SEE SPRING ORIENTATION INSTRUCTIONS)
+
+Digitally signed by ANUJ
+ANUJ RATHOR RATHOR
+Date: 2024.09.30 15:42:47
++05'30'
+CDO/CBE
+
+Copy to
+1. CRSE/Chg/SR – for kind information please.

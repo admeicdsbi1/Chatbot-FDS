@@ -1,0 +1,11 @@
+Troubleshooting Manual for Vande Bharat Trains
+
+| | | |
+| :--- | :--- | :--- |
+| Cracks in rubber of silent block | For surface cracks | No action required |
+| | When depth of crack is 8 mm and above. | Replace the attachment |
+| De-bonding of metal and rubber. | When De-bonding of metal and rubber is Max 10% of the total rubber | Replace the attachment |
+| Rubber deterioration | Pulverized rubber is max. 10% of the total rubber | Replace the attachment |
+| Creeping of rubber. | Loose collar - Only a cosmetic issue | No action required |
+
+IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0 | Page 8 of 31

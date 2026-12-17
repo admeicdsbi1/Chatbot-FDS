@@ -54,7 +54,7 @@ chunks = []
 emb_matrix = None          # (N, D) normalized float32, or None if unavailable
 keyword_index = {}
 doc_chunk_counts = Counter()   # doc_id -> how many chunks it owns (drives _doc_cap)
-# doc_id -> the newest chunk of the document that supersedes it (see
+# doc_id (or "doc_id@p<n>" for one page) -> the newest chunk of the document that supersedes it (see
 # _supersession_factor). Built from the chunks' `supersedes` field at load time,
 # so declaring a supersession in the registry is all a new correction slip needs.
 superseded_by = {}
@@ -164,7 +164,7 @@ def init_kb():
     doc_chunk_counts = Counter(c.get("doc_id") for c in chunks)
     superseded_by = _build_superseded_by(chunks)
     for c in chunks:
-        newer = superseded_by.get(c.get("doc_id"))
+        newer = _superseder(c)
         if newer:
             c["_superseded_by"] = _supersession_label(newer)
     if superseded_by:
@@ -253,11 +253,15 @@ def detect_query_oem(query):
 
 
 def detect_query_coach(query):
-    """Detect if the query names a coach type."""
+    """Detect if the query names a coach type. Sleeper and Metro are checked
+    before plain Vande Bharat, whose pattern matches inside the Sleeper name.
+    A bare "sleeper" is not enough: on IR that is the ICF/LHB SL class."""
     ql = query.lower()
     coach_patterns = {
         "LHB": [r'\blhb\b'],
         "ICF": [r'\bicf\b'],
+        "Vande Bharat Sleeper": [r'\bvande\s*bharat\s*sleeper\b', r'\bvb\s*sleeper\b'],
+        "Vande Metro": [r'\bvande\s*metro\b', r'\bnamo\s*bharat\b', r'\brapid\s*rail\b'],
         "Vande Bharat": [r'\bvande\s*bharat\b', r'\bt-?18\b'],
         "Amrit Bharat": [r'\bamrit\s*bharat\b'],
     }
@@ -403,14 +407,34 @@ def clarification_needed(query, excerpts):
 
 
 def _build_superseded_by(chs):
-    """{old doc_id: a chunk of the newest document that supersedes it}."""
+    """{old doc_id: a chunk of the newest document that supersedes it}.
+
+    A `supersedes` entry is a doc_id, or "doc_id@p<first>[-<last>]" (PDF pages)
+    when a letter corrects only part of a document — the caliper clarification
+    corrects one table on p.205 of a 23-page bogie chapter, and marking the
+    whole chapter superseded would demote every other bogie value with it.
+    Page-scoped entries are expanded to one "doc_id@p<n>" key per page."""
     out = {}
     for c in chs:
         for old in c.get("supersedes") or []:
-            cur = out.get(old)
-            if cur is None or (c.get("issue_date") or "") > (cur.get("issue_date") or ""):
-                out[old] = c
+            doc, _, pages = old.partition("@p")
+            if pages:
+                first, _, last = pages.partition("-")
+                keys = [f"{doc}@p{n}" for n in range(int(first), int(last or first) + 1)]
+            else:
+                keys = [old]
+            for key in keys:
+                cur = out.get(key)
+                if cur is None or (c.get("issue_date") or "") > (cur.get("issue_date") or ""):
+                    out[key] = c
     return out
+
+
+def _superseder(ch):
+    """The newer document's chunk that supersedes `ch` (whole document or its
+    page), or None."""
+    return (superseded_by.get(ch.get("doc_id"))
+            or superseded_by.get(f"{ch.get('doc_id')}@p{ch.get('page_num')}"))
 
 
 def _supersession_label(newer):
@@ -420,7 +444,7 @@ def _supersession_label(newer):
 
 def _supersession_factor(ch):
     """Demote a document that a newer one declares it supersedes."""
-    return SUPERSEDED_PENALTY if ch.get("doc_id") in superseded_by else 1.0
+    return SUPERSEDED_PENALTY if _superseder(ch) else 1.0
 
 
 def _with_amendments(final, pool, k, trace=None):
@@ -431,7 +455,7 @@ def _with_amendments(final, pool, k, trace=None):
     out, pulled, triggers = [], [], set()
     for sc, c in final:
         out.append((sc, c))
-        newer = superseded_by.get(c.get("doc_id"))
+        newer = _superseder(c)
         if newer is None:
             continue
         old = _tokens(c)
@@ -554,6 +578,12 @@ def _pool_is_ambiguous(cands):
     return len(coaches) >= 2 or len(oems) >= 2 or len(subs) >= 3
 
 
+# A Sleeper rake is a Vande Bharat trainset, so an RDSO letter addressed to
+# "Vande Bharat coaches" stays neutral for a Sleeper query instead of demoted.
+# Not symmetric: a Sleeper document never answers a chair-car question.
+_COACH_PARENT = {"Vande Bharat Sleeper": "Vande Bharat"}
+
+
 def _coach_factor(ch, query_coach):
     """Route to the queried coach type: boost matches, demote a different coach
     (but never demote 'common' documents that apply to all coaches)."""
@@ -562,6 +592,8 @@ def _coach_factor(ch, query_coach):
     cts = ch.get("coach_type") or []
     if query_coach in cts:
         return 1.5
+    if _COACH_PARENT.get(query_coach) in cts:
+        return 1.0
     if cts and "common" not in cts:
         return 0.4
     return 1.0

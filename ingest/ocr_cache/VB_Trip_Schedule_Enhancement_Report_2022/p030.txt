@@ -1,0 +1,28 @@
+### Subject
+**4. Analysis of faults categorized as “Direct Interface”**
+
+### Fault Data Table
+
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PD1 | Lavatory | 180 | 247 | 241 | 70 | 738 |
+| PD2 | Infotainment System | 55 | 123 | 36 | 25 | 239 |
+| PD3 | RMPU | 17 | 55 | 21 | 10 | 103 |
+| PD4 | Seats | 47 | 15 | 9 | 10 | 81 |
+| PD5 | Roller Blinds | 7 | 1 | 35 | 20 | 63 |
+| PD6 | FRP Panels | 3 | 15 | 12 | 7 | 37 |
+| **Total** | | **309** | **456** | **354** | **142** | **1261** |
+| **Total No. of Trips** | | 302 | 209 | 465 | 233 | — |
+| **Fault/Trip Ratio** | | 1.023 | 2.181 | 0.761 | 0.609 | — |
+| **YoY Change** | | — | **(+) 113.19%** | **(-) 65.10%** | **(-) 19.91%** | — |
+
+### Component Designations
+*   **PD1**: Lavatory
+*   **PD2**: Infotainment System
+*   **PD3**: RMPU
+*   **PD4**: Seats
+*   **PD5**: Roller Blinds
+*   **PD6**: FRP Panels
+
+### Document Reference
+*   **Page Number**: 7 of 31

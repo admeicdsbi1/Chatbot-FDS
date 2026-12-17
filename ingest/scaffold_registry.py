@@ -5,6 +5,11 @@ large ingest and its likeliest source of silent metadata errors.
 
     python ingest/scaffold_registry.py --dir "Vande Bharat"
     python ingest/scaffold_registry.py --dir "Vande Bharat" --only wheel --only CTRB
+    python ingest/scaffold_registry.py --manifest --only Bio-Toilets   # portal_sync.py rows
+
+With --manifest the files are the ones portal_sync.py placed, and title, date,
+letter_no, issuer and doc_type come from the portal's own table columns: a
+human typed those once, which beats guessing them from a scanned letterhead.
 
 Prints a paste-ready Python block plus, above each entry, a REVIEW comment listing
 what could not be determined confidently. Nothing here is authoritative: the output
@@ -22,6 +27,7 @@ Two rules it deliberately does NOT break:
 import load_env  # noqa: F401  — must precede doc_registry (reads PDF_BUCKET_BASE at import)
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -49,6 +55,7 @@ SUBSYSTEMS = [
     ("interior fittings", r"trim\s+panel|\bFRP\b|wash\s*basin|\bseat\b|footrest|hammer|wiper|"
                           r"polycarbonate|nose\s*cone|sealing|drain\s*hole|lifting\s*pad|"
                           r"isolating\s*cock|plumbing|\bglass\b"),
+    ("toilets", r"bio-?toilet|\bvacuum\s+toilet"),
     ("maintenance schedule", r"\bSS-?[12]\b|shop\s+schedule|\bIWWP\b|preparedness|\bschedule\b"),
     ("fire detection", r"\bFSDS\b|\bFDSS\b|fire\s+detect|\bsmoke\b"),
 ]
@@ -74,6 +81,32 @@ _LETTER_RES = [
 _PAGE_DATE_RE = re.compile(r"\bDate[d]?\s*[:\-]\s*(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})", re.I)
 _LETTERHEAD_CHARS = 1200
 _CAI_NO_RE = re.compile(r"\bCAI\s*([AB])[\s\-]*(\d{4})[\-/](\d{1,2})\b", re.I)
+
+MANIFEST = os.path.join(os.path.dirname(__file__), "portal_manifest.json")
+
+# Portal "Type" column -> registry doc_type.
+_PORTAL_TYPES = {
+    "manual": "maintenance_manual",
+    "maintenance manual": "maintenance_manual",
+    "correction slip": "correction_slip",
+    "smi": "special_maintenance_instruction",
+    "maintenance instruction": "instruction_letter",
+    "maintenance instructions": "instruction_letter",
+    "instructions": "oem_manual",
+    "letter": "circular",
+    "letter to ped(w) rb": "circular",
+    "letter to gm/icf": "circular",
+    "letter to cwm mx": "circular",
+    "mom": "circular",
+    "circular": "circular",
+    "cai": "coach_alteration_instruction",
+    "report": "report",
+    "committee report": "report",
+    "rolling stock certificate": "rolling_stock_certificate",
+    "str": "specification",
+    "technical specification": "specification",
+    "specification & drawing": "specification",
+}
 
 
 def _iso(d, m, y):
@@ -150,6 +183,46 @@ def doc_id_from(fn):
     return ("VB_" + stem)[:60].rstrip("_")
 
 
+def coach_from_title(title):
+    """Coach types named in a portal title; the portal is Vande Bharat-wide, so
+    an unqualified title means the chair car. Sleeper/Metro are checked first,
+    as their names contain "Vande Bharat"."""
+    t = title.lower()
+    if "sleeper" in t:
+        return ["Vande Bharat Sleeper"]
+    if re.search(r"vande\s*metro|namo\s*bharat", t):
+        return ["Vande Metro"]
+    if "amrit bharat" in t:
+        return ["Amrit Bharat"]
+    if re.search(r"\blhb\b", t):
+        return ["LHB", "Vande Bharat"] if re.search(r"vande|trainset", t) else ["LHB"]
+    return ["Vande Bharat"]
+
+
+def apply_portal(entry, warn, row):
+    """Overwrite the guessed fields with the portal row's. A page date that
+    disagrees with the portal's is kept as a REVIEW line, not resolved."""
+    d, m, y = (int(x) for x in row["date"].split("."))
+    iso = _iso(d, m, y)
+    if entry["issue_date"] and iso and entry["issue_date"] != iso:
+        warn.append(f"date: portal={iso} vs page={entry['issue_date']}")
+    letter = row["letter_no"] if row["letter_no"].upper() != "NA" else ""
+    entry.update(
+        title=row["title"],
+        issue_date=iso or entry["issue_date"],
+        letter_no=letter or entry["letter_no"],
+        source=", ".join(p for p in (row["issuer"], letter, row["date"]) if p),
+        doc_type=_PORTAL_TYPES.get(row["type"].lower(), entry["doc_type"]),
+        coach_type=coach_from_title(row["title"]),
+    )
+    if not entry["subsystem"]:                 # scanned page 1: only the title has words
+        entry["subsystem"] = classify(row["title"], SUBSYSTEMS, "")
+    if row["type"].lower() not in _PORTAL_TYPES:
+        warn.append(f"portal type {row['type']!r} unmapped — doc_type guessed")
+    if not {"Vande Bharat", "Vande Bharat Sleeper"} & set(entry["coach_type"]):
+        entry["system"] = ""                   # "VB" stamps Vande Bharat tags (tagger.py)
+
+
 def scaffold(path, rel_path):
     doc = fitz.open(path)
     n = len(doc)
@@ -218,29 +291,42 @@ def emit(entry, warn, pages, scans):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", required=True, help="folder under Documents/")
+    ap.add_argument("--dir", help="folder under Documents/")
+    ap.add_argument("--manifest", action="store_true",
+                    help="scaffold the files portal_sync.py placed (instead of --dir)")
     ap.add_argument("--only", action="append", default=[],
                     help="only files whose name contains this (repeatable)")
     args = ap.parse_args()
 
-    root = os.path.normpath(os.path.join(DOCUMENTS_ROOT, args.dir))
-    if not os.path.isdir(root):
-        raise SystemExit(f"no such folder: {root}")
-    known = {e["path"] for e in REGISTRY}
+    if args.manifest:
+        with open(MANIFEST, encoding="utf-8") as f:
+            targets = [(r["placed_as"], r) for r in json.load(f) if r.get("placed_as")]
+        where = "the portal manifest"
+    else:
+        if not args.dir:
+            raise SystemExit("give --dir or --manifest")
+        root = os.path.normpath(os.path.join(DOCUMENTS_ROOT, args.dir))
+        if not os.path.isdir(root):
+            raise SystemExit(f"no such folder: {root}")
+        targets = [(os.path.join(args.dir, fn), None) for fn in sorted(os.listdir(root))
+                   if fn.lower().endswith(".pdf")]
+        where = f"Documents/{args.dir}"
+    known = {os.path.normpath(e["path"]) for e in REGISTRY}
 
     rows = []
-    for fn in sorted(os.listdir(root)):
-        if not fn.lower().endswith(".pdf"):
-            continue
+    for rel, portal_row in targets:
+        fn = os.path.basename(rel)
         if args.only and not any(s.lower() in fn.lower() for s in args.only):
             continue
-        rel = os.path.join(args.dir, fn)
-        if rel in known:
+        if os.path.normpath(rel) in known:
             print(f"# already registered, skipped: {fn}", file=sys.stderr)
             continue
-        rows.append(scaffold(os.path.join(root, fn), rel))
+        entry, warn, pages, scans = scaffold(os.path.join(DOCUMENTS_ROOT, rel), rel)
+        if portal_row:
+            apply_portal(entry, warn, portal_row)
+        rows.append((entry, warn, pages, scans))
 
-    print(f"# --- {len(rows)} scaffolded entries from Documents/{args.dir} ---")
+    print(f"# --- {len(rows)} scaffolded entries from {where} ---")
     print("# VERIFY EVERY FIELD before pasting into doc_registry.REGISTRY.")
     print("# `supersedes` is intentionally left [] — it needs an engineer's sign-off.")
     ids = set()

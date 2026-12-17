@@ -6,6 +6,7 @@ import {
   ClipboardList,
   DoorOpen,
   Disc,
+  Droplets,
   Flame,
   LifeBuoy,
   Snowflake,
@@ -26,19 +27,21 @@ const ICONS: Record<string, typeof Flame> = {
   "circle-dot": CircleDot,
   "train-front": TrainFront,
   "life-buoy": LifeBuoy,
+  droplets: Droplets,
 };
 
 /** Shown while the backend wakes up (Render free tier can take ~50s from cold).
- *  Same nine areas as backend/catalog.py, without the live counts. */
+ *  Same ten areas as backend/catalog.py, without the live counts. */
 const FALLBACK: SystemInfo[] = [
   { id: "schedules", label: "Shop Schedules", sublabel: "SS-1 · SS-2 · POH · daily exam", icon: "clipboard-list", chunks: 0, documents: 0, questions: ["What activities are covered in the SS-1 schedule for Vande Bharat?", "Bogie run test procedure after schedule", "Daily safety examination items for mechanical equipment"] },
   { id: "fire", label: "Fire Detection & Suppression", sublabel: "FSDS · FDSS · aerosol · LHD", icon: "flame", chunks: 0, documents: 0, questions: ["FSDS system me MCB ki rating kitni honi chahiye?", "Smoke test procedure for FSDS", "Aerosol generator pin removal guidelines"] },
-  { id: "wsp", label: "Wheel Slide Protection", sublabel: "WSP · dump valves · brakes", icon: "disc", chunks: 0, documents: 0, questions: ["WSP self test procedure", "Dump valve air gap setting", "WSP fault codes for Faiveley AEF G2"] },
+  { id: "wsp", label: "Brakes & WSP", sublabel: "WSP · dump valves · brake discs", icon: "disc", chunks: 0, documents: 0, questions: ["WSP self test procedure", "Dump valve air gap setting", "WSP fault codes for Faiveley AEF G2"] },
   { id: "electrical", label: "Electrical & TCMS", sublabel: "VB/SMI/E series · VCB · connectors", icon: "zap", chunks: 0, documents: 0, questions: ["VCB isolation procedure in Vande Bharat trainset", "Cycle check inspection of jumper cables", "Torque value for inter-vehicle coupler"] },
   { id: "interiors", label: "Doors & Interiors", sublabel: "CAI series · FRP · seats · panels", icon: "door-open", chunks: 0, documents: 0, questions: ["Nosecone sealing work in DTC of Vande Bharat", "FRP panel rectification and cleaning procedure", "Automatic door troubleshooting steps"] },
   { id: "hvac", label: "HVAC", sublabel: "RMPU · air ducts · cooling", icon: "snowflake", chunks: 0, documents: 0, questions: ["Modified supply and return air ducts in Vande Bharat", "RMPU maintenance schedule", "HVAC filter cleaning interval"] },
   { id: "running-gear", label: "Wheels & Bearings", sublabel: "CTRB · wheel profile · axle", icon: "circle-dot", chunks: 0, documents: 0, questions: ["CTRB refurbishment interval for Vande Bharat", "Wheel condemning diameter limit", "Wheel re-profiling criteria"] },
   { id: "bogie", label: "Bogie & Air Suspension", sublabel: "springs · dampers · ASDIS", icon: "train-front", chunks: 0, documents: 0, questions: ["Stabilizer bar torque value", "Vibration in Vande Bharat coaches after SS-1", "Air suspension levelling valve link length"] },
+  { id: "toilets", label: "Toilets & Water", sublabel: "bio-toilets · inoculum · cleaning", icon: "droplets", chunks: 0, documents: 0, questions: ["Bio-toilet inoculum quantity and charging frequency", "How often should Vande Bharat bio-toilet samples be tested?", "Action for foul smell in Vande Bharat toilets"] },
   { id: "enroute", label: "En-route Troubleshooting", sublabel: "failures in section · quick isolation", icon: "life-buoy", chunks: 0, documents: 0, questions: ["Isolation procedure for parking brake en-route", "What to do if brakes do not release in section?", "Master controller malfunctioning troubleshooting"] },
 ];
 

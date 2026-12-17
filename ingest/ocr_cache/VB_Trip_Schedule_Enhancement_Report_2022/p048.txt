@@ -1,0 +1,18 @@
+| S.No | Issue/Suggestion | Justification |
+| :--- | :--- | :--- |
+| 4 | Procedure for fixing of glass needs rethinking. Present design is too much time consuming. Same for front lookout glass. | --self justified-- |
+| 5 | Engineers cubicle may be provided. | Presently the maintenance staff has to stay in either of cabs to observe train parameters. An engineers cubicle in each DTC may be provided with DDU data paralleled to allow monitoring without disturbing the Train operators |
+| 6 | Space for staff and toolings in both cabs. | No dedicated space is available either for staff or any tools required enroute. Space may be provided in both DTCs |
+| 7 | Better protection for all under slung equipment against CROs. | --self justified-- |
+| 8 | Wheel bearing condition monitoring system needs to be in place. | --self justified-- |
+| 9 | Washroom system to work on backup/ manual operation in case of power failure. | Presently the washrooms cease to work in case of power failures. |
+| 10 | Metallic colors may be used to coach exterior to prevent aesthetics in long run. | --self justified-- |
+| 11 | Smoke detection and suppression system needed. | No active smoke and fire detection and suppression system is installed in train. |
+| 12 | Small water tank overhead in washrooms. | To allow fucntining of washroom for some cycles in case of pump failures |
+| 13 | Ballast gets stuck between Axle and TM and may damage Axle. | --self justified-- |
+| 14 | Floor levelling in washroom and wash basin needs to be readjusted. | --self justified-- |
+| 15 | DBDS screens shall be two per coach side near external entry doors instead of one in centre. | Two screens will facilitate the passengers to see the coach numbers/train number while boarding the train. |
+| 16 | Modifications in Vacuum Evacuated Bio Toilets as per prevailing condition may be made i.e., vibrations, water hardness. Auto flush feature in Washrooms. | --self justified-- |
+| 17 | Windshield defogging system like car May be provided. | --self justified-- |
+| 18 | Loco pilot seat's distance from desk needs to be reduced. | --self justified-- |
+| 19 | Headphones based communication for LP and Co LP may be provided. | --self justified-- |

@@ -1,0 +1,41 @@
+भारत सरकार - रेल मंत्रालय
+Government of India - Ministry of Railways
+अनुसंधान अभिकल्प और मानक संगठन
+Research Designs & Standards Organisation
+लखनऊ - 226 011
+Lucknow - 226 011
+EPBX (0522) 2451200
+DID (0522) 2450115
+Fax (0522) 2458500
+DID (0522) 2465310
+आज़ादी का अमृत महोत्सव
+G20
+भारत 2023 INDIA
+
+No:TS/BD
+Date: 01.07.2024
+
+MEDHA SERVO DRIVES PVT. LTD. 2-3-2/A,
+Behind Mint Compound,
+Cherlapally, R.R.Dist,
+Hyderabad - 500 051
+
+Sub:-Vibration in Vande Bharat coaches after SS-I schedule.
+
+Ref:- This office letter of even number dated 28.06.2024
+
+Western Railway & Southern Railway have reported vibrations in Vande Bharat coaches after SS-I schedule. The issue has been examined in detail and following observations have been made:
+
+1. Following wheel assembly, machining and balancing process is being executed by M/s Medha & M/s SMH during manufacturing of bogies for Vande Bharat coaches-
+
+| Wheel discs with fully machined tread | -> | Wheel disc bore is machined in ref to machined tread | -> | Discs are pressed on axle to make wheel set ensuring static balancing | -> | Profiling of wheel treads at wheel-set level in ref to axle centering holes on surface wheel lathe not done |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+
+| Dynamic wheelset balancing |
+| :--- |
+
+2. It may be seen from above process that wheel tread profiling at wheel set stage in reference to axle centering holes is not done at surface wheel lathe during manufacturing of bogies by M/s Medha.
+
+3. During SS-I schedule, bogies are disassembled & workshops conduct wheel profiling on surface wheel lathe, which results in change of reference for wheel profiling to axle end holes for centering in place of wheel disc bore during manufacturing, which might result in imbalances/run-outs/misalignment/ other eccentricity in wheelsets.
+
+4. It may also be noted that wheel imbalance can cause resonance in car body as wheels having diameter of 905 mm to 940 mm rotate at almost same frequency as that of third Eigenvalue of car body.

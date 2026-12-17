@@ -1,0 +1,28 @@
+Category deep-dive: Direct Interface (1 of 3)
+
+Sub-categorization of faults was done with an analysis of year-on-year fault frequency since induction of Rakes
+
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PD1 | Lavatory | 180 | 247 | 241 | 70 | 738 |
+| PD2 | Infotainment System | 55 | 123 | 36 | 25 | 239 |
+| PD3 | RMPU | 17 | 55 | 21 | 10 | 103 |
+| PD4 | Seats | 47 | 15 | 9 | 10 | 81 |
+| PD5 | Roller Blinds | 7 | 1 | 35 | 20 | 63 |
+| PD6 | FRP Panels | 3 | 15 | 12 | 7 | 37 |
+| **Total** | | **309** | **456** | **354** | **142** | **1261** |
+| **Total No. of Trips** | | 302 | 209 | 465 | 233 | — |
+| **Fault/Trip Ratio** | | 1.023 | 2.181 | 0.761 | 0.609 | — |
+| **YoY Change** | | — | (+) 113.19% | (-) 65.10% | (-) 19.91% | — |
+
+No. of Faults & No. of Trips
+- No. of Faults
+- No. of Trips
+
+(Chart data points)
+2019: 302
+2020: 456 (Faults), 209 (Trips)
+2021: 354 (Faults), 465 (Trips)
+2022: 142 (Faults), 233 (Trips)
+
+19

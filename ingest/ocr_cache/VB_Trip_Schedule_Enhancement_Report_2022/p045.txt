@@ -1,0 +1,29 @@
+### Document Metadata
+*   **Subject:** Improvement suggested in new Trainsets
+*   **Reference Number:** No. 25.2.T-18/1
+*   **Date:** dt. 23-01-2020
+
+### Technical Suggestions Table
+
+| S.No. | Suggestion | Justification |
+| :--- | :--- | :--- |
+| 1 | No need for Reading lights. | Reading lights are seldom used by passengers as the lux level in coach is already very high. |
+| 2 | HT Cable should be in steel enclosure. | HV cable is prone to damage due to ballast hitting/CROs. |
+| 3 | Overhead HT Cable to be in mechanical protective enclosure. | Overhead HT cable is susceptible to damage during maintenance of overhead equipment like RMPU. |
+| 4 | HT Jumper cable between T Car and M Car needs to be better protected. | The HT Jumper Cables between T Car and M Car are susceptible to damage due to ballast hitting/CROs. |
+| 5 | A PIS screens design needs improvements. Present design keeps malfunctioning due to vibrations. | --self justified-- |
+| 6 | RMPU positioning and roof lowering in T Car causes uneven temperature in car. Design needs to be revisited. | --self justified-- |
+| 7 | All possible pantograph modes to be available for emergencies. | Failure in even one pantograph renders the paired pantograph unusable. |
+| 8 | Temperature setting to be available in Cab AC. | Presently only mode "cooling or heating" can be selected. |
+| 9 | Redundancy for single phase supply/ isolation transformer. | Failure of isolation transformer renders the pantry equipment and charging sockets unusable with no redundancy. |
+| 10 | Temperature control in RMPUs | The temperature band of 4 degrees is |
+
+### Component Designations and Technical Terms
+*   **HT Cable:** High Tension Cable
+*   **HV cable:** High Voltage cable
+*   **T Car:** Trailer Car
+*   **M Car:** Motor Car
+*   **PIS screens:** Passenger Information System screens
+*   **RMPU:** Roof Mounted Package Unit
+*   **CROs:** Cattle Run Overs (implied context of ballast hitting/damage)
+*   **Cab AC:** Driver's Cab Air Conditioning unit

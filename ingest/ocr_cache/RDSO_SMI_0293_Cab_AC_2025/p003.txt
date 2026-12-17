@@ -1,0 +1,29 @@
+### Maintenance Schedule Table
+
+| Item No. | Description |
+| :--- | :--- |
+| | i) Rotate the rotary switch in manual cooling mode position and check the status of LED (Main -ON, BLR-ON, COMP-ON, COOL-ON).<br>ii) Rotate the rotary switch in Auto mode position and check the status of LED (Main- ON, BLR-ON, COMP-ON, COOL-ON in summer) and (Main - ON, BLR-ON, HTR-ON in winter).<br>In case LEDs do not light up, check 110 V AC control supply. Rectify any abnormalities. |
+| 3.2.4 | Check and clean step-down transformer (Control Transformer) 415V/110V and its connections. |
+| 3.3 | Condenser Motor and Blower Motor |
+| 3.3.1 | Clean the body of condenser motor and blower motor by compressed air. |
+| 3.3.2 | Check condenser motor visually for crack on blade or body. |
+| 3.3.3 | Check and ensure mounting of fasteners are properly tightened. |
+| 3.3.4 | Check connection at terminal boxes of motor for proper tightens & cables are terminated with lugs. |
+| 3.3.5 | Check insulation resistance of motors by 500 V DC megger from the control panel. Attend the motors if insulation resistance is less |
+
+### Technical Values
+*   **Voltage (Control Supply):** 110 V AC
+*   **Voltage (Step-down Transformer):** 415V/110V
+*   **Insulation Resistance Test Voltage:** 500 V DC
+
+### Component Designations
+*   **Control Transformer:** Step-down transformer (415V/110V)
+*   **Condenser Motor:** Motor for condenser unit
+*   **Blower Motor:** Motor for blower unit
+*   **Rotary Switch:** Mode selection switch (Manual/Auto)
+*   **LED Indicators:**
+    *   Main-ON
+    *   BLR-ON (Blower ON)
+    *   COMP-ON (Compressor ON)
+    *   COOL-ON (Cooling ON)
+    *   HTR-ON (Heater ON)

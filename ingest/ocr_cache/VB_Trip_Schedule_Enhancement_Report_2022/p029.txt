@@ -1,0 +1,21 @@
+### Engineering Maintenance Data: Material Constraint
+
+**Subject:** Material Constraint
+
+**Performance Data (2019–2022)**
+
+| Year | No. of Trips | No. of Faults |
+| :--- | :--- | :--- |
+| 2019 | 302 | 31 |
+| 2020 | 209 | 31 |
+| 2021 | 465 | 1 |
+| 2022 | 233 | 0 |
+
+**Identified Causes of Failure (First Year of Running):**
+1. Unavailability of Wind Shield spares
+2. Unavailability of spare Motorized Bogies
+3. Unavailability of spare Main Air Compressor
+
+**Reference:**
+*   (details of steps taken for mitigation are placed at Annex 3-A)
+*   Page: 6 of 31

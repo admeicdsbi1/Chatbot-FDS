@@ -1,0 +1,26 @@
+Category deep-dive: Indirect Interface (1 of 3)
+
+Sub-categorization of faults was done with an analysis of year-on-year fault frequency since induction of Rakes
+
+| Fault Code | Fault Category | 2019 | 2020 | 2021 | 2022 | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PID1 | Pantry Items | 123 | 106 | 39 | 20 | 288 |
+| PID2 | Inter-compartment Doors | 87 | 40 | 29 | 6 | 162 |
+| PID3 | Reading Lights | 7 | 4 | 5 | 4 | 20 |
+| PID4 | Gangway | 0 | 1 | 9 | 5 | 15 |
+| **Total** | | **217** | **151** | **82** | **35** | **485** |
+| **Total No. of Trips** | | 302 | 209 | 465 | 233 | — |
+| **Fault/Trip Ratio** | | 0.718 | 0.722 | 0.176 | 0.150 | — |
+| **YoY Change** | | — | (+) 0.55% | (-) 75.26% | (-) 14.77% | — |
+
+No. of Faults & No. of Trips
+- No. of Faults
+- No. of Trips
+
+[Chart Data Points]
+2019: 302 (Trips), 217 (Faults)
+2020: 209 (Trips), 151 (Faults)
+2021: 465 (Trips), 82 (Faults)
+2022: 233 (Trips), 35 (Faults)
+
+23

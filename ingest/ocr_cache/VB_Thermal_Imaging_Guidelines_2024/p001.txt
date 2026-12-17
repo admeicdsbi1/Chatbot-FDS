@@ -1,0 +1,40 @@
+भारत सरकार Government of India
+रेल मंत्रालय Ministry of Railways
+रेलवे बोर्ड Railway Board
+
+E-File No. - 3410163
+No. 2017/M(C)/137/4TrainSet-Part(1)
+New Delhi, Date: 01.01.2025
+
+Director General
+RDSO, Lucknow
+
+General Managers
+All Zonal Railways and ICF
+
+Sub: Guidelines for Thermal Imaging of Vande Bharat Coaches.
+Ref: (i) RB Letter No. 2017/M(C)/137/4TrainSet dated 28.11.2024.
+(ii) RDSO Letter No. 1.3.17.1/Train Set dated 16.12.2024.
+
+For implementation of Thermal Imaging in Vande Bharat coaches, vide letter under reference (i) above, RDSO was advised to issue detailed instructions and guidelines covering various electrical equipments and electrical panels to be checked during various maintenance schedules.
+
+Accordingly, vide letter under reference (ii) above, RDSO has issued guidelines for Thermal Imaging for Onboard Electrical Cabinets, RMPU Panel, Pantry Switch Gear, Battery and Battery Box Equipment and Power Cable Connections etc.
+
+In this regard, Zonal Railways are advised to carry out thermal scanning for monitoring of temperature of different electrical equipments in Vande Bharat Coaches during maintenance as per guidelines issued by RDSO. Zonal Railways to procure suitable T&Ps/M&Ps as prescribed by RDSO for efficient and accurate measurement of temperature variations.
+
+Also, in this context, ICF & RDSO are advised to conduct training session for Zonal Railways regarding procedure for thermal scanning activities in Vande Bharat coaches.
+
+Further, CAMTECH is advised to incorporate the above RDSO guidelines regarding thermal imaging into Vande Bharat maintenance manual. CRIS is advised to make the provision in CMM for uploading the scanned photos and Zonal Railways to ensure entry of data in CMM.
+
+For further necessary action please.
+
+(ऐश्वर्य सचान)
+निदेशक/यांत्रिक इंजी./कोचिंग
+रेलवे बोर्ड
+01/01/25
+
+Copy to:
+- PCMEs/All Zonal Railways and ICF for kind information and necessary action please.
+- PED/PS&EMU/RDSO for kind information and necessary action please.
+- MD/CRIS for kind information and necessary action please.
+- Dir./Mech./CAMTECH for kind information and necessary action please.

@@ -1,0 +1,8 @@
+To be filled by Primary Depot
+
+| Coach No | Toilet No | Date of last sample testing of bio tank | Status of testing (Pass/Fail) | Date of Last topping up of Innoculum | Quantity of Innoculum topped up | Date of Inspection: | Inspection by (Name & Designation) | Inspection done at (location) | Whether condition of floor ok or water is stagnant at locations | Whether condition of washbasin ok or water is stagnant at locations | Whether foul smell noticed | In case of foul smell, did it go after cleaning | Condition of Toilet Accessories (Health Faucet, Wash basin Taps, Toilet paper brackets) | Conditions of lavatory door locks |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| | | | | | | | | | | | | | | |
+| | | | | | | | | | | | | | | |
+| | | | | | | | | | | | | | | |
+| | | | | | | | | | | | | | | |

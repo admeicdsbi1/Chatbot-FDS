@@ -1,0 +1,24 @@
+Faiveley
+Transport
+A Wabtec Company
+
+/// MM1-29003-01-EN-00
+
+Trainset18
+Wheel mounted brake disc in NCM cast iron
+
+29003
+
+Maintenance/Use manual
+
+ECO/ECO: -
+Compiled: F. Scarpa (TEORESI)
+Checked: mcremona
+Approved: alessandro.peraboni
+
+Date: 15/07/2019 - Revision: 00
+POLI.
+Confidential & Proprietary. All Rights Reserved.
+© either Wabtec Corporation or one of its subsidiaries
+
+WC-F-ENG-017A

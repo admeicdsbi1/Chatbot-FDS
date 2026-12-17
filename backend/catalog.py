@@ -52,8 +52,8 @@ SYSTEMS = [
     },
     {
         "id": "wsp",
-        "label": "Wheel Slide Protection",
-        "sublabel": "WSP · dump valves · brakes",
+        "label": "Brakes & WSP",
+        "sublabel": "WSP · dump valves · brake discs",
         "icon": "disc",
         "subsystems": ["wheel slide protection", "brakes"],
         "questions": [
@@ -125,6 +125,18 @@ SYSTEMS = [
             "Vibration in Vande Bharat coaches after SS-1",
             "Air suspension levelling valve link length",
             "ASDIS battery specification",
+        ],
+    },
+    {
+        "id": "toilets",
+        "label": "Toilets & Water",
+        "sublabel": "bio-toilets · inoculum · cleaning",
+        "icon": "droplets",
+        "subsystems": ["toilets"],
+        "questions": [
+            "Bio-toilet inoculum quantity and charging frequency",
+            "How often should Vande Bharat bio-toilet samples be tested?",
+            "Action for foul smell in Vande Bharat toilets",
         ],
     },
     {

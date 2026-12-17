@@ -1,0 +1,39 @@
+### Technical Maintenance Index: Engineering Observations
+
+| Item No. | Observation / Issue | Action / Status |
+| :--- | :--- | :--- |
+| 4 | PIS screens design needs improvements. Present design keeps malfunctioning due to vibrations. Visibility of speed is impaired in TCs having panto above area. | As per RDSO specification, Two nos. of bigger 32" LCD display is planned on the end partition wall of passenger area. |
+| 5 | All possible pantograph modes to be available for emergencies. Failure even if one pantograph becomes defective it renders the paired pantograph unusable. | To be addressed by RDSO. |
+| 6 | Temperature setting to be available in Cab AC. Presently only mode "cooling or heating" can be selected. | To be addressed by RDSO. |
+| 7 | Orientation of water pump motor should be in parallel to the coach axis so as for easy replacement during failure | The drawings for 44 rakes have been frozen. The feasibility of provision in the future rakes will be looked into. |
+| 8 | Provide a changeover option between LTC to AUX so that in case of failure of AUC completely, LTC may be used | To be addressed by RDSO. |
+| 9 | Position of charging sockets can be replaced on wall as it becomes difficult to attend repairs by maintenance staff by laying on the floor. | Considering the aesthetic point of view, mobile charging sockets are retained on the seat itself. |
+| 10 | Marker light should be separated from nose cone base so that it can be easily replaced. In current configuration, marker light cannot be replaced without opening nose cone. | The drawings for 44 rakes have been frozen. The feasibility of provision in the future rakes will be looked into. |
+| 11 | IV couplers should be waterproof and should be easily accessible for maintenance and cleaning. In present case outer falling of gangway has to be removed to access IV couplers | a. All IV couplers are having IP 67 protection level. b. There is no space available beyond outer gangway. Moreover, considering the aesthetic point of view, IV couplers are inside the outer gangway. |
+
+**Technical Values & Specifications:**
+*   **PIS Screens:** 32" LCD display
+*   **IV Couplers:** IP 67 protection level
+
+**Component Designations:**
+*   **PIS:** Passenger Information System
+*   **TC:** Trailer Coach
+*   **RDSO:** Research Designs and Standards Organisation
+*   **Cab AC:** Cab Air Conditioning
+*   **LTC:** Low Tension Converter (implied context)
+*   **AUX:** Auxiliary
+*   **AUC:** Auxiliary Converter (implied context)
+*   **IV Couplers:** Inter-Vehicle Couplers
+
+**Document Metadata:**
+*   **Page:** 1 of 4
+
+| Item No. | Requirement | Response |
+| :--- | :--- | :--- |
+| 11 | IV couplers should be waterproof and should be easily accessible for maintenance and cleaning. In present case outer falling of gangway has to be removed to access IV couplers | a. All IV couplers are having IP 67 protection level. <br> b. There is no space available beyond outer gangway. Moreover, considering the aesthetic point of view, IV couplers are inside the outer gangway. |
+
+**Technical Values:**
+*   **IP 67**: Protection level rating for IV couplers.
+
+**Component Designations:**
+*   **IV couplers**: Electrical connectors used for inter-vehicle connections.
