@@ -1,0 +1,1523 @@
+[
+ {
+  "part_id": "VB-1.1",
+  "name": "Roof-Mounted Package Unit (AC compact unit, RMPU)",
+  "layer": 1,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The self-contained air-conditioning plant of the coach. Compressor, condenser fans, evaporator coil and blowers sit in one roof package, so no air-conditioning equipment is hung under the floor where it would suffer from ballast and dust.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.2",
+  "name": "Roof skin and corrugated FRP roof panels",
+  "layer": 1,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The outer stainless-steel roof sheet closes the top of the tubular shell. Inside, corrugated FRP roof panels carry the lighting, speakers, cameras and fire detection.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.3",
+  "name": "Roof carlines and cantrail members",
+  "layer": 1,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Transverse carlines and longitudinal cantrails form the upper chord of the tube. They tie the side walls to the roof and give the RMPU and ceiling their mounting points.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.4",
+  "name": "Fresh-air inlet and emergency-brake indication lamp",
+  "layer": 1,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A louvered inlet on the roof lets filtered fresh air into the RMPU. At the opposite roof end sits the external emergency-brake indication lamp.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.5",
+  "name": "Roof HT cable and inter-vehicle roof connection",
+  "layer": 1,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A Basic Unit has one pantograph, on the trailer coach (TC). The 25 kV supply is carried along the roof by an HT cable and reaches the neighbouring coaches through roof connections routed past the gangway fairing.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.1",
+  "name": "Stainless-steel tubular body shell",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A lightweight welded stainless-steel tube. Window pillars, belt rails and cantrails form a ring section, and the whole car is painted with an anti-graffiti livery.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.2",
+  "name": "Continuous flush window band and emergency window units",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Sealed double glazing is bonded flush so the side of the car looks like one continuous window. Certain units are emergency exits that are broken with a hammer.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.3",
+  "name": "Automatic plug doors with retractable step (Knorr-Bremse)",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The door leaf swings out of the opening and slides along the body, which keeps the side wall flush. A sliding step covers the platform gap. Doorways were moved toward the coach end so they do not infringe the bogie.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.4",
+  "name": "Side-wall duct for traction-motor cooling air",
+  "layer": 2,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "On the first two rakes, traction motors and auxiliary converters took cooling air from track level and their filters choked often. New rakes draw air through a duct in the side wall instead.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.5",
+  "name": "Headstock, end wall and electrical inspection doors",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The headstock carries the coupler and takes buffing and draft loads into the centre sill. The lowered coupler pocket lets the gangway sit at floor height.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.6",
+  "name": "Fully sealed gangway with exterior fairing and shroud",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A sealed passage joins coaches with no gap to wind and dust, and an outer fairing gives the smooth exterior line. The ribbed grey shroud visible at each end is the exterior fairing.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.7",
+  "name": "Semi-permanent coupler (CBC draft gear with Dellner head)",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A semi-permanent coupler joins the coaches inside a Basic Unit, giving a jerk-free ride. Tightlock CBC couplers are used where the train needs to be coupled and uncoupled.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.8",
+  "name": "LED destination board, door indication lamps and reservation display",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "External displays tell passengers the train number, destination and coach reservation chart. Lamps over the doors show door state to the platform crew.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.1",
+  "name": "Floor: decoupled floorboard with flocked PVC covering",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A floating floor sits on the underframe so vibration and noise do not pass straight into the saloon. The flocked PVC covering is quiet underfoot and easy to clean.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.2",
+  "name": "Passenger seating (STER, Poland)",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Fixed chair-car seats on most coaches; the two executive coaches (MC2/EC and NDTC/EC) have revolving seats.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.3",
+  "name": "Luggage racks with indirect LED lighting",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Open racks run the length of the saloon above the window band, lit by hidden LED strips.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.4",
+  "name": "Ceiling, continuous air diffuser and LED lighting",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A wide aluminium duct feeds a continuous diffuser along the centre of the ceiling. LED strips on either side give direct and diffused light.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.5",
+  "name": "Camera, speaker, disaster-management light and fire detection",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The roof panels hold the safety equipment: cameras, public-address speakers, disaster-management lights and smoke detection.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.6",
+  "name": "Vestibule partition with touch-free sliding door",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A glazed partition separates the entry vestibule from the saloon. The glass door slides open when a sensor or a push button is used.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.7",
+  "name": "GPS passenger information system, infotainment and talk-back unit",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Displays show speed, next station and entertainment. An emergency talk-back unit gives passengers a direct voice link to the crew.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.8",
+  "name": "Mini-pantry",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A compact catering bay with storage, a hot case, a water boiler and a deep freezer for serving meals at the seat.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.9",
+  "name": "Electrical control cabinet (GA: electrical panel)",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Power-distribution and control cubicle for the coach.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.10",
+  "name": "Vacuum-assisted bio-toilet (Evac) and PRM toilet",
+  "layer": 3,
+  "coach_types": [
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Toilet waste is sucked away with very little water into retention tanks, so nothing is discharged on the track.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.1",
+  "name": "Underframe with centre sill",
+  "layer": 4,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The floor-level structure that carries the load into the bogies and hangs the underslung equipment.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.2",
+  "name": "2 mm stainless underframe cover sheets",
+  "layer": 4,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Thin stainless sheets close the underside of the floor in place of a trough floor.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.3",
+  "name": "Line and traction converter (Medha)",
+  "layer": 4,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "Converts the single-phase supply from the transformer on the trailer coach into variable-voltage, variable-frequency three-phase power for the induction motors, and returns braking energy to the line.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.4",
+  "name": "Brake chopper resistor (BCR)",
+  "layer": 4,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "A bank of resistors that burns off regenerated energy that cannot be returned to the overhead line.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.5",
+  "name": "End pneumatic panels and middle pneumatic panel",
+  "layer": 4,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Brake control units and valve blocks that convert electrical brake demand into brake-cylinder pressure for each bogie.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.6",
+  "name": "Air reservoirs (circular items in the GA side view)",
+  "layer": 4,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Stored compressed air for brakes, doors and air suspension.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.7",
+  "name": "Fresh-water tank, 1,100 L",
+  "layer": 4,
+  "coach_types": [
+   "MC",
+   "NDTC"
+  ],
+  "summary": "Underslung tank supplying toilets and the pantry.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.8",
+  "name": "Inter-vehicular power couplers",
+  "layer": 4,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Connectors that carry traction and auxiliary power between the coaches of a Basic Unit.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.9",
+  "name": "Ballast / cattle-run-over protection shrouds",
+  "layer": 4,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Perforated steel shrouds that protect underslung pipes and equipment from ballast thrown up at speed and from cattle run-over.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.1",
+  "name": "Bolsterless welded bogie frame",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "An H-shaped welded frame. The existing Fiat 160 km/h bogie could not be a motor bogie, so a new design was developed that serves as both motor and trailer bogie to standardise the car body.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.2",
+  "name": "Centre pivot and traction link",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Transmits traction and braking force between the frame and the car body at the centre.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.3",
+  "name": "Fully suspended three-phase traction motors (TSA-Medha TME 49-35-4)",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "Induction motors bolted to the bogie frame, not hung from the axle, so their mass does not pound the track.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.4",
+  "name": "Single-stage helical gear drive (GKD 1-52-372C)",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "Reduces motor speed to axle speed. A 19-tooth pinion drives a 98-tooth gear on the axle.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.5",
+  "name": "Monobloc wheelsets",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Solid-forged wheels pressed on a steel axle. Wheel-mounted brake discs are used on both motor and trailer coaches.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.6",
+  "name": "Wheel-mounted brake discs",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Friction discs bolted to the wheel web leave the axle free for the gearbox.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.7",
+  "name": "Compact brake caliper units",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Electro-pneumatic calipers that clamp pads on the discs.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.8",
+  "name": "Axle boxes with wheel-slide-protection sensors",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Housings containing the axle bearings; they also carry speed sensors for wheel-slide protection.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.9",
+  "name": "Primary helical coil springs",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Steel coil springs between the axle boxes and the frame.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.10",
+  "name": "Secondary air springs",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Rubber bellows that carry the body on air. They give soft ride and keep floor height constant.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.11",
+  "name": "Yaw and vertical dampers",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Hydraulic dampers between bogie and body.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.6",
+  "name": "Pantograph (25 kV current collector)",
+  "layer": 1,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "The movable arm on the roof that touches the overhead contact wire and brings the 25 kV single-phase supply into the train. Only the TC of each Basic Unit has one, so one pantograph feeds four coaches.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.7",
+  "name": "Vacuum Circuit Breaker (VCB)",
+  "layer": 1,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "The main switch of the Basic Unit. It connects or isolates the 25 kV supply from the transformer, and it opens within a few cycles when a fault is detected.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.8",
+  "name": "Surge arrester",
+  "layer": 1,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "A tall ribbed insulator column on the roof. It sits between the 25 kV line and earth and does nothing at normal voltage, but conducts a surge to earth before it can damage the transformer.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.9",
+  "name": "Low-roof pocket and sleek AC duct (pantograph coach)",
+  "layer": 1,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "On the TC the roof in the middle is lowered so the folded pantograph stays inside the vehicle gauge. The air-conditioning duct cannot follow that low roof, so a sleek duct and a smaller diffuser serve it.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.10",
+  "name": "Air horns",
+  "layer": 1,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "Two horns on the roof of the driving coach, sounded by the driver as a warning.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.9",
+  "name": "Streamlined cab nose (front fairing)",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The rounded front of the train. The nose cone is a fibre-reinforced plastic cover: smooth enough to cut drag and tunnel noise at 160 km/h, and sacrificial, so if the train hits cattle the cover takes the damage and is replaced instead of the structure behind it.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.10",
+  "name": "Cab windscreen and side cab windows",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The big dark wrap-around window in front of the driver, plus a small window each side so the driver sees the signals and the platform.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.11",
+  "name": "Windscreen wipers",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "Two arms that clean the cab windscreen. The depot reports show that wipers appear in the warranty complaint list, so they are a maintained item.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.12",
+  "name": "LED headlight and marker lights",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The white lamps at the front light the track ahead and the small red and white marker lights show the train's end to other drivers and station staff.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.13",
+  "name": "Driver's cab side doors",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The driver and crew enter the cab from the platform through a door on each side behind the nose, so they do not walk through the passenger saloon.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.14",
+  "name": "Front coupler (behind the nose cone)",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "Hidden behind the nose cone is a coupler for rescue, so another train or locomotive can pull the set if it fails on the line. The nose cone itself is the cover that keeps it clean and streamlined at speed.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.15",
+  "name": "Cattle guard / obstacle deflector (front apron)",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The sloped white apron across the very front, low down, with blue cheeks. If an animal or object is on the track it is pushed aside rather than running under the bogie.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.16",
+  "name": "Side markings and coach identification",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The lettering on the body side. Passengers find their coach by the code on the LED board (C for chair car, E for executive); the zone code and six-digit number identify the vehicle for maintenance and records.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.11",
+  "name": "Driver's cab: desk, displays and seat",
+  "layer": 3,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The place from which the train is driven. A low desk with the speed and fault displays, the combined power/brake handle, and a seat with a view over the nose.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.12",
+  "name": "CCTV cameras",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Cameras in the ceiling watch the saloon and the gangway so the guard and the control centre can see what is happening.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.13",
+  "name": "Fire and smoke detection",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Smoke detectors in the ceiling and in the equipment spaces. If one trips, the driver is alerted and the train control prepares the right response.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.14",
+  "name": "Roller blinds",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A blind in each window so passengers can shade the sun. It sits behind the glass and rolls up into a cassette at the top.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.10",
+  "name": "Oil-free air compressor and air dryer",
+  "layer": 4,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The pump that makes compressed air for the whole Basic Unit. The air runs the brakes, plug doors, air springs and pantograph, so the compressor is a safety item.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.11",
+  "name": "Battery box (110 V DC)",
+  "layer": 4,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The battery that keeps the train alive when the overhead supply is gone. It feeds the 110 V DC bus for the computers, lights, door controls and brake control.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.12",
+  "name": "Battery charger",
+  "layer": 4,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "Converts the train's auxiliary supply to the 110 V DC that charges the battery and feeds the DC bus.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.13",
+  "name": "Main transformer",
+  "layer": 4,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "The largest single item under the floor. It steps the 25 kV overhead supply down to the lower voltages the traction and auxiliary converters use, and it isolates them from the line.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.14",
+  "name": "Auxiliary converter (ACU)",
+  "layer": 4,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "Makes the 415 V three-phase supply that runs the air-conditioning, compressor, pumps and fans, and the 110 V DC for control.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.15",
+  "name": "415 V changeover contactor box",
+  "layer": 4,
+  "coach_types": [
+   "MC",
+   "NDTC"
+  ],
+  "summary": "A contactor box that connects the coach's 415 V supply to the right source and swaps to another one if the first fails.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.16",
+  "name": "Bio-vacuum toilet retention tank",
+  "layer": 4,
+  "coach_types": [
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A tank under the floor that collects what the vacuum toilet flushes, so nothing is dropped on the track. The waste is treated and emptied at depots.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.17",
+  "name": "Underframe cable trays",
+  "layer": 4,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Steel trays that carry the cables from one box to the next without them hanging or rubbing.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.12",
+  "name": "Axle earthing brush",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A spring-loaded brush that touches a ring on the axle end. It gives the electric current a path from the coach body to the rail without going through the bearings.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.13",
+  "name": "Brake piping and hoses",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The small pipes that carry brake air from the bogie's brake controller to each caliper.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.20",
+  "name": "Roof antennas (GPS, mobile data, Wi-Fi)",
+  "layer": 1,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The small fins and domes on the roof. Under them are the receivers that tell the train where it is (for the next-station display) and that carry mobile data and passenger Wi-Fi.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.20",
+  "name": "Marker and tail lamps",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "Two small lamps on the front of the cab. Facing forward they show white so that people and signal staff can see the train is coming; at the rear of the train the same position shows red.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.21",
+  "name": "Roof flasher lamp (top lamp)",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "A single amber lamp set into the top of the nose. It flashes to warn people near the line.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.22",
+  "name": "Door status lamps and step lights",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Small lamps at each doorway. The one above the door tells platform staff whether the door is closed and locked. The one under the sill lights the step and the ground when the doors are open.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.23",
+  "name": "Plug-door operator and lock",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The motor, guide rail and lock that open and close each plug door. It first pulls the leaf in and out of the doorway, then slides it sideways.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.20",
+  "name": "Cab lighting",
+  "layer": 3,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The lamps inside the driver's cab: a ceiling dome and a low strip at the desk. At night the driver keeps them dim so the windscreen does not show reflections.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.21",
+  "name": "Saloon LED lighting",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The rows of white panels in the ceiling that light the saloon. LEDs use little power, so they run off the auxiliary supply without loading the battery much.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.22",
+  "name": "Emergency lighting",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Low-level lamps by the doors and in the saloon that stay on if the main lights fail, so passengers can see the exits.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.23",
+  "name": "Passenger emergency alarm unit",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The red push-button units by the doors. A passenger presses one to speak to the crew or to raise an alarm.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.24",
+  "name": "Mobile charging sockets",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The sockets passengers use to charge phones and laptops. Each has a small green light to show it is live.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.25",
+  "name": "Vestibule handrails",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The vertical steel poles at the doors that passengers hold when boarding and when the train is in motion.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-3.26",
+  "name": "Fire extinguishers",
+  "layer": 3,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The red cylinders on the saloon wall. They are the first response to a small fire while the fire-detection system and the crew deal with the cause.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.20",
+  "name": "Axle speed sensors",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A small sensor at the end of each axle that counts the teeth of a ring on the axle as it spins. That gives the speed of every wheelset.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.1",
+  "name": "Contact wire",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The bare wire the pantograph slides along. It is the live conductor that feeds the whole train.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.2",
+  "name": "Catenary (messenger) wire",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The stranded cable that hangs between masts in a shallow curve, and from which the contact wire is hung.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.3",
+  "name": "Droppers",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The thin vertical wires that hold the contact wire up to the messenger.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.4",
+  "name": "Mast and foundation",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The steel post at the side of the track that carries the cantilever, the messenger and the contact wire.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.5",
+  "name": "Cantilever, registration arm and insulators",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The arms that reach from the mast over the track. The upper tube carries the messenger; the lower, angled arm positions the contact wire sideways.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.6",
+  "name": "Return conductor and bonding",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The wire along the masts that carries the return current. The rails carry some of it, and the return conductor carries the rest.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.21",
+  "name": "Roof voltage transformer",
+  "layer": 1,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "A small insulated post on the roof that steps the 25 kV down to a low voltage that the control electronics can read.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-1.22",
+  "name": "Roof isolator and earthing switch",
+  "layer": 1,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "A manually or pneumatically operated switch that disconnects a failed pantograph from the roof cable and ties the dead circuit to earth.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.20",
+  "name": "Converter oil cooler and pump",
+  "layer": 4,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "The radiator and pump that take the heat out of the traction converter. The SSB slides say new-rake converters are oil-cooled.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.21",
+  "name": "Transformer conservator and Buchholz relay",
+  "layer": 4,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "The small tank at the side of the main transformer, with the gas relay that sits in the pipe from the transformer to the tank.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.22",
+  "name": "Transformer oil cooler",
+  "layer": 4,
+  "coach_types": [
+   "TC"
+  ],
+  "summary": "A set of flat radiator plates beside the main transformer that cool its oil.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.21",
+  "name": "Motor terminal box and power cables",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "The box on the motor where the thick converter cables end and connect to the stator winding.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.22",
+  "name": "Motor drive coupling",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "The flexible joint that connects the motor shaft to the gear unit on the axle.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.23",
+  "name": "Anti-roll bar",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A steel torsion bar across the bogie with a lever at each end connected to the body by short links.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.24",
+  "name": "Lateral bump stops",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Rubber blocks on the bogie frame that the body touches if it moves too far to the side.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.25",
+  "name": "Air-spring levelling valve",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The small valve with a lever, linked to the bogie frame, that feeds air into the air springs or lets it out.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.26",
+  "name": "Air-spring auxiliary reservoir",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "An extra air volume connected to each air spring, often built into the bogie frame itself.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.30",
+  "name": "Coupler draft gear and energy absorber",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The box behind each coupler half that holds the energy absorber and bolts to the underframe.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.31",
+  "name": "Coupler air hoses and jumper cables",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The flexible hoses and cable loops at each coach end that carry air and signals between coaches.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.27",
+  "name": "Primary vertical dampers",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A hydraulic damper fitted upright between the axlebox and the frame, in parallel with the primary coil springs.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.28",
+  "name": "Frame lifting lugs",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Four steel eyes welded to the frame, used only in the workshop.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.29",
+  "name": "Brake cylinder units",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The small pneumatic cylinder that pushes the caliper arms together on the brake disc.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.30",
+  "name": "Bogie accelerometers",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Small sensors bolted to the frame that measure how hard it shakes.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.31",
+  "name": "Axle-bearing temperature probes",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A probe in contact with the axle bearing housing that measures its temperature.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.32",
+  "name": "Bogie cable tray and junction box",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A steel tray along the frame that holds the cables for the sensors and the brake control, with a junction box where they meet.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.33",
+  "name": "Motor cooling-air inlet",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "The ventilated cover at the rear of each traction motor, with a filter in front of an internal fan on the shaft.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.34",
+  "name": "Gear case fittings",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "The small fittings on the gear case that let staff check and change its oil.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.23",
+  "name": "Line reactor",
+  "layer": 4,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "A large coil of copper strip on an iron core. It is placed in series with the traction converter.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-4.24",
+  "name": "Brake resistor cooling fan",
+  "layer": 4,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "A fan and short duct next to the brake resistor.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.7",
+  "name": "Steady arm",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A light tube that runs from the contact wire up to the cantilever.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.8",
+  "name": "Danger plate and mast number plate",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The plate on each mast that warns of the 25 kV above and gives the mast its number.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.9",
+  "name": "Mast earth bond",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A thick cable that connects every mast to the rail.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.10",
+  "name": "Auto-tension counterweights",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A stack of concrete discs hung from a wire over a pulley at the mast.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-6.11",
+  "name": "Overhead isolator switch",
+  "layer": 6,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A hand-operated switch on a mast that connects or isolates a section of overhead wire. The box on the mast is its operating handle.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ }
+]
