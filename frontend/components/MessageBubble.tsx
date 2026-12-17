@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import AnswerBody from "./AnswerBody";
 import SourceList from "./SourceList";
+import AnswerExtras from "./nidaan/AnswerExtras";
 import { sendFeedback } from "@/lib/api";
 import type { Message } from "@/lib/types";
 
@@ -322,6 +323,7 @@ export default function MessageBubble({
         {showSources && (
           <SourceList sources={msg.sources} sourcesList={msg.sourcesList} />
         )}
+        <AnswerExtras parts={msg.parts} related={msg.relatedCases} />   {/* Nidaan */}
       </div>
     </motion.div>
   );

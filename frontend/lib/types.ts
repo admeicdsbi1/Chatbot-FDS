@@ -46,7 +46,20 @@ export interface Message {
   provider?: string;
   /** The rating the user has sent for this answer; persisted with the thread. */
   rating?: "up" | "down";
+  /** Nidaan: viewer parts the answer names, and published cases like it. */
+  parts?: PartChip[];
+  relatedCases?: RelatedCase[];
 }
+
+/** Nidaan's "Ask about this": the case and step a question is asked from. */
+export interface CaseContext {
+  case_id: string;
+  step_id?: string;
+  part_ids?: string[];
+  coach_type?: string;
+}
+export interface PartChip { part_id: string; name: string; layer: number; coach_types: string[]; related: number }
+export interface RelatedCase { case_id: string; title: string; depot: string; date: string; parts: string[] }
 
 export type Stage =
   | "idle"
@@ -68,6 +81,8 @@ export interface ChatResponse {
   clarify?: boolean;
   request_id?: string;
   provider?: string;
+  parts?: PartChip[];
+  related_cases?: RelatedCase[];
 }
 
 export interface TranscribeResponse {

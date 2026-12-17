@@ -98,6 +98,17 @@ export const S = {
 
   roles: { failed: "Failed", contributing: "Contributing", "inspected-ok": "Inspected OK", replaced: "Replaced", modified: "Modified" } as Record<string, string>,
 
+  chat: {
+    asking: (id: string, step?: string) => `Asking about case ${id}${step ? ` · step ${step}` : ""} · answers use Vande Bharat sources`,
+    ask: "Ask about this",
+    askTitle: "Ask the maintenance assistant",
+    showLocation: "Show location",
+    related: (n: number) => `Related cases (${n})`,
+    similar: "Similar incidents at other depots",
+    openAt: (p: string | number) => `Open at p.${p}`,
+    open: "Open",
+  },
+
   adm: {
     title: "Publish a case",
     drop: "Drop case.json, or a .zip with case.json and its photos/PDFs",
@@ -114,5 +125,7 @@ export const S = {
     live: "Published",
     by: "By",
     notAdmin: "This page needs the admin password.",
+    unpublish: "Unpublish",
+    unpublished: "Unpublished.",
   },
 };

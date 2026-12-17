@@ -63,13 +63,23 @@ def add_version(case, created_by):
     return rows[0]["version"]
 
 
-def publish(case_id, version):
-    """Mark one version published; returns False if no such version exists."""
+def publish(case_id, version, chunks=None):
+    """Mark one version published, with its chat passages (JSON) if given;
+    returns False if no such version exists."""
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = _query(
-        "UPDATE cases SET status = 'published', published_at = ?3 "
+        "UPDATE cases SET status = 'published', published_at = ?3, chunks = ?4 "
         "WHERE id = ?1 AND version = ?2 RETURNING version",
-        (case_id, version, now))
+        (case_id, version, now, chunks))
+    return bool(rows)
+
+
+def unpublish(case_id, version):
+    """Back to draft; returns False if no such version exists."""
+    rows = _query(
+        "UPDATE cases SET status = 'draft', published_at = NULL, chunks = NULL "
+        "WHERE id = ?1 AND version = ?2 RETURNING version",
+        (case_id, version))
     return bool(rows)
 
 

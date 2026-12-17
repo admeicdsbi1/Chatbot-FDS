@@ -18,13 +18,16 @@ export const ROLE_TONE: Record<string, Tone> = { failed: "fault", contributing: 
 const worst = (tones: Tone[]) => tones.sort((a, b) => RANK[b] - RANK[a])[0];
 
 /* ---- rake: C1..C16 ---- */
-export function Rake({ cell, onPick, label }: {
+export function Rake({ cell, onPick, label, oneRow = true }: {
   cell: (pos: string) => { tone?: Tone; heat?: number; selected?: boolean; title?: string };
   onPick?: (pos: string) => void;
   label: string;
+  /** false: always two rows of 8, for narrow columns (the player's strip) */
+  oneRow?: boolean;
 }) {
   return (
-    <div role="group" aria-label={label} className="grid grid-cols-8 gap-1 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
+    <div role="group" aria-label={label}
+      className={`grid grid-cols-8 gap-1 ${oneRow ? "sm:grid-cols-[repeat(16,minmax(0,1fr))]" : ""}`}>
       {FORMATION.map((type, i) => {
         const pos = `C${i + 1}`, c = cell(pos);
         const Tag = onPick ? "button" : "div";
@@ -69,7 +72,7 @@ export function LocationStrip({ c, step }: { c: Case; step: Step }) {
     && (!loc.side || loc.side === "centre" || loc.side === side)).map((m) => m.tone));
   return (
     <section aria-label={S.player.location} className="space-y-2">
-      <Rake label={S.player.location} cell={(pos) => ({
+      <Rake label={S.player.location} oneRow={false} cell={(pos) => ({
         selected: pos === coach,
         tone: worst(marks.filter((m) => m.coach === pos).map((m) => m.tone)),
       })} />

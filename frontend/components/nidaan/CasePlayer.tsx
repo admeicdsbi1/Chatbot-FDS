@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Printer, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle, Printer, X } from "lucide-react";
 import { S } from "@/lib/nidaan/strings";
 import type { CaseDetail, Media } from "@/lib/nidaan/types";
 import { Actions, Analysis, Facts, LocationStrip, Lessons, Narrative, PHASES, RefItem, SelfTest } from "./CaseParts";
-
-type Sheet = { url: string; page?: number; title: string };
+import PdfSheet, { type Sheet } from "./PdfSheet";
 
 /**
  * The case player: step list | 3D viewer + location strip | narrative and evidence,
@@ -20,9 +19,20 @@ export default function CasePlayer({ d, related, printHref }: {
   const [ready, setReady] = useState(false);
   const [no3d, setNo3d] = useState(false);
   const [sheet, setSheet] = useState<Sheet | null>(null);
+  const [askSrc, setAskSrc] = useState("");
   const frame = useRef<HTMLIFrameElement>(null);
+  const askFrame = useRef<HTMLIFrameElement>(null);
   const step = c.steps[i];
   const last = c.steps.length - 1;
+  // what "Ask about this" tells the chatbot: this case, this step, the parts it shows
+  const askCtx = {
+    case_id: c.case_id, step_id: step.id, coach_type: step.view.coach_type || c.incident.coach_type,
+    part_ids: [...new Set([step.view.focus_part, ...(step.view.highlight || []).map((h) => h.part_id)].filter(Boolean) as string[])],
+  };
+  function openAsk() {
+    const q = new URLSearchParams({ case: askCtx.case_id, step: askCtx.step_id, parts: askCtx.part_ids.join(","), coach: askCtx.coach_type });
+    setAskSrc("/?" + q.toString());
+  }
 
   useEffect(() => {
     const on = (e: MessageEvent) => {
@@ -49,18 +59,29 @@ export default function CasePlayer({ d, related, printHref }: {
     return () => removeEventListener("keydown", on);
   }, [last, sheet]);
 
+  // an open chat follows the step
+  useEffect(() => {
+    if (askSrc) askFrame.current?.contentWindow?.postMessage({ type: "nidaan:context", context: askCtx }, location.origin);
+  }, [i]);
+
   const refs = c.references.filter((r) => step.evidence?.includes(r.ref_id));
   const media = (c.media || []).filter((m) => step.evidence?.includes(m.id));
 
   return (
-    <div className="space-y-5">
+    <div className={`space-y-5 ${askSrc ? "lg:pr-[28rem]" : ""}`}>   {/* room for the chat drawer */}
       <div className="flex items-start justify-between gap-3">
         <Facts c={c} version={d.version} />
-        {printHref && (
-          <a href={printHref} className="flex shrink-0 items-center gap-1.5 rounded-lg border border-line/20 px-2.5 py-1.5 text-[0.8rem] text-ink-dim hover:text-accent">
-            <Printer size={14} aria-hidden /> {S.player.print}
-          </a>
-        )}
+        <div className="flex shrink-0 flex-col gap-2">
+          <button type="button" onClick={openAsk}
+            className="flex items-center gap-1.5 rounded-lg bg-accent px-2.5 py-1.5 text-[0.8rem] font-semibold text-white">
+            <MessageCircle size={14} aria-hidden /> {S.chat.ask}
+          </button>
+          {printHref && (
+            <a href={printHref} className="flex items-center gap-1.5 rounded-lg border border-line/20 px-2.5 py-1.5 text-[0.8rem] text-ink-dim hover:text-accent">
+              <Printer size={14} aria-hidden /> {S.player.print}
+            </a>
+          )}
+        </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[13rem_minmax(0,1fr)_22rem]">
@@ -135,6 +156,16 @@ export default function CasePlayer({ d, related, printHref }: {
       </div>
 
       {sheet && <PdfSheet sheet={sheet} onClose={() => setSheet(null)} />}
+      {askSrc && (
+        <div role="dialog" aria-label={S.chat.askTitle} className="fixed inset-y-0 right-0 z-40 flex w-full max-w-md flex-col border-l border-line/15 bg-bg-panel shadow-rail">
+          <div className="flex items-center gap-2 border-b border-line/15 px-3 py-2">
+            <p className="flex-1 text-[0.85rem] font-semibold text-ink">{S.chat.askTitle}</p>
+            <button type="button" onClick={() => setAskSrc("")} aria-label={S.player.close} className="rounded p-1 text-ink-dim hover:bg-line/10"><X size={16} /></button>
+          </div>
+          {/* the existing chat UI, same origin, told which case and step it is about */}
+          <iframe ref={askFrame} src={askSrc} title={S.chat.askTitle} className="w-full flex-1" />
+        </div>
+      )}
     </div>
   );
 }
@@ -155,31 +186,4 @@ function MediaItem({ m, url, onOpen }: { m: Media; url?: string; onOpen: (s: She
       </li>
     );
   return <li><a href={url} target="_blank" rel="noopener noreferrer" className="text-[0.8rem] text-accent underline">{m.file}</a>{caption}</li>;
-}
-
-/** A PDF opened at its cited page, beside the case. The browser's own PDF viewer reads
- *  #page=N; phones that cannot show a PDF inline get the new-tab link. */
-export function PdfSheet({ sheet, onClose }: { sheet: Sheet; onClose: () => void }) {
-  const src = sheet.page ? `${sheet.url}#page=${sheet.page}` : sheet.url;
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    addEventListener("keydown", on);
-    return () => removeEventListener("keydown", on);
-  }, [onClose]);
-  return (
-    <div role="dialog" aria-modal="true" aria-label={sheet.title} className="fixed inset-0 z-50 flex justify-end bg-black/40" onClick={onClose}>
-      <div className="flex h-full w-full max-w-3xl flex-col bg-bg-panel shadow-rail" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-2 border-b border-line/15 px-3 py-2">
-          <p className="min-w-0 flex-1 truncate text-[0.85rem] font-semibold text-ink">
-            {sheet.title}{sheet.page ? ` · ${S.player.openAt(sheet.page)}` : ""}
-          </p>
-          <a href={src} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[0.78rem] text-accent">
-            <ExternalLink size={13} aria-hidden /> {S.player.openNewTab}
-          </a>
-          <button type="button" onClick={onClose} aria-label={S.player.close} className="rounded p-1 text-ink-dim hover:bg-line/10"><X size={16} /></button>
-        </div>
-        <iframe key={src} src={src} title={sheet.title} className="w-full flex-1" />
-      </div>
-    </div>
-  );
 }

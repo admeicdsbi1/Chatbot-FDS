@@ -1,4 +1,6 @@
+import { getSession } from "./nidaan/api";
 import type {
+  CaseContext,
   ChatResponse,
   CoachScope,
   DocumentInfo,
@@ -73,7 +75,8 @@ export async function sendChat(
   question: string,
   history: Message[],
   coach: CoachScope = "",
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  caseCtx?: CaseContext
 ): Promise<ChatResponse> {
   const trimmed = history
     .filter((m) => m.content?.trim())
@@ -84,10 +87,17 @@ export async function sendChat(
     `${API_BASE}/api/chat`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(
-        coach ? { question, history: trimmed, coach } : { question, history: trimmed }
-      ),
+      // A Nidaan login lets the answer draw on published case studies.
+      headers: {
+        "Content-Type": "application/json",
+        ...(getSession() ? { Authorization: `Bearer ${getSession()!.token}` } : {}),
+      },
+      body: JSON.stringify({
+        question,
+        history: trimmed,
+        ...(coach ? { coach } : {}),
+        ...(caseCtx ? { case: caseCtx } : {}),
+      }),
     },
     CHAT_TIMEOUT_MS,
     signal

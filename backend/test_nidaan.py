@@ -17,6 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+import case_index
 import case_store
 import nidaan
 from test_case_store import SAMPLE, fresh_db
@@ -35,6 +36,7 @@ def check(name, cond, detail=None):
 nidaan.STAFF_PASSWORD, nidaan.ADMIN_PASSWORD, nidaan.SESSION_SECRET = "staff-pw", "admin-pw", "test-secret"
 uploaded = []
 case_store.put_media = lambda cid, v, f, data, ctype: uploaded.append((cid, v, f, len(data), ctype))
+case_index.embed_case = lambda c: [{"section": s, "text": t, "v": [1.0, 0.0]} for s, t in case_index.render(c)]
 app = FastAPI()
 app.include_router(nidaan.router)
 client = TestClient(app)
@@ -108,6 +110,15 @@ def test_upload_versions_and_publish():
     vs = client.get("/api/admin/cases", headers=A).json()["versions"]
     check("admin list has both versions", [(v["version"], v["status"]) for v in vs] == [(1, "published"), (2, "draft")])
     check("unknown case -> 404", client.get("/api/cases/VB-CASE-2099-999", headers=S).status_code == 404)
+    check("publishing indexes v1 for the chatbot", case_index._cases[cid]["version"] == 1)
+    client.post(f"/api/admin/cases/{cid}/2/publish", headers=A)
+    check("a newer published version replaces it", case_index._cases[cid]["version"] == 2)
+    check("unpublish v2", client.post(f"/api/admin/cases/{cid}/2/unpublish", headers=A).status_code == 200)
+    check("the index falls back to v1", case_index._cases[cid]["version"] == 1)
+    client.post(f"/api/admin/cases/{cid}/1/unpublish", headers=A)
+    check("with nothing published the case leaves the index and the staff list",
+          cid not in case_index._cases and client.get("/api/cases", headers=S).json()["cases"] == [])
+    check("staff cannot unpublish", client.post(f"/api/admin/cases/{cid}/1/unpublish", headers=S).status_code == 403)
 
 
 def test_upload_errors():

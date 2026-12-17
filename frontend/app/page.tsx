@@ -11,6 +11,7 @@ import ReferenceLibrary from "@/components/ReferenceLibrary";
 import SavedPanel from "@/components/SavedPanel";
 import { ApiError, fetchHealth, sendChat, transcribe } from "@/lib/api";
 import { speak, stopSpeaking, isTTSSupported } from "@/lib/tts";
+import { S } from "@/lib/nidaan/strings";
 import {
   loadActiveThreadId,
   loadSaved,
@@ -24,6 +25,7 @@ import {
   upsertThread,
 } from "@/lib/storage";
 import type {
+  CaseContext,
   CoachScope,
   Message,
   SavedAnswer,
@@ -65,7 +67,9 @@ export default function Page() {
   // Set when an answer is taking far longer than usual, so a slow request
   // reads as "still working" rather than as a frozen app.
   const [slow, setSlow] = useState(false);
-  const [voiceOn, setVoiceOn] = useState(isTTSSupported());
+  // Off until mounted: the server has no speech synthesis, so starting from
+  // isTTSSupported() rendered a different button there (a hydration error on Next 15).
+  const [voiceOn, setVoiceOn] = useState(false);
   const [disamb, setDisamb] = useState<Disamb | null>(null);
 
   const [threads, setThreads] = useState<Thread[]>([]);
@@ -76,6 +80,8 @@ export default function Page() {
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
   const [kbLabel, setKbLabel] = useState("Coach maintenance knowledge base");
+  // Set when the chat is opened from a Nidaan case ("Ask about this").
+  const [caseCtx, setCaseCtx] = useState<CaseContext | null>(null);
 
   const busy = stage !== "idle";
   const messagesRef = useRef<Message[]>([]);
@@ -85,13 +91,20 @@ export default function Page() {
 
   // ---- restore from the device ----
   useEffect(() => {
+    setVoiceOn(isTTSSupported());
     const t = loadThreads();
     setThreads(t);
     setSaved(loadSaved());
     setScope(loadScope());
+    const q = new URLSearchParams(location.search);
+    const ctx = q.get("case")
+      ? { case_id: q.get("case")!, step_id: q.get("step") || undefined,
+          part_ids: (q.get("parts") || "").split(",").filter(Boolean), coach_type: q.get("coach") || undefined }
+      : null;
+    setCaseCtx(ctx);
     const activeId = loadActiveThreadId();
     const active = activeId ? t.find((x) => x.id === activeId) : undefined;
-    if (active) {
+    if (active && !ctx) {   // a case question starts a fresh thread
       setMessages(active.messages);
       setActiveThreadId(active.id);
     }
@@ -130,6 +143,16 @@ export default function Page() {
     });
   }, [messages, activeThreadId]);
 
+  // The case player moves the context along as the user changes step.
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.origin === location.origin && e.source === window.parent && e.data?.type === "nidaan:context")
+        setCaseCtx(e.data.context);
+    };
+    window.addEventListener("message", on);
+    return () => window.removeEventListener("message", on);
+  }, []);
+
   const stop = useCallback(() => {
     abortRef.current?.abort();
   }, []);
@@ -164,7 +187,7 @@ export default function Page() {
       try {
         const history = messagesRef.current; // prior turns for context
         setStage("searching");
-        const res = await sendChat(question, history, scope, ctrl.signal);
+        const res = await sendChat(question, history, scope, ctrl.signal, caseCtx ?? undefined);
         timers.forEach(clearTimeout);
         setSlow(false);
         setStage("generating");
@@ -182,6 +205,8 @@ export default function Page() {
           clarify: res.clarify,
           requestId: res.request_id,
           provider: res.provider,
+          parts: res.parts?.length ? res.parts : undefined,
+          relatedCases: res.related_cases?.length ? res.related_cases : undefined,
           ts: Date.now(),
         };
         setMessages((m) => [...m, botMsg]);
@@ -208,7 +233,7 @@ export default function Page() {
         setStage("idle");
       }
     },
-    [busy, voiceOn, scope]
+    [busy, voiceOn, scope, caseCtx]
   );
 
   // Drop the failed answer and the question it answered, then ask again —
@@ -425,6 +450,11 @@ export default function Page() {
       />
 
       <div className="flex flex-col gap-2">
+        {caseCtx && (
+          <p className="rounded-lg bg-accent/10 px-3 py-1.5 text-[0.78rem] text-accent">
+            {S.chat.asking(caseCtx.case_id, caseCtx.step_id)}
+          </p>
+        )}
         <ThinkingPipeline stage={stage} slow={slow} />
 
         {disamb && (

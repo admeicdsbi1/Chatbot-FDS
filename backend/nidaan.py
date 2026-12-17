@@ -7,7 +7,8 @@ nidaan.py — API for Nidaan, the case-study studio (included by main.py).
   GET  /api/cases/{id}?version=n           staff: a published case; admin: any version
   GET  /api/admin/cases                    admin: every stored version
   POST /api/admin/cases                    admin: upload case.json or a .zip of case.json + media
-  POST /api/admin/cases/{id}/{v}/publish   admin
+  POST /api/admin/cases/{id}/{v}/publish   admin (also indexes the case for the chatbot)
+  POST /api/admin/cases/{id}/{v}/unpublish admin
 
 Login is two shared passwords (staff, admin), like Swatch Coach, with no
 accounts and no auth service. The token is HMAC-signed "role.expiry", sent as a
@@ -29,6 +30,7 @@ from fastapi import APIRouter, Depends, File, Header, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+import case_index
 import case_store
 from case_validate import DOCS, validate
 
@@ -183,5 +185,19 @@ def publish(case_id: str, version: int, role: str = Depends(admin)):
     errors = validate(row["json"], publish=True)   # re-checked: parts/documents may have changed
     if errors:
         return JSONResponse({"errors": errors}, 422)
-    case_store.publish(case_id, version)
+    try:   # the chat passages; a case the chatbot cannot search is not published
+        passages = case_index.embed_case(row["json"])
+    except Exception as e:
+        return JSONResponse({"errors": [{"path": "$", "message":
+            f"could not index the case for the chatbot ({e}); nothing was published, try again later"}]}, 503)
+    case_store.publish(case_id, version, json.dumps(passages))
+    case_index.refresh(case_id)
     return {"case_id": case_id, "version": version, "status": "published"}
+
+
+@router.post("/api/admin/cases/{case_id}/{version}/unpublish")
+def unpublish(case_id: str, version: int, role: str = Depends(admin)):
+    if not case_store.unpublish(case_id, version):
+        raise HTTPException(404, "No such version")
+    case_index.refresh(case_id)   # falls back to an older published version, or drops the case
+    return {"case_id": case_id, "version": version, "status": "draft"}

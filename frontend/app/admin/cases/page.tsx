@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Upload } from "lucide-react";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import CasePlayer from "@/components/nidaan/CasePlayer";
-import { getCase, listVersions, NidaanError, publishCase, uploadCase, useSession } from "@/lib/nidaan/api";
+import { getCase, listVersions, NidaanError, publishCase, unpublishCase, uploadCase, useSession } from "@/lib/nidaan/api";
 import { S } from "@/lib/nidaan/strings";
 import type { CaseDetail, Problem, VersionRow } from "@/lib/nidaan/types";
 
@@ -57,6 +57,17 @@ export default function AdminCasesPage() {
     } catch (e) {
       if (e instanceof NidaanError && e.problems.length) setBlockers(e.problems);
       else setNote(S.loadFailed);
+    }
+  }
+
+  async function unpublish(id: string, v: number) {
+    try {
+      await unpublishCase(id, v);
+      setNote(S.adm.unpublished);
+      if (preview?.case.case_id === id && preview.version === v) setPreview({ ...preview, status: "draft" });
+      refresh();
+    } catch {
+      setNote(S.loadFailed);
     }
   }
 
@@ -119,8 +130,10 @@ export default function AdminCasesPage() {
                     <td className="pr-3">{v.published_at || ""}</td>
                     <td className="space-x-2 whitespace-nowrap">
                       <button type="button" onClick={() => open(v.id, v.version)} className="text-accent underline">{S.adm.preview}</button>
-                      {v.status !== "published" && (
+                      {v.status !== "published" ? (
                         <button type="button" onClick={() => publish(v.id, v.version)} className="text-accent underline">{S.adm.publish}</button>
+                      ) : (
+                        <button type="button" onClick={() => unpublish(v.id, v.version)} className="text-accent-red underline">{S.adm.unpublish}</button>
                       )}
                     </td>
                   </tr>

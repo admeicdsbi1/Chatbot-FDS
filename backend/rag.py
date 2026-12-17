@@ -183,9 +183,22 @@ def init_kb():
     print(f"KB loaded: {len(chunks)} chunks, {len(keyword_index)} terms")
 
 
+_QV_MEMO = {}   # text -> vector; successes only, so a failed call is retried next time
+
+
 def embed_query(text):
-    """Embed a query via the Gemini API → normalized (D,) vector, or None."""
-    return embed.embed_query(text)
+    """Embed a query via the Gemini API → normalized (D,) vector, or None.
+
+    Remembers the last few successful vectors so case_index.search can reuse
+    the vector retrieve() just computed instead of spending a second call."""
+    v = _QV_MEMO.get(text)
+    if v is None:
+        v = embed.embed_query(text)
+        if v is not None:
+            if len(_QV_MEMO) >= 64:
+                _QV_MEMO.pop(next(iter(_QV_MEMO)))
+            _QV_MEMO[text] = v
+    return v
 
 
 def retrieval_mode():

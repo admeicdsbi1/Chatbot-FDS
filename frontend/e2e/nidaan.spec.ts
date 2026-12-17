@@ -143,3 +143,76 @@ test("phone: the player stacks and the 3D slot shows the notice", async ({ brows
   await page.screenshot({ path: path.join(SHOTS, "nidaan-phone.png"), fullPage: true });
   await ctx.close();
 });
+
+// ---- Phase 4: chatbot <-> Nidaan ----
+const CHAT_ANSWER = (bodies: any[]) => (r: Route) => {
+  bodies.push({ body: JSON.parse(r.request().postData() || "{}"), auth: r.request().headers()["authorization"] || "" });
+  return r.fulfill({
+    status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" },
+    body: JSON.stringify({
+      answer: "Check the axle box temperature as per the RDSO letter.", sources: "", lang: "en", retrieval_count: 2,
+      sources_list: [
+        { doc_id: DOC_ID, title: "RDSO: Monitoring of Vibration and Temperature of CTRB", section: "Para 2", clause: "", page: 1,
+          letter_no: "MC/CTRB/VB/Defects", issue_date: "2026-03-06", date_label: "06.03.2026", ref: "MC/CTRB/VB/Defects, dt. 06.03.2026",
+          coach_type: ["Vande Bharat"], oem: "", url: `${DOC_URL}#page=1` },
+        { doc_id: "VB-CASE-2026-901", title: "Case study VB-CASE-2026-901: axle box hot", section: "Analysis", clause: "", page: "",
+          letter_no: "", issue_date: "2026-01-01", date_label: "", ref: "", coach_type: ["Vande Bharat"], oem: "", url: "/cases/VB-CASE-2026-901" },
+      ],
+      parts: [{ part_id: "VB-5.8", name: "Axle boxes with wheel-slide-protection sensors", layer: 5, coach_types: ["DTC", "MC", "TC", "NDTC"], related: 1 }],
+      related_cases: [{ case_id: "VB-CASE-2026-901", title: "SAMPLE: axle box hot at a second depot", depot: "Other Depot", date: "2026-01-01", parts: ["VB-5.8"] }],
+    }),
+  });
+};
+
+test("chat: citations open at their page, part chips and similar incidents", async ({ page }) => {
+  const bodies: any[] = [], errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));   // e.g. a hydration mismatch
+  await mockApi(page, "staff", { "POST /api/chat": CHAT_ANSWER(bodies) });
+  await logIn(page, "/cases");            // a Nidaan login on this device
+  await page.waitForURL("**/cases");
+  await page.goto("/");
+  await page.getByPlaceholder("Ask a maintenance question…").fill("Vande Bharat axle box temperature high");
+  await page.keyboard.press("Enter");
+
+  await expect(page.getByText("Check the axle box temperature")).toBeVisible();
+  expect(bodies[0].auth).toMatch(/^Bearer staff\./);                  // logged in -> case studies allowed
+  expect(bodies[0].body.case).toBeUndefined();
+
+  // library citation -> side sheet at the cited page; case-study citation -> its case page
+  await page.getByRole("button", { name: /RDSO: Monitoring of Vibration/ }).click();
+  await expect(page.getByRole("dialog").locator("iframe")).toHaveAttribute("src", `${DOC_URL}#page=1`);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("link", { name: /Case study VB-CASE-2026-901/ })).toHaveAttribute("href", "/cases/VB-CASE-2026-901");
+
+  const chip = page.locator('[data-part="VB-5.8"]');
+  await expect(chip).toContainText("VB-5.8 Axle boxes");
+  await expect(chip.getByRole("link", { name: "Show location" })).toHaveAttribute("href", /coach\.html\?coach=MC&part=VB-5\.8&cam=bogie&hl=VB-5\.8:info/);
+  await expect(page.getByText("Similar incidents at other depots")).toBeVisible();
+  await page.screenshot({ path: path.join(SHOTS, "nidaan-chat-answer.png"), fullPage: true });
+
+  // the chip's related cases open the library filtered to that part
+  await chip.getByRole("link", { name: "Related cases (1)" }).click();
+  await page.waitForURL("**/cases?part=VB-5.8");
+  await expect(page.getByLabel("Part ID")).toHaveValue("VB-5.8");
+  expect(errors).toEqual([]);
+});
+
+test("player: Ask about this opens the chat with the case and follows the step", async ({ page }) => {
+  const bodies: any[] = [];
+  await mockApi(page, "staff", { "POST /api/chat": CHAT_ANSWER(bodies) });
+  await logIn(page, `/cases/${ID}`);
+  await page.waitForURL(`**/cases/${ID}`);
+  await page.getByRole("button", { name: "Ask about this" }).click();
+  const drawer = page.getByRole("dialog", { name: "Ask the maintenance assistant" });
+  await expect(drawer.locator("iframe")).toHaveAttribute("src", `/?case=${ID}&step=s1&parts=VB-5.8&coach=MC`);
+  const chat = page.frameLocator('iframe[title="Ask the maintenance assistant"]');
+  await expect(chat.getByText(`Asking about case ${ID} · step s1`)).toBeVisible({ timeout: 60_000 });
+
+  await page.getByRole("button", { name: "Next", exact: true }).click();   // step 2 while the chat is open
+  await expect(chat.getByText(`Asking about case ${ID} · step s2`)).toBeVisible();
+  await chat.getByPlaceholder("Ask a maintenance question…").fill("CTRB temperature high on C4");
+  await chat.getByPlaceholder("Ask a maintenance question…").press("Enter");
+  await expect(chat.getByText("Check the axle box temperature")).toBeVisible();
+  expect(bodies[0].body.case).toEqual({ case_id: ID, step_id: "s2", part_ids: ["VB-5.31", "VB-5.8"], coach_type: "MC" });
+  await page.screenshot({ path: path.join(SHOTS, "nidaan-ask-drawer.png") });
+});

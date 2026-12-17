@@ -66,6 +66,8 @@ export const listParts = () => call<{ parts: Part[] }>("/api/parts").then((r) =>
 export const listVersions = () => call<{ versions: VersionRow[] }>("/api/admin/cases").then((r) => r.versions);
 export const publishCase = (id: string, version: number) =>
   call<{ status: string }>(`/api/admin/cases/${encodeURIComponent(id)}/${version}/publish`, { method: "POST" });
+export const unpublishCase = (id: string, version: number) =>
+  call<{ status: string }>(`/api/admin/cases/${encodeURIComponent(id)}/${version}/unpublish`, { method: "POST" });
 export function uploadCase(file: File) {
   const fd = new FormData();
   fd.append("file", file);

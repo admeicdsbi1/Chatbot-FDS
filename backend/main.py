@@ -20,7 +20,7 @@ from datetime import datetime
 from contextlib import asynccontextmanager
 
 import requests
-from fastapi import BackgroundTasks, FastAPI, UploadFile, File, Form
+from fastapi import BackgroundTasks, FastAPI, UploadFile, File, Form, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
@@ -33,6 +33,7 @@ import stt
 import tts
 import verify
 import nidaan
+import case_index
 from voice_text import detect_language
 
 # CORS: comma-separated origins via env, default allow-all for easy local dev.
@@ -43,6 +44,7 @@ ALLOWED_ORIGINS = [o.strip() for o in _origins_env.split(",")] if _origins_env e
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     rag.init_kb()
+    case_index.load()   # published Nidaan cases, for logged-in users' answers
     yield
 
 
@@ -74,6 +76,13 @@ class Turn(BaseModel):
     content: str
 
 
+class CaseContext(BaseModel):
+    case_id: str
+    step_id: str | None = None
+    part_ids: list[str] = []
+    coach_type: str | None = None
+
+
 class ChatRequest(BaseModel):
     question: str
     history: list[Turn] = []
@@ -81,6 +90,8 @@ class ChatRequest(BaseModel):
     # "Vande Bharat Sleeper" / "Amrit Bharat" / "Vande Metro"). Absent or empty
     # means today's exact behaviour.
     coach: str | None = None
+    # Set by Nidaan's "Ask about this": the case and step the user is studying.
+    case: CaseContext | None = None
 
 
 class TTSRequest(BaseModel):
@@ -273,16 +284,22 @@ def _retrieval_query(question, history):
 
 
 @app.post("/api/chat")
-def chat(req: ChatRequest):
+def chat(req: ChatRequest, authorization: str | None = Header(None)):
     question = (req.question or "").strip()
     if not question:
         return JSONResponse({"error": "empty question"}, status_code=400)
+    # Nidaan: a logged-in user's answers may also draw on published case studies;
+    # inside a case ("Ask about this") the case is briefed and the coach scope
+    # defaults to Vande Bharat.
+    authed = nidaan._role(authorization) is not None
+    in_case = req.case.case_id if (req.case and authed) else None
+    coach = req.coach or ("Vande Bharat" if in_case else None)
 
     t_start = time.monotonic()
     # Joins this answer's USAGE line to any feedback given on it later.
     request_id = uuid.uuid4().hex
     lang = detect_language(question)
-    rquery = _apply_coach_scope(_retrieval_query(question, req.history), req.coach)
+    rquery = _apply_coach_scope(_retrieval_query(question, req.history), coach)
     # An exhaustive question needs more evidence and more room to write it out
     # than a value lookup does; see rag.is_enumeration.
     enumerating = rag.is_enumeration(question)
@@ -316,15 +333,20 @@ def chat(req: ChatRequest):
             "request_id": request_id,
         }
 
+    # library ranking is untouched; matching case-study passages follow it
+    excerpts = excerpts + (case_index.search(rquery, exclude=in_case) if authed else [])
     ctx = rag.build_context(excerpts)
     # "How many CAIs?" is a cardinality of the registry, present in no passage —
     # top-k retrieval cannot put 27 documents in front of the model. Count it
     # here and prepend it as a labelled facts block, alongside the passages.
-    facts = catalog.corpus_facts(rquery, req.coach)
+    facts = catalog.corpus_facts(rquery, coach)
     counts = None
     if facts:
         ctx = facts[0] + "\n\n" + ctx
         counts = facts[1]
+    brief = case_index.brief(in_case, req.case.step_id) if in_case else ""
+    if brief:
+        ctx = brief + "\n\n" + ctx
     history = [t.model_dump() for t in req.history]
     attempts = []
     t_llm = time.monotonic()
@@ -349,11 +371,21 @@ def chat(req: ChatRequest):
     answer, bad_claims = verify.guard_exhaustive(answer, enumerating, ctx)
     suppressed += bad_claims
     sources = rag.build_sources(excerpts)
+    # Part chips (Vande Bharat only: the parts are the VB viewer's) and, for a
+    # logged-in user, published cases on the same parts or system.
+    vb = bool(in_case) or rag.detect_query_coach(rquery) == "Vande Bharat"
+    part_ids = [p for p in dict.fromkeys((req.case.part_ids if in_case else [])
+                                         + case_index.parts_in(question + "\n" + answer))
+                if p in case_index.PART][:6] if vb else []
+    parts = [{"part_id": p, "name": case_index.PART[p]["name"], "layer": case_index.PART[p]["layer"],
+              "coach_types": case_index.PART[p]["coach_types"],
+              "related": case_index.related_count(p, in_case)} for p in part_ids]
+    related = case_index.related_cases(part_ids, question, in_case) if authed else []
 
     trace["t_total"] = int((time.monotonic() - t_start) * 1000)
     log_usage(type="chat", request_id=request_id, question=question,
               retrieval_count=len(excerpts), lang=lang,
-              coach=req.coach or None,
+              coach=coach, case=in_case,
               response_length=len(answer),
               values_suppressed=len(suppressed),
               suppressed=[t for _, t in suppressed] or None,
@@ -373,6 +405,8 @@ def chat(req: ChatRequest):
         "request_id": request_id,
         # Echoed back with feedback, so a rating says which model wrote it.
         "provider": provider,
+        "parts": parts,
+        "related_cases": related,
     }
 
 

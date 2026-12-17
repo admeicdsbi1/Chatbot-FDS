@@ -9,5 +9,8 @@ CREATE TABLE IF NOT EXISTS cases (
   json         TEXT    NOT NULL,
   created_by   TEXT    NOT NULL,
   published_at TEXT,
+  chunks       TEXT,                             -- published only: chat passages + vectors (case_index.py)
   PRIMARY KEY (id, version)
 );
+-- Added 2026-12-17 to an existing database with:
+--   npx wrangler d1 execute nidaan --remote --command "ALTER TABLE cases ADD COLUMN chunks TEXT"

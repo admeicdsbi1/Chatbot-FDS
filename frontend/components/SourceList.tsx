@@ -1,6 +1,9 @@
 "use client";
-import { FileText, Download } from "lucide-react";
+import { useState } from "react";
+import { FileText } from "lucide-react";
 import Markdown from "./Markdown";
+import PdfSheet, { type Sheet } from "./nidaan/PdfSheet";
+import { S } from "@/lib/nidaan/strings";
 import type { SourceRef } from "@/lib/types";
 
 /**
@@ -9,8 +12,8 @@ import type { SourceRef } from "@/lib/types";
  * A maintenance user checks the source before acting on a value, so the things
  * that decide whether they trust it — which document, which clause, which page,
  * which letter number and date, which coach it applies to — each get their own
- * slot. The whole card is the link; the backend already deep-links it to the
- * cited page of the R2-hosted PDF.
+ * slot. A PDF opens in a side sheet at the cited page (the backend deep-links
+ * the R2 URL with #page=N); a Nidaan case study opens its case page.
  *
  * Falls back to the legacy markdown string when `sources_list` is absent, so an
  * answer restored from an older saved thread still renders.
@@ -22,8 +25,10 @@ export default function SourceList({
   sources?: string;
   sourcesList?: SourceRef[];
 }) {
+  const [sheet, setSheet] = useState<Sheet | null>(null);
   if (sourcesList && sourcesList.length > 0) {
     return (
+      <>
       <ul className="mt-2 flex flex-col gap-1.5">
         {sourcesList.map((s, i) => {
           const loc = [
@@ -37,18 +42,16 @@ export default function SourceList({
           ]
             .filter(Boolean)
             .join(" · ");
-          const Tag = s.url ? "a" : "div";
+          const [pdf, page] = s.url.split("#page=");
+          const isCase = s.url.startsWith("/");   // a Nidaan case page, not a PDF
+          const Tag = !s.url ? "div" : isCase ? "a" : "button";
           return (
             <li key={`${s.doc_id}-${i}`}>
               <Tag
-                {...(s.url
-                  ? {
-                      href: s.url,
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    }
-                  : {})}
-                className={`group flex gap-2.5 rounded-xl border border-line/15 bg-bg-sunken px-3 py-2 transition ${
+                {...(!s.url ? {}
+                  : isCase ? { href: s.url, target: "_top" }
+                  : { type: "button" as const, onClick: () => setSheet({ url: pdf, page: page ? +page : undefined, title: s.title }) })}
+                className={`group flex w-full gap-2.5 rounded-xl border border-line/15 bg-bg-sunken px-3 py-2 text-left transition ${
                   s.url ? "hover:border-accent/50 hover:bg-accent/5" : ""
                 }`}
               >
@@ -102,17 +105,17 @@ export default function SourceList({
                   </p>
                 </div>
                 {s.url && (
-                  <Download
-                    size={14}
-                    className="mt-0.5 shrink-0 text-ink-faint transition group-hover:text-accent"
-                    aria-label="Open source PDF at the cited page"
-                  />
+                  <span className="mt-0.5 shrink-0 whitespace-nowrap text-[0.72rem] font-medium text-accent">
+                    {isCase ? S.chat.open : page ? S.chat.openAt(page) : S.chat.open}
+                  </span>
                 )}
               </Tag>
             </li>
           );
         })}
       </ul>
+      {sheet && <PdfSheet sheet={sheet} onClose={() => setSheet(null)} />}
+      </>
     );
   }
 
