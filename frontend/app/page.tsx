@@ -102,9 +102,12 @@ export default function Page() {
           part_ids: (q.get("parts") || "").split(",").filter(Boolean), coach_type: q.get("coach") || undefined }
       : null;
     setCaseCtx(ctx);
+    // the 3D viewer's "Ask about this part": the question is put in the box, not sent
+    const ask = (q.get("ask") || "").trim().slice(0, 500);
+    if (ask) setInput(ask);
     const activeId = loadActiveThreadId();
     const active = activeId ? t.find((x) => x.id === activeId) : undefined;
-    if (active && !ctx) {   // a case question starts a fresh thread
+    if (active && !ctx && !ask) {   // a case or part question starts a fresh thread
       setMessages(active.messages);
       setActiveThreadId(active.id);
     }

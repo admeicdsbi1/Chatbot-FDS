@@ -10,7 +10,11 @@
    "NDTC"
   ],
   "summary": "The self-contained air-conditioning plant of the coach. Compressor, condenser fans, evaporator coil and blowers sit in one roof package, so no air-conditioning equipment is hung under the floor where it would suffer from ballast and dust.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "RMPU",
+   "roof mounted package unit",
+   "roof mounted AC"
+  ],
   "synonyms_hi": []
  },
  {
@@ -24,7 +28,11 @@
    "NDTC"
   ],
   "summary": "The outer stainless-steel roof sheet closes the top of the tubular shell. Inside, corrugated FRP roof panels carry the lighting, speakers, cameras and fire detection.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "roof panel",
+   "roof sheet",
+   "FRP roof"
+  ],
   "synonyms_hi": []
  },
  {
@@ -38,7 +46,9 @@
    "NDTC"
   ],
   "summary": "Transverse carlines and longitudinal cantrails form the upper chord of the tube. They tie the side walls to the roof and give the RMPU and ceiling their mounting points.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "carline"
+  ],
   "synonyms_hi": []
  },
  {
@@ -52,7 +62,11 @@
    "NDTC"
   ],
   "summary": "A louvered inlet on the roof lets filtered fresh air into the RMPU. At the opposite roof end sits the external emergency-brake indication lamp.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "fresh air filter",
+   "fresh air damper",
+   "fresh air grill"
+  ],
   "synonyms_hi": []
  },
  {
@@ -66,7 +80,11 @@
    "NDTC"
   ],
   "summary": "A Basic Unit has one pantograph, on the trailer coach (TC). The 25 kV supply is carried along the roof by an HT cable and reaches the neighbouring coaches through roof connections routed past the gangway fairing.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "HT cable",
+   "HV cable",
+   "roof line"
+  ],
   "synonyms_hi": []
  },
  {
@@ -80,7 +98,11 @@
    "NDTC"
   ],
   "summary": "A lightweight welded stainless-steel tube. Window pillars, belt rails and cantrails form a ring section, and the whole car is painted with an anti-graffiti livery.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "car body",
+   "carbody",
+   "body shell"
+  ],
   "synonyms_hi": []
  },
  {
@@ -94,7 +116,13 @@
    "NDTC"
   ],
   "summary": "Sealed double glazing is bonded flush so the side of the car looks like one continuous window. Certain units are emergency exits that are broken with a hammer.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "window glass",
+   "side window",
+   "emergency window",
+   "emergency openable window",
+   "non openable window"
+  ],
   "synonyms_hi": []
  },
  {
@@ -108,7 +136,13 @@
    "NDTC"
   ],
   "summary": "The door leaf swings out of the opening and slides along the body, which keeps the side wall flush. A sliding step covers the platform gap. Doorways were moved toward the coach end so they do not infringe the bogie.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "plug door",
+   "automatic door",
+   "entrance door",
+   "door leaf",
+   "external door"
+  ],
   "synonyms_hi": []
  },
  {
@@ -119,7 +153,9 @@
    "MC"
   ],
   "summary": "On the first two rakes, traction motors and auxiliary converters took cooling air from track level and their filters choked often. New rakes draw air through a duct in the side wall instead.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "TM duct"
+  ],
   "synonyms_hi": []
  },
  {
@@ -133,7 +169,9 @@
    "NDTC"
   ],
   "summary": "The headstock carries the coupler and takes buffing and draft loads into the centre sill. The lowered coupler pocket lets the gangway sit at floor height.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "end wall"
+  ],
   "synonyms_hi": []
  },
  {
@@ -147,7 +185,9 @@
    "NDTC"
   ],
   "summary": "A sealed passage joins coaches with no gap to wind and dust, and an outer fairing gives the smooth exterior line. The ribbed grey shroud visible at each end is the exterior fairing.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "gangway"
+  ],
   "synonyms_hi": []
  },
  {
@@ -161,7 +201,10 @@
    "NDTC"
   ],
   "summary": "A semi-permanent coupler joins the coaches inside a Basic Unit, giving a jerk-free ride. Tightlock CBC couplers are used where the train needs to be coupled and uncoupled.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "semi permanent coupler",
+   "Dellner"
+  ],
   "synonyms_hi": []
  },
  {
@@ -175,7 +218,11 @@
    "NDTC"
   ],
   "summary": "External displays tell passengers the train number, destination and coach reservation chart. Lamps over the doors show door state to the platform crew.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "destination board",
+   "door indication lamp",
+   "door indication"
+  ],
   "synonyms_hi": []
  },
  {
@@ -189,7 +236,12 @@
    "NDTC"
   ],
   "summary": "A floating floor sits on the underframe so vibration and noise do not pass straight into the saloon. The flocked PVC covering is quiet underfoot and easy to clean.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "flooring",
+   "floor sheet",
+   "floor covering",
+   "floor system"
+  ],
   "synonyms_hi": []
  },
  {
@@ -203,7 +255,13 @@
    "NDTC"
   ],
   "summary": "Fixed chair-car seats on most coaches; the two executive coaches (MC2/EC and NDTC/EC) have revolving seats.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "passenger seat",
+   "seat cushion",
+   "seat upholstery",
+   "executive class seat",
+   "chair car class seat"
+  ],
   "synonyms_hi": []
  },
  {
@@ -217,7 +275,9 @@
    "NDTC"
   ],
   "summary": "Open racks run the length of the saloon above the window band, lit by hidden LED strips.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "luggage rack"
+  ],
   "synonyms_hi": []
  },
  {
@@ -231,7 +291,14 @@
    "NDTC"
   ],
   "summary": "A wide aluminium duct feeds a continuous diffuser along the centre of the ceiling. LED strips on either side give direct and diffused light.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "ceiling panel",
+   "air diffuser",
+   "return air duct",
+   "branch duct",
+   "air duct",
+   "telescopic duct"
+  ],
   "synonyms_hi": []
  },
  {
@@ -245,7 +312,10 @@
    "NDTC"
   ],
   "summary": "The roof panels hold the safety equipment: cameras, public-address speakers, disaster-management lights and smoke detection.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "disaster management light",
+   "public address"
+  ],
   "synonyms_hi": []
  },
  {
@@ -259,7 +329,10 @@
    "NDTC"
   ],
   "summary": "A glazed partition separates the entry vestibule from the saloon. The glass door slides open when a sensor or a push button is used.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "internal sliding door",
+   "vestibule door"
+  ],
   "synonyms_hi": []
  },
  {
@@ -273,7 +346,13 @@
    "NDTC"
   ],
   "summary": "Displays show speed, next station and entertainment. An emergency talk-back unit gives passengers a direct voice link to the crew.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "PIS",
+   "passenger information system",
+   "talk back",
+   "talkback",
+   "infotainment"
+  ],
   "synonyms_hi": []
  },
  {
@@ -287,7 +366,13 @@
    "NDTC"
   ],
   "summary": "A compact catering bay with storage, a hot case, a water boiler and a deep freezer for serving meals at the seat.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "pantry",
+   "mini pantry",
+   "hot case",
+   "bottle cooler",
+   "water boiler"
+  ],
   "synonyms_hi": []
  },
  {
@@ -301,7 +386,13 @@
    "NDTC"
   ],
   "summary": "Power-distribution and control cubicle for the coach.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "electrical panel",
+   "electrical cabinet",
+   "electrical control cabinet",
+   "control cabinet",
+   "switch board cabinet"
+  ],
   "synonyms_hi": []
  },
  {
@@ -314,7 +405,16 @@
    "NDTC"
   ],
   "summary": "Toilet waste is sucked away with very little water into retention tanks, so nothing is discharged on the track.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "vacuum toilet",
+   "bio toilet",
+   "bio-vacuum toilet",
+   "vacuum bio toilet",
+   "modular toilet",
+   "PRM toilet",
+   "Evac",
+   "toilet"
+  ],
   "synonyms_hi": []
  },
  {
@@ -328,7 +428,11 @@
    "NDTC"
   ],
   "summary": "The floor-level structure that carries the load into the bogies and hangs the underslung equipment.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "underframe",
+   "centre sill",
+   "sole bar"
+  ],
   "synonyms_hi": []
  },
  {
@@ -353,7 +457,13 @@
    "MC"
   ],
   "summary": "Converts the single-phase supply from the transformer on the trailer coach into variable-voltage, variable-frequency three-phase power for the induction motors, and returns braking energy to the line.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "traction converter",
+   "line converter",
+   "LTC",
+   "traction inverter",
+   "converter cubicle"
+  ],
   "synonyms_hi": []
  },
  {
@@ -364,7 +474,12 @@
    "MC"
   ],
   "summary": "A bank of resistors that burns off regenerated energy that cannot be returned to the overhead line.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "brake chopper",
+   "chopper resistor",
+   "BCH resistor",
+   "BCH"
+  ],
   "synonyms_hi": []
  },
  {
@@ -378,7 +493,10 @@
    "NDTC"
   ],
   "summary": "Brake control units and valve blocks that convert electrical brake demand into brake-cylinder pressure for each bogie.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "pneumatic panel",
+   "brake panel"
+  ],
   "synonyms_hi": []
  },
  {
@@ -392,7 +510,10 @@
    "NDTC"
   ],
   "summary": "Stored compressed air for brakes, doors and air suspension.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "air reservoir",
+   "main reservoir"
+  ],
   "synonyms_hi": []
  },
  {
@@ -404,7 +525,11 @@
    "NDTC"
   ],
   "summary": "Underslung tank supplying toilets and the pantry.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "water tank",
+   "fresh water tank",
+   "underslung water tank"
+  ],
   "synonyms_hi": []
  },
  {
@@ -418,7 +543,13 @@
    "NDTC"
   ],
   "summary": "Connectors that carry traction and auxiliary power between the coaches of a Basic Unit.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "power coupler",
+   "inter vehicular coupler",
+   "IV coupler",
+   "power connector",
+   "power jumper"
+  ],
   "synonyms_hi": []
  },
  {
@@ -432,7 +563,9 @@
    "NDTC"
   ],
   "summary": "Perforated steel shrouds that protect underslung pipes and equipment from ballast thrown up at speed and from cattle run-over.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "cattle run over"
+  ],
   "synonyms_hi": []
  },
  {
@@ -446,7 +579,9 @@
    "NDTC"
   ],
   "summary": "An H-shaped welded frame. The existing Fiat 160 km/h bogie could not be a motor bogie, so a new design was developed that serves as both motor and trailer bogie to standardise the car body.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "bogie frame"
+  ],
   "synonyms_hi": []
  },
  {
@@ -460,7 +595,12 @@
    "NDTC"
   ],
   "summary": "Transmits traction and braking force between the frame and the car body at the centre.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "centre pivot",
+   "center pivot",
+   "traction rod",
+   "traction centre"
+  ],
   "synonyms_hi": []
  },
  {
@@ -471,7 +611,10 @@
    "MC"
   ],
   "summary": "Induction motors bolted to the bogie frame, not hung from the axle, so their mass does not pound the track.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "traction motor",
+   "TM"
+  ],
   "synonyms_hi": []
  },
  {
@@ -482,7 +625,13 @@
    "MC"
   ],
   "summary": "Reduces motor speed to axle speed. A 19-tooth pinion drives a 98-tooth gear on the axle.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "gear box",
+   "gearbox",
+   "traction gearbox",
+   "gear drive",
+   "gear unit"
+  ],
   "synonyms_hi": []
  },
  {
@@ -496,7 +645,18 @@
    "NDTC"
   ],
   "summary": "Solid-forged wheels pressed on a steel axle. Wheel-mounted brake discs are used on both motor and trailer coaches.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "wheelset",
+   "wheel set",
+   "wheel profile",
+   "wheel tread",
+   "wheel diameter",
+   "wheel dia",
+   "wheels and axles",
+   "wheel lathe",
+   "reprofiling",
+   "re-profiling"
+  ],
   "synonyms_hi": []
  },
  {
@@ -510,7 +670,12 @@
    "NDTC"
   ],
   "summary": "Friction discs bolted to the wheel web leave the axle free for the gearbox.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "brake disc",
+   "wheel mounted brake disc",
+   "wheel disc",
+   "brake disk"
+  ],
   "synonyms_hi": []
  },
  {
@@ -524,7 +689,12 @@
    "NDTC"
   ],
   "summary": "Electro-pneumatic calipers that clamp pads on the discs.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "brake caliper",
+   "caliper",
+   "calliper",
+   "brake pad"
+  ],
   "synonyms_hi": []
  },
  {
@@ -538,7 +708,12 @@
    "NDTC"
   ],
   "summary": "Housings containing the axle bearings; they also carry speed sensors for wheel-slide protection.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "axle box",
+   "CTRB",
+   "axle bearing",
+   "cartridge tapered roller bearing"
+  ],
   "synonyms_hi": []
  },
  {
@@ -552,7 +727,11 @@
    "NDTC"
   ],
   "summary": "Steel coil springs between the axle boxes and the frame.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "primary spring",
+   "coil spring",
+   "primary suspension"
+  ],
   "synonyms_hi": []
  },
  {
@@ -566,7 +745,10 @@
    "NDTC"
   ],
   "summary": "Rubber bellows that carry the body on air. They give soft ride and keep floor height constant.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "air spring",
+   "secondary suspension"
+  ],
   "synonyms_hi": []
  },
  {
@@ -580,7 +762,11 @@
    "NDTC"
   ],
   "summary": "Hydraulic dampers between bogie and body.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "yaw damper",
+   "secondary vertical damper",
+   "lateral damper"
+  ],
   "synonyms_hi": []
  },
  {
@@ -591,7 +777,10 @@
    "TC"
   ],
   "summary": "The movable arm on the roof that touches the overhead contact wire and brings the 25 kV single-phase supply into the train. Only the TC of each Basic Unit has one, so one pantograph feeds four coaches.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "pantograph",
+   "panto"
+  ],
   "synonyms_hi": []
  },
  {
@@ -602,7 +791,10 @@
    "TC"
   ],
   "summary": "The main switch of the Basic Unit. It connects or isolates the 25 kV supply from the transformer, and it opens within a few cycles when a fault is detected.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "VCB",
+   "vacuum circuit breaker"
+  ],
   "synonyms_hi": []
  },
  {
@@ -613,7 +805,11 @@
    "TC"
   ],
   "summary": "A tall ribbed insulator column on the roof. It sits between the 25 kV line and earth and does nothing at normal voltage, but conducts a surge to earth before it can damage the transformer.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "surge arrester",
+   "lightning arrester",
+   "surge arrestor"
+  ],
   "synonyms_hi": []
  },
  {
@@ -624,7 +820,10 @@
    "TC"
   ],
   "summary": "On the TC the roof in the middle is lowered so the folded pantograph stays inside the vehicle gauge. The air-conditioning duct cannot follow that low roof, so a sleek duct and a smaller diffuser serve it.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "low roof",
+   "low roof duct"
+  ],
   "synonyms_hi": []
  },
  {
@@ -635,7 +834,10 @@
    "DTC"
   ],
   "summary": "Two horns on the roof of the driving coach, sounded by the driver as a warning.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "horn",
+   "pneumatic horn"
+  ],
   "synonyms_hi": []
  },
  {
@@ -646,7 +848,10 @@
    "DTC"
   ],
   "summary": "The rounded front of the train. The nose cone is a fibre-reinforced plastic cover: smooth enough to cut drag and tunnel noise at 160 km/h, and sacrificial, so if the train hits cattle the cover takes the damage and is replaced instead of the structure behind it.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "nosecone",
+   "nose cone"
+  ],
   "synonyms_hi": []
  },
  {
@@ -657,7 +862,12 @@
    "DTC"
   ],
   "summary": "The big dark wrap-around window in front of the driver, plus a small window each side so the driver sees the signals and the platform.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "windscreen",
+   "wind screen",
+   "windshield",
+   "front glass"
+  ],
   "synonyms_hi": []
  },
  {
@@ -668,7 +878,13 @@
    "DTC"
   ],
   "summary": "Two arms that clean the cab windscreen. The depot reports show that wipers appear in the warranty complaint list, so they are a maintained item.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "wiper",
+   "windscreen wiper",
+   "wiper blade",
+   "wiper arm",
+   "wiper motor"
+  ],
   "synonyms_hi": []
  },
  {
@@ -679,7 +895,11 @@
    "DTC"
   ],
   "summary": "The white lamps at the front light the track ahead and the small red and white marker lights show the train's end to other drivers and station staff.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "headlight",
+   "head light",
+   "marker light"
+  ],
   "synonyms_hi": []
  },
  {
@@ -690,7 +910,9 @@
    "DTC"
   ],
   "summary": "The driver and crew enter the cab from the platform through a door on each side behind the nose, so they do not walk through the passenger saloon.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "cab door"
+  ],
   "synonyms_hi": []
  },
  {
@@ -701,7 +923,9 @@
    "DTC"
   ],
   "summary": "Hidden behind the nose cone is a coupler for rescue, so another train or locomotive can pull the set if it fails on the line. The nose cone itself is the cover that keeps it clean and streamlined at speed.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "coupler cover"
+  ],
   "synonyms_hi": []
  },
  {
@@ -712,7 +936,10 @@
    "DTC"
   ],
   "summary": "The sloped white apron across the very front, low down, with blue cheeks. If an animal or object is on the track it is pushed aside rather than running under the bogie.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "cattle guard",
+   "obstacle deflector"
+  ],
   "synonyms_hi": []
  },
  {
@@ -726,7 +953,9 @@
    "NDTC"
   ],
   "summary": "The lettering on the body side. Passengers find their coach by the code on the LED board (C for chair car, E for executive); the zone code and six-digit number identify the vehicle for maintenance and records.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "coach number"
+  ],
   "synonyms_hi": []
  },
  {
@@ -737,7 +966,13 @@
    "DTC"
   ],
   "summary": "The place from which the train is driven. A low desk with the speed and fault displays, the combined power/brake handle, and a seat with a view over the nose.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "driver desk",
+   "driver's desk",
+   "driver seat",
+   "driver's seat",
+   "master controller"
+  ],
   "synonyms_hi": []
  },
  {
@@ -751,7 +986,10 @@
    "NDTC"
   ],
   "summary": "Cameras in the ceiling watch the saloon and the gangway so the guard and the control centre can see what is happening.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "CCTV",
+   "CCTV camera"
+  ],
   "synonyms_hi": []
  },
  {
@@ -765,7 +1003,15 @@
    "NDTC"
   ],
   "summary": "Smoke detectors in the ceiling and in the equipment spaces. If one trips, the driver is alerted and the train control prepares the right response.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "FDSS",
+   "FSDS",
+   "fire detection",
+   "smoke detector",
+   "fire suppression",
+   "smoke detection",
+   "fire panel"
+  ],
   "synonyms_hi": []
  },
  {
@@ -779,7 +1025,10 @@
    "NDTC"
   ],
   "summary": "A blind in each window so passengers can shade the sun. It sits behind the glass and rolls up into a cassette at the top.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "roller blind",
+   "window blind"
+  ],
   "synonyms_hi": []
  },
  {
@@ -790,7 +1039,11 @@
    "DTC"
   ],
   "summary": "The pump that makes compressed air for the whole Basic Unit. The air runs the brakes, plug doors, air springs and pantograph, so the compressor is a safety item.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "main air compressor",
+   "air compressor",
+   "air dryer"
+  ],
   "synonyms_hi": []
  },
  {
@@ -801,7 +1054,12 @@
    "DTC"
   ],
   "summary": "The battery that keeps the train alive when the overhead supply is gone. It feeds the 110 V DC bus for the computers, lights, door controls and brake control.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "battery box",
+   "battery module",
+   "battery system",
+   "LFP battery"
+  ],
   "synonyms_hi": []
  },
  {
@@ -812,7 +1070,9 @@
    "DTC"
   ],
   "summary": "Converts the train's auxiliary supply to the 110 V DC that charges the battery and feeds the DC bus.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "battery charger"
+  ],
   "synonyms_hi": []
  },
  {
@@ -823,7 +1083,11 @@
    "TC"
   ],
   "summary": "The largest single item under the floor. It steps the 25 kV overhead supply down to the lower voltages the traction and auxiliary converters use, and it isolates them from the line.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "main transformer",
+   "traction transformer",
+   "transformer oil"
+  ],
   "synonyms_hi": []
  },
  {
@@ -834,7 +1098,11 @@
    "TC"
   ],
   "summary": "Makes the 415 V three-phase supply that runs the air-conditioning, compressor, pumps and fans, and the 110 V DC for control.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "auxiliary converter",
+   "ACU",
+   "aux converter"
+  ],
   "synonyms_hi": []
  },
  {
@@ -859,7 +1127,12 @@
    "NDTC"
   ],
   "summary": "A tank under the floor that collects what the vacuum toilet flushes, so nothing is dropped on the track. The waste is treated and emptied at depots.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "retention tank",
+   "bio tank",
+   "bio digester tank",
+   "bio digester"
+  ],
   "synonyms_hi": []
  },
  {
@@ -887,7 +1160,10 @@
    "NDTC"
   ],
   "summary": "A spring-loaded brush that touches a ring on the axle end. It gives the electric current a path from the coach body to the rail without going through the bearings.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "earth return",
+   "return current unit"
+  ],
   "synonyms_hi": []
  },
  {
@@ -901,7 +1177,11 @@
    "NDTC"
   ],
   "summary": "The small pipes that carry brake air from the bogie's brake controller to each caliper.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "brake pipe",
+   "air pipe",
+   "flexible hose"
+  ],
   "synonyms_hi": []
  },
  {
@@ -915,7 +1195,10 @@
    "NDTC"
   ],
   "summary": "The small fins and domes on the roof. Under them are the receivers that tell the train where it is (for the next-station display) and that carry mobile data and passenger Wi-Fi.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "antenna",
+   "GPS antenna"
+  ],
   "synonyms_hi": []
  },
  {
@@ -926,7 +1209,10 @@
    "DTC"
   ],
   "summary": "Two small lamps on the front of the cab. Facing forward they show white so that people and signal staff can see the train is coming; at the rear of the train the same position shows red.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "tail lamp",
+   "tail light"
+  ],
   "synonyms_hi": []
  },
  {
@@ -937,7 +1223,10 @@
    "DTC"
   ],
   "summary": "A single amber lamp set into the top of the nose. It flashes to warn people near the line.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "flasher",
+   "flasher light"
+  ],
   "synonyms_hi": []
  },
  {
@@ -965,7 +1254,12 @@
    "NDTC"
   ],
   "summary": "The motor, guide rail and lock that open and close each plug door. It first pulls the leaf in and out of the doorway, then slides it sideways.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "door lock",
+   "EDCU",
+   "door control unit",
+   "door drive"
+  ],
   "synonyms_hi": []
  },
  {
@@ -976,7 +1270,9 @@
    "DTC"
   ],
   "summary": "The lamps inside the driver's cab: a ceiling dome and a low strip at the desk. At night the driver keeps them dim so the windscreen does not show reflections.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "cab light"
+  ],
   "synonyms_hi": []
  },
  {
@@ -990,7 +1286,11 @@
    "NDTC"
   ],
   "summary": "The rows of white panels in the ceiling that light the saloon. LEDs use little power, so they run off the auxiliary supply without loading the battery much.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "saloon light",
+   "LED light",
+   "reading light"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1004,7 +1304,9 @@
    "NDTC"
   ],
   "summary": "Low-level lamps by the doors and in the saloon that stay on if the main lights fail, so passengers can see the exits.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "emergency light"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1018,7 +1320,11 @@
    "NDTC"
   ],
   "summary": "The red push-button units by the doors. A passenger presses one to speak to the crew or to raise an alarm.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "passenger alarm",
+   "passenger emergency alarm",
+   "emergency alarm"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1032,7 +1338,10 @@
    "NDTC"
   ],
   "summary": "The sockets passengers use to charge phones and laptops. Each has a small green light to show it is live.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "mobile charging",
+   "charging socket"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1046,7 +1355,11 @@
    "NDTC"
   ],
   "summary": "The vertical steel poles at the doors that passengers hold when boarding and when the train is in motion.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "handrail",
+   "hand rail",
+   "grab rail"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1060,7 +1373,9 @@
    "NDTC"
   ],
   "summary": "The red cylinders on the saloon wall. They are the first response to a small fire while the fire-detection system and the crew deal with the cause.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "fire extinguisher"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1074,7 +1389,12 @@
    "NDTC"
   ],
   "summary": "A small sensor at the end of each axle that counts the teeth of a ring on the axle as it spins. That gives the speed of every wheelset.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "axle speed sensor",
+   "speed sensor",
+   "phonic wheel",
+   "WSP"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1102,7 +1422,9 @@
    "NDTC"
   ],
   "summary": "The stranded cable that hangs between masts in a shallow curve, and from which the contact wire is hung.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "catenary"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1169,7 +1491,10 @@
    "TC"
   ],
   "summary": "A small insulated post on the roof that steps the 25 kV down to a low voltage that the control electronics can read.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "potential transformer",
+   "voltage transformer"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1191,7 +1516,10 @@
    "MC"
   ],
   "summary": "The radiator and pump that take the heat out of the traction converter. The SSB slides say new-rake converters are oil-cooled.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "converter cooling",
+   "coolant"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1202,7 +1530,10 @@
    "TC"
   ],
   "summary": "The small tank at the side of the main transformer, with the gas relay that sits in the pipe from the transformer to the tank.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "conservator",
+   "transformer oil level"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1213,7 +1544,11 @@
    "TC"
   ],
   "summary": "A set of flat radiator plates beside the main transformer that cool its oil.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "transformer radiator",
+   "transformer cooling radiator",
+   "transformer cooling"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1224,7 +1559,9 @@
    "MC"
   ],
   "summary": "The box on the motor where the thick converter cables end and connect to the stator winding.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "TM cable"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1235,7 +1572,11 @@
    "MC"
   ],
   "summary": "The flexible joint that connects the motor shaft to the gear unit on the axle.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "gear coupling",
+   "flexible coupling",
+   "motor coupling"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1249,7 +1590,10 @@
    "NDTC"
   ],
   "summary": "A steel torsion bar across the bogie with a lever at each end connected to the body by short links.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "anti roll bar",
+   "torsion bar"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1263,7 +1607,9 @@
    "NDTC"
   ],
   "summary": "Rubber blocks on the bogie frame that the body touches if it moves too far to the side.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "bump stop"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1277,7 +1623,10 @@
    "NDTC"
   ],
   "summary": "The small valve with a lever, linked to the bogie frame, that feeds air into the air springs or lets it out.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "levelling valve",
+   "leveling valve"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1291,7 +1640,10 @@
    "NDTC"
   ],
   "summary": "An extra air volume connected to each air spring, often built into the bogie frame itself.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "auxiliary reservoir",
+   "air spring reservoir"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1305,7 +1657,9 @@
    "NDTC"
   ],
   "summary": "The box behind each coupler half that holds the energy absorber and bolts to the underframe.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "draft gear"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1319,7 +1673,13 @@
    "NDTC"
   ],
   "summary": "The flexible hoses and cable loops at each coach end that carry air and signals between coaches.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "jumper cable",
+   "jumper coupler",
+   "curly jumper",
+   "jumper boot",
+   "jumper head"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1333,7 +1693,10 @@
    "NDTC"
   ],
   "summary": "A hydraulic damper fitted upright between the axlebox and the frame, in parallel with the primary coil springs.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "primary vertical damper",
+   "primary damper"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1347,7 +1710,11 @@
    "NDTC"
   ],
   "summary": "Four steel eyes welded to the frame, used only in the workshop.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "lifting pad",
+   "lifting point",
+   "lifting block"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1361,7 +1728,9 @@
    "NDTC"
   ],
   "summary": "The small pneumatic cylinder that pushes the caliper arms together on the brake disc.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "brake cylinder"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1389,7 +1758,10 @@
    "NDTC"
   ],
   "summary": "A probe in contact with the axle bearing housing that measures its temperature.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "bearing temperature",
+   "hot axle"
+  ],
   "synonyms_hi": []
  },
  {
@@ -1425,7 +1797,11 @@
    "MC"
   ],
   "summary": "The small fittings on the gear case that let staff check and change its oil.",
-  "synonyms_en": [],
+  "synonyms_en": [
+   "gear case",
+   "breather",
+   "gear oil"
+  ],
   "synonyms_hi": []
  },
  {

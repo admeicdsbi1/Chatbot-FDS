@@ -1,11 +1,13 @@
 /* Vande Bharat motor coach — 3D anatomy viewer.
    Geometry notes: x = along the coach, y = up (rail head = 0), z = across. Dimensions come from the ICF GA drawings
-   in the IRIMEE/SSB presentations: body 23,100 mm, 24,000 mm over gangway shrouds, width 3,240 mm, bogie centres 14,900 mm,
+   in the two reference presentations (Sources tab): body 23,100 mm, 24,000 mm over gangway shrouds, width 3,240 mm, bogie centres 14,900 mm,
    wheelbase 2,700 mm (assumed from the bogie slide proportions), floor 1,320 mm, broad gauge 1,676 mm. */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
 const V3 = THREE.Vector3;
+/* NIDAAN: canvas fonts, matching coach.css (--disp, --mono) */
+const DISP = "'Exo 2', Inter, sans-serif", MONO = "'JetBrains Mono', monospace";
 const C = h => new THREE.Color(h).convertSRGBToLinear();
 const TAU = Math.PI * 2;
 
@@ -1089,14 +1091,14 @@ function setRun(on) {
   const label = () => { $('btnRun').innerHTML = state.run ? '&#9632; Stop train' : '&#9654; Run train (assembled view)'; };
   if (on) {
     if (state.ga) $('btnGA').click();
-    state.building = true; $('btnRun').textContent = 'Building the 16-car train…';
+    state.building = true; $('btnRun').disabled = true; $('btnRun').textContent = 'Building the 16-car train…';
     setTimeout(() => {
       try {
         state.exBefore = state.target; state.run = true; buildConsist();
         document.body.classList.add('running'); $('btnRun').classList.add('on'); state.sim = true; $('tSim').checked = true;
         preset('assembled'); applyScene(); applyMaterials(); renderParts($('q').value || ''); select(state.sel);
       } catch (e) { console.error(e); state.run = false; destroyConsist(); coachGroup.visible = true; setCoach(state.type, state.pos); }
-      state.building = false; label();
+      state.building = false; $('btnRun').disabled = false; label();
     }, 40);
   } else {
     state.run = false; destroyConsist(); document.body.classList.remove('running'); $('btnRun').classList.remove('on'); label();
@@ -1173,6 +1175,7 @@ function select(id, scrollTab) {
     <h4>Sub-components</h4><ul class="pl">${c.parts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
     ${c.note ? `<div class="note"><b>Depot field note.</b> ${esc(c.note)}</div>` : ''}`;
   $('btnDesel').onclick = deselect;
+  if (window.__vbOnInspect) window.__vbOnInspect(c.code, c.name);   // NIDAAN: library references (part-panel.js)
   document.querySelectorAll('.pr').forEach(r => r.classList.toggle('sel', r.dataset.id === id));
   if (!state.vis[c.layer]) { state.vis[c.layer] = true; renderLayers(); }
   applyMaterials(); if (scrollTab) tab('inspect');
@@ -1195,7 +1198,7 @@ function renderParts(q = '') {
 const tbl = (head, rows) => `<table class="st"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 function renderStatic() {
   const T = SPEC_TABLES;
-  $('tab-specs').innerHTML = `<div class="hd"><span class="tag">IRIMEE · SSB</span><div class="ttl">Train 18 reference data</div><div class="lyl">All values in this tab are copied from the two presentations.</div></div>
+  $('tab-specs').innerHTML = `<div class="hd"><span class="tag">REFERENCE</span><div class="ttl">Train 18 reference data</div><div class="lyl">All values in this tab are copied from the two presentations.</div></div>
     <h4>Trainset</h4>${tbl(['Item', 'Value'], T.train)}
     <h4>Measured fleet figures</h4>${tbl(['Attribute', 'Rake 1', 'Rake 2'], T.fleet)}
     <h4>Emergency and service stopping distance</h4>${tbl(['Speed', 'Service ED+EP', 'Service, auto-brake handle', 'Emergency'], T.ebd)}
@@ -1210,8 +1213,9 @@ function renderStatic() {
     <h4>Warranty complaints by item</h4>${T.warranty.map(w => `<div class="bar"><span>${w[0]}</span><i style="width:${w[1] / mx * 100}%"></i><b>${w[1]}</b></div>`).join('')}
     <h4>Per-part notes</h4>${notes.map(c => `<div class="note" style="margin-top:6px"><b>${esc(c.name)}.</b> ${esc(c.note)}</div>`).join('')}`;
   $('tab-src').innerHTML = `<div class="hd"><span class="tag">PROVENANCE</span><div class="ttl">Where each fact comes from</div></div>
-    <p class="t"><span class="conf S">Source</span> stated in the IRIMEE or SSB slides. <span class="conf D">Drawing</span> read from the GA drawings inside them. <span class="conf G">General</span> from public supplier information or engineering convention; not in either PDF.</p>
-    <h4>Documents</h4><ul class="pl">${SOURCES.map(s => `<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ul>
+    <p class="t"><span class="conf S">Source</span> stated in the two reference presentations below. <span class="conf D">Drawing</span> read from the GA drawings inside them. <span class="conf G">General</span> from public supplier information or engineering convention; not in either PDF.</p>
+    <h4>Documents</h4><ul class="pl">${SOURCES.map(s => `<li>${s.u ? `<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t)}</li>`).join('')}</ul>
+    <div class="note"><b>For maintenance work</b> use the manuals, schedules and RDSO letters in the Maintenance Assistant library: they give the values and the steps. This model explains where things are and how they work.</div>
     <h4>Limits of this model</h4><ul class="pl"><li>Positions of underframe equipment are read from the GA side view and are approximate.</li><li>The presentations do not give kVA, DC-link voltage, motor kW, bearing type or brake-chopper resistance, so none are shown as facts. Public figures for motor power range from 210 to 252 kW.</li><li>Bogie parts are modelled to be plausible and in proportion; the bogie slide photographs show the real arrangement.</li><li>The cab nose is modelled from photographs of the train (short blunt fibre-reinforced-plastic nose, wide windscreen, blue cheek swoosh) and public reports; the PDFs give no drawings of the cab end, so its exact curves and length are approximate. The pantograph design, lights and cab desk are likewise general.</li><li>Equipment positions under the DTC, TC and NDTC follow the SSB equipment table (what is fitted) but their exact order and sizes are approximate.</li><li>Coach numbers, the zone code, the train number and the destination board are illustrative and editable; the PDFs do not give real coach numbers.</li></ul>`;
 }
 function renderLayers() {
@@ -1267,8 +1271,11 @@ function drawGA() {
   c.strokeStyle = state.dark ? 'rgba(125,182,255,.07)' : 'rgba(0,63,165,.06)'; for (let x = 0; x < w; x += 24) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 0; y < h; y += 24) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
   const span = isD ? 25.3 : 24.0, bw = Math.min(w - 440, 860), x0 = 270 + (w - 300 - bw) / 2, s = bw / span, ox = x0 + .45 * s;
   const rail = h * .42, X = m => ox + (m + 11.55) * s, XF = isD ? NOSE.x0 : 11.55;
-  c.strokeStyle = ink; c.fillStyle = ink; c.lineWidth = 1.6; c.font = '600 12px IBM Plex Mono, monospace';
-  c.fillText('GENERAL ARRANGEMENT (schematic) · C' + state.pos + ' ' + T + ' · ' + COACH_TYPES[T].name + (T === 'DTC' ? ', 44 seats' : T === 'TC' ? ', 78 seats, pantograph' : T === 'MC' ? (state.variant === 'cc' ? ', 78 seats' : ', 52 seats exec.') : (state.variant === 'cc' ? ', 78 seats' : ', 52 seats exec.')), x0, 104);
+  c.strokeStyle = ink; c.fillStyle = ink; c.lineWidth = 1.6; c.font = '600 12px JetBrains Mono, monospace';
+  const fit = w - x0 - 16;   // NIDAAN: keep text inside the stage
+  c.fillText('GENERAL ARRANGEMENT (schematic)', x0, 104, fit);
+  c.font = '500 11px ' + MONO; c.fillText('C' + state.pos + ' ' + T + ' · ' + COACH_TYPES[T].name + (T === 'DTC' ? ', 44 seats' : T === 'TC' ? ', 78 seats' : (state.variant === 'cc' ? ', 78 seats' : ', 52 seats exec.')), x0, 122, fit);
+  c.font = '600 12px ' + MONO;
   c.beginPath(); c.moveTo(x0 - 20, rail); c.lineTo(x0 + bw + 20, rail); c.stroke();
   const yy = m => rail - m * s;
   // side elevation outline
@@ -1279,7 +1286,7 @@ function drawGA() {
   c.lineTo(X(-11.55), yy(1.0)); c.stroke();
   if (!isD) { c.strokeRect(X(11.55), yy(3.9), .45 * s, 2.5 * s); }
   c.strokeRect(X(-11.55 - .45), yy(3.9), .45 * s, 2.5 * s);
-  if (isD) { c.strokeStyle = ink; c.beginPath(); c.moveTo(X(NOSE.x0 + 2.0), yy(3.5)); c.lineTo(X(NOSE.x0 + 4.1), yy(2.7)); c.stroke(); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.fillText('Windscreen', X(NOSE.x0 + 1.4), yy(4.2)); c.fillText('Coupler cover', X(NOSE.x0 + 3.0), yy(.55)); c.restore(); }
+  if (isD) { c.strokeStyle = ink; c.beginPath(); c.moveTo(X(NOSE.x0 + 2.0), yy(3.5)); c.lineTo(X(NOSE.x0 + 4.1), yy(2.7)); c.stroke(); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.fillText('Windscreen', X(NOSE.x0 + 1.4), yy(4.2)); c.fillText('Coupler cover', X(NOSE.x0 + 3.0), rail + 14); c.restore(); }
   if (isT) { c.strokeStyle = dim; c.beginPath(); c.moveTo(X(-.55), yy(4.2)); c.lineTo(X(.7), yy(4.7)); c.lineTo(X(-.8), yy(5.5)); c.moveTo(X(-1.25), yy(5.5)); c.lineTo(X(.15), yy(5.5)); c.stroke(); c.strokeStyle = ink; c.strokeRect(X(1.6), yy(4.55), 1.1 * s, .3 * s); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.textAlign = 'center'; c.fillText('Pantograph', X(-.5), yy(5.75)); c.fillText('VCB', X(2.15), yy(4.7)); c.restore(); }
   c.strokeStyle = ink; c.strokeRect(X(isD ? 3.9 : 8.8), yy(4.4), 2.6 * s, .26 * s);
   const nbay = isD ? 6 : 8; for (let i = 0; i < nbay; i++) c.strokeRect(X(-7.61 + i * 1.96), yy(2.95), 1.5 * s, .9 * s);
@@ -1288,10 +1295,11 @@ function drawGA() {
   [-7.45, 7.45].forEach(bx => { c.strokeRect(X(bx - 1.75), yy(.98), 3.5 * s, .36 * s);[-1.35, 1.35].forEach(a => { c.beginPath(); c.arc(X(bx + a), rail - .476 * s, .476 * s, 0, TAU); c.stroke(); }); });
   const box = (x, wd, lbl, y) => { c.strokeRect(X(x - wd / 2), yy(.95), wd * s, .55 * s); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = dim; c.fillText(lbl, X(x), rail + 30 + (y || 0)); c.restore(); };
   EQ_GA[T].forEach(e => box(e[0], e[1], e[2], e[3]));
-  c.strokeStyle = dim; c.fillStyle = dim; c.lineWidth = 1; c.font = '600 10px IBM Plex Mono, monospace'; c.textAlign = 'center';
+  c.strokeStyle = dim; c.fillStyle = dim; c.lineWidth = 1; c.font = '600 10px JetBrains Mono, monospace'; c.textAlign = 'center';
   const dm = (xa, xb, y, t) => { c.beginPath(); c.moveTo(X(xa), y); c.lineTo(X(xb), y); c.stroke(); c.fillText(t, X((xa + xb) / 2), y - 4); };
   dm(-11.55 - .45, isD ? NOSE.x0 + NOSE.L : 12, rail + 80, isD ? 'about ' + String(Math.round((NOSE.x0 + NOSE.L + 12) * 10) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' mm over nose (model approximation)' : '24,000 mm over gangway shrouds'); dm(-11.55, isD ? 11.55 : 11.55, rail + 98, '23,100 mm body (standard coach)'); dm(-7.45, 7.45, rail + 116, '14,900 mm bogie centres');
-  c.textAlign = 'left'; c.fillText(isT ? '4,128 mm (roof) · pantograph pocket lower' : '4,128 mm', X(isD ? 9 : 12) + 10, (yy(0) + yy(4.1)) / 2);
+  const along = (x, y, lines) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); c.textAlign = 'center'; lines.forEach((t, i) => c.fillText(t, 0, i * 12)); c.restore(); };   // NIDAAN: vertical, beside the dimension
+  along(X(isD ? NOSE.x0 + NOSE.L : 12) + (isD ? 26 : 16), (yy(0) + yy(4.1)) / 2, isT ? ['4,128 mm (roof)', 'pantograph pocket lower'] : ['4,128 mm']); c.textAlign = 'left';
   c.strokeStyle = ink; c.fillStyle = ink; c.lineWidth = 1.6;
   // plan view
   const py = h * .74, ph = 3.24 * s * .62, sy = ph / 3.24, zc = py + ph / 2;
@@ -1299,11 +1307,11 @@ function drawGA() {
   if (isD) { for (let i = 1; i <= 24; i++) { const q = nsec(i / 24); c.lineTo(X(q.x), zc - q.hw * sy); } for (let i = 24; i >= 0; i--) { const q = nsec(i / 24); c.lineTo(X(q.x), zc + q.hw * sy); } } else c.lineTo(X(XF), py + ph);
   c.lineTo(X(-11.55), py + ph); c.closePath(); c.stroke();
   c.strokeRect(X(-11.55), py, 3.5 * s, ph); if (!isD) c.strokeRect(X(8.07), py, 3.48 * s, ph);
-  c.font = '600 9px IBM Plex Mono, monospace'; c.fillText('PANTRY / ECC', X(-11.4), py + 12); if (!isD) c.fillText('TOILETS', X(9.3), py + 12); else { c.fillText('EQUIPMENT ROOM', X(3.95), py + 12); c.strokeRect(X(6.4), py + 2, 0, ph - 4); c.fillText('CAB', X(9.2), zc + 3); c.strokeRect(X(9.8), zc - .8 * sy, .9 * s, 1.6 * sy); }
+  c.font = '600 9px JetBrains Mono, monospace'; c.fillText('PANTRY / ECC', X(-11.4), py + 12); if (!isD) c.fillText('TOILETS', X(9.3), py + 12); else { c.fillText('EQUIPMENT ROOM', X(3.95), py + 12); c.strokeRect(X(6.4), py + 2, 0, ph - 4); c.fillText('CAB', X(9.2), zc + 3); c.strokeRect(X(9.8), zc - .8 * sy, .9 * s, 1.6 * sy); }
   const rows = isD ? 8 : (state.variant === 'cc' || isT) ? 15 : 13, pitch = isD || isT || state.variant === 'cc' ? 1.06 : 1.18, st = isD || isT || state.variant === 'cc' ? -7.4 : -7.1;
   const zs = isD || isT || state.variant === 'cc' ? [.34, .79, 1.24, -.62, -1.07] : [-1.1, -.55, .55, 1.1];
   for (let i = 0; i < rows; i++) zs.forEach(z => c.strokeRect(X(st + i * pitch - .25), py + ph / 2 - z * sy - .22 * sy, .5 * s, .44 * sy));
-  c.textAlign = 'left'; c.fillStyle = dim; c.fillText('3,240 mm', X(isD ? 12.6 : 12) + 10, py + ph / 2);
+  c.fillStyle = dim; along(X(isD ? 12.6 : 12) + 16, py + ph / 2, ['3,240 mm']);
 }
 
 /* ───────────────────────── callout pins ───────────────────────── */
@@ -1329,7 +1337,7 @@ function drawCallouts(w, h) {
   });
   if (!state.guides) return;                             // guide lines off: hide the labels too
   const lay = a => { a.sort((p, q) => p.sy - q.sy); let cur = 24; a.forEach(it => { it.ly = Math.max(cur, Math.min(h - 70, it.sy)); cur = it.ly + 24; }); };
-  lay(L); lay(R); c.font = '600 10.5px Inter, sans-serif';
+  lay(L); lay(R); c.font = '600 11px ' + DISP;
   const col = (a, left) => a.forEach(it => {
     const act = it.id === state.sel || it.id === state.hov, tw = c.measureText(it.label).width, bx = left ? 258 : w - tw - 30, ex = left ? bx + tw + 14 : bx;
     c.strokeStyle = act ? '#FF6A00' : (state.dark ? 'rgba(150,180,220,.5)' : 'rgba(11,26,46,.4)'); c.lineWidth = act ? 1.6 : .9;
@@ -1398,7 +1406,7 @@ const openModal = type => {
     ctl.innerHTML = `Explode <input type="range" id="lx" min="0" max="100" value="45" style="width:90px"> Speed <input type="range" id="ls" min="0" max="200" value="130" style="width:100px"><b id="lsv">130 km/h</b><button id="lw">Wheel 952 new</button>`;
     lab.explode = .45; lab.speed = 130; lab.worn = false; buildLabGear(); Object.assign(lab.cam, { tYaw: -.55, tPitch: .28, tDist: 6.2 }); lab.cam.tTgt.set(.2, -.1, 0);
     info.innerHTML = `<div class="hd"><span class="tag">GENERAL</span><div class="ttl">Single-stage reduction</div></div><div class="tele" id="tele"></div>
-      <p class="t">The pinion turns about 5.16 times for each turn of the axle gear, so a motor running at several thousand rpm drives a wheel at a few hundred. The tooth counts (19:98) and the 952 / 877 mm wheel diameters are supplier reference data (TSA), not figures in the IRIMEE or SSB slides. Teeth here are straight for clarity; the real gears are helical.</p>`;
+      <p class="t">The pinion turns about 5.16 times for each turn of the axle gear, so a motor running at several thousand rpm drives a wheel at a few hundred. The tooth counts (19:98) and the 952 / 877 mm wheel diameters are supplier reference data (TSA), not figures in the reference presentations. Teeth here are straight for clarity; the real gears are helical.</p>`;
     $('lx').oninput = e => lab.explode = e.target.value / 100; $('ls').oninput = e => { lab.speed = +e.target.value; $('lsv').textContent = lab.speed + ' km/h'; tele(); };
     $('lw').onclick = e => { lab.worn = !lab.worn; e.target.textContent = lab.worn ? 'Wheel 877 worn' : 'Wheel 952 new'; tele(); }; tele();
   } else {
@@ -1433,7 +1441,7 @@ function drawNS(c, w, h) {
     let A = P[rev ? b : a], B = P[rev ? a : b]; c.globalAlpha = on ? .9 : .2; c.strokeStyle = col; c.lineWidth = on ? 2.6 : 1.3; c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.stroke();
     if (on) for (let k = 0; k < 3; k++) { const t = (t0 + k / 3) % 1; c.fillStyle = '#fff'; c.beginPath(); c.arc(A.x + (B.x - A.x) * t, A.y + (B.y - A.y) * t, 4, 0, TAU); c.fill(); c.stroke(); }
   }); c.globalAlpha = 1;
-  Object.values(P).forEach(n => { const bw = 262, bh = 54, x = n.x - bw / 2, y = n.y - bh / 2; c.fillStyle = card; c.strokeStyle = n.c; c.lineWidth = 2; c.fillRect(x, y, bw, bh); c.strokeRect(x, y, bw, bh); c.fillStyle = n.c; c.fillRect(x, y, 6, bh); c.fillStyle = ink; c.font = '700 11.5px Inter, sans-serif'; c.textAlign = 'left'; c.fillText(n.t, x + 14, y + 22); c.fillStyle = mut; c.font = '500 10px IBM Plex Mono, monospace'; c.fillText(n.s.slice(0, 38), x + 14, y + 40); });
+  Object.values(P).forEach(n => { const bw = 262, bh = 54, x = n.x - bw / 2, y = n.y - bh / 2; c.fillStyle = card; c.strokeStyle = n.c; c.lineWidth = 2; c.fillRect(x, y, bw, bh); c.strokeRect(x, y, bw, bh); c.fillStyle = n.c; c.fillRect(x, y, 6, bh); c.fillStyle = ink; c.font = '700 12px ' + DISP; c.textAlign = 'left'; c.fillText(n.t, x + 14, y + 22); c.fillStyle = mut; c.font = '500 10px JetBrains Mono, monospace'; c.fillText(n.s.slice(0, 38), x + 14, y + 40); });
 }
 $('mx').onclick = () => { $('modal').classList.remove('open'); lab.type = null; };
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal') { $('modal').classList.remove('open'); lab.type = null; } });
@@ -1557,7 +1565,7 @@ function init() {
     if (e.key === 'Escape') { if ($('modal').classList.contains('open')) return; if (typing) { t.blur(); return; } if (state.sel) deselect(); }
     else if ((e.key === 'i' || e.key === 'I') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) toggleSide();
   });
-  $('btnGA').onclick = e => { state.ga = !state.ga; e.target.classList.toggle('on', state.ga); $('ga').classList.toggle('on', state.ga); $('callouts').style.display = state.ga ? 'none' : 'block'; };
+  $('btnGA').onclick = e => { if (!state.ga && state.run) setRun(false); state.ga = !state.ga; e.target.classList.toggle('on', state.ga); $('ga').classList.toggle('on', state.ga); $('callouts').style.display = state.ga ? 'none' : 'block'; };
   $('openBogie').onclick = () => openModal('bogie'); $('openGear').onclick = () => openModal('gear'); $('openNS').onclick = () => openModal('ns');
 
   try {

@@ -1,6 +1,6 @@
-/* Vande Bharat coach viewer. Visual identity follows the RS-HSRA platform / learning modules. */
+/* Vande Bharat coach viewer (Nidaan). */
 :root{--blue:#003FA5;--blue-dk:#002A70;--blue-mid:#1A5FBF;--blue-pale:#EEF3FB;--line:#D5DEEC;--line2:#E6ECF5;--amber:#B45309;--amber-pale:#FEF6E7;--green:#00724D;--green-pale:#E8F4EF;--red:#B91C1C;
---bg:#F3F5F9;--surf:#fff;--tx:#0B1A2E;--tx2:#3A5270;--tx3:#6B849E;--mono:'IBM Plex Mono',Consolas,monospace;--sans:'Inter','Segoe UI',Arial,sans-serif;--stage:#D9E2EF;--stage2:#F4F7FB}
+--bg:#F3F5F9;--surf:#fff;--tx:#0B1A2E;--tx2:#3A5270;--tx3:#6B849E;--mono:'JetBrains Mono',Consolas,monospace;--disp:'Exo 2','Inter','Segoe UI',sans-serif;--sans:'Inter','Segoe UI',Arial,sans-serif;--stage:#D9E2EF;--stage2:#F4F7FB}
 body.dark{--bg:#0A1220;--surf:#101C30;--line:#223555;--line2:#1A2A45;--tx:#E6EEFB;--tx2:#9DB2D0;--tx3:#6F88AB;--blue-pale:#14243F;--blue:#5AA2FF;--blue-mid:#7DB6FF;--stage:#0B1424;--stage2:#16253F;--amber-pale:#2B2110;--green-pale:#0F2A21}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
@@ -29,7 +29,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 #insets{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:5}
 .inset{background:var(--surf);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:4px;padding:8px 12px;text-align:left;box-shadow:0 4px 16px rgba(10,30,70,.12);color:var(--tx)}
 .inset:hover{border-color:var(--blue-mid)}.inset b{display:block;font-size:12px}.inset span{font-size:10px;color:var(--tx3)}
-#hint{position:absolute;left:260px;bottom:14px;font-size:10.5px;color:var(--tx3);background:color-mix(in srgb,var(--surf) 90%,transparent);padding:3px 10px;border-radius:99px;border:1px solid var(--line);z-index:4;pointer-events:none}
+#hint{position:absolute;right:12px;bottom:66px;max-width:calc(100% - 272px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:var(--tx3);background:color-mix(in srgb,var(--surf) 90%,transparent);padding:3px 10px;border-radius:99px;border:1px solid var(--line);z-index:4;pointer-events:none}
 #tip{position:absolute;pointer-events:none;opacity:0;background:#0B1A2E;color:#fff;padding:6px 9px;border-radius:4px;font-size:11px;max-width:290px;z-index:9;border-left:3px solid #5AA2FF}
 #tip .tc{font:10px var(--mono);color:#8DB8F5}#tip .tn{font-weight:600;margin-top:1px}
 #side{background:var(--surf);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
@@ -108,3 +108,32 @@ html.vb-min #app{grid-template-rows:1fr}
 #vbcase p{margin:4px 0 0;color:var(--tx2)}
 #vbcase a{display:inline-block;margin-top:6px;color:var(--blue);font-weight:600;text-decoration:none}
 #vbcase button{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--tx3);font-size:14px;cursor:pointer}
+
+/* ───────── NIDAAN: display face (Exo 2) for headings, labels and controls; Inter stays for reading text ───────── */
+.brand b{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.02em}
+.brand span,.dk-h,.tabs button,h4,.gh,.inset b,.mh h2,#rake .rk b,.conf,.form label{font-family:var(--disp);letter-spacing:.08em}
+.dk-h{font-size:10.5px;font-weight:600}.tabs button{font-size:11px;font-weight:600}h4{font-size:11px;font-weight:600}
+.ttl{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.01em;line-height:1.25}
+.seg button,.grid3 button,.wide,.mc button,#mx,.desel{font-family:var(--disp);font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3 button,.seg button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grid3 button{font-size:10.5px;padding:5px 2px;letter-spacing:0}
+.inset b{font-size:13px;letter-spacing:.03em}#rake .rk b{font-size:11px;letter-spacing:.02em}
+#spd b{font-family:var(--disp);font-size:26px;font-weight:700}
+.ly{font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:0}.ly span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btnRun:disabled{opacity:.6;cursor:progress}
+
+/* ───────── NIDAAN: library references for the inspected part (part-panel.js) ───────── */
+.vbrefs-bar{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
+.vb-act{font:600 11px var(--disp);letter-spacing:.03em;text-decoration:none;color:#fff;background:var(--blue);border:1px solid var(--blue);border-radius:3px;padding:5px 9px}
+.vb-act:hover{background:var(--blue-dk)}.vb-act.vb-ghost{background:none;color:var(--blue)}.vb-act.vb-ghost:hover{background:var(--blue-pale)}
+.vbrefs{margin-top:16px;border-top:1px solid var(--line);padding-top:2px}
+.vbrefs-n{font-size:11px;color:var(--tx3);line-height:1.45;margin-bottom:4px}
+.vbrefs-k{font:600 10px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:12px 0 5px}
+.vbrefs-k[data-kind=troubleshooting]{color:var(--red)}
+.vbref-w{margin-bottom:6px}
+.vbref{display:block;text-decoration:none;color:var(--tx);border:1px solid var(--line2);border-left:3px solid var(--blue-mid);border-radius:3px;padding:6px 8px;background:var(--surf)}
+.vbref:hover{border-color:var(--blue);border-left-color:var(--blue)}
+.vbref b{display:block;font-size:12px;font-weight:600;line-height:1.35}
+.vbwhere{display:block;font:500 10px var(--mono);color:var(--tx3);margin:2px 0 3px}
+.vbref q{display:block;font-size:11.5px;line-height:1.45;color:var(--tx2);quotes:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.vbdraft{font:700 9px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--amber);background:var(--amber-pale);border-radius:2px;padding:1px 4px;margin-left:6px;vertical-align:1px}
+.vbmore{font:500 10px var(--mono);color:var(--tx3);margin:2px 0 0 4px}.vbmore a{color:var(--blue)}

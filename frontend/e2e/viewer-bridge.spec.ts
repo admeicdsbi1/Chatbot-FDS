@@ -71,6 +71,9 @@ test("the viewer opened with no parameters behaves as before (rebranded)", async
   expect(s.visible).toEqual([1, 2, 3, 4, 5, 6]);
   await expect(page.locator("#top")).toContainText("Nidaan");
   await expect(page.locator("#top")).not.toContainText(/IRIMEE|Student/);
+  // every tab, Sources and Specs included, is free of upstream institution names
+  await expect(page.locator("body")).not.toContainText(/IRIMEE|Gati Shakti|Jamalpur|HSRA/i);
+  await expect(page.locator("#tab-src")).toContainText("Shakurbasti");
   await expect(page.locator("#dock")).toBeVisible();
   await expect(page.locator("#rake")).toBeVisible();
   await expect(page.locator("#vbcase")).toBeHidden();

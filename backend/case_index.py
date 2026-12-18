@@ -27,6 +27,7 @@ import numpy as np
 
 import case_store
 import embed
+import part_alias
 import rag
 
 # Cosine floor. Measured 2026-12-18 (gemini-embedding-001, 768-d) against the sample
@@ -190,34 +191,9 @@ def brief(case_id, step_id=None):
 
 
 # ---- parts and related cases ----
-def _aliases(p):
-    """Phrases that name a part: its head phrase (singular or plural), any acronym
-    only this part's name carries, and the hand-filled synonyms."""
-    name = p["name"]
-    head = re.split(r"\s*\(|\s+with\s+|\s+and\s+|,|:|\s+/\s+", name)[0].strip()
-    out = []
-    if len(head) >= 8 and (" " in head or "-" in head):
-        words = head.lower().split()
-        last = words[-1]
-        last = last[:-2] if re.search(r"(x|sh|ch)es$", last) else last[:-1] if last.endswith("s") and not last.endswith("ss") else last
-        out.append(r"[\s-]+".join(map(re.escape, words[:-1] + [last])) + r"(?:e?s)?")
-    out += [re.escape(a) for a in re.findall(r"\b[A-Z]{3,}\b", name) if _ACRONYM_COUNT.get(a) == 1]
-    out += [re.escape(s.strip()) for s in p.get("synonyms_en", []) + p.get("synonyms_hi", []) if s.strip()]
-    return out
-
-
-_ACRONYM_COUNT = {}
-for _p in PARTS:
-    for _a in set(re.findall(r"\b[A-Z]{3,}\b", _p["name"])):
-        _ACRONYM_COUNT[_a] = _ACRONYM_COUNT.get(_a, 0) + 1
-_PART_RE = [(p["part_id"], re.compile(r"(?<![\w-])(?:" + "|".join(al) + r")(?![\w-])", re.I))
-            for p in PARTS if (al := _aliases(p))]
-
-
-def parts_in(text):
-    """Part ids named in `text`, in order of first mention."""
-    found = [(m.start(), pid) for pid, rx in _PART_RE if (m := rx.search(text or ""))]
-    return [pid for _, pid in sorted(found)]
+_MATCH = part_alias.Matcher(PARTS)
+_aliases = _MATCH.aliases   # names of one part (part_alias.py)
+parts_in = _MATCH.find      # part ids named in a text, in order of first mention
 
 
 def _published(exclude):

@@ -1,6 +1,6 @@
 /* Vande Bharat (Train 18) coach components: database for the motor-coach base set (extra coach-type data is in data2.js).
    Every record carries a confidence tag so the viewer never presents an assumption as a fact:
-     S = stated in the IRIMEE / SSB depot presentations (see Sources tab)
+     S = stated in the two reference presentations (see Sources tab)
      D = dimension or layout read from the ICF General Arrangement drawings inside those presentations
      G = general engineering knowledge or a public supplier reference; NOT stated in the two PDFs
    Layers: 1 Roof & HVAC · 2 Body shell & exterior · 3 Saloon interior · 4 Underframe & propulsion equipment · 5 Motor bogies */
@@ -14,7 +14,7 @@ const LAYERS = [
 ];
 
 const CONF = {
-  S: { label: 'Source', title: 'Stated in the IRIMEE / SSB presentations' },
+  S: { label: 'Source', title: 'Stated in the reference presentations' },
   D: { label: 'Drawing', title: 'Read from the ICF General Arrangement drawings in those presentations' },
   G: { label: 'General', title: 'General engineering / public supplier reference. Not stated in the two PDFs' }
 };
@@ -373,7 +373,7 @@ const SPEC_TABLES = {
 };
 
 const SOURCES = [
-  { t: 'Introduction of Train 18 (IRIMEE, Prof. Silabhadra Das)', u: 'https://rskr.irimee.in/sites/default/files/Introduction%20of%20Train%2018.pdf' },
-  { t: 'Trainset maintenance experience, SSB (Shakurbasti trainset depot)', u: 'https://rskr.irimee.in/sites/default/files/Trainset%20maintenance%20experience%20SSB.pdf' },
+  { t: 'Introduction of Train 18 (presentation)' },
+  { t: 'Trainset maintenance experience, SSB (Shakurbasti trainset depot)' },
   { t: 'TSA traction motor and gearbox reference for Train 18', u: 'https://tsa.at/tsa-referenzen/tsa-traction-motor-and-tsa-gearbox-for-india-normal-high-speed-emu-train-18/' }
 ];

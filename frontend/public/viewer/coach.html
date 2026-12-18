@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach 3D · Nidaan</title>
 <link rel="stylesheet" href="coach/coach.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 /* phones and small screens: do not load the 3D viewer at all; show a notice instead.
    NIDAAN: embedded with ui=min, the iframe is narrower than the window, so only the
@@ -111,5 +112,6 @@
 
 <script>if(!window.__NO3D)document.write('<script src="coach/data.js"><\/script><script src="coach/data2.js"><\/script><script src="coach/coach.js"><\/script>');</script>
 <script src="viewer-bridge.js"></script><!-- NIDAAN: deep links, postMessage, highlight tones -->
+<script src="part-panel.js"></script><!-- NIDAAN: library references for the inspected part -->
 </body>
 </html>
