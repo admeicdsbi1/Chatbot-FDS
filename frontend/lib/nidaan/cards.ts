@@ -4,7 +4,7 @@
 // itself is in cards-data.ts, which only server components import.
 export type ScheduleItem = { x: string; s: string[]; p: number };
 export type ScheduleGroup = { g: string; n: string; daily: boolean; p: number; items: ScheduleItem[] };
-export type FaultEntry = { a: string[]; b: string[]; p: number };
+export type FaultEntry = { a: string[]; k?: string[]; b: string[]; p: number };
 export type Fault = { f: string; c: FaultEntry[] };
 export type FaultTable = { sec: string; p: number; cols: string[]; rows: Fault[] };
 export type SafetyRef = { d: string; p: number; x: string };
@@ -48,7 +48,18 @@ export const LAYERS: Record<number, string> = {
   5: "Bogies",
 };
 
-export const pageUrl = (d: Doc | undefined, p: number) => (d?.u ? `${d.u}#page=${p}` : undefined);
+/** One cause of a fault as [heading, steps] pairs under the table's own column headings:
+ *  2 columns = fault | action; 3 = fault | cause or immediate action | action;
+ *  4 = fault | cause | tests and checks | action. Empty columns are left out. */
+export function entryColumns(cols: string[], e: FaultEntry): [string, string[]][] {
+  const parts: [string, string[]][] =
+    cols.length >= 4 ? [[cols[1], e.a], [cols[2], e.k || []], [cols[3], e.b]]
+    : cols.length === 3 ? [[cols[1], e.a], [cols[2], e.b]]
+    : [[cols[cols.length - 1], e.b]];
+  return parts.filter(([, s]) => s.length > 0);
+}
+
+export const pageUrl =(d: Doc | undefined, p: number) => (d?.u ? `${d.u}#page=${p}` : undefined);
 
 export const askUrl = (c: Card) =>
   "/?ask=" + encodeURIComponent(`Vande Bharat ${c.short} (${c.id}): common defects, their causes and the checks to do`);

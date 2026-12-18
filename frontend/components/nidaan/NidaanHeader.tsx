@@ -7,13 +7,15 @@ export default function NidaanHeader({ session }: { session: Session | null }) {
   const link = "rounded-lg px-2.5 py-1.5 text-[0.82rem] text-ink-dim transition hover:bg-line/5 hover:text-accent";
   return (
     <header className="sticky top-0 z-30 border-b border-line/15 bg-bg-panel/95 backdrop-blur print:hidden">
-      <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-1 px-4 py-2">
-        <a href="/cases" className="mr-3 flex items-baseline gap-2">
+      {/* one row; on a phone it scrolls sideways rather than wrapping over the page */}
+      <div className="mx-auto flex max-w-[96rem] items-center gap-1 overflow-x-auto whitespace-nowrap px-4 py-2 [scrollbar-width:none]">
+        <a href="/cases" className="mr-3 flex shrink-0 items-baseline gap-2">
           <b className="text-[1.05rem] text-accent">{S.app}</b>
           <span className="hidden text-[0.75rem] text-ink-faint sm:inline">{S.tagline}</span>
         </a>
         <a href="/cases" className={link}>{S.library}</a>
         <a href="/parts" className={link}>{S.cards.nav}</a>
+        <a href="/troubleshoot" className={link}>{S.ts.nav}</a>
         <a href="/viewer/coach.html" target="_blank" rel="noopener" className={`${link} flex items-center gap-1`}>
           <Box size={14} aria-hidden /> {S.coach3d}
         </a>

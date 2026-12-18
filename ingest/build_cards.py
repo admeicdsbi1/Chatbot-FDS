@@ -184,6 +184,7 @@ HEADER_RX = re.compile(r"ERROR\s*/\s*FAULT|POSSIBLE CAUSE|CORRECTIVE ACTION|IMME
                        r"|^SYMPTOMS?$|^TROUBLE ?SHOOTING$|^CODE$|^CAUSE$", re.I)
 DEFAULT_COLS = ["Fault", "Cause", "Action"]
 CAPTION_RX = re.compile(r"^Table — (.+?):\s*$")
+PLACEHOLDER = re.compile(r"\s*Col\d+\s*")   # the chunker's name for a header cell it could not read
 
 
 def steps(cell):
@@ -197,7 +198,8 @@ def parse_troubles(chunks):
     """Troubleshooting tables as {section: {p, cols, rows: [{f, c: [{a: [step], b: [step], p}]}]}}
     in document order. A section is named by its table caption ('TROUBLESHOOTING PANTOGRAPH
     (SCHUNK)'); cols are the table's own headings, since the middle column is a cause in one
-    table and an immediate action in another. Two-column tables have no `a`."""
+    table and an immediate action in another. Two-column tables have no `a`; four-column
+    tables (fault | cause | tests and checks | correction) put the checks in `k`."""
     out = {}
     for c in chunks:
         sec = flat(c.get("section") or "")
@@ -210,29 +212,40 @@ def parse_troubles(chunks):
             cells = cells_of(line)
             if cells is None:
                 continue
-            if len(cells) == 4 and (not cells[0].strip() or cells[0].strip() == "Col1"):
-                cells = cells[1:]
-            if cells[0].strip().startswith("▸") or len(cells) not in (2, 3):
+            cells = ["" if PLACEHOLDER.fullmatch(x) else x for x in cells]
+            wide = out.get(sec, {}).get("w") == 4
+            if len(cells) == 4 and not wide and not cells[0].strip():
+                cells = cells[1:]   # an empty leading column
+            if cells[0].strip().startswith("▸") or len(cells) not in (2, 3, 4):
                 continue
             words = [flat(x) for x in cells]
             if any(HEADER_RX.search(x) for x in words):
                 s = out.setdefault(sec, {"p": page, "cols": None, "rows": []})
                 s["cols"] = s["cols"] or [w[:1].upper() + w[1:].lower() for w in words]
+                if len(cells) == 4:
+                    s["w"] = 4
+                continue
+            if len(cells) == 4 and not wide:
                 continue
             f = words[0]
-            a = steps(cells[1]) if len(cells) == 3 else []
+            a = steps(cells[1]) if len(cells) >= 3 else []
+            k = steps(cells[2]) if len(cells) == 4 else None
             b = steps(cells[-1])
-            if not (a or b):
+            if not (a or b or k):
                 continue
             s = out.setdefault(sec, {"p": page, "cols": None, "rows": []})
             rows = s["rows"]
             if not f and rows:
+                # the rest of the last fault: a split cell, or the first row of a table carried
+                # onto the next page (its merged fault cell read as a header the chunker named Col1)
                 f = rows[-1]["f"]
+            e = {"a": a, **({"k": k} if k is not None else {}), "b": b, "p": page}
             if rows and rows[-1]["f"] == f:
-                rows[-1]["c"].append({"a": a, "b": b, "p": page})
+                rows[-1]["c"].append(e)
             else:
-                rows.append({"f": f, "c": [{"a": a, "b": b, "p": page}]})
+                rows.append({"f": f, "c": [e]})
     for s in out.values():
+        s.pop("w", None)
         three = any(x["a"] for r in s["rows"] for x in r["c"])
         s["cols"] = s["cols"] or (DEFAULT_COLS if three else [DEFAULT_COLS[0], DEFAULT_COLS[2]])
     return out
@@ -249,7 +262,8 @@ def doc_meta(c):
             **({"draft": True} if c.get("status") == "draft" else {})}
 
 
-def build(chunks, parts, basics, refs):
+def live_docs(chunks):
+    """The Vande Bharat documents still in force, each as its chunks in page order."""
     vb = [c for c in chunks if "Vande Bharat" in (c.get("coach_type") or [])]
     gone = superseded_keys(vb)
     live = [c for c in vb if c["doc_id"] not in gone and f"{c['doc_id']}@p{c.get('page_num')}" not in gone]
@@ -258,7 +272,11 @@ def build(chunks, parts, basics, refs):
         by_doc.setdefault(c["doc_id"], []).append((int(c.get("page_num") or 0), i, c))
     for v in by_doc.values():
         v.sort(key=lambda t: (t[0], t[1]))
-    ordered = {d: [t[2] for t in v] for d, v in by_doc.items()}
+    return {d: [t[2] for t in v] for d, v in by_doc.items()}
+
+
+def build(chunks, parts, basics, refs):
+    ordered = live_docs(chunks)
     for d in (SCHEDULE_DOC, TROUBLE_DOC):
         if d not in ordered:
             raise SystemExit(f"{d} is not live in the knowledge base")

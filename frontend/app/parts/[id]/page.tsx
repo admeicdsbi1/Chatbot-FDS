@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Box, FolderOpen, Library, MessageSquare } from "lucide-react";
+import { Box, FolderOpen, Library, MessageSquare, Wrench } from "lucide-react";
+import troubleIndex from "@/public/viewer/troubleshoot-index.json";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import ScheduleList from "@/components/nidaan/ScheduleList";
 import { CARDS } from "@/lib/nidaan/cards-data";
-import { askUrl, pageUrl, viewerUrl, type Doc } from "@/lib/nidaan/cards";
+import { askUrl, entryColumns, pageUrl, viewerUrl, type Doc } from "@/lib/nidaan/cards";
 import { S } from "@/lib/nidaan/strings";
+
+// where the troubleshooting explorer opens for a part (ingest/build_troubleshoot.py)
+const TROUBLE = troubleIndex as Record<string, string>;
 
 // One static page per card; any other id is a 404.
 export const dynamicParams = false;
@@ -72,6 +76,10 @@ export default async function CardPage({ params }: Params) {
               <Box size={15} aria-hidden /> {S.cards.show3d}</a>
             <a href={askUrl(c)} className={`${act} border border-accent/40 text-accent hover:bg-accent/10`}>
               <MessageSquare size={15} aria-hidden /> {S.cards.ask}</a>
+            {TROUBLE[c.id] && (
+              <a href={`/troubleshoot#${TROUBLE[c.id]}`} data-trouble-link className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
+                <Wrench size={15} aria-hidden /> {S.ts.nav}</a>
+            )}
             <a href={`/cases?part=${encodeURIComponent(c.id)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
               <FolderOpen size={15} aria-hidden /> {S.cards.cases}</a>
           </nav>
@@ -128,8 +136,7 @@ export default async function CardPage({ params }: Params) {
                         <div className="mt-2 space-y-2 pl-4">
                           {r.c.map((e, j) => (
                             <div key={j} className="rounded-lg bg-bg-sunken px-3 py-2 text-[0.8rem] leading-relaxed">
-                              {t.cols.length === 3 && e.a.length > 0 && <Steps label={t.cols[1]} steps={e.a} />}
-                              {e.b.length > 0 && <Steps label={t.cols[t.cols.length - 1]} steps={e.b} />}
+                              {entryColumns(t.cols, e).map(([label, s]) => <Steps key={label} label={label} steps={s} />)}
                               {e.p !== t.p && <p className="mt-1 text-[0.7rem]"><DocLink d={trouble} p={e.p}>{S.cards.page(e.p)}</DocLink></p>}
                             </div>
                           ))}

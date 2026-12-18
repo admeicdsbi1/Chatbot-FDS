@@ -1,0 +1,51 @@
+{
+ "_about": "Where each troubleshooting section sits on the 3D coach. Read by build_troubleshoot.py. `sec` is a regex for the table caption in the IRCAMTECH Troubleshooting Manual Vol-2 (2023); `part` is the part_id in backend/data/parts.json that the explorer highlights, or null to show the section without a 3D place; `near` marks a part that is only the nearest modelled one; `cam` names a 3D viewer camera when the one for the part's layer does not show it well. The en-route list names the driver-display fault procedures of the SMI En-route Troubleshooting (No. 18), each at the page where it starts. Every placement is waiting for a depot reviewer.",
+ "groups": [
+  {"sec": "SEMI-PERMANENT COUPLER", "name": "Semi-permanent coupler (Dellner)", "part": "VB-2.7"},
+  {"sec": "DAMPER \\(KONI\\)", "name": "Dampers (Koni)", "part": "VB-5.11"},
+  {"sec": "PASSENGER SEAT", "name": "Passenger seats (Ster)", "part": "VB-3.2"},
+  {"sec": "INTERNAL SLIDING DOOR \\(PRAG\\)", "name": "Internal sliding door (Prag)", "part": "VB-3.6"},
+  {"sec": "^\\(NORGREN\\)$", "name": "Internal sliding door (Norgren): error codes", "part": "VB-3.6"},
+  {"sec": "PLUG DOORS \\(iFE\\)", "name": "Plug doors (iFE): error codes", "part": "VB-2.3"},
+  {"sec": "VACUUM BIO TOILET", "name": "Vacuum bio-toilet (Evac)", "part": "VB-3.10"},
+  {"sec": "^ERROR ROUTINE$", "name": "Vacuum bio-toilet (Evac): error codes", "part": "VB-3.10"},
+  {"sec": "PANTOGRAPH \\(SCHUNK\\)", "name": "Pantograph (Schunk)", "part": "VB-1.6"},
+  {"sec": "MAIN TRANSFORMER", "name": "Main transformer", "part": "VB-4.13"},
+  {"sec": "TRACTION MOTOR", "name": "Traction motor (TSA)", "part": "VB-5.3"},
+  {"sec": "GEAR DRIVE", "name": "Gear drive (TSA)", "part": "VB-5.4"},
+  {"sec": "RMPU", "name": "Roof-mounted AC unit, RMPU (Amit Engineers)", "part": "VB-1.1"},
+  {"sec": "SALOON LIGHT", "name": "Saloon light (Ensave)", "part": "VB-3.21"},
+  {"sec": "PAIL LIGHT", "name": "Pail light (Ensave)", "part": null},
+  {"sec": "DRIVER CAB/ GANGWAY LIGHT", "name": "Driver cab and gangway light (Ensave)", "part": "VB-3.20"},
+  {"sec": "MONOBLOCK PUMP", "name": "Monoblock water pump (CEC)", "part": "VB-4.7", "near": true},
+  {"sec": "ERCU \\(SCHUNK\\)", "name": "Axle earthing unit, ERCU (Schunk)", "part": "VB-5.12"},
+  {"sec": "WIPER SYSTEM", "name": "Windscreen wiper (Hepworth Rail)", "part": "VB-2.11", "cam": "cab-nose"}
+ ],
+ "ignore": ["^CONTENT$"],
+ "enroute": {
+  "doc": "VB_SMI_Enroute_Troubleshooting_18",
+  "items": [
+   {"t": "EP brake stuck", "p": 6, "find": "EP Brake Stuck", "part": "VB-5.7"},
+   {"t": "EP brake stuck, detected by the BC pressure switch", "p": 12, "find": "BC Pressure", "part": "VB-5.29"},
+   {"t": "Parking brake stuck", "p": 17, "find": "Parking brake Applied", "part": "VB-5.7"},
+   {"t": "Majority BP drop", "p": 24, "find": "Majority BP drop", "part": "VB-5.13"},
+   {"t": "BP low pressure", "p": 28, "find": "BP Low pressure", "part": "VB-5.13"},
+   {"t": "Train crossed the suspension-fail speed limit", "p": 33, "find": "Suspension Fail Speed", "part": "VB-5.10"},
+   {"t": "MR pressure low", "p": 38, "find": "MR Pressure low", "part": "VB-4.10"},
+   {"t": "Door open", "p": 44, "find": "DOOR OPEN", "part": "VB-2.3"},
+   {"t": "ADCR mismatch, software detection", "p": 48, "find": "ADCR Mismatch", "part": "VB-2.3"},
+   {"t": "ADCR mismatch, hardware detection", "p": 53, "find": "ADCR Mismatch", "part": "VB-2.3"},
+   {"t": "Majority EP cock isolation", "p": 59, "find": "Majority EP Cock", "part": "VB-4.5"},
+   {"t": "Axle lock", "p": 62, "find": "AXLE LOCK", "part": "VB-5.20"},
+   {"t": "Majority MR drop", "p": 62, "find": "Majority MR DROP", "part": "VB-4.6"},
+   {"t": "Emergency brake loop triggered", "p": 70, "find": "Emergency Brake", "part": "VB-3.11"},
+   {"t": "Emergency OFF loop triggered", "p": 75, "find": "Emergency OFF Loop", "part": "VB-3.11"},
+   {"t": "Low priority loop failure (cab occupy circuit)", "p": 78, "find": "Cab Occupy", "part": "VB-3.11"},
+   {"t": "TSL loop 1 failure", "p": 80, "find": "LOOP2", "part": "VB-3.11"},
+   {"t": "Drive, brake and coast inconsistency", "p": 81, "find": "Drive, brake, coast", "part": "VB-3.11"},
+   {"t": "Shunting through the redundant master controller when the main one fails", "p": 87, "find": "Redundant master controller", "part": "VB-3.11"},
+   {"t": "F1 coupler disconnected while running", "p": 89, "find": "F1 cou", "part": "VB-2.31", "near": true},
+   {"t": "F2 coupler disconnected while running", "p": 90, "find": "F2 cou", "part": "VB-2.31", "near": true}
+  ]
+ }
+}
