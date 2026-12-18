@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, LogOut } from "lucide-react";
+import { ArrowLeft, Box, LogOut } from "lucide-react";
 import { logout, type Session } from "@/lib/nidaan/api";
 import { S } from "@/lib/nidaan/strings";
 
@@ -13,6 +13,9 @@ export default function NidaanHeader({ session }: { session: Session | null }) {
           <span className="hidden text-[0.75rem] text-ink-faint sm:inline">{S.tagline}</span>
         </a>
         <a href="/cases" className={link}>{S.library}</a>
+        <a href="/viewer/coach.html" target="_blank" rel="noopener" className={`${link} flex items-center gap-1`}>
+          <Box size={14} aria-hidden /> {S.coach3d}
+        </a>
         {session?.role === "admin" && <a href="/admin/cases" className={link}>{S.admin}</a>}
         <span className="flex-1" />
         <a href="/" className={`${link} flex items-center gap-1`}><ArrowLeft size={14} aria-hidden /> {S.backToChat}</a>

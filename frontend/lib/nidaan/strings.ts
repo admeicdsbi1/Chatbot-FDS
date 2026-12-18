@@ -4,6 +4,7 @@ export const S = {
   tagline: "Learn the fault before you meet it",
   library: "Case library",
   admin: "Admin",
+  coach3d: "3D coach model",
   backToChat: "Maintenance assistant",
   logout: "Log out",
   loading: "Loading… the server may take up to a minute to wake up.",

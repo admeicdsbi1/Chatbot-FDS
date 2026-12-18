@@ -1,5 +1,6 @@
 "use client";
 import {
+  Box,
   ClipboardList,
   Clock,
   Library,
@@ -107,6 +108,14 @@ export default function Rail({
         className="flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 text-left text-[0.85rem] text-ink-dim transition hover:bg-line/5 hover:text-accent"
       >
         <ClipboardList size={16} aria-hidden /> Nidaan case studies
+      </a>
+      <a
+        href="/viewer/coach.html"
+        target="_blank"
+        rel="noopener"
+        className="flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 text-left text-[0.85rem] text-ink-dim transition hover:bg-line/5 hover:text-accent"
+      >
+        <Box size={16} aria-hidden /> 3D coach model
       </a>
       <button
         type="button"
