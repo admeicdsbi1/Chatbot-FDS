@@ -334,8 +334,14 @@ def chat(req: ChatRequest, authorization: str | None = Header(None)):
         }
 
     # library ranking is untouched; matching case-study passages follow it
-    excerpts = excerpts + (case_index.search(rquery, exclude=in_case) if authed else [])
+    library = excerpts
+    excerpts = library + (case_index.search(rquery, exclude=in_case) if authed else [])
     ctx = rag.build_context(excerpts)
+    # The guards confirm a value against this text, which holds the library
+    # passages only: a figure in another depot's case record is depot
+    # experience, not an authority, so it must not "confirm" a value. Inside a
+    # case, that case's own brief is added, so its recorded figures stay.
+    guard_ctx = rag.build_context(library)
     # "How many CAIs?" is a cardinality of the registry, present in no passage —
     # top-k retrieval cannot put 27 documents in front of the model. Count it
     # here and prepend it as a labelled facts block, alongside the passages.
@@ -343,10 +349,12 @@ def chat(req: ChatRequest, authorization: str | None = Header(None)):
     counts = None
     if facts:
         ctx = facts[0] + "\n\n" + ctx
+        guard_ctx = facts[0] + "\n\n" + guard_ctx
         counts = facts[1]
     brief = case_index.brief(in_case, req.case.step_id) if in_case else ""
     if brief:
         ctx = brief + "\n\n" + ctx
+        guard_ctx = brief + "\n\n" + guard_ctx
     history = [t.model_dump() for t in req.history]
     attempts = []
     t_llm = time.monotonic()
@@ -361,14 +369,14 @@ def chat(req: ChatRequest, authorization: str | None = Header(None)):
     answer = _strip_latex(answer)
     # Numeric-fidelity hard guard: suppress any technical value the answer states
     # that is not present verbatim in the retrieved source (fail closed).
-    answer, suppressed = verify.guard_answer(answer, ctx)
+    answer, suppressed = verify.guard_answer(answer, guard_ctx)
     if counts:
-        answer, bad_counts = verify.guard_counts(answer, counts, ctx)
+        answer, bad_counts = verify.guard_counts(answer, counts, guard_ctx)
         suppressed += bad_counts
     # Bind the claim to the budget that was actually spent: "there is no such
     # procedure" / "these are all of them" needs the TOP_K_ENUMERATE sweep, not
     # the 8-chunk value-lookup budget. Inert when `enumerating` is True.
-    answer, bad_claims = verify.guard_exhaustive(answer, enumerating, ctx)
+    answer, bad_claims = verify.guard_exhaustive(answer, enumerating, guard_ctx)
     suppressed += bad_claims
     sources = rag.build_sources(excerpts)
     # Part chips (Vande Bharat only: the parts are the VB viewer's) and, for a

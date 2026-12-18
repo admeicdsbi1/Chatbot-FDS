@@ -141,6 +141,40 @@ def test_chat_wiring():
     check("plain chat about VB still gets part chips", [p["part_id"] for p in r["parts"]] == ["VB-5.8"], r["parts"])
 
 
+def test_guard_scope():
+    """A value is confirmed by the library, or inside a case by that case's own
+    brief, never by another depot's case passage that merely sits in the context."""
+    case_index._cases.clear()
+    mine, other = copy.deepcopy(SAMPLE), copy.deepcopy(OTHER)
+    mine["steps"][2]["narrative_md"] += " The axle box read 96 °C on the hand-held gun."
+    other["steps"][1]["narrative_md"] += " The cover bolts were re-torqued to 247 Nm."
+    case_index.put(mine, 1, stored(mine, hot=99))
+    case_index.put(other, 3, stored(other, hot=2))
+    rag.embed_query = lambda text: unit(0)
+    lib_chunk = {"chunk_id": "lib1", "doc_id": "VB_Manual", "title": "VB manual", "section": "Axle box",
+                 "page_num": 5, "text": "Axle box cover bolts: 85 Nm.", "coach_type": ["Vande Bharat"],
+                 "download_url": "https://pub.example/m.pdf"}
+    rag.retrieve = lambda q, k=8, trace=None: [(0.9, lib_chunk)]
+    rag.clarification_needed = lambda q, ex: None
+    reply = {}
+    main.llm.generate_answer = lambda q, ctx, lang, hist, max_tokens=None, attempts=None: (reply["text"], "stub")
+    nidaan.SESSION_SECRET, nidaan.STAFF_PASSWORD = "s", "pw"
+    client = TestClient(main.app)
+    auth = {"Authorization": "Bearer " + client.post("/api/auth/login", json={"password": "pw"}).json()["token"]}
+
+    reply["text"] = "Torque the cover bolts to 247 Nm, or 85 Nm per the manual."
+    r = client.post("/api/chat", json={"question": "axle box cover bolt torque"}, headers=auth).json()
+    check("another depot's case is cited but cannot confirm its value",
+          "247 Nm" not in r["answer"] and "85 Nm" in r["answer"]
+          and any(s["doc_id"] == other["case_id"] for s in r["sources_list"]), r["answer"])
+
+    reply["text"] = "In this case the axle box read 96 °C."
+    body = {"question": "what temperature was found?", "case": {"case_id": mine["case_id"], "step_id": "s3"}}
+    r = client.post("/api/chat", json=body, headers=auth).json()
+    check("inside a case, its own recorded value stands", "96 °C" in r["answer"], r["answer"])
+    reset()
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
