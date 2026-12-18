@@ -124,7 +124,7 @@ html.vb-min #app{grid-template-rows:1fr}
 /* ───────── NIDAAN: library references for the inspected part (part-panel.js) ───────── */
 .vbrefs-bar{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
 .vb-act{font:600 11px var(--disp);letter-spacing:.03em;text-decoration:none;color:#fff;background:var(--blue);border:1px solid var(--blue);border-radius:3px;padding:5px 9px}
-.vb-act:hover{background:var(--blue-dk)}.vb-act.vb-ghost{background:none;color:var(--blue)}.vb-act.vb-ghost:hover{background:var(--blue-pale)}
+.vb-act:hover{background:var(--blue-dk)}.vb-act.vb-card{background:#0f766e;border-color:#0f766e}.vb-act.vb-card:hover{background:#115e59}.vb-act.vb-ghost{background:none;color:var(--blue)}.vb-act.vb-ghost:hover{background:var(--blue-pale)}
 .vbrefs{margin-top:16px;border-top:1px solid var(--line);padding-top:2px}
 .vbrefs-n{font-size:11px;color:var(--tx3);line-height:1.45;margin-bottom:4px}
 .vbrefs-k{font:600 10px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:12px 0 5px}

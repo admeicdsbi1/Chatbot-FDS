@@ -13,6 +13,7 @@ export default function NidaanHeader({ session }: { session: Session | null }) {
           <span className="hidden text-[0.75rem] text-ink-faint sm:inline">{S.tagline}</span>
         </a>
         <a href="/cases" className={link}>{S.library}</a>
+        <a href="/parts" className={link}>{S.cards.nav}</a>
         <a href="/viewer/coach.html" target="_blank" rel="noopener" className={`${link} flex items-center gap-1`}>
           <Box size={14} aria-hidden /> {S.coach3d}
         </a>

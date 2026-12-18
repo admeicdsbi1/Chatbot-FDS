@@ -1,0 +1,237 @@
+{
+ "about": "Hand-written basics for the component cards, and which parts of the Indian Railways documents each card draws on. 'what' and 'how' are principles in our own words: no values, limits or steps, which come only from the documents. Built into frontend/data/cards.json by ingest/build_cards.py.",
+ "schedules": {
+  "D": {"t": "Daily safety examination", "every": "Every day"},
+  "T": {"t": "Trip / depot examination", "every": "Every 6 days or 10,000 km, whichever is earlier"},
+  "M": {"t": "Monthly", "every": "30 days ± 2 days"},
+  "Q": {"t": "Quarterly", "every": "90 days ± 3 days"},
+  "9M": {"t": "Nine-monthly", "every": "270 days ± 3 days"},
+  "SS1": {"t": "Shop schedule 1", "every": "18 months ± 45 days"},
+  "SS2": {"t": "Shop schedule 2", "every": "36 months ± 45 days"},
+  "SS3": {"t": "Shop schedule 3", "every": "72 months ± 45 days"},
+  "_p": 3
+ },
+ "sources": {
+  "hb": {"t": "Introductory Handbook on Train-18 (Train-Set), IRCAMTECH Gwalior, Nov 2018",
+         "note": "Written for the first trainset, so used here for principles only."},
+  "wp": {"t": "Wikipedia", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/"}
+ },
+ "cards": {
+  "VB-1.6": {
+   "short": "Pantograph",
+   "what": "The folding frame on the trailer coach roof that presses carbon strips against the overhead contact wire and brings the 25 kV supply into the train.",
+   "how": "Air fed into a bellows drive raises the frame, and the drive and springs set the upward contact force that keeps the strips on the wire as its height changes. Releasing the air lets the frame fold down. The strips slide along the wire and wear, so their condition and the contact force are what most checks look at. Only some of the pantographs in a rake are raised at a time; the train control chooses which. A small auxiliary compressor can raise it when the main air supply is not yet up.",
+   "cite": [{"s": "hb", "p": [14, 28, 37, 57]}, {"s": "wp", "a": "Pantograph (transport)", "u": "https://en.wikipedia.org/wiki/Pantograph_(transport)"}],
+   "schedule": [{"g": "^Pantograph$", "pages": [77, 79]}, {"g": "^Pantograph \\(SCHUNK\\)"}, {"g": "^Pantograph \\(FAIVELEY"}, {"g": "^Auxiliary Air Compressor\\(Pantograph"}],
+   "troubleshooting": ["PANTOGRAPH"],
+   "safety": [{"d": "VB_Trainset_Manual_V2_CS1_2026", "find": "pantograph is lowered and the VCB is earthed", "x": "Before work on the roof: pantograph lowered and VCB earthed; under the overhead line, the line isolated and earthed at both ends"}]
+  },
+  "VB-1.7": {
+   "short": "Vacuum circuit breaker",
+   "what": "The main switch between the pantograph and the main transformer. It connects the transformer to the overhead supply, and opens to cut it off on command or when a protection trips.",
+   "how": "Its contacts part inside a sealed vacuum bottle. With no gas between them, the arc that forms as they separate dies out at the next zero of the alternating current, so the contacts wear very little. A mechanism closes and opens it on command from the train control. An earthing switch beside it connects the pantograph and transformer side to earth for maintenance, and a key interlock makes sure the supply is cut and earthed before covers can be opened.",
+   "cite": [{"s": "hb", "p": [14, 28, 34]}, {"s": "wp", "a": "Vacuum interrupter", "u": "https://en.wikipedia.org/wiki/Vacuum_interrupter"}, {"s": "wp", "a": "Circuit breaker", "u": "https://en.wikipedia.org/wiki/Circuit_breaker"}],
+   "schedule": [{"g": "^VCB$", "pages": [77, 80]}, {"g": "^Vacuum Circuit Breaker ?\\(Make: SCHNEIDER"}, {"g": "^Vacuum Circuit Breaker ?\\(Make: AAL"}, {"g": "^Earthing Switch for VCB"}],
+   "troubleshooting": [],
+   "safety": [
+    {"d": "VB_SMI_VCB_Isolation_2024", "x": "VCB isolation procedure"},
+    {"d": "VB_SMI_VCB_Check_Drive_2024", "x": "Special drive to check the VCB trip train line"},
+    {"d": "VB_Trainset_Manual_V2_CS1_2026", "find": "pantograph is lowered and the VCB is earthed", "x": "Before work on the roof: pantograph lowered and VCB earthed; under the overhead line, the line isolated and earthed at both ends"}
+   ]
+  },
+  "VB-4.13": {
+   "short": "Main transformer",
+   "what": "Steps the overhead line voltage down to the lower voltages the traction and auxiliary converters work at, and keeps them electrically separate from the line.",
+   "how": "One primary winding takes the line supply through the VCB. Separate secondary windings feed the line converters of the motor coaches and the auxiliary converter. The windings sit in insulating oil, which a pump circulates through a radiator cooled by fans. A breather with drying agent lets the oil expand and contract without drawing in moist air. One transformer, under the trailer coach, serves both motor coaches of its basic unit.",
+   "cite": [{"s": "hb", "p": [28, 29, 30]}, {"s": "wp", "a": "Transformer types", "u": "https://en.wikipedia.org/wiki/Transformer_types"}],
+   "schedule": [{"g": "^Transformer$", "pages": [77, 79]}, {"n": "^11\\.", "pages": [116, 122]}],
+   "troubleshooting": ["MAIN TRANSFORMER"],
+   "safety": [{"d": "VB_Trainset_Manual_V2_CS1_2026", "find": "pantograph is lowered and the VCB is earthed", "x": "Before work on the roof: pantograph lowered and VCB earthed; under the overhead line, the line isolated and earthed at both ends"}]
+  },
+  "VB-4.3": {
+   "short": "Line and traction converter",
+   "what": "The converter under each motor coach that turns the transformer's single-phase AC into controlled three-phase power for the traction motors of one bogie.",
+   "how": "Its line converter rectifies the AC into a steady DC link, drawing current in step with the voltage so the train looks like a plain resistance to the supply. Capacitors in the DC link smooth the voltage and buffer energy between the two sides. The traction inverter switches IGBTs to build three-phase AC of variable voltage and frequency, which sets motor speed and torque. In electric braking the flow reverses and energy goes back to the line. A control unit runs both halves and reports faults to the train control.",
+   "cite": [{"s": "hb", "p": [30, 31, 34, 35, 36]}, {"s": "wp", "a": "Power inverter", "u": "https://en.wikipedia.org/wiki/Power_inverter"}, {"s": "wp", "a": "Insulated-gate bipolar transistor", "u": "https://en.wikipedia.org/wiki/Insulated-gate_bipolar_transistor"}],
+   "schedule": [{"g": "^Line and Traction Converter$", "pages": [77, 79]}, {"g": "^Line & Traction Converter \\(MEDHA\\)"}, {"g": "^DC Link Earthing Switch"}],
+   "troubleshooting": [],
+   "safety": [{"d": "VB_SMI_Traction_Prohibition_Isolation_2025", "x": "Isolation procedure when traction is prohibited (revised)"}]
+  },
+  "VB-5.3": {
+   "short": "Traction motor",
+   "what": "The three-phase induction motors that drive the axles of the motor coaches.",
+   "how": "The inverter feeds the stator with three-phase current, which sets up a rotating magnetic field. The field induces currents in the rotor bars and drags the rotor round, slightly slower than the field; changing the frequency changes the speed. When the field is made to run slower than the rotor, the motor works as a generator and brakes the train. The motors are fully suspended, held by the bogie frame instead of resting on the axle, so their weight is sprung and the track takes less impact. They are cooled by air drawn in through filters.",
+   "cite": [{"s": "hb", "p": [13, 20, 27, 34]}, {"s": "wp", "a": "Traction motor", "u": "https://en.wikipedia.org/wiki/Traction_motor"}, {"s": "wp", "a": "Induction motor", "u": "https://en.wikipedia.org/wiki/Induction_motor"}],
+   "schedule": [{"g": "^Traction Motor and TM Cable Junction Box$", "pages": [77, 80]}, {"g": "^Traction Motor \\(TSA/Medha\\)"}, {"g": "^TM ?Cable Junction Box"}],
+   "troubleshooting": ["TRACTION MOTOR"],
+   "safety": [{"d": "VB_SMI_Traction_Prohibition_Isolation_2025", "x": "Isolation procedure when traction is prohibited (revised)"}]
+  },
+  "VB-5.4": {
+   "short": "Gear drive",
+   "what": "The gearbox between each traction motor and its axle. It turns the fast, light turning of the motor shaft into the slower, stronger turning the wheels need.",
+   "how": "A small pinion on the motor side meshes with a large gear on the axle. Helical teeth engage gradually, so the drive runs quieter and shares the load over more than one tooth at a time. With a fully suspended motor the gearbox rides on the axle while the motor is held by the bogie frame, so a flexible coupling between them takes up their relative movement. Oil in the housing lubricates the teeth and bearings and the seals keep it in, so leaks, oil condition and the alignment between motor and gearbox are the usual checks.",
+   "cite": [{"s": "hb", "p": [20, 64]}, {"s": "wp", "a": "Gear", "u": "https://en.wikipedia.org/wiki/Gear"}],
+   "schedule": [{"g": "^Traction Gearbox$", "pages": [4, 6]}, {"g": "^Traction Gearbox \\(MC\\)"}],
+   "troubleshooting": ["GEAR DRIVE"],
+   "safety": []
+  },
+  "VB-4.14": {
+   "short": "Auxiliary converter",
+   "what": "The converter under the trailer coach that makes the train's hotel supplies: three-phase AC for air-conditioning, compressors, pumps and fans, and DC for control, lighting and battery charging.",
+   "how": "It takes the auxiliary windings of the main transformer, rectifies them into a DC link and inverts that into a steady three-phase supply whatever the line voltage does. It has two inverter modules, AC-1 and AC-2. A separate DC converter, isolated through its own transformer, feeds the DC bus. Fans force air through the unit, so blocked filters show up as rising temperatures.",
+   "cite": [{"s": "hb", "p": [36, 37, 39, 40, 41]}, {"s": "wp", "a": "Power inverter", "u": "https://en.wikipedia.org/wiki/Power_inverter"}],
+   "schedule": [{"g": "^Auxiliary Converter unit$", "pages": [77, 79]}, {"g": "^Auxiliary Converter Unit \\(MEDHA\\)"}],
+   "troubleshooting": [],
+   "safety": []
+  },
+  "VB-4.11": {
+   "short": "Battery box",
+   "what": "The DC battery under the driving and non-driving trailer coaches. It keeps control, lights and communication alive when there is no overhead supply, and powers the controls needed to raise the pantograph and start up.",
+   "how": "While the converters run, a battery charger fed from the DC bus keeps it charged, limiting both voltage and current. With the line supply gone, the battery carries the essential DC loads for a limited time. If loads are left on in a stabled train it can be drained so far that it cannot start the train again. The modules are lithium iron phosphate cells.",
+   "cite": [{"s": "hb", "p": [12, 37, 42, 43]}, {"s": "wp", "a": "Lithium iron phosphate battery", "u": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery"}],
+   "schedule": [{"g": "^Battery Box Unit"}, {"g": "^Battery Module LFP"}, {"g": "^Battery Charger$"}],
+   "troubleshooting": [],
+   "safety": [{"d": "VB_SMI_Battery_Deep_Discharge_2024", "x": "How to avoid deep discharge of the battery"}]
+  },
+  "VB-4.4": {
+   "short": "Brake chopper resistor",
+   "what": "Resistor banks under the motor coach that turn surplus electrical energy into heat to protect the converter's DC link.",
+   "how": "In electric braking the motors return energy to the DC link. When the overhead line cannot take it back, or during sudden load changes, the link voltage rises. A chopper, an IGBT switch, then connects the resistor across the link in rapid pulses and burns off the excess until the voltage is back within limits. The resistors run hot and are cooled by air, so mountings, insulators and connections are checked for heat damage.",
+   "cite": [{"s": "hb", "p": [31, 32]}, {"s": "wp", "a": "Dynamic braking", "u": "https://en.wikipedia.org/wiki/Dynamic_braking"}],
+   "schedule": [{"g": "^Brake Chopper Resistor"}],
+   "troubleshooting": [],
+   "safety": []
+  },
+  "VB-1.1": {
+   "short": "Roof-mounted AC unit (RMPU)",
+   "what": "The roof-mounted air-conditioning package of each coach: compressors, condenser, evaporator and blowers in one unit.",
+   "how": "It works on the vapour-compression cycle. The compressor squeezes refrigerant gas, which gives up its heat in the condenser coil to outside air blown across it. The liquid then passes an expansion valve, drops in pressure and boils in the evaporator, taking heat from the saloon air the blower pushes through. A controller switches compressors and heaters to hold the set temperature, and pressure cut-outs stop a compressor when pressures go out of range. Dirty air filters and condenser coils are the commonest cause of poor cooling.",
+   "cite": [{"s": "hb", "p": [12, 13, 14, 36]}, {"s": "wp", "a": "Air conditioning", "u": "https://en.wikipedia.org/wiki/Air_conditioning"}],
+   "schedule": [{"g": "^HVAC System\\(RMPU", "pages": [77, 80]}, {"g": "^General$", "pages": [141, 143], "label": "RMPU: general"}, {"n": "^31\\."}],
+   "troubleshooting": ["RMPU"],
+   "safety": [
+    {"d": "VB_SMI_CPA_RMPU_2024", "x": "Condenser/compressor protection (CPA) in RMPUs"},
+    {"d": "VB_SMI_Summer_Preparedness_2025", "x": "Summer preparedness drive"}
+   ]
+  },
+  "VB-4.10": {
+   "short": "Air compressor and dryer",
+   "what": "The motor-driven compressor that makes the train's compressed air, with a dryer that takes the moisture out.",
+   "how": "Air drawn in through a filter is compressed into the main reservoir, and the main reservoir pipe carries it along the train to the brakes, doors, air springs and other users. Compressing air heats it and concentrates its water vapour, so it is cooled and passed through a dryer whose drying agent adsorbs the moisture and is then regenerated. Dry air keeps valves from corroding and freezing. A governor starts and stops the compressor between pressure limits, and the train control shares the work among the compressors of the rake.",
+   "cite": [{"s": "hb", "p": [12, 22, 27, 57]}, {"s": "wp", "a": "Air compressor", "u": "https://en.wikipedia.org/wiki/Air_compressor"}, {"s": "wp", "a": "Compressed air dryer", "u": "https://en.wikipedia.org/wiki/Compressed_air_dryer"}],
+   "schedule": [{"n": "^2\\.2\\.[1-8]$"}],
+   "troubleshooting": [],
+   "safety": [
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "if MR Pressure is less than", "x": "En route: main reservoir pressure low"},
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "Majority MR Drop detected", "x": "En route: main reservoir drop in most coaches"}
+   ]
+  },
+  "VB-5.6": {
+   "short": "Brake disc",
+   "what": "Brake discs mounted on the wheels themselves, which the pads clamp to slow and stop the train.",
+   "how": "Friction between pads and disc turns the train's energy of motion into heat, which the disc absorbs and gives off to the air through its cooling fins. Mounting the discs on the wheels leaves the axle free for the gearbox on motor bogies and saves space and maintenance. Repeated heating and cooling can cause hot spots and fine surface cracks, and the friction faces wear thinner, so faces, cracks and fixing bolts are what inspections look at. Electric braking does much of the work at speed; the friction brake takes over at low speed and in emergencies.",
+   "cite": [{"s": "hb", "p": [8, 20, 26]}, {"s": "wp", "a": "Disc brake", "u": "https://en.wikipedia.org/wiki/Disc_brake"}],
+   "schedule": [{"g": "^Brake Disc Assembly"}],
+   "troubleshooting": [],
+   "safety": [
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "EP stuck brake will be detected", "x": "En route: brake detected stuck"},
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "Parking brake Applied", "x": "En route: parking brake detected applied"}
+   ]
+  },
+  "VB-5.7": {
+   "short": "Brake caliper",
+   "what": "Compact brake units on the bogie that squeeze pads against the wheel-mounted discs. Some also hold the parking brake.",
+   "how": "Brake cylinder pressure from the bogie's brake control unit pushes a piston, and a lever mechanism carries the force to the two pads. The pressure is set electronically for the load in the coach, and wheel-slide protection eases it when a wheel starts to lock. Units with a parking brake have a strong spring that applies the brake when its air is released, while air pressure holds it off; a manual release lets a train without air be moved.",
+   "cite": [{"s": "hb", "p": [22, 23, 24, 25, 26]}, {"s": "wp", "a": "Disc brake", "u": "https://en.wikipedia.org/wiki/Disc_brake"}, {"s": "wp", "a": "Railway air brake", "u": "https://en.wikipedia.org/wiki/Railway_air_brake"}],
+   "schedule": [{"g": "^Brake Disc Assembly"}, {"g": "^Under Frame Brake components"}],
+   "troubleshooting": [],
+   "safety": [
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "EP stuck brake will be detected", "x": "En route: brake detected stuck"},
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "Parking brake Applied", "x": "En route: parking brake detected applied"},
+    {"d": "VB_Caliper_AirSpring_Height_Clarification_2024", "x": "Measuring the brake caliper mounting surface (clarification)"}
+   ]
+  },
+  "VB-5.8": {
+   "short": "Axle box and bearing",
+   "what": "The housing at each axle end that holds the axle bearing, a sealed cartridge taper roller bearing (CTRB), and passes the weight of the bogie onto the axle.",
+   "how": "Tapered rollers carry both the vertical load and the sideways push of curves. The cartridge comes greased and sealed, so in service it is judged from outside: temperature, vibration, noise, grease escaping at the seals and the state of the end cover. Fittings on the axle-end covers carry the speed sensors for wheel-slide protection and the earth-return brushes. A failing bearing runs hot and rough well before it seizes, which is why temperature and vibration are monitored.",
+   "cite": [{"s": "hb", "p": [25, 65]}, {"s": "wp", "a": "Axlebox", "u": "https://en.wikipedia.org/wiki/Axlebox"}, {"s": "wp", "a": "Tapered roller bearing", "u": "https://en.wikipedia.org/wiki/Tapered_roller_bearing"}],
+   "schedule": [{"g": "^CTRB & WSP Equipment"}, {"g": "^Axle Speed Sensor and Phonic Wheel"}],
+   "troubleshooting": [],
+   "safety": [
+    {"d": "VB_CTRB_Guidelines_2025", "x": "RDSO guidelines for controlling CTRB failures"},
+    {"d": "VB_CTRB_Bearing_Maintenance_2025", "x": "CTRB failures: maintenance of bearings"},
+    {"d": "VB_CTRB_Vibration_Temperature_Monitoring_2026", "x": "Monitoring CTRB vibration and temperature"},
+    {"d": "VB_Thermal_Imaging_Guidelines_2024", "x": "Thermal imaging of coaches"},
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "AXLE LOCK", "x": "En route: axle lock detected"}
+   ]
+  },
+  "VB-5.10": {
+   "short": "Air springs",
+   "what": "Rubber air bellows between the bogie frame and the coach body, the secondary suspension. They carry the body on a cushion of air.",
+   "how": "Each spring is fed from the main reservoir through a levelling valve, which lets air in or out as the load changes so the floor stays at the same height. The air pressure also tells the brake system how heavy the coach is, so braking force matches the load. If a spring loses its air the coach sits lower and rides harder; the train control detects this and the speed has to be restricted. Leaks are the usual fault.",
+   "cite": [{"s": "hb", "p": [15, 20, 24, 57, 67]}, {"s": "wp", "a": "Air suspension", "u": "https://en.wikipedia.org/wiki/Air_suspension"}],
+   "schedule": [{"g": "^Air Spring System"}, {"g": "^Levelling Valve"}, {"g": "^Installation Lever Assembly"}],
+   "troubleshooting": [],
+   "safety": [
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "Train has Crossed the max speed limit", "x": "En route: train crossed the speed limit for a suspension failure"},
+    {"d": "VB_ASDIS_Protocol_2024", "x": "Air spring deflation indication system (ASDIS)"},
+    {"d": "VB_AS_Leakage_ZR_Instruction_2024", "x": "Arresting leakages in the air suspension"},
+    {"d": "VB_AS_Leakage_Test_2023", "x": "Leakage test of the air suspension"}
+   ]
+  },
+  "VB-5.5": {
+   "short": "Wheelset",
+   "what": "Two solid wheels pressed onto a steel axle. The wheelset carries the coach on the rails and guides it; on motor bogies it also takes the drive.",
+   "how": "The treads are coned, so on a curve the outer wheel runs on a larger diameter than the inner one and the wheelset steers itself; the flange is only a last guard. As tread and flange wear, the profile changes and the ride gets worse, so wheels are measured and re-turned on a wheel lathe, removing as little metal as possible. Wheels on the same axle, bogie and coach have to stay close in diameter. The wheels also carry the brake discs.",
+   "cite": [{"s": "hb", "p": [21, 64]}, {"s": "wp", "a": "Wheelset (rail transport)", "u": "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)"}],
+   "schedule": [{"g": "^Wheels and Axles"}],
+   "troubleshooting": [],
+   "safety": [
+    {"d": "VB_Wheel_Reprofiling_2025", "x": "Re-profiling of wheels (RDSO to zonal railways)"},
+    {"d": "VB_Wheel_Diameter_Difference_2025", "x": "Permissible difference in wheel diameter"},
+    {"d": "VB_IWWP_Worn_Wheel_Profile_2023", "x": "Use of the intermediate worn wheel profile (IWWP)"}
+   ]
+  },
+  "VB-2.3": {
+   "short": "Plug door",
+   "what": "The automatic passenger entrance door. The leaf moves out and along the body side and closes flush into the opening, and a step slides out over the platform gap.",
+   "how": "The door drive swings the leaf outwards and slides it along guide rails; on closing it draws the leaf back into the opening and presses it against the seals, which keeps the coach airtight and quiet at speed. Each door's controller reports whether it is closed and locked, and only when every door is closed does the all-doors-closed train line allow traction. So a single door that does not prove closed can hold the whole train.",
+   "cite": [{"s": "hb", "p": [8, 18, 19, 57]}, {"s": "wp", "a": "Plug door", "u": "https://en.wikipedia.org/wiki/Plug_door"}],
+   "schedule": [{"g": "^Plug Doors$", "pages": [6, 8]}, {"g": "^Plug Doors-"}],
+   "troubleshooting": ["PLUG DOORS"],
+   "safety": [
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "ADCR input low", "x": "En route: door open detected"},
+    {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "ADCR is high", "x": "En route: all-doors-closed (ADCR) mismatch"},
+    {"d": "VB_SMI_ADCR_Operating_2023", "x": "Operating procedure for the ADCR"}
+   ]
+  },
+  "VB-2.7": {
+   "short": "Semi-permanent coupler",
+   "what": "The bar coupler that joins the coaches within a basic unit. It stays coupled in service and is separated only in the depot.",
+   "how": "A drawbar with draft gear carries the pull and push between coaches through elements that absorb shocks, without the free play of an automatic coupler, so starting and braking feel smooth. Because power is spread along the train, the forces through each coupler are lower than behind a locomotive. The driving ends have automatic centre buffer couplers for coupling to another train or a rescue locomotive. The couplers sit low so the sealed gangway can pass above them.",
+   "cite": [{"s": "hb", "p": [9, 15]}, {"s": "wp", "a": "Railway coupling", "u": "https://en.wikipedia.org/wiki/Railway_coupling"}],
+   "schedule": [{"g": "^Semi-Permanent Coupler$", "pages": [4, 6]}, {"g": "^Semi-Permanent Coupler\\("}],
+   "troubleshooting": ["SEMI-PERMANENT COUPLER"],
+   "safety": []
+  },
+  "VB-3.10": {
+   "short": "Vacuum toilet",
+   "what": "Toilets that empty the bowl by suction into a sealed tank under the coach, using very little water and discharging nothing on the track.",
+   "how": "Pressing flush opens a valve between the bowl and a pipe held under vacuum, and the pressure difference pulls the contents away in a moment while a little rinse water cleans the bowl. A controller runs the cycle and checks that the vacuum builds as expected; when it does not, it signals a fault. The waste goes to a bio-digester tank where bacteria break it down. Most faults come from blockages, air leaks and the water supply.",
+   "cite": [{"s": "hb", "p": [8, 17, 44]}, {"s": "wp", "a": "Vacuum toilet", "u": "https://en.wikipedia.org/wiki/Vacuum_toilet"}],
+   "schedule": [{"g": "^Water Supply System & Vacuum Evacuation System$", "pages": [6, 8]}, {"g": "^Vacuum Evacuation System"}, {"g": "^Bio Digester Tank"}],
+   "troubleshooting": ["VACUUM BIO TOILET", "^ERROR ROUTINE$"],
+   "safety": [{"d": "VB_Bio_Toilet_Maintenance_RB_2023_07_03", "x": "Maintenance of bio-toilets (Railway Board)"}]
+  },
+  "VB-3.13": {
+   "short": "Fire and smoke detection",
+   "what": "Smoke detection in the coach with a control panel that alerts the crew, and an aerosol system that can put out a fire.",
+   "how": "The smoke detection system (FSDS) is of the aspiration type: a fan draws air from the coach through sampling pipes to a detector, where smoke particles scatter light onto a sensor and raise the alarm. The panel passes alarms to the train control and the driver's display. A separate aerosol fire detection and suppression system (FDSS) can discharge to put out a fire. Blocked pipes and dirty detectors are the usual faults, so the system is tested regularly with an electronic tester.",
+   "cite": [{"s": "wp", "a": "Smoke detector", "u": "https://en.wikipedia.org/wiki/Smoke_detector"}, {"s": "wp", "a": "Fire alarm system", "u": "https://en.wikipedia.org/wiki/Fire_alarm_system"}],
+   "schedule": [{"g": "^FSDS & FDSS$", "pages": [6, 8]}, {"g": "^FSDS \\(Aspiration"},{"g": "^FDSS\\(Aerosol"}],
+   "troubleshooting": [],
+   "safety": [{"d": "IRCAMTECH_FSDS_FDSS_Vol1", "x": "Maintenance manual for FSDS and FDSS (IRCAMTECH)"}]
+  }
+ }
+}

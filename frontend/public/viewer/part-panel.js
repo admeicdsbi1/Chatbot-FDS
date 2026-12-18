@@ -21,16 +21,18 @@
     report: 'Reports and studies'
   };
   const STR = {
-    ask: 'Ask about this part', related: 'Related cases', refs: n => `${n} library reference${n === 1 ? '' : 's'}`,
+    card: 'Component card', ask: 'Ask about this part', related: 'Related cases', refs: n => `${n} library reference${n === 1 ? '' : 's'}`,
     none: 'No library passage names this part yet.',
     head: 'From the library', loading: 'Loading library references…', failed: 'Library references could not be loaded.',
     count: (p, d) => `${p} passage${p === 1 ? '' : 's'} in ${d} document${d === 1 ? '' : 's'} name this part. Each link opens the PDF at that page: read values and steps there.`,
     page: 'p.', also: 'also', draft: 'draft'
   };
 
-  let data = null, failed = false;
+  let data = null, failed = false, cards = {};
   fetch('part-refs.json').then(r => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(d => { data = d; render(); }, () => { failed = true; render(); });
+  // parts with a component card (built by ingest/build_cards.py): code -> short name
+  fetch('cards-index.json').then(r => (r.ok ? r.json() : {})).then(d => { cards = d || {}; render(); }, () => {});
 
   function el(tag, attrs, ...kids) {
     const e = document.createElement(tag);
@@ -53,6 +55,7 @@
     const count = data && data.counts[cur.code];
 
     const bar = el('div', { cls: 'vbrefs-bar' },
+      cards[cur.code] ? el('a', { href: '/parts/' + encodeURIComponent(cur.code), target: '_top', cls: 'vb-act vb-card' }, STR.card) : null,
       el('a', { href: askUrl(cur.code, cur.name), target: '_top', cls: 'vb-act' }, STR.ask),
       el('a', { href: '/cases?part=' + encodeURIComponent(cur.code), target: '_top', cls: 'vb-act' }, STR.related),
       data && refs.length ? el('a', { href: '#vbrefs', cls: 'vb-act vb-ghost' }, STR.refs(refs.length)) : null);
