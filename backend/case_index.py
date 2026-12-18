@@ -29,7 +29,12 @@ import case_store
 import embed
 import rag
 
-CASE_MIN_SCORE = 0.62     # cosine; see test_case_index.py for the measured spread
+# Cosine floor. Measured 2026-12-18 (gemini-embedding-001, 768-d) against the sample
+# case's 7 passages: 7 related questions 0.681-0.759 (median 0.738), 9 unrelated depot
+# questions 0.552-0.657 (median 0.583); the first guess, 0.62, let 4 of the 9 through.
+# 0.67 sits in the 0.025 gap. One synthetic case is a thin basis: re-measure once real
+# cases are published, since more passages raise the best unrelated score.
+CASE_MIN_SCORE = 0.67
 CASE_TOP = 2
 HARD_MAX = 1600           # ingest/chunker.py HARD_MAX
 DOC_TYPE = "case_study"
