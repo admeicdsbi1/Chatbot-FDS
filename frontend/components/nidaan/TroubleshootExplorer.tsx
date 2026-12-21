@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Box, ChevronRight, FileText, IdCard, MessageSquare, Search, X } from "lucide-react";
+import { Box, ChevronRight, FileText, GraduationCap, IdCard, MessageSquare, Search, X } from "lucide-react";
 import { S } from "@/lib/nidaan/strings";
 import { entryColumns, pageUrl, type Doc, type Fault } from "@/lib/nidaan/cards";
 import { cameraFor, listsCauses, viewerHref, type Place, type TGroup, type TProc, type Troubleshoot } from "@/lib/nidaan/troubleshoot";
@@ -196,10 +196,14 @@ function PlaceLine({ x }: { x: Place }) {
   );
 }
 
-function Actions({ x, ask }: { x: Place; ask?: string }) {
+function Actions({ x, ask, practise }: { x: Place; ask?: string; practise?: string }) {
   const act = "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.78rem] font-medium transition";
   return (
     <div className="flex flex-wrap gap-2">
+      {practise && (
+        <a href={`/simulator?eq=${encodeURIComponent(practise)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`} data-practise={practise}>
+          <GraduationCap size={14} aria-hidden /> {S.ts.practise}</a>
+      )}
       {x.part && (
         <a href={viewerHref(x)} target="_blank" rel="noopener" className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
           <Box size={14} aria-hidden /> {S.ts.open3d}</a>
@@ -249,7 +253,7 @@ function Detail({ sel, manual, smi }: { sel: NonNullable<Sel>; manual?: Doc; smi
         {!norm(f.f).startsWith(norm(g.cols[0])) && <span className="text-ink-faint">{g.cols[0]}: </span>}{f.f}
       </h2>
       <PlaceLine x={g} />
-      <Actions x={g} ask={`Vande Bharat ${g.name}, "${f.f}": possible causes and the checks to do`} />
+      <Actions x={g} ask={`Vande Bharat ${g.name}, "${f.f}": possible causes and the checks to do`} practise={causal ? g.id : undefined} />
       {(causal || n > 1) && <p className="pt-1 text-[0.75rem] font-semibold text-ink-dim">{causal ? S.ts.causes(n) : S.ts.entries(n)}</p>}
       <ol className="space-y-2">
         {f.c.map((e, j) => (
