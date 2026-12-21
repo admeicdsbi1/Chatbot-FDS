@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, ChevronRight, FileText, GraduationCap, IdCard, MessageSquare, Search, X } from "lucide-react";
 import { S } from "@/lib/nidaan/strings";
+import DriverScene from "./DriverScene";
 import { entryColumns, pageUrl, type Doc, type Fault } from "@/lib/nidaan/cards";
 import { cameraFor, listsCauses, viewerHref, type Place, type TGroup, type TProc, type Troubleshoot } from "@/lib/nidaan/troubleshoot";
 
@@ -29,6 +30,10 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
   const [ready, setReady] = useState(false);
   const [no3d, setNo3d] = useState(false);
   const [mounted, setMounted] = useState(false);
+  // a driver-display scene drives the viewer itself while it is shown; Present fills the screen
+  const [sceneView, setSceneView] = useState<Record<string, unknown> | null>(null);
+  const [presenting, setPresenting] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const detail = useRef<HTMLDivElement>(null);
   const manual = data.docs[data.trouble_doc];
@@ -47,6 +52,7 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
 
   function choose(s: Sel, scroll = true) {
     setSel(s);
+    setPresenting(false);
     const h = !s ? "" : "g" in s ? `#${s.g.id}/${s.i + 1}` : `#driver/${s.e.id}`;
     history.replaceState(null, "", h || location.pathname);
     if (s && "g" in s) setOpen((o) => new Set(o).add(s.g.id));
@@ -84,12 +90,29 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
 
   const place: Place | null = sel ? ("g" in sel ? sel.g : sel.e) : null;
   useEffect(() => {
-    if (!ready || no3d || !place?.part) return;
+    if (!ready || no3d) return;
+    if (sceneView) { frame.current?.contentWindow?.postMessage(sceneView, location.origin); return; }
+    if (!place?.part) return;
     frame.current?.contentWindow?.postMessage({
       type: "vb:view", coach_type: place.coach, focus_part: place.part,
       camera: cameraFor(place), highlight: [{ part_id: place.part, tone: "fault" }],
     }, location.origin);
-  }, [ready, no3d, place]);
+  }, [ready, no3d, place, sceneView]);
+
+  useEffect(() => {   // Present: full screen where the browser allows it, else a fixed overlay; Esc leaves
+    const el = stage.current;
+    if (!presenting || !el) return;
+    if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+    const left = () => { if (!document.fullscreenElement) setPresenting(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setPresenting(false); };
+    document.addEventListener("fullscreenchange", left);
+    addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("fullscreenchange", left);
+      removeEventListener("keydown", esc);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, [presenting]);
 
   const chip = "rounded-lg px-2.5 py-1.5 text-left text-[0.8rem] leading-snug transition";
   const h2 = "text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-accent";
@@ -169,12 +192,17 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
       </div>
 
       <div ref={detail} className="order-1 min-w-0 scroll-mt-16 lg:order-2">
-        <div className="space-y-4 lg:sticky lg:top-16">
+        <div ref={stage} data-stage={presenting ? "present" : undefined}
+          className={presenting ? "fixed inset-0 z-50 grid gap-4 bg-bg-base p-4 lg:grid-cols-[minmax(0,1fr)_30rem]" : "space-y-4 lg:sticky lg:top-16"}>
           {mounted ? (
             <iframe ref={frame} src="/viewer/coach.html?ui=min" title="3D coach view"
-              className={`h-[16rem] w-full rounded-xl border border-line/15 bg-bg-sunken sm:h-[22rem] ${no3d ? "hidden" : sel ? "" : "hidden lg:block"}`} />
+              className={`w-full rounded-xl border border-line/15 bg-bg-sunken ${presenting ? "h-full min-h-[16rem]" : "h-[16rem] sm:h-[22rem]"} ${no3d ? "hidden" : sel ? "" : "hidden lg:block"}`} />
           ) : <div className="hidden h-[22rem] rounded-xl border border-line/15 bg-bg-sunken lg:block" />}
-          {sel ? <Detail sel={sel} manual={manual} smi={smi} /> : (
+          {sel ? (
+            <div className={presenting ? "min-h-0 overflow-y-auto pr-1" : ""}>
+              <Detail sel={sel} manual={manual} smi={smi} onView={setSceneView} presenting={presenting} onPresent={setPresenting} />
+            </div>
+          ) : (
             <div className="rounded-xl border border-dashed border-line/25 px-4 py-5" data-detail="none">
               <p className="text-[0.9rem] font-medium text-ink">{S.ts.pick}</p>
               <p className="mt-1 text-[0.8rem] leading-relaxed text-ink-dim">{S.ts.pickNote}</p>
@@ -220,14 +248,19 @@ function Actions({ x, ask, practise }: { x: Place; ask?: string; practise?: stri
   );
 }
 
-function Detail({ sel, manual, smi }: { sel: NonNullable<Sel>; manual?: Doc; smi?: Doc }) {
+function Detail({ sel, manual, smi, onView, presenting, onPresent }: {
+  sel: NonNullable<Sel>; manual?: Doc; smi?: Doc;
+  onView: (v: Record<string, unknown> | null) => void; presenting: boolean; onPresent: (on: boolean) => void;
+}) {
   if ("e" in sel) {
     const e = sel.e;
     return (
       <div className="space-y-3" data-detail={`driver/${e.id}`} aria-live="polite">
         <p className="text-[0.72rem] font-semibold uppercase tracking-wide text-accent">{S.ts.driver}</p>
         <h2 className="text-[1.1rem] font-semibold leading-snug text-ink">{e.t}</h2>
-        <PlaceLine x={e} />
+        {e.ddu
+          ? <DriverScene key={e.id} id={e.id} s={e.ddu} smi={smi} onView={onView} presenting={presenting} onPresent={onPresent} />
+          : <PlaceLine x={e} />}
         <DocLink d={smi} p={e.p} className="flex items-center gap-3 rounded-xl border border-accent/40 bg-accent/5 px-4 py-3 text-accent transition hover:bg-accent/10">
           <FileText size={20} aria-hidden className="shrink-0" />
           <span>

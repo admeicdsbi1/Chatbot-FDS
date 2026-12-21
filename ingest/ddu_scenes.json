@@ -1,0 +1,69 @@
+{
+  "about": "Driver-display scenes for the troubleshooting explorer: what the DDU shows for a fault and the isolation steps, each step quoted as the SMI En-route Troubleshooting (VB/SMI/E/18) prints it, with the PDF page it is on and the part the 3D coach shows for it. Text keeps the SMI's own spelling as the knowledge base's text and the PDF's text layer give it. 'at': which coach the step is shown on: 'fault' = the coach the presenter marks as faulty, 'cab' = the leading DTC (C1), 'bu' = the DTC/NDTC of the marked coach's basic unit. A step with no part says where its item is not stated in the SMI. Checked by ingest/build_troubleshoot.py; placements are for depot review.",
+  "scenes": {
+    "ep-brake-stuck": {
+      "unit": "coach",
+      "faults": ["EP Brake stuck detected in Coach", "EP Brake stuck detected in Rake"],
+      "faults_p": 6,
+      "effect": "Traction will be Prohibited by the TCMS and brake will be applied by TCMS till the train speed reaches zero kmph",
+      "legend": "Stuck Brake",
+      "lamp": "MIN 1 BRK APPLIED",
+      "title": "EP Stuck brake Detected",
+      "screen_p": 9,
+      "conditions": [
+        "1. Train Speed is greater than 10 kmph.",
+        "2. MCH is in Coast or Motoring.",
+        "3. EP brake applied feedback through communication,is high in atleast one coach."
+      ],
+      "softkeys": ["Brake", "Min1 Brake Applied Loop"],
+      "steps": [
+        { "t": "Go to brake screen, release the holding brake(Ensure parking brake is applied in this state for safety)", "p": 9, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "key": "Brake" },
+        { "t": "After releasing the holding brake, If any of the pressure is not becoming 0, then it is an indication that brake is applied.", "p": 9, "part": "VB-5.7", "at": "fault", "cam": "bogie" },
+        { "t": "Isolate the EP brake in that bogie/coach manually using EP isolation cock.", "p": 9, "part": "VB-4.5", "at": "fault", "cam": "underframe" },
+        { "t": "Verify physically whether Brakes were released in all coaches.", "p": 10, "part": "VB-5.7", "at": "fault", "cam": "bogie", "tone": "info" },
+        { "t": "Go to “Min1 Brake Applied Loop” status screen and verify BC pressure switch status of all coaches.", "p": 10, "key": "Min1 Brake Applied Loop", "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
+      ]
+    },
+    "parking-brake-stuck": {
+      "unit": "coach",
+      "faults": ["At-least one Parking brake Applied in rake, Traction is prohibited."],
+      "faults_p": 17,
+      "effect": "Traction will be Prohibited by the TCMS",
+      "legend": "PB Applied",
+      "title": "Atleast One Parking Brake Applied in Rake",
+      "screen_p": 18,
+      "softkeys": ["Min1 PB Applied Loop", "PB Override Settings"],
+      "steps": [
+        { "t": "Ensure MR pressure is above 7.5 bar and Give parking brake release command from occupied cab.", "p": 18, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Check if all the parking brakes are released and fault is recovering.", "p": 18, "part": "VB-5.7", "at": "fault", "cam": "bogie" },
+        { "t": "If fault is not recovering Go to Min1 PB train line screen, identify the coach in which parking brake applied feedback is coming.", "p": 18, "key": "Min1 PB Applied Loop", "part": "VB-5.7", "at": "fault", "cam": "bogie", "mark": true },
+        { "case": "CASE 1: If the parking brake applied input is coming because of the MCB tripping then do the following.", "t": "Normalise the MCB.", "p": 19, "part": "VB-3.9", "at": "fault", "cam": "saloon" },
+        { "case": "CASE 1", "t": "Give parking brake release command.", "p": 19, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "case": "CASE 2: If the parking brake applied is genuine and we want to release then following should be done.", "t": "Mechanically release the respective coach parking brake", "p": 19, "part": "VB-5.7", "at": "fault", "cam": "bogie" },
+        { "case": "CASE 2", "t": "Isolate respective coach parking brake through isolation cock", "p": 19, "part": "VB-4.5", "at": "fault", "cam": "underframe" },
+        { "case": "CASE 2", "t": "Isolate PB applied loop through PB isolation switch", "p": 19, "at": "fault", "where": "Where the PB isolation switch sits is not stated in the SMI." },
+        { "case": "CASE 2", "t": "Isolate respective coach parking brake through DDU PB override settings.", "p": 19, "key": "PB Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
+      ]
+    },
+    "mr-pressure-low": {
+      "unit": "bu",
+      "faults": ["MR Too Low For Operations , Traction Prohibited"],
+      "faults_p": 38,
+      "effect": "Traction will be prohibited by the TCMS if MR Pressure is less than 6.5 bar",
+      "legend": "MR Low",
+      "title": "MR Pressure low Detected",
+      "screen_p": 39,
+      "softkeys": ["MAC Control Settings", "Air Spring"],
+      "steps": [
+        { "t": "Verify weither the Auxillary supply is ok and Main air compressor is running.", "p": 39, "part": "VB-4.10", "at": "bu", "cam": "underframe" },
+        { "t": "If the Main air compressor are not running, press start all compressor switch to turn on MAC and wait for few minutes.", "p": 39, "part": "VB-4.10", "at": "bu", "cam": "underframe", "where": "Where the start all compressor switch sits is not stated in the SMI." },
+        { "t": "If the MR pressure is building then the fault will recover automatically at 7.5 Bar.", "p": 39, "part": "VB-4.6", "at": "bu", "cam": "underframe", "tone": "info" },
+        { "t": "If the MR pressure is not increasing, then Go to the air spring screen to check the MR pressure in each basic unit.", "p": 39, "key": "Air Spring", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Identify, in which basic unit MR pressure is low.", "p": 39, "key": "Air Spring", "part": "VB-4.6", "at": "bu", "cam": "underframe", "mark": true },
+        { "t": "Check for any leakages in MR line in that particular BU.", "p": 39, "part": "VB-5.13", "near": true, "at": "bu", "cam": "underframe" },
+        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-4.5", "at": "bu", "cam": "underframe" },
+        { "t": "If no leakage is found,then directly isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
+      ]
+    }
+  }
+}

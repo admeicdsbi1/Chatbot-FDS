@@ -5,7 +5,9 @@
                          &hl=VB-5.8:fault:B2-A3-L,VB-5.7:suspect&ui=min
                hl items are part:tone[:where]; where = any of B1|B2, A1..A4, L|R|centre joined by '-'.
    postMessage (same origin only):
-     parent -> viewer  { type: 'vb:view', ...a case step's `view`, context? }
+     parent -> viewer  { type: 'vb:view', ...a case step's `view`, context?, zoom?, pulse? }
+                       zoom: fly in to focus_part after the camera preset; pulse: the fault tint breathes;
+                       labels: 'focus' shows only the focus part's callout
                        context = { case_id, parts: case.parts[], related?: { [part_id]: n } }
      viewer -> parent  { type: 'vb:ready', no3d? }   { type: 'vb:partSelected', part }
    Highlight tones are tinted clones of the meshes' current materials, applied through the
@@ -128,7 +130,48 @@
     if (v.focus_part && ID_OF[v.focus_part]) V.select(ID_OF[v.focus_part], false);
     else V.deselect();
     V.applyMaterials();
+    pulse = !!v.pulse;
+    if (v.labels === 'focus') S.labels = 'focus'; else if (S.labels === 'focus') S.labels = true;
+    clearTimeout(fly.wait); fly.until = 0;
+    if (v.zoom && v.focus_part) fly.wait = setTimeout(() => flyTo(v.focus_part, at), 700);   // the preset's wide view first
   }
+
+  /* zoom: fly in to a part, keeping the preset's direction. The preset's explode moves the meshes for
+     a moment, so the target follows their bounds for 1.6 s. */
+  const fly = { wait: 0, until: 0, frames: 0, meshes: [] };
+  const box = new THREE.Box3(), mid = new THREE.Vector3(), size = new THREE.Vector3();
+  function flyTo(code, loc) {
+    fly.meshes = meshesFor(code, loc).filter(o => o.visible);
+    if (!fly.meshes.length) return;
+    // a part on both bogies (calipers, axle boxes): fly to the bogie the preset already looks at
+    const roots = new Set(V.parts.map(p => p.bogieRoot).filter(Boolean));
+    const rootOf = o => { for (let x = o; x; x = x.parent) if (roots.has(x)) return x; return null; };
+    const near = new Map();
+    fly.meshes.forEach(o => { const r = rootOf(o); if (r) near.set(r, Math.abs(r.getWorldPosition(v3).x - V.cam.tTgt.x)); });
+    if (near.size > 1) {
+      const best = [...near].sort((a, b) => a[1] - b[1])[0][0];
+      fly.meshes = fly.meshes.filter(o => rootOf(o) === best);
+    }
+    fly.until = performance.now() + 1600; fly.frames = 0;
+    requestAnimationFrame(follow);
+  }
+  function follow() {
+    // at least a few frames, however slow they come (software WebGL can take over a second for one)
+    if (!fly.until || (performance.now() > fly.until && fly.frames >= 4)) return;
+    fly.frames++;
+    box.makeEmpty(); fly.meshes.forEach(o => box.expandByObject(o));
+    box.getCenter(mid); box.getSize(size);
+    V.cam.tTgt.copy(mid);
+    V.cam.tDist = Math.max(4, Math.min(30, size.length() * 1.6 + 2.5));
+    requestAnimationFrame(follow);
+  }
+
+  /* pulse: the fault tint breathes while a scene shows it */
+  let pulse = false;
+  (function breathe(t) {
+    if (pulse) tinted.forEach((m, k) => { if (k.endsWith('fault') && m.emissive) m.emissiveIntensity = 0.55 + 0.45 * Math.sin(t / 260); });
+    requestAnimationFrame(breathe);
+  })(0);
 
   /* "This part in this case" card, shown when the user clicks a part while a case is loaded */
   const card = document.createElement('div');

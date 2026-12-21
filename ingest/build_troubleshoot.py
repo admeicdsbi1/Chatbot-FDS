@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_cards as C  # noqa: E402
 
 MAP = os.path.join(C.ROOT, "ingest", "troubleshoot_map.json")
+SCENES = os.path.join(C.ROOT, "ingest", "ddu_scenes.json")   # driver-display scenes, see attach_scenes
 OUT = os.path.join(C.ROOT, "frontend", "data", "troubleshoot.json")
 # the camera presets of the viewer bridge (frontend/public/viewer/viewer-bridge.js CAMERAS)
 CAMERAS = {"exploded", "assembled", "elevation", "underframe", "bogie", "saloon", "cab-nose", "roof", "plan"}
@@ -53,7 +54,74 @@ def plain(text):
     return re.sub(r"\s+", " ", re.sub(r"\*\*|\||-{3,}", " ", text))
 
 
-def build(chunks, parts, m, cards):
+def words(s):
+    return re.findall(r"[a-z0-9]+", s.lower())
+
+
+def on_page(phrase, text, p, pdf=None):
+    """The words of a quoted phrase that are not in the SMI text of page p or a page beside it (the
+    knowledge base's page numbers drift by one where a screen image sits between pages). Words the
+    knowledge base's text lost (it dropped some bold lines) are looked up in the PDF's own text layer."""
+    win = (p - 1, p, p + 1)
+    near = set(words(" ".join(text.get(q, "") for q in win)))
+    if pdf:
+        near |= set(words(" ".join(pdf.get(q, "") for q in win)))
+    return [w for w in words(phrase) if w not in near]
+
+
+def pdf_pages(doc_id):
+    """page -> text of a library PDF, when the PDF is on this machine (Documents/ is not in git)."""
+    import doc_registry
+    entry = next((d for d in doc_registry.REGISTRY if d["doc_id"] == doc_id), None)
+    path = entry and os.path.join(doc_registry.DOCUMENTS_ROOT, entry["path"])
+    if not path or not os.path.exists(path):
+        return None
+    import fitz
+    with fitz.open(path) as d:
+        return {i + 1: pg.get_text() for i, pg in enumerate(d)}
+
+
+def attach_scenes(items, scenes, text, names, problems, pdf=None):
+    """Adds each driver-display scene (ingest/ddu_scenes.json) to its procedure as `ddu`."""
+    by_id = {i["id"]: i for i in items}
+    for sid, s in scenes.items():
+        if sid not in by_id:
+            problems.append(f"scene {sid}: no en-route procedure has this id")
+            continue
+        quotes = [(f, s["faults_p"]) for f in s["faults"]] + [(s["effect"], s["faults_p"]), (s["title"], s["screen_p"])]
+        quotes += [(c, s["screen_p"]) for c in s.get("conditions", [])] + [(k, s["screen_p"]) for k in s["softkeys"]]
+        quotes += [(st["t"], st["p"]) for st in s["steps"]] + [(st["case"], st["p"]) for st in s["steps"] if st.get("case")]
+        for q, p in quotes:
+            miss = on_page(q, text, p, pdf)
+            if miss:
+                problems.append(f"scene {sid}: p{p} does not have {q[:60]!r} (missing {miss[:5]})")
+        if s["unit"] not in ("coach", "bu"):
+            problems.append(f"scene {sid}: unit {s['unit']!r}")
+        for n, st in enumerate(s["steps"], 1):
+            where = f"scene {sid} step {n}"
+            if st["at"] not in ("fault", "cab", "bu"):
+                problems.append(f"{where}: at {st['at']!r}")
+            if st.get("key") and st["key"] not in s["softkeys"]:
+                problems.append(f"{where}: softkey {st['key']!r} is not on the screen")
+            if st.get("cam") and st["cam"] not in CAMERAS:
+                problems.append(f"{where}: no viewer camera {st['cam']!r}")
+            pid = st.get("part")
+            if not pid:
+                if not st.get("where"):
+                    problems.append(f"{where}: no part and no note saying where")
+                continue
+            if pid not in names:
+                problems.append(f"{where}: {pid} is not in parts.json")
+                continue
+            need = {"cab": {"DTC"}, "bu": {"DTC", "NDTC"}, "fault": {"DTC", "MC", "TC", "NDTC"}}[st["at"]]
+            if not need <= set(names[pid]["coach_types"]):
+                problems.append(f"{where}: {pid} is not on every coach type the step can be shown on ({sorted(need)})")
+            st["pn"] = names[pid]["name"]
+            st["layer"] = names[pid]["layer"]
+        by_id[sid]["ddu"] = s
+
+
+def build(chunks, parts, m, cards, scenes=None):
     ordered = C.live_docs(chunks)
     names = {p["part_id"]: p for p in parts}
     problems, docs = [], {}
@@ -117,6 +185,8 @@ def build(chunks, parts, m, cards):
     pages = [i["p"] for i in items]
     if pages != sorted(pages):
         problems.append("en-route procedures are not in page order")
+    if scenes is not None:
+        attach_scenes(items, scenes, text, names, problems, pdf_pages(smi))
 
     ids = [g["id"] for g in groups] + [i["id"] for i in items]
     for x in {x for x in ids if ids.count(x) > 1}:
@@ -139,7 +209,7 @@ def main():
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     cards = C.load(C.OUT)["cards"]
-    res, problems = build(C.load(C.CHUNKS), C.load(C.PARTS), C.load(MAP), cards)
+    res, problems = build(C.load(C.CHUNKS), C.load(C.PARTS), C.load(MAP), cards, C.load(SCENES)["scenes"])
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))

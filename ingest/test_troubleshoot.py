@@ -48,11 +48,14 @@ def test_three_column_entries_have_no_checks_field():
 # ---- the committed data ------------------------------------------------------------
 @pytest.fixture(scope="module")
 def built():
-    return T.build(C.load(C.CHUNKS), C.load(C.PARTS), C.load(T.MAP), C.load(C.OUT)["cards"])
+    return T.build(C.load(C.CHUNKS), C.load(C.PARTS), C.load(T.MAP), C.load(C.OUT)["cards"], C.load(T.SCENES)["scenes"])
 
 
 def test_every_section_is_placed_and_every_procedure_page_has_its_heading(built):
-    assert built[1] == []
+    problems = built[1]
+    if T.pdf_pages(built[0]["enroute"]["d"]) is None:   # the SMI is not on this machine: a few quotes need its text layer
+        problems = [p for p in problems if not (p.startswith("scene ") and " does not have " in p)]
+    assert problems == []
 
 
 def test_committed_data_is_a_fresh_build(built):
@@ -75,3 +78,85 @@ def test_groups_carry_the_manuals_tables_and_valid_places(built):
             assert x.get("card", False) == (x["part"] in C.load(C.OUT)["cards"])
     assert [e["p"] for e in res["enroute"]["items"]][:3] == [6, 12, 17]
     assert not res["docs"][res["enroute"]["d"]].get("draft")
+
+
+# ── driver-display scenes (ddu_scenes.json): every quote must be on its SMI page ──
+
+NAMES = {
+    "VB-5.7": {"name": "Compact brake caliper units", "layer": 5, "coach_types": ["DTC", "MC", "TC", "NDTC"]},
+    "VB-3.11": {"name": "Driver's cab", "layer": 3, "coach_types": ["DTC"]},
+    "VB-4.10": {"name": "Compressor", "layer": 4, "coach_types": ["DTC", "NDTC"]},
+}
+PAGES = {
+    17: "Parking brake applied in rake, traction is prohibited. Traction will be prohibited by the TCMS.",
+    18: "Atleast one parking brake applied in rake. Min1 PB Applied Loop. PB Override Settings. "
+        "Check if all the parking brakes are released.",
+}
+
+
+def scene(**over):
+    s = {"unit": "coach", "faults": ["Parking brake applied in rake, traction is prohibited."], "faults_p": 17,
+         "effect": "Traction will be prohibited by the TCMS", "legend": "PB Applied",
+         "title": "Atleast one parking brake applied in rake", "screen_p": 18,
+         "softkeys": ["Min1 PB Applied Loop", "PB Override Settings"],
+         "steps": [{"t": "Check if all the parking brakes are released.", "p": 18, "at": "fault", "part": "VB-5.7", "cam": "bogie"}]}
+    s.update(over)
+    return s
+
+
+def attach(s, text=PAGES, pdf=None):
+    items, problems = [{"id": "pb", "t": "Parking brake stuck", "p": 17}], []
+    T.attach_scenes(items, {"pb": s}, text, NAMES, problems, pdf)
+    return items[0], problems
+
+
+def test_a_scene_quoted_from_its_pages_is_attached_with_its_parts_named():
+    item, problems = attach(scene())
+    assert problems == []
+    st = item["ddu"]["steps"][0]
+    assert (st["pn"], st["layer"]) == ("Compact brake caliper units", 5)
+
+
+def test_a_step_not_on_its_page_or_the_pages_beside_it_is_a_problem():
+    s = scene()
+    s["steps"][0]["t"] = "Check if all the parking brakes are released and fault is recovering."
+    assert any("recovering" in p for p in attach(s)[1])
+    # a page either side is allowed (the knowledge base's page numbers drift by one)...
+    s["steps"][0].update(t="Traction will be prohibited by the TCMS.", p=18)
+    assert attach(s)[1] == []
+    # ...two pages away is not
+    s["steps"][0]["p"] = 19
+    assert attach(s)[1] != []
+
+
+def test_words_the_knowledge_base_dropped_are_found_in_the_pdf_text_layer():
+    s = scene()
+    s["steps"][0]["t"] = "Isolate PB applied loop through PB isolation switch"
+    assert attach(s)[1] != []
+    assert attach(s, pdf={18: "8. Isolate PB applied loop through PB isolation switch"})[1] == []
+
+
+def test_steps_must_fit_the_screen_and_the_coach():
+    s = scene(steps=[
+        {"t": "Check if all the parking brakes are released.", "p": 18, "at": "fault", "part": "VB-5.7", "key": "Brake"},
+        {"t": "Check if all the parking brakes are released.", "p": 18, "at": "fault", "part": "VB-4.10"},
+        {"t": "Check if all the parking brakes are released.", "p": 18, "at": "cab"},
+        {"t": "Check if all the parking brakes are released.", "p": 18, "at": "fault", "part": "VB-5.7", "cam": "attic"},
+    ])
+    problems = attach(s)[1]
+    assert any("step 1: softkey 'Brake'" in p for p in problems)
+    assert any("step 2: VB-4.10 is not on every coach type" in p for p in problems)   # a compressor is not on an MC
+    assert any("step 3: no part and no note" in p for p in problems)
+    assert any("step 4: no viewer camera" in p for p in problems)
+    s["steps"][2]["where"] = "Where the switch sits is not stated in the SMI."
+    assert not any("step 3" in p for p in attach(s)[1])
+
+
+def test_the_committed_scenes_are_attached_to_the_explorer_data():
+    scenes = C.load(T.SCENES)["scenes"]
+    data = C.load(T.OUT)
+    got = {i["id"]: i["ddu"] for i in data["enroute"]["items"] if "ddu" in i}
+    assert set(got) == set(scenes)
+    for sid, s in scenes.items():
+        assert [st["t"] for st in got[sid]["steps"]] == [st["t"] for st in s["steps"]]
+        assert all(st.get("pn") or st.get("where") for st in got[sid]["steps"])

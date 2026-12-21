@@ -1,0 +1,132 @@
+import { test, expect, type Page } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { buOf, FORMATION, stepPos, stepView, trailerOf, type Troubleshoot } from "../lib/nidaan/troubleshoot";
+
+// The driver-display scenes (ingest/ddu_scenes.json, checked against the SMI by build_troubleshoot.py)
+// played beside the 3D coach on /troubleshoot.
+const root = path.join(__dirname, "..");
+const DATA: Troubleshoot = JSON.parse(fs.readFileSync(path.join(root, "data", "troubleshoot.json"), "utf8"));
+const SRC = JSON.parse(fs.readFileSync(path.join(root, "..", "ingest", "ddu_scenes.json"), "utf8")).scenes;
+const scenes = DATA.enroute.items.filter((e) => e.ddu);
+const scene = (id: string) => scenes.find((e) => e.id === id)!.ddu!;
+const q = (t: string) => JSON.stringify(t);
+
+/** Logic tests do not need the 3D coach: under software WebGL it starves the page of frames. */
+async function openScene(page: Page, id: string) {
+  await page.route("**/viewer/coach.html*", (r) => r.abort());
+  await page.goto(`/troubleshoot#driver/${id}`);
+  await page.addStyleTag({ content: "nextjs-portal{display:none}" });
+  await expect(page.locator(`[data-scene=${q(id)}]`)).toBeVisible();
+}
+
+test("the scene's rake is the viewer's rake", () => {
+  const js = fs.readFileSync(path.join(root, "public", "viewer", "coach", "data2.js"), "utf8");
+  const m = js.match(/const FORMATION = (\[[^\]]*\]);/);
+  expect(m).toBeTruthy();
+  expect(JSON.parse(m![1].replace(/'/g, '"'))).toEqual(FORMATION);
+  // every basic unit of four has one trailer with the compressor: its DTC or NDTC
+  for (let pos = 1; pos <= 16; pos++) {
+    const t = trailerOf(pos);
+    expect(buOf(t)).toBe(buOf(pos));
+    expect(["DTC", "NDTC"]).toContain(FORMATION[t - 1]);
+  }
+});
+
+test("the pilot scenes are in the data, each step the SMI's text and page", () => {
+  expect(scenes.map((e) => e.id).sort()).toEqual(Object.keys(SRC).sort());
+  for (const e of scenes) {
+    const src = SRC[e.id];
+    expect(e.ddu!.steps.map((s) => [s.t, s.p])).toEqual(src.steps.map((s: { t: string; p: number }) => [s.t, s.p]));
+    expect(e.ddu!.faults).toEqual(src.faults);
+    for (const s of e.ddu!.steps) {
+      if (s.key) expect(e.ddu!.softkeys).toContain(s.key);
+      if (s.part) expect(s.pn, `${e.id}: ${s.t}`).toBeTruthy();   // the build named the part
+      else expect(s.where, `${e.id}: a step with no part says why`).toBeTruthy();
+    }
+  }
+});
+
+test("each step's view goes to the right coach: cab steps to C1, unit steps to the unit's trailer", () => {
+  const pb = scene("parking-brake-stuck"), mr = scene("mr-pressure-low");
+  const cab = pb.steps.find((s) => s.at === "cab")!, fault = pb.steps.find((s) => s.at === "fault" && s.part)!;
+  expect(stepView(cab, 9)).toMatchObject({ type: "vb:view", coach_position: "C1", focus_part: cab.part, zoom: true, pulse: false });
+  expect(stepView(fault, 9)).toMatchObject({ coach_position: "C9", focus_part: fault.part, zoom: true, pulse: true,
+    highlight: [{ part_id: fault.part, tone: "fault" }] });
+  expect(stepView(fault, 9)).not.toHaveProperty("isolate_layers");   // a red part shows through the body
+  expect(stepView(cab, 9)).toMatchObject({ isolate_layers: [cab.layer] });   // a blue one does not
+  const unit = mr.steps.find((s) => s.at === "bu")!;
+  expect(stepPos(unit, 7)).toBe(5);   // C7 is in basic unit 2, whose compressor coach is the C5 NDTC
+  expect(stepPos(unit, 14)).toBe(16);
+  const none = pb.steps.find((s) => !s.part)!;
+  expect(stepView(none, 5)).toEqual({ type: "vb:view", coach_position: "C5", labels: "focus", camera: "assembled" });
+});
+
+test("parking brake: the alarm, then each step lit on the DDU with its softkey", async ({ page }) => {
+  const s = scene("parking-brake-stuck");
+  await openScene(page, "parking-brake-stuck");
+  const alarm = page.locator("[data-ddu-alarm]");
+  for (const f of s.faults) await expect(alarm).toContainText(f);
+  await expect(page.locator("[data-ddu-legend]")).toHaveText(s.legend);
+  await expect(page.locator("[data-step]")).toHaveAttribute("data-step", "-1");
+
+  for (let k = 0; k < s.steps.length; k++) {
+    await page.locator("[data-next]").click();
+    const st = s.steps[k];
+    await expect(page.locator("[data-step]")).toHaveAttribute("data-step", String(k));
+    await expect(page.locator("[data-step]")).toContainText(st.t);
+    await expect(page.locator("[data-ddu-help] [aria-current=step]")).toHaveText(`${k + 1}. ${st.t}`);
+    const lit = page.locator("[data-softkey][data-on]");
+    if (st.key) await expect(lit).toHaveAttribute("data-softkey", st.key);
+    else await expect(lit).toHaveCount(0);
+    await expect(page.locator("[data-step-place]")).toHaveAttribute("data-step-place", st.part || "none");
+    if (k === s.steps.length - 1) await expect(page.locator("[data-next]")).toHaveCount(0);
+  }
+});
+
+test("marking a coach on the rake moves the fault steps there, and a basic unit to its trailer", async ({ page }) => {
+  await openScene(page, "parking-brake-stuck");
+  await page.locator('[data-coach="9"]').click();
+  await expect(page.locator("[data-marked]")).toHaveAttribute("data-marked", "9");
+  await page.locator("[data-next]").click();   // step 1: in the cab
+  await expect(page.locator("[data-step-place]")).toContainText("C1 DTC");
+  await page.locator("[data-next]").click();   // step 2: the calipers of the marked coach
+  await expect(page.locator("[data-step-place]")).toContainText("C9 NDTC");
+
+  await page.goto("/troubleshoot#driver/mr-pressure-low");
+  await expect(page.locator('[data-scene="mr-pressure-low"]')).toBeVisible();
+  await page.locator('[data-coach="14"]').click();
+  await expect(page.locator("[data-marked]")).toContainText("Basic unit 4");
+  await page.locator("[data-next]").click();
+  await expect(page.locator("[data-step-place]")).toContainText("C16 DTC");
+});
+
+test("Present fills the screen and Esc leaves it; the SMI's own screen can be shown", async ({ page }) => {
+  await openScene(page, "ep-brake-stuck");
+  await page.locator("[data-present]").click();
+  await expect(page.locator('[data-stage="present"]')).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[data-stage="present"]')).toHaveCount(0);
+
+  await page.locator("[data-original-toggle]").click();
+  const img = page.locator("[data-original]");
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(500);
+});
+
+test("the coach flies in to one bogie's calipers on the marked coach", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/troubleshoot#driver/parking-brake-stuck");
+  await page.addStyleTag({ content: "nextjs-portal{display:none}" });
+  await page.locator('[data-coach="9"]').click();
+  await page.locator("[data-next]").click();
+  await page.locator("[data-next]").click();   // step 2: check the parking brakes are released
+  await expect.poll(() => page.frame({ url: /coach\.html/ }), { timeout: 30_000 }).toBeTruthy();
+  const at = await page.frame({ url: /coach\.html/ })!.waitForFunction(() => {
+    const V = (window as any).__coach;
+    if (!V || V.state.sel !== "caliper" || V.state.pos !== 9 || V.cam.tDist > 12) return false;
+    return { x: V.cam.tTgt.x, dist: V.cam.tDist, labels: V.state.labels };
+  }, null, { timeout: 60_000 }).then((h) => h.jsonValue()) as { x: number; dist: number; labels: unknown };
+  expect(Math.abs(Math.abs(at.x) - 7.45)).toBeLessThan(0.5);   // one bogie (at +-7.45), not both
+  expect(at.labels).toBe("focus");
+});

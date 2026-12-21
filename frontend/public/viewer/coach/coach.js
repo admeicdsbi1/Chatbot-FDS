@@ -1335,6 +1335,7 @@ function drawCallouts(w, h) {
   if (!state.labels || state.ga || (state.run && cam.dist > 90)) return;
   const L = [], R = [];
   PINS[state.type].forEach(([id, label, side]) => {
+    if (state.labels === 'focus' && id !== state.sel) return;   // NIDAAN: a scene labels only its part
     const pt = parts.find(p => p.id === id && p.g.visible && state.vis[p.layer] && (p.coach === undefined || p.coach === state.pos - 1)); if (!pt) return;
     tmp.copy(pt.center).addScaledVector(pt.vec, state.explode); if (pt.coach !== undefined && consist) tmp.x += consist.position.x; if (pt.bogieRoot) { /* center already includes root offset */ }
     tmp.project(camera); if (tmp.z > 1) return;
