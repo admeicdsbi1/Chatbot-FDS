@@ -1,0 +1,156 @@
+import { test, expect, type Page, type Route } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { reviewItems } from "../lib/nidaan/review";
+import type { Troubleshoot } from "../lib/nidaan/troubleshoot";
+
+// The site review (/review) against a stand-in for backend/review.py.
+const DATA: Troubleshoot = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "troubleshoot.json"), "utf8"));
+const ITEMS = reviewItems(DATA);
+const ITEM = "ddu:parking-brake-stuck:8";
+const API = "http://localhost:8000/api/review";
+
+type Call = { method: string; url: string; body: Buffer | null; type: string };
+/** An in-memory review API; `down` makes every call fail as with no network. */
+async function fakeApi(page: Page) {
+  const st = { answers: {} as Record<string, { answer: unknown; updated_at: string; media: unknown[] }>, calls: [] as Call[], down: false };
+  await page.route(`${API}**`, async (r: Route) => {
+    const q = r.request();
+    st.calls.push({ method: q.method(), url: q.url(), body: q.postDataBuffer(), type: q.headers()["content-type"] || "" });
+    if (st.down) return r.abort("internetdisconnected");
+    const item = decodeURIComponent(q.url().slice(API.length + 1).split("/")[0] || "");
+    const entry = () => (st.answers[item] ||= { answer: null, updated_at: "", media: [] });
+    if (q.method() === "GET") return r.fulfill({ json: { answers: st.answers } });
+    if (q.method() === "PUT") { entry().answer = q.postDataJSON().answer; entry().updated_at = "now"; return r.fulfill({ json: { item } }); }
+    if (q.method() === "POST") {
+      const body = q.postDataBuffer()!.toString("latin1");
+      const kind = body.match(/name="kind"\r\n\r\n(\w+)/)![1], id = body.match(/name="id"\r\n\r\n([\w-]+)/)![1];
+      const name = `${kind}-${id}.jpg`;
+      if (!entry().media.some((m) => (m as { name: string }).name === name))
+        entry().media.push({ name, kind, type: "image/jpeg", size: 1, added_at: "now", url: "data:image/gif;base64,R0lGODlhAQABAAAAACw=" });
+      return r.fulfill({ json: { item, media: entry().media } });
+    }
+    return r.fulfill({ status: 405, json: {} });
+  });
+  return st;
+}
+
+async function asRole(page: Page, role: "admin" | "staff") {
+  await page.addInitScript((role) => {
+    localStorage.setItem("cma.v1.nidaan.session", JSON.stringify({ token: "t", role, expires: Date.now() / 1000 + 3600 }));
+  }, role);
+}
+
+async function openItem(page: Page, id = ITEM) {
+  await page.goto("/review");
+  await page.addStyleTag({ content: "nextjs-portal{display:none}" });
+  await page.locator(`[data-filter="all"]`).click();
+  const card = page.locator(`[data-item=${JSON.stringify(id)}]`);
+  await card.locator("summary").click();
+  return card;
+}
+
+test("the list is every uncertain place in the data, with ids the server accepts", () => {
+  const ids = ITEMS.map((i) => i.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  for (const id of ids) expect(id).toMatch(/^[a-z]+:[a-z0-9-]{1,80}(:[0-9]{1,3})?$/);   // backend/review.py ITEM
+  const want = [
+    ...DATA.groups.filter((g) => !g.part || g.near).map((g) => `ts:${g.id}`),
+    ...DATA.enroute.items.filter((e) => !e.part || e.near).map((e) => `driver:${e.id}`),
+    ...DATA.enroute.items.flatMap((e) => (e.ddu?.steps || []).flatMap((s, k) => (s.where || s.near ? [`ddu:${e.id}:${k + 1}`] : []))),
+  ];
+  for (const id of want) expect(ids).toContain(id);
+  expect(ids).toContain("model:ndtc-compressor");
+  expect(ITEMS.find((i) => i.id === ITEM)).toMatchObject({ quote: "Isolate PB applied loop through PB isolation switch", guess: undefined });
+});
+
+test("the page is for the admin only", async ({ page }) => {
+  await fakeApi(page);
+  await asRole(page, "staff");
+  await page.goto("/review");
+  await expect(page.getByText("The site review needs the admin login.")).toBeVisible();
+});
+
+test("an answer is sent and the item counts as answered", async ({ page }) => {
+  const api = await fakeApi(page);
+  await asRole(page, "admin");
+  const card = await openItem(page);
+  await expect(card).toHaveAttribute("data-status", "open");
+  await card.locator('[data-coach-type="DTC"]').click();
+  await card.locator("[data-place-select]").selectOption("Cab: back wall panel");
+  await card.locator("[data-plate]").fill("PB ISOL SW");
+  await card.locator("[data-save]").click();
+  await expect(card).toHaveAttribute("data-status", "answered");
+  const put = api.calls.find((c) => c.method === "PUT")!;
+  expect(decodeURIComponent(put.url)).toBe(`${API}/${ITEM}`);
+  expect(JSON.parse(put.body!.toString())).toEqual({ answer: { coaches: ["DTC"], place: "Cab: back wall panel", plate: "PB ISOL SW", note: "", correct: null } });
+  await expect(page.locator("[data-counts]")).toHaveText(`1 of ${ITEMS.length} answered`);
+});
+
+test("with no network the answer waits on the phone, survives a reload, and goes when the network is back", async ({ page }) => {
+  const api = await fakeApi(page);
+  await asRole(page, "admin");
+  api.down = true;
+  const card = await openItem(page);
+  await card.locator("[data-note]").fill("Behind the ALP seat.");
+  await card.locator("[data-save]").click();
+  await expect(card).toHaveAttribute("data-status", "pending");
+  await expect(page.locator("[data-waiting]")).toHaveAttribute("data-waiting", "1");
+
+  await page.reload();
+  await expect(page.locator("[data-waiting]")).toHaveAttribute("data-waiting", "1");
+  expect(api.answers[ITEM]).toBeUndefined();
+
+  api.down = false;
+  await page.getByRole("button", { name: "Upload now" }).click();
+  await expect(page.locator("[data-waiting]")).toHaveCount(0);
+  expect((api.answers[ITEM].answer as { note: string }).note).toBe("Behind the ALP seat.");
+});
+
+test("a photo is made small on the phone, and a retried upload keeps its id", async ({ page }) => {
+  const api = await fakeApi(page);
+  await asRole(page, "admin");
+  const card = await openItem(page);
+  api.down = true;   // the first try fails
+  // a 4000 x 3000 phone photo, made in the page
+  const original = await page.evaluate(async () => {
+    const c = document.createElement("canvas");
+    c.width = 4000; c.height = 3000;
+    const g = c.getContext("2d")!;
+    for (let i = 0; i < 400; i++) { g.fillStyle = `hsl(${i * 7},60%,50%)`; g.fillRect((i * 97) % 4000, (i * 61) % 3000, 300, 200); }
+    const b: Blob = await new Promise((ok) => c.toBlob((x) => ok(x!), "image/jpeg", 0.95));
+    const input = document.querySelector<HTMLInputElement>('[data-item="ddu:parking-brake-stuck:8"] [data-shoot="wide"]')!;
+    const dt = new DataTransfer();
+    dt.items.add(new File([b], "IMG_0001.jpg", { type: "image/jpeg" }));
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    return b.size;
+  });
+  await expect(card.locator('[data-media="waiting"]')).toHaveCount(1);
+  const tries = () => api.calls.filter((c) => c.method === "POST");
+  await expect.poll(() => tries().length).toBeGreaterThanOrEqual(1);
+
+  api.down = false;
+  await page.getByRole("button", { name: "Upload now" }).click();
+  await expect(card.locator('[data-media="waiting"]')).toHaveCount(0);
+  await expect(card.locator("[data-media^=wide-]")).toHaveCount(1);
+
+  const sent = tries();
+  const ids = sent.map((c) => c.body!.toString("latin1").match(/name="id"\r\n\r\n([\w-]+)/)![1]);
+  expect(new Set(ids).size).toBe(1);   // the same photo id on every try
+  const body = sent.at(-1)!.body!;
+  const jpg = body.subarray(body.indexOf(Buffer.from([0xff, 0xd8, 0xff])));
+  const sof = jpg.findIndex((b, i) => b === 0xff && (jpg[i + 1] === 0xc0 || jpg[i + 1] === 0xc2));
+  const h = jpg.readUInt16BE(sof + 5), w = jpg.readUInt16BE(sof + 7);
+  expect([w, h]).toEqual([1600, 1200]);
+  expect(jpg.length).toBeLessThan(original / 2);
+});
+
+test("a video over 40 MB is refused on the phone, before any upload", async ({ page }) => {
+  const api = await fakeApi(page);
+  await asRole(page, "admin");
+  const card = await openItem(page);
+  await card.locator('[data-shoot="video"]').setInputFiles({ name: "clip.mp4", mimeType: "video/mp4", buffer: Buffer.alloc(41 * 1024 * 1024) });
+  await expect(card.locator("[data-note-msg]")).toContainText("over 40 MB");
+  expect(api.calls.filter((c) => c.method === "POST")).toHaveLength(0);
+});

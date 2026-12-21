@@ -21,6 +21,7 @@ export default function NidaanHeader({ session }: { session: Session | null }) {
           <Box size={14} aria-hidden /> {S.coach3d}
         </a>
         {session?.role === "admin" && <a href="/admin/cases" className={link}>{S.admin}</a>}
+        {session?.role === "admin" && <a href="/review" className={link}>{S.rev.nav}</a>}
         <span className="flex-1" />
         <a href="/" className={`${link} flex items-center gap-1`}><ArrowLeft size={14} aria-hidden /> {S.backToChat}</a>
         {session && (

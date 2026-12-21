@@ -11,6 +11,8 @@ export type TGroup = Place & { id: string; name: string; sec: string; p: number;
  *  at: the coach it is shown on: "fault" = the marked coach, "cab" = the leading DTC, "bu" = the
  *  DTC/NDTC of the marked coach's basic unit. */
 export type DduStep = {
+  /** the site review's question, where the step's place is uncertain (see lib/nidaan/review.ts) */
+  ask?: string;
   t: string; p: number; case?: string; key?: string; at: "fault" | "cab" | "bu";
   part?: string; pn?: string; layer?: number; cam?: string; tone?: "fault" | "info"; near?: boolean; mark?: boolean; where?: string;
 };

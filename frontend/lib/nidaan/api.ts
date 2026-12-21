@@ -36,7 +36,7 @@ export class NidaanError extends Error {
   constructor(public status: number, public problems: Problem[], message: string) { super(message); }
 }
 
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   const s = getSession();
   const r = await fetch(API_BASE + path, {
     ...init,

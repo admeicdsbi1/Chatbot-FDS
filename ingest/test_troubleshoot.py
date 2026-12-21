@@ -149,6 +149,8 @@ def test_steps_must_fit_the_screen_and_the_coach():
     assert any("step 3: no part and no note" in p for p in problems)
     assert any("step 4: no viewer camera" in p for p in problems)
     s["steps"][2]["where"] = "Where the switch sits is not stated in the SMI."
+    assert any("step 3: an uncertain place needs a question" in p for p in attach(s)[1])
+    s["steps"][2]["ask"] = "Where is the switch?"
     assert not any("step 3" in p for p in attach(s)[1])
 
 

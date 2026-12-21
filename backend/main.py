@@ -33,6 +33,7 @@ import stt
 import tts
 import verify
 import nidaan
+import review
 import case_index
 from voice_text import detect_language
 
@@ -57,6 +58,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(nidaan.router)   # Nidaan case studies: /api/auth, /api/cases, /api/admin/cases
+app.include_router(review.router)   # Nidaan site review: /api/review (admin)
 
 
 # ---- usage logging (stdout — Render disk is ephemeral) ----
