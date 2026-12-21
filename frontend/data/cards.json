@@ -5967,7 +5967,8 @@
    "name": "Battery box (110 V DC)",
    "short": "Battery box",
    "coaches": [
-    "DTC"
+    "DTC",
+    "NDTC"
    ],
    "layer": 4,
    "what": "The DC battery under the driving and non-driving trailer coaches. It keeps control, lights and communication alive when there is no overhead supply, and powers the controls needed to raise the pantograph and start up.",
@@ -7852,7 +7853,8 @@
    "name": "Oil-free air compressor and air dryer",
    "short": "Air compressor and dryer",
    "coaches": [
-    "DTC"
+    "DTC",
+    "NDTC"
    ],
    "layer": 4,
    "what": "The motor-driven compressor that makes the train's compressed air, with a dryer that takes the moisture out.",

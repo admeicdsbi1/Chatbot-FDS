@@ -1036,7 +1036,8 @@
   "name": "Oil-free air compressor and air dryer",
   "layer": 4,
   "coach_types": [
-   "DTC"
+   "DTC",
+   "NDTC"
   ],
   "summary": "The pump that makes compressed air for the whole Basic Unit. The air runs the brakes, plug doors, air springs and pantograph, so the compressor is a safety item.",
   "synonyms_en": [
@@ -1051,7 +1052,8 @@
   "name": "Battery box (110 V DC)",
   "layer": 4,
   "coach_types": [
-   "DTC"
+   "DTC",
+   "NDTC"
   ],
   "summary": "The battery that keeps the train alive when the overhead supply is gone. It feeds the 110 V DC bus for the computers, lights, door controls and brake control.",
   "synonyms_en": [

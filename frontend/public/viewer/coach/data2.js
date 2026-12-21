@@ -25,7 +25,7 @@ const ONLY = {
   lavatory: ['MC', 'TC', 'NDTC'], water_tank: ['MC', 'NDTC'], bio_tank: ['MC', 'TC', 'NDTC'],
   pantograph: ['TC'], vcb: ['TC'], surge_arrester: ['TC'], low_roof: ['TC'], transformer: ['TC'], acu: ['TC'],
   horn: ['DTC'], nose: ['DTC'], windscreen: ['DTC'], wipers: ['DTC'], headlight: ['DTC'], cab_door: ['DTC'], front_coupler: ['DTC'], deflector: ['DTC'], cab_desk: ['DTC'],
-  compressor: ['DTC'], battery: ['DTC'], charger: ['DTC'],
+  compressor: ['DTC', 'NDTC'], battery: ['DTC', 'NDTC'], charger: ['DTC'],
   marker_lamps: ['DTC'], flasher: ['DTC'], cab_light: ['DTC'],
   roof_pt: ['TC'], roof_isolator: ['TC'], converter_cooler: ['MC'], tx_conservator: ['TC'], tx_cooler: ['TC'], motor_tbox: ['MC'], motor_coupling: ['MC'], motor_fan: ['MC'], gear_oil: ['MC'], line_reactor: ['MC'], bcr_fan: ['MC']
 };
@@ -165,13 +165,13 @@ const EXTRA = [
 /* ───────────── LAYER 4 · UNDERFRAME ───────────── */
 { id: 'compressor', code: 'VB-4.10', layer: 4, qty: '1 + air dryer', conf: 'S',
   name: 'Oil-free air compressor and air dryer',
-  kv: [['Type', 'Piston type, oil-free (SSB brake slide)'], ['Location', 'DTC underframe'], ['Output', 'Main reservoir air for brakes, doors, suspension and pantograph']],
+  kv: [['Type', 'Piston type, oil-free (SSB brake slide)'], ['Location', 'DTC and NDTC underframe'], ['Output', 'Main reservoir air for brakes, doors, suspension and pantograph']],
   desc: 'The pump that makes compressed air for the whole Basic Unit. The air runs the brakes, plug doors, air springs and pantograph, so the compressor is a safety item.',
   how: 'A motor drives pistons that compress air without oil in the cylinders, so no oil mist gets into the brake system. The air then passes through a dryer that removes water vapour, so the brake valves do not freeze or corrode.',
   parts: ['Oil-free piston compressor', 'Motor', 'Air dryer unit', 'Pressure switch and safety valve', 'Main reservoir connection'] },
 { id: 'battery', code: 'VB-4.11', layer: 4, qty: '1 box', conf: 'S',
   name: 'Battery box (110 V DC)',
-  kv: [['Location', 'DTC underframe (SSB equipment table)'], ['New rakes', '3-hour emergency backup, lithium iron phosphate'], ['Bus', '110 V DC: control, lights, brakes, doors']],
+  kv: [['Location', 'DTC and NDTC underframe (SSB equipment table, depot)'], ['New rakes', '3-hour emergency backup, lithium iron phosphate'], ['Bus', '110 V DC: control, lights, brakes, doors']],
   desc: 'The battery that keeps the train alive when the overhead supply is gone. It feeds the 110 V DC bus for the computers, lights, door controls and brake control.',
   how: 'The charger holds the battery full while the train runs. In a neutral section or after a power loss, the battery carries the control and safety loads.',
   parts: ['Battery cells', 'Steel box with vent', 'Fuses and isolator', 'Temperature sensor'] },
