@@ -327,7 +327,10 @@ function buildBogie(root, o) {
 }
 
 /* ───────────────────────── nose geometry (DTC) ───────────────────────── */
-const NOSE = { x0: 8.3, L: 3.9 };                         // straight tube ends at x0; tip at x0 + L (short, blunt nose as in the photographs)
+// NIDAAN 2026-12-22: shortened from 3.9 m and re-profiled. The old long, low, flat hood ending in a tall flat face read
+// as a bullet train; the Vande Bharat front is a big raked windscreen set well forward, then a short rounded chin.
+const NOSE = { x0: 8.3, L: 3.2 };                         // straight tube ends at x0; tip at x0 + L (short, blunt nose as in the photographs)
+const TIP = NOSE.x0 + NOSE.L;
 const sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
 function pchip(xs, ys, flat0) {                            // monotone cubic through key points
   const n = xs.length, d = [], m = [];
@@ -336,13 +339,13 @@ function pchip(xs, ys, flat0) {                            // monotone cubic thr
   for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);
   return x => { let i = 0; while (i < n - 2 && x > xs[i + 1]) i++; const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1]; };
 }
-const fYT = pchip([0, .10, .30, .47, .64, .86, 1], [4.06, 3.97, 3.30, 2.38, 2.28, 2.20, 2.15], true);      // roof dome, windscreen, hood, front face top edge
+const fYT = pchip([0, .08, .22, .40, .60, .75, .88, 1], [4.06, 4.0, 3.75, 3.15, 2.45, 2.15, 1.85, 1.5], true);   // roof dome, raked windscreen, rounded chin rolling down to a low tip
 const fYB = pchip([0, .3, .7, 1], [1.0, 1.0, .80, .55], true);                                              // belly rising to the cattle-guard
-const fHW = pchip([0, .35, .65, .85, 1], [1.62, 1.55, 1.38, 1.08, .80], true);                              // plan: wide, then rounding in
-const fBL = pchip([0, .12, .30, .47, .64, .85, 1], [-.64, -.1, .85, .85, .55, .05, -.30], true);            // upper edge of the blue cheek swoosh (y_rel)
+const fHW = pchip([0, .35, .65, .85, 1], [1.62, 1.57, 1.42, 1.12, .82], true);                              // plan: wide, then rounding in
+const fBL = pchip([0, .14, .36, .60, .76, .90, 1], [-.64, -.1, .85, .85, .55, .05, -.30], true);            // upper edge of the blue cheek swoosh (y_rel)
 function nsec(t) {
   const yt = fYT(t), yb = fYB(t);
-  return { x: NOSE.x0 + NOSE.L * t, hw: fHW(t), yc: (yt + yb) / 2, hh: (yt - yb) / 2, n: 6.5 - 3.3 * Math.pow(t, 1.3), yb, yt };
+  return { x: NOSE.x0 + NOSE.L * t, hw: fHW(t), yc: (yt + yb) / 2, hh: (yt - yb) / 2, n: 6.5 - 3.8 * Math.pow(t, 1.3), yb, yt };
 }
 const nP = (t, th) => { const s = nsec(t), e = 2 / s.n; return [s.x, s.yc + s.hh * sp(Math.sin(th), e), s.hw * sp(Math.cos(th), e)]; };
 const nSide = (t, r, sg) => { const s = nsec(t); return [s.x, s.yc + s.hh * r, sg * s.hw * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(r), s.n)), 1 / s.n)]; };
@@ -554,20 +557,20 @@ function buildCoach(type) {
 
   /* ── L2 cab nose (DTC): short blunt FRP nose, wide wrap-around windscreen, blue cheek swoosh (after the photographs) ── */
   if (isD) {
-    const front = nsec(1), fz = t => 0.84 - 0.04 * Math.min(1, Math.max(0, (t - .30) / .17));
+    const front = nsec(1), fz = t => 0.84 - 0.04 * Math.min(1, Math.max(0, (t - .36) / .24));
     g = newPart('nose', [0, 3.4, 0]);
     add(g, loft(nP, 48, 120, 0, 1, -Math.PI / 2, Math.PI * 1.5), NM.white);
     add(g, noseCap(1, 48), NM.white);
     SIDES.forEach(sg => add(g, loft((t, p) => nSide(t, -1 + (fBL(t) + 1) * p, sg), 70, 60, 0, 1, 0, 1, 1.009), NM.blue));
-    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * .003 + 0), 12, 2, .47, 1, 0, 1, 1.012), NM.dark);                      // split line between the two nose-cone pieces
+    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * .003 + 0), 12, 2, .62, 1, 0, 1, 1.012), NM.dark);                      // split line between the two nose-cone pieces
     add(g, new THREE.BoxGeometry(.012, front.hh * 2 * .98, .008), dk(0x2A3038, .3, .6), front.x + .004, front.yc, 0);
     [-.58, .58].forEach(zr => {                                                                                      // shoulder panel joints, as in the line drawing
-      add(g, loft((t, p) => nTop(t, zr + (p - .5) * .01), 40, 2, .5, 1, 0, 1, 1.010), NM.dark);
+      add(g, loft((t, p) => nTop(t, zr + (p - .5) * .01), 40, 2, .63, 1, 0, 1, 1.010), NM.dark);
       add(g, new THREE.BoxGeometry(.01, front.hh * 2 * .9, .007), dk(0x2A3038, .3, .6), front.x + .003, front.yc, zr * front.hw);
     });
     g = newPart('windscreen', [0, 4.6, 0]);
-    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * (fz(t) + .07)), 24, 30, .17, .50, 0, 1, 1.004), NM.dark);                // black surround, including the LED-board band above the glass
-    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * fz(t)), 24, 30, .31, .475, 0, 1, 1.008), M.screen);
+    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * (fz(t) + .07)), 24, 30, .22, .63, 0, 1, 1.004), NM.dark);                // black surround, including the LED-board band above the glass
+    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * fz(t)), 24, 30, .36, .60, 0, 1, 1.008), M.screen);
     const wlo = t => .14 + .36 * Math.pow(Math.min(1, t / .34), 1.6), whi = t => .74 - .14 * Math.pow(Math.min(1, t / .34), 2);       // angular side window: tall at the door, narrowing forward
     SIDES.forEach(sg => { add(g, loft((t, p) => nSide(t, wlo(t) - .05 + (whi(t) - wlo(t) + .1) * p, sg), 24, 10, .012, .345, 0, 1, 1.012), NM.dark); add(g, loft((t, p) => nSide(t, wlo(t) + (whi(t) - wlo(t)) * p, sg), 24, 10, .03, .33, 0, 1, 1.016), M.screen); });
     const fw = (t, p) => nTop(t, (p * 2 - 1) * fz(t));
@@ -575,14 +578,14 @@ function buildCoach(type) {
     const fl = orient(add(gFl, new THREE.CircleGeometry(.11, 24), lampMat(0xFFB000, 0x4A3B16), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (p * 2 - 1) * .8), .075, .5, .02, 0); fl.scale.x = 1.7;
     flashRefs.push(glowAt(gFl, fl.position.x, fl.position.y + .1, fl.position.z, 1.0, 0xFFB000, 0, .9, false, []));
     g = newPart('wipers', [0, 5.0, 0]);
-    [-1, 1].forEach(sg => { orient(add(g, new THREE.BoxGeometry(.9, .022, .016), dk(0x15181C, .5, .5)), fw, .385, .5 + sg * .17, .03, .62 * sg); orient(add(g, new THREE.CylinderGeometry(.022, .022, .05, 8), dk(0x15181C, .5, .5), 0, 0, 0, [Math.PI / 2, 0, 0]), fw, .465, .5 + sg * .24, .03, 0); });
+    [-1, 1].forEach(sg => { orient(add(g, new THREE.BoxGeometry(.9, .022, .016), dk(0x15181C, .5, .5)), fw, .46, .5 + sg * .17, .03, .62 * sg); orient(add(g, new THREE.CylinderGeometry(.022, .022, .05, 8), dk(0x15181C, .5, .5), 0, 0, 0, [Math.PI / 2, 0, 0]), fw, .58, .5 + sg * .24, .03, 0); });
     g = newPart('headlight', [1.6, 3.0, 0]);
     SIDES.forEach(sg => {
       const f = (t, r) => nSide(t, r, sg);
-      const hh = orient(add(g, new THREE.BoxGeometry(.5, .17, .05), dk(0x12161B, .4, .5)), f, .80, -.10, .012, sg * .75);
-      orient(add(g, new THREE.CircleGeometry(.1, 24), dk(0x05070A, .5, .4), 0, 0, 0, null, { noShadow: true }), f, .80, -.10, .03, sg * .75).translateX(-.15);
-      orient(add(g, new THREE.CircleGeometry(.078, 24), M.led, 0, 0, 0, null, { noShadow: true }), f, .80, -.10, .045, sg * .75).translateX(-.15);
-      orient(add(g, new THREE.CircleGeometry(.05, 20), M.led, 0, 0, 0, null, { noShadow: true }), f, .80, -.10, .045, sg * .75).translateX(.15);
+      const hh = orient(add(g, new THREE.BoxGeometry(.5, .17, .05), dk(0x12161B, .4, .5)), f, .82, -.10, .012, sg * .75);
+      orient(add(g, new THREE.CircleGeometry(.1, 24), dk(0x05070A, .5, .4), 0, 0, 0, null, { noShadow: true }), f, .82, -.10, .03, sg * .75).translateX(-.15);
+      orient(add(g, new THREE.CircleGeometry(.078, 24), M.led, 0, 0, 0, null, { noShadow: true }), f, .82, -.10, .045, sg * .75).translateX(-.15);
+      orient(add(g, new THREE.CircleGeometry(.05, 20), M.led, 0, 0, 0, null, { noShadow: true }), f, .82, -.10, .045, sg * .75).translateX(.15);
       const hp = hh.position.clone(), sl = new THREE.SpotLight(0xFFF1D6, 0, 85, .36, .6, 1.2), tg = new THREE.Object3D();
       sl.position.set(hp.x + .1, hp.y, hp.z); tg.position.set(hp.x + 30, -.1, hp.z * .55); g.add(sl); g.add(tg); sl.target = tg; lights.push({ l: sl, base: 6, day: .15, head: true });
       headBeam(g, hp, sg); glowAt(g, hp.x + .14, hp.y, hp.z, 1.15, 0xFFF3D0, .1, .95, true);
@@ -590,8 +593,8 @@ function buildCoach(type) {
     g = newPart('marker_lamps', [1.0, 3.2, 0]);                                         // white at the leading end, red at the trailing end
     [-.72, .72].forEach(zr => {
       const mk = new THREE.MeshBasicMaterial({ color: C(0xFFFFFF) }); markerRefs.mats.push(mk); const surf = (t, p) => nTop(t, p);
-      orient(add(g, new THREE.CircleGeometry(.075, 18), dk(0x0E1114, .4, .5), 0, 0, 0, null, { noShadow: true }), surf, .245, zr, .012, 0);
-      const lm = orient(add(g, new THREE.CircleGeometry(.05, 18), mk, 0, 0, 0, null, { noShadow: true }), surf, .245, zr, .02, 0);
+      orient(add(g, new THREE.CircleGeometry(.075, 18), dk(0x0E1114, .4, .5), 0, 0, 0, null, { noShadow: true }), surf, .28, zr, .012, 0);
+      const lm = orient(add(g, new THREE.CircleGeometry(.05, 18), mk, 0, 0, 0, null, { noShadow: true }), surf, .28, zr, .02, 0);
       markerRefs.glows.push(glowAt(g, lm.position.x + .07, lm.position.y, lm.position.z, .5, 0xFFFFFF, 0, .8));
     });
     const nlg = mkDecal(560, 120, (c, w, h) => { c.textBaseline = 'middle'; c.fillStyle = '#FFFFFF'; c.font = `700 ${h * .55}px ${HI}`; c.fillText('वन्दे भारत', 10, h * .4); const tw = c.measureText('वन्दे भारत').width; c.lineWidth = h * .06; c.lineCap = 'round'; c.strokeStyle = '#FFFFFF'; c.beginPath(); c.moveTo(8, h * .8); c.quadraticCurveTo(tw * .6, h * 1.02, tw + 10, h * .5); c.stroke(); c.font = `700 ${h * .2}px Inter, Arial, sans-serif`; try { c.letterSpacing = (h * .05) + 'px'; } catch (e) { } c.fillText('EXPRESS', tw * .38, h * .86); });
@@ -607,23 +610,23 @@ function buildCoach(type) {
       [.98, 1.14].forEach(y => add(gr, new THREE.BoxGeometry(.5, .025, .18), M.steel, 7.3, y, s * 1.73));
     });
     g = newPart('front_coupler', [2.6, -0.9, 0]);                                    // sits inside the nose cone
-    add(g, new THREE.CylinderGeometry(.09, .09, 1.4, 18), std(0x6E7680, .8, .35), 11.0, .96, 0, [0, 0, Math.PI / 2]);
-    add(g, rbox(.5, .36, .46, .05), dk(0x3B4048, .7, .4), 11.72, .96, 0);                                                         // coupler head body
-    add(g, new THREE.CylinderGeometry(.075, .17, .3, 22), dk(0x2A3038, .7, .4), 11.98, .96, 0, [0, 0, -Math.PI / 2]);              // centring cone, tip forward
-    [[.12, 0xC4302B], [-.12, 0xE9C84A]].forEach(([dy, col]) => add(g, new THREE.CylinderGeometry(.028, .028, .08, 10), std(col, .4, .5), 11.9, .96 + dy, .2, [0, 0, Math.PI / 2]));
-    add(g, new THREE.BoxGeometry(.12, .1, .2), dk(0x20252B, .5, .5), 11.88, .78, 0);                                              // electrical contact head
-    add(g, new THREE.CircleGeometry(.23, 30), NM.dark, 12.203, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });                 // opening in the nose
-    add(g, new THREE.CircleGeometry(.15, 30), dk(0x59626C, .7, .4), 12.206, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });
-    add(g, new THREE.CircleGeometry(.055, 20), dk(0x15181C, .5, .5), 12.208, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });
+    add(g, new THREE.CylinderGeometry(.09, .09, 1.4, 18), std(0x6E7680, .8, .35), TIP - 1.2, .96, 0, [0, 0, Math.PI / 2]);
+    add(g, rbox(.5, .36, .46, .05), dk(0x3B4048, .7, .4), TIP - .48, .96, 0);                                                         // coupler head body
+    add(g, new THREE.CylinderGeometry(.075, .17, .3, 22), dk(0x2A3038, .7, .4), TIP - .22, .96, 0, [0, 0, -Math.PI / 2]);              // centring cone, tip forward
+    [[.12, 0xC4302B], [-.12, 0xE9C84A]].forEach(([dy, col]) => add(g, new THREE.CylinderGeometry(.028, .028, .08, 10), std(col, .4, .5), TIP - .3, .96 + dy, .2, [0, 0, Math.PI / 2]));
+    add(g, new THREE.BoxGeometry(.12, .1, .2), dk(0x20252B, .5, .5), TIP - .32, .78, 0);                                              // electrical contact head
+    add(g, new THREE.CircleGeometry(.23, 30), NM.dark, TIP + .003, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });                 // opening in the nose
+    add(g, new THREE.CircleGeometry(.15, 30), dk(0x59626C, .7, .4), TIP + .006, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });
+    add(g, new THREE.CircleGeometry(.055, 20), dk(0x15181C, .5, .5), TIP + .008, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });
     g = newPart('deflector', [1.4, -1.4, 0]);                                         // white cattle-guard apron with blue cheeks, as in the photographs
-    add(g, new THREE.BoxGeometry(1.4, .2, 1.8), NM.white, 11.95, .43, 0, [0, 0, -.2]);
-    SIDES.forEach(s => add(g, new THREE.BoxGeometry(1.4, .26, .08), NM.blue, 11.9, .5, s * .88, [0, s * .12, -.2]));
+    add(g, new THREE.BoxGeometry(1.4, .2, 1.8), NM.white, TIP - .25, .43, 0, [0, 0, -.2]);
+    SIDES.forEach(s => add(g, new THREE.BoxGeometry(1.4, .26, .08), NM.blue, TIP - .3, .5, s * .88, [0, s * .12, -.2]));
     g = newPart('horn', [0, 6.0, 0]);
     [-.14, .14].forEach(z => add(g, new THREE.CylinderGeometry(.08, .03, .4, 14), std(0xB9BEC4, .8, .35), 8.4, 4.1, z, [0, 0, Math.PI / 2 - .2]));
     const lF = newPart('led_board', [1.0, 4.0, 0]);
-    orient(add(lF, new THREE.PlaneGeometry(1.7, .2), new THREE.MeshBasicMaterial({ map: ledD.tex }), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (1 - p * 2) * .8), .245, .5, .012, 0);
+    orient(add(lF, new THREE.PlaneGeometry(1.7, .2), new THREE.MeshBasicMaterial({ map: ledD.tex }), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (1 - p * 2) * .8), .28, .5, .012, 0);
     const rd = mkDecal(128, 128, (c, w, h) => { c.fillStyle = '#E8590C'; c.beginPath(); c.arc(w / 2, h / 2, w * .48, 0, TAU); c.fill(); c.fillStyle = '#FFC21A'; c.beginPath(); c.arc(w / 2, h / 2, w * .34, 0, TAU); c.fill(); c.strokeStyle = '#1B2A4A'; c.lineWidth = 5; c.beginPath(); c.arc(w / 2, h / 2, w * .2, 0, TAU); c.stroke(); for (let k = 0; k < 8; k++) { c.beginPath(); c.moveTo(w / 2, h / 2); c.lineTo(w / 2 + Math.cos(k * Math.PI / 4) * w * .2, h / 2 + Math.sin(k * Math.PI / 4) * w * .2); c.stroke(); } });
-    orient(add(g = parts.find(p => p.id === 'nose').g, new THREE.CircleGeometry(.14, 28), decalMat(rd), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (p * 2 - 1) * .8), .555, .5, .016, 0);
+    orient(add(g = parts.find(p => p.id === 'nose').g, new THREE.CircleGeometry(.14, 28), decalMat(rd), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (p * 2 - 1) * .8), .70, .5, .016, 0);
   }
 
   /* ── L3 interior ── */
@@ -631,7 +634,7 @@ function buildCoach(type) {
   g = newPart('floor', [0, -0.45, 0]);
   add(g, new THREE.BoxGeometry(fx1 + 11.4, .06, 3.1), std(0x9AA1A9, .2, .8), (fx1 - 11.4) / 2, 1.30, 0);
   add(g, new THREE.BoxGeometry(isD ? 14.6 : 17.0, .008, .62), std(0x2B2F36, 0, 1), isD ? -1.4 : 0, 1.337, -.1, null, { noShadow: true });
-  if (isD) add(g, new THREE.BoxGeometry(4.8, .06, 1.9), std(0x59626C, .3, .7), 9.2, 1.30, 0);
+  if (isD) add(g, new THREE.BoxGeometry(TIP - .5 - 6.8, .06, 1.9), std(0x59626C, .3, .7), (TIP - .5 + 6.8) / 2, 1.30, 0);
   const seatCC = newPart('seats', [0, 0, 0]); seatParts.cc = parts[parts.length - 1];
   const mkSeats = (gr, list, geoC, geoB, geoH, cc, cb, ch) => {
     const n = list.length, ic = add(gr, geoC, std(cc, .05, .85), 0, 0, 0, null, { instances: n }), ib = add(gr, geoB, std(cb, .05, .85), 0, 0, 0, null, { instances: n }), ih = add(gr, geoH, std(ch, .05, .8), 0, 0, 0, null, { instances: n }), ip = add(gr, new THREE.BoxGeometry(.1, .34, .1), std(0x5B636C, .7, .5), 0, 0, 0, null, { instances: n });
@@ -764,9 +767,9 @@ function buildCoach(type) {
   add(g, new THREE.BoxGeometry(ul, .3, .3), std(0x59626C, .6, .5), uc, 1.15, 0);
   for (let x = -10.5; x <= uf1 - .9; x += 1.5) add(g, new THREE.BoxGeometry(.12, .2, 2.7), std(0x6A737E, .6, .5), x, 1.15, 0);
   [-7.45, 7.45].forEach(x => add(g, new THREE.BoxGeometry(.8, .3, 2.8), std(0x474F59, .6, .5), x, 1.12, 0));
-  if (isD) { add(g, new THREE.BoxGeometry(3.4, .26, 1.7), std(0x59626C, .6, .5), 9.7, 1.14, 0); SIDES.forEach(s => add(g, new THREE.BoxGeometry(3.4, .26, .1), std(0x6A737E, .6, .5), 9.7, 1.14, s * .85)); }
+  if (isD) { const nl = TIP - .4 - 8.0, nc = (TIP - .4 + 8.0) / 2; add(g, new THREE.BoxGeometry(nl, .26, 1.7), std(0x59626C, .6, .5), nc, 1.14, 0); SIDES.forEach(s => add(g, new THREE.BoxGeometry(nl, .26, .1), std(0x6A737E, .6, .5), nc, 1.14, s * .85)); }
   g = newPart('cover_sheet', [0, -1.3, 0]);
-  add(g, new THREE.BoxGeometry(ul, .014, 3.0), std(0x8B939C, .85, .4), uc, .96, 0); if (isD) add(g, new THREE.BoxGeometry(3.4, .014, 1.7), std(0x8B939C, .85, .4), 9.7, .96, 0);
+  add(g, new THREE.BoxGeometry(ul, .014, 3.0), std(0x8B939C, .85, .4), uc, .96, 0); if (isD) add(g, new THREE.BoxGeometry(TIP - .4 - 8.0, .014, 1.7), std(0x8B939C, .85, .4), (TIP - .4 + 8.0) / 2, .96, 0);
   g = newPart('cable_duct', [0, -1.0, 0]); SIDES.forEach(s => { add(g, new THREE.BoxGeometry(10.8, .05, .2), std(0x3E4650, .6, .5), 0, .9, s * 1.22); add(g, new THREE.BoxGeometry(10.8, .12, .015), std(0x3E4650, .6, .5), 0, .94, s * 1.31); });
   const eq = (id, vy) => newPart(id, [0, vy, 0]), V = -1.7, cyl = (gr, r, l, m, x, y, z, rot) => add(gr, new THREE.CylinderGeometry(r, r, l, 22), m, x, y, z, rot);
   if (isM) {
@@ -1292,7 +1295,7 @@ function drawGA() {
   c.lineTo(X(-11.55), yy(1.0)); c.stroke();
   if (!isD) { c.strokeRect(X(11.55), yy(3.9), .45 * s, 2.5 * s); }
   c.strokeRect(X(-11.55 - .45), yy(3.9), .45 * s, 2.5 * s);
-  if (isD) { c.strokeStyle = ink; c.beginPath(); c.moveTo(X(NOSE.x0 + 2.0), yy(3.5)); c.lineTo(X(NOSE.x0 + 4.1), yy(2.7)); c.stroke(); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.fillText('Windscreen', X(NOSE.x0 + 1.4), yy(4.2)); c.fillText('Coupler cover', X(NOSE.x0 + 3.0), rail + 14); c.restore(); }
+  if (isD) { c.strokeStyle = ink; c.beginPath(); c.moveTo(X(NOSE.x0 + .3 * NOSE.L), yy(4.1)); c.lineTo(X(NOSE.x0 + .48 * NOSE.L), yy(fYT(.48))); c.stroke(); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.fillText('Windscreen', X(NOSE.x0 + .1 * NOSE.L), yy(4.2)); c.fillText('Coupler cover', X(NOSE.x0 + .8 * NOSE.L), rail + 14); c.restore(); }
   if (isT) { c.strokeStyle = dim; c.beginPath(); c.moveTo(X(-.55), yy(4.2)); c.lineTo(X(.7), yy(4.7)); c.lineTo(X(-.8), yy(5.5)); c.moveTo(X(-1.25), yy(5.5)); c.lineTo(X(.15), yy(5.5)); c.stroke(); c.strokeStyle = ink; c.strokeRect(X(1.6), yy(4.55), 1.1 * s, .3 * s); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.textAlign = 'center'; c.fillText('Pantograph', X(-.5), yy(5.75)); c.fillText('VCB', X(2.15), yy(4.7)); c.restore(); }
   c.strokeStyle = ink; c.strokeRect(X(isD ? 3.9 : 8.8), yy(4.4), 2.6 * s, .26 * s);
   const nbay = isD ? 6 : 8; for (let i = 0; i < nbay; i++) c.strokeRect(X(-7.61 + i * 1.96), yy(2.95), 1.5 * s, .9 * s);
