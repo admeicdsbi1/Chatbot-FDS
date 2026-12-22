@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Upload } from "lucide-react";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
+import PageHead from "@/components/nidaan/PageHead";
 import CasePlayer from "@/components/nidaan/CasePlayer";
 import { getCase, listVersions, NidaanError, publishCase, unpublishCase, uploadCase, useSession } from "@/lib/nidaan/api";
 import { S } from "@/lib/nidaan/strings";
@@ -79,7 +80,7 @@ export default function AdminCasesPage() {
     <>
       <NidaanHeader session={session} />
       <main className="mx-auto max-w-[96rem] space-y-5 px-4 py-5">
-        <h1 className="text-lg font-semibold text-ink">{S.adm.title}</h1>
+        <PageHead eyebrow={S.nav.cases} title={S.adm.title} />
         <label
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
           onDragLeave={() => setDrag(false)}
@@ -117,7 +118,7 @@ export default function AdminCasesPage() {
         )}
 
         <section>
-          <h2 className="mb-2 text-[0.95rem] font-semibold text-ink">{S.adm.versions}</h2>
+          <h2 className="mb-2 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow">{S.adm.versions}</h2>
           <div className="md-table-wrap scroll-area">
             <table className="w-full text-left text-[0.8rem]">
               <tbody>

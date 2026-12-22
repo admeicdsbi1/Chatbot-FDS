@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
+import PageHead from "@/components/nidaan/PageHead";
 import { Rake } from "@/components/nidaan/CaseParts";
 import { listCases, listParts, useSession } from "@/lib/nidaan/api";
 import { S } from "@/lib/nidaan/strings";
@@ -53,8 +54,10 @@ export default function LibraryPage() {
     <>
       <NidaanHeader session={session} />
       <main className="mx-auto max-w-[96rem] space-y-5 px-4 py-5">
+        <PageHead eyebrow={S.nav.cases} title={S.home.modules.cases.t} lead={S.home.modules.cases.d}
+          stats={cases ? [{ v: cases.length, label: S.lib.published }] : undefined} />
         <section className="space-y-2">
-          <h1 className="text-[0.95rem] font-semibold text-ink">{S.lib.rakeTitle}</h1>
+          <h2 className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow">{S.lib.rakeTitle}</h2>
           <Rake label={S.lib.rakeTitle} onPick={(p) => setPos(pos === p ? "" : p)}
             cell={(p) => ({ heat: (heat[p] || 0) / max, selected: p === pos, title: `${p}: ${S.lib.count(heat[p] || 0)}` })} />
           <p className="text-[0.72rem] text-ink-faint">{S.lib.rakeHint}</p>
@@ -62,7 +65,7 @@ export default function LibraryPage() {
 
         <section className="flex flex-wrap items-end gap-2">
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={S.lib.search} aria-label={S.lib.search}
-            className="min-w-[14rem] flex-1 rounded-lg border border-line/20 bg-bg-sunken px-3 py-2 text-[0.85rem] text-ink outline-none focus:border-accent" />
+            className="min-w-[14rem] flex-1 rounded-lg border border-line/20 bg-bg-sunken px-3 py-2 text-[0.85rem] text-ink outline-none focus:border-glow/70" />
           {FILTERS.map((k) => (
             <label key={k} className="text-[0.72rem] text-ink-faint">
               {S.lib[k]}
@@ -88,9 +91,9 @@ export default function LibraryPage() {
               {shown.map(({ case: c, version }) => (
                 <li key={c.case_id}>
                   <a href={`/cases/${encodeURIComponent(c.case_id)}`} data-case={c.case_id}
-                    className="block h-full rounded-2xl border border-line/15 bg-bg-card p-4 transition hover:border-accent/50 hover:shadow-glow">
-                    <p className="text-[0.72rem] text-ink-faint">{c.incident.date} · {c.incident.depot} · {c.incident.coach_position} {c.incident.coach_type} · v{version}</p>
-                    <h2 className="mt-1 text-[0.95rem] font-semibold leading-snug text-ink">{c.title}</h2>
+                    className="block h-full rounded-2xl border border-line/10 bg-bg-card/70 p-4 transition hover:-translate-y-0.5 hover:border-glow/50 hover:shadow-glow">
+                    <p className="font-mono text-[0.68rem] text-ink-faint">{c.incident.date} · {c.incident.depot} · {c.incident.coach_position} {c.incident.coach_type} · v{version}</p>
+                    <h3 className="mt-1 font-display text-[1rem] font-semibold leading-snug text-ink">{c.title}</h3>
                     <div className="mt-2 flex flex-wrap gap-1 text-[0.72rem]">
                       <span className="rounded-full bg-accent/10 px-2 py-0.5 text-accent">{c.classification.system}</span>
                       <span className="rounded-full border border-accent-amber/40 px-2 py-0.5 text-accent-amber">{c.classification.severity}</span>

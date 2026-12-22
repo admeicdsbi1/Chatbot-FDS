@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
+import PageHead from "@/components/nidaan/PageHead";
+import { counts } from "@/lib/nidaan/home";
 import TroubleshootExplorer from "@/components/nidaan/TroubleshootExplorer";
 import raw from "@/data/troubleshoot.json";
 import type { Troubleshoot } from "@/lib/nidaan/troubleshoot";
@@ -10,14 +12,13 @@ export const metadata: Metadata = { title: `${S.ts.title} · ${S.app}` };
 const DATA = raw as unknown as Troubleshoot;
 
 export default function TroubleshootPage() {
+  const c = counts(DATA);
   return (
     <>
       <NidaanHeader session={null} />
       <main className="mx-auto max-w-[96rem] space-y-5 px-4 py-5">
-        <header className="max-w-3xl space-y-1">
-          <h1 className="text-[1.25rem] font-semibold text-ink">{S.ts.title}</h1>
-          <p className="text-[0.85rem] leading-relaxed text-ink-dim">{S.ts.intro}</p>
-        </header>
+        <PageHead eyebrow={S.nav.troubleshoot} title={S.ts.title} lead={S.ts.intro}
+          stats={[{ v: c.tables, label: S.home.readout.tables }, { v: c.procedures, label: S.home.readout.procedures }, { v: c.scenes, label: S.home.readout.scenes }]} />
         <TroubleshootExplorer data={DATA} />
       </main>
     </>

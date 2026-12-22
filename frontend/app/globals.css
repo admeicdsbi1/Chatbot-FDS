@@ -14,6 +14,8 @@
    only definition inside a media query.
    ============================================================ */
 :root {
+  /* the height of the sticky Nidaan nav, so bars that stick under it sit right below it */
+  --nav-h: calc(3.5rem + 1px + env(safe-area-inset-top, 0px));
   color-scheme: light;
 
   --bg-base: 244 246 250;
@@ -47,17 +49,25 @@
   --wash-alpha-1: 0.07;
   --wash-alpha-2: 0.05;
   --grid-alpha: 0.035;
+
+  /* The tricolour, for hairlines and the Ask button's fill (light ink on saffron: 8.4:1). Never as
+     text colour on a light page: saffron on white is 2.1:1 (on the dark base it is 9.3:1). */
+  --saffron: 255 153 51;
+  --india-green: 19 136 8;
+  --tri-white: 205 213 224;   /* the tricolour's white band: soft grey on the light theme so it still reads */
+  --glow: 14 116 144;
+  --saffron-ink: 180 83 9;   /* saffron as text: amber-700, 5.0:1 on white */
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --bg-base: 7 11 20;
-    --bg-panel: 13 20 36;
-    --bg-card: 17 26 46;
-    --bg-elevated: 22 33 58;
-    --bg-sunken: 8 13 24;
+    --bg-base: 5 9 19;  /* "Night cab": deep navy under instrument light */
+    --bg-panel: 10 16 31;
+    --bg-card: 14 22 41;
+    --bg-elevated: 20 31 56;
+    --bg-sunken: 3 7 15;
 
     --ink: 230 237 247;
     --ink-dim: 159 176 200;
@@ -77,10 +87,13 @@
     --shadow-rgb: 0 0 0;
 
     --wash-1: 34 211 238;
-    --wash-2: 139 92 246;
+    --wash-2: 255 153 51;
     --wash-alpha-1: 0.1;
-    --wash-alpha-2: 0.08;
-    --grid-alpha: 0.02;
+    --wash-alpha-2: 0.05;
+    --grid-alpha: 0.025;
+    --tri-white: 255 255 255;
+    --glow: 34 211 238;
+    --saffron-ink: 255 153 51;
   }
 }
 
@@ -88,11 +101,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-base: 7 11 20;
-  --bg-panel: 13 20 36;
-  --bg-card: 17 26 46;
-  --bg-elevated: 22 33 58;
-  --bg-sunken: 8 13 24;
+  --bg-base: 5 9 19;
+  --bg-panel: 10 16 31;
+  --bg-card: 14 22 41;
+  --bg-elevated: 20 31 56;
+  --bg-sunken: 3 7 15;
 
   --ink: 230 237 247;
   --ink-dim: 159 176 200;
@@ -110,10 +123,13 @@
   --shadow-rgb: 0 0 0;
 
   --wash-1: 34 211 238;
-  --wash-2: 139 92 246;
+  --wash-2: 255 153 51;
   --wash-alpha-1: 0.1;
-  --wash-alpha-2: 0.08;
-  --grid-alpha: 0.02;
+  --wash-alpha-2: 0.05;
+  --grid-alpha: 0.025;
+  --tri-white: 255 255 255;
+  --glow: 34 211 238;
+  --saffron-ink: 255 153 51;
 }
 
 html,
@@ -330,6 +346,13 @@ body {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Below lg every page but the chat has Nidaan's bottom tab bar (NidaanNav): keep the page clear of it. */
+@media (max-width: 1023px) {
+  body:has(#nidaan-tabs) {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 3.75rem);
+  }
 }
 
 /* Safe-area aware bottom padding for mobile */

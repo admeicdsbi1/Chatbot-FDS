@@ -49,7 +49,7 @@ function docLabel(d: Doc) {
   return [d.t, d.n, d.dt].filter(Boolean).join(" · ");
 }
 
-const h2 = "text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-accent";
+const h2 = "font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow";
 
 export default async function CardPage({ params }: Params) {
   const c = CARDS.cards[decodeURIComponent((await params).id)];
@@ -65,10 +65,10 @@ export default async function CardPage({ params }: Params) {
         <header className="space-y-3">
           <a href="/parts" className="text-[0.75rem] text-ink-faint hover:text-accent">← {S.cards.back}</a>
           <div>
-            <p className="font-mono text-[0.75rem] text-ink-faint">
+            <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow">
               {c.id} · {S.cards.on} {c.coaches.join(", ")}
             </p>
-            <h1 className="mt-0.5 text-[1.5rem] font-semibold leading-tight text-ink">{c.short}</h1>
+            <h1 className="mt-0.5 font-display text-[1.6rem] font-semibold leading-tight text-ink sm:text-[1.9rem]">{c.short}</h1>
             {c.name.toLowerCase() !== c.short.toLowerCase() && <p className="mt-0.5 text-[0.85rem] text-ink-dim">{c.name}</p>}
           </div>
           <nav aria-label={S.cards.actions} className="flex flex-wrap gap-2">

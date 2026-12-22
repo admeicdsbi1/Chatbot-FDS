@@ -130,13 +130,14 @@ export function saveScope(scope: CoachScope): void {
   write(K.scope, scope);
 }
 
+/** Dark ("Night cab") unless the user chose light, or "system" to follow the device. */
 export function loadTheme(): Theme {
-  if (!canUse()) return "system";
+  if (!canUse()) return "dark";
   try {
     const v = window.localStorage.getItem(THEME_KEY);
-    return v === "light" || v === "dark" ? v : "system";
+    return v === "light" || v === "system" ? v : "dark";
   } catch {
-    return "system";
+    return "dark";
   }
 }
 
@@ -149,7 +150,6 @@ export function applyTheme(theme: Theme): void {
   else root.setAttribute("data-theme", theme);
   if (!canUse()) return;
   try {
-    if (theme === "system") window.localStorage.removeItem(THEME_KEY);
-    else window.localStorage.setItem(THEME_KEY, theme);
+    window.localStorage.setItem(THEME_KEY, theme);
   } catch {}
 }

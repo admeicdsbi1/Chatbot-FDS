@@ -170,7 +170,7 @@ test("chat: citations open at their page, part chips and similar incidents", asy
   await mockApi(page, "staff", { "POST /api/chat": CHAT_ANSWER(bodies) });
   await logIn(page, "/cases");            // a Nidaan login on this device
   await page.waitForURL("**/cases");
-  await page.goto("/");
+  await page.goto("/ask");
   await page.getByPlaceholder("Ask a maintenance question…").fill("Vande Bharat axle box temperature high");
   await page.keyboard.press("Enter");
 
@@ -204,7 +204,7 @@ test("player: Ask about this opens the chat with the case and follows the step",
   await page.waitForURL(`**/cases/${ID}`);
   await page.getByRole("button", { name: "Ask about this" }).click();
   const drawer = page.getByRole("dialog", { name: "Ask the maintenance assistant" });
-  await expect(drawer.locator("iframe")).toHaveAttribute("src", `/?case=${ID}&step=s1&parts=VB-5.8&coach=MC`);
+  await expect(drawer.locator("iframe")).toHaveAttribute("src", `/ask?case=${ID}&step=s1&parts=VB-5.8&coach=MC`);
   const chat = page.frameLocator('iframe[title="Ask the maintenance assistant"]');
   await expect(chat.getByText(`Asking about case ${ID} · step s1`)).toBeVisible({ timeout: 60_000 });
 

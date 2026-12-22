@@ -44,7 +44,7 @@
   }
   const pageUrl = (u, p) => (u ? `${u}#page=${p}` : null);
   const shortName = name => name.replace(/\s*\(.*?\)/g, '').split(/,|:/)[0].trim();
-  const askUrl = (code, name) => '/?ask=' + encodeURIComponent(`Vande Bharat ${shortName(name)} (${code}): common defects, their causes and the checks to do`);
+  const askUrl = (code, name) => '/ask?ask=' + encodeURIComponent(`Vande Bharat ${shortName(name)} (${code}): common defects, their causes and the checks to do`);
 
   let cur = null;   // { code, name }
   window.__vbOnInspect = (code, name) => { cur = { code, name }; render(); };

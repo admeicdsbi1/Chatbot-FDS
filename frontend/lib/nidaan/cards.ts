@@ -62,7 +62,7 @@ export function entryColumns(cols: string[], e: FaultEntry): [string, string[]][
 export const pageUrl =(d: Doc | undefined, p: number) => (d?.u ? `${d.u}#page=${p}` : undefined);
 
 export const askUrl = (c: Card) =>
-  "/?ask=" + encodeURIComponent(`Vande Bharat ${c.short} (${c.id}): common defects, their causes and the checks to do`);
+  "/ask?ask=" + encodeURIComponent(`Vande Bharat ${c.short} (${c.id}): common defects, their causes and the checks to do`);
 
 export const viewerUrl = (c: Card) =>
   `/viewer/coach.html?coach=${encodeURIComponent(c.coaches[0] || "DTC")}&part=${encodeURIComponent(c.id)}`;

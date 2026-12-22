@@ -1,0 +1,80 @@
+{
+ "about": "The landing's 3D glimpse, written by scripts/capture-hero.mjs: each view's viewer link and where its callouts point (0..1 of the picture).",
+ "views": [
+  {
+   "id": "coach",
+   "title": "Driving trailer coach",
+   "q": "coach=DTC&cam=assembled",
+   "callouts": [
+    {
+     "code": "VB-2.9",
+     "label": "Cab nose",
+     "x": 0.9,
+     "y": 0.6
+    },
+    {
+     "code": "VB-2.3",
+     "label": "Plug doors",
+     "x": 0.25,
+     "y": 0.5
+    },
+    {
+     "code": "VB-1.1",
+     "label": "Roof AC unit",
+     "x": 0.56,
+     "y": 0.38
+    }
+   ]
+  },
+  {
+   "id": "layers",
+   "title": "Every layer, opened up",
+   "q": "coach=DTC&cam=iso",
+   "callouts": [
+    {
+     "code": "VB-3.11",
+     "label": "Driver desk",
+     "x": 0.66,
+     "y": 0.45
+    },
+    {
+     "code": "VB-3.2",
+     "label": "Saloon",
+     "x": 0.46,
+     "y": 0.49
+    },
+    {
+     "code": "VB-4.1",
+     "label": "Underframe",
+     "x": 0.3,
+     "y": 0.66
+    }
+   ]
+  },
+  {
+   "id": "bogie",
+   "title": "Motor bogie",
+   "q": "coach=MC&cam=bogie",
+   "callouts": [
+    {
+     "code": "VB-5.3",
+     "label": "Traction motor",
+     "x": 0.53,
+     "y": 0.51
+    },
+    {
+     "code": "VB-5.5",
+     "label": "Wheelset",
+     "x": 0.65,
+     "y": 0.65
+    },
+    {
+     "code": "VB-5.9",
+     "label": "Primary springs",
+     "x": 0.42,
+     "y": 0.56
+    }
+   ]
+  }
+ ]
+}

@@ -69,7 +69,7 @@ test("the viewer opened with no parameters behaves as before (rebranded)", async
   const s = await probe(frame);
   expect(s).toMatchObject({ type: "DTC", pos: 1, preset: "iso", mode: "classic", sel: "VB-2.9", tints: [] });
   expect(s.visible).toEqual([1, 2, 3, 4, 5, 6]);
-  await expect(page.locator("#top")).toContainText("Nidaan");
+  await expect(page.locator("#top")).toContainText("NIDAAN");   // the Nidaan wordmark (2026-12-22)
   await expect(page.locator("#top")).not.toContainText(/IRIMEE|Student/);
   // every tab, Sources and Specs included, is free of upstream institution names
   await expect(page.locator("body")).not.toContainText(/IRIMEE|Gati Shakti|Jamalpur|HSRA/i);

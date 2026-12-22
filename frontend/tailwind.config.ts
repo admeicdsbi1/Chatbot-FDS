@@ -37,9 +37,17 @@ const config: Config = {
         // Hairline colour: white in dark, ink in light. Always use with an
         // opacity modifier, e.g. `border-line/15`.
         line: token("line"),
+        // The tricolour (hairlines, the Ask button) and the instrument glow of the Night cab look.
+        saffron: token("saffron"),
+        "saffron-ink": token("saffron-ink"),
+        "india-green": token("india-green"),
+        glow: token("glow"),
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        // the 3D viewer's own type: Exo 2 for headings, JetBrains Mono for readouts
+        display: ["var(--font-exo)", "var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
         glow: "0 0 0 1px rgb(var(--accent) / 0.25), 0 8px 30px rgb(var(--accent) / 0.12)",
@@ -65,11 +73,22 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(8px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        // the landing's 3D glimpse: a slow push in on each picture
+        drift: {
+          "0%": { transform: "scale(1.0)" },
+          "100%": { transform: "scale(1.07)" },
+        },
+        scan: {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(100%)" },
+        },
       },
       animation: {
         sweep: "sweep 2.5s ease-in-out infinite",
         pulseDot: "pulseDot 2s ease-in-out infinite",
         floatUp: "floatUp 0.3s ease-out",
+        drift: "drift 7s ease-out forwards",
+        scan: "scan 6s linear infinite",
       },
     },
   },

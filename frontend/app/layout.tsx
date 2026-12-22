@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Exo_2, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ServiceWorker from "@/components/ServiceWorker";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const exo = Exo_2({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-exo" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Coach Maintenance Assistant · ICD Sabarmati",
+  title: "Nidaan · Coach maintenance and diagnostics · ICD Sabarmati",
   description:
     "Maintenance knowledge for LHB, ICF, Vande Bharat (chair car and sleeper), Amrit Bharat " +
     "and Vande Metro coaches — " +
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Coach Maint",
+    title: "Nidaan",
   },
 };
 
@@ -24,7 +26,7 @@ export const viewport: Viewport = {
   // Matches the --bg-base token in each theme.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f4f6fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
+    { media: "(prefers-color-scheme: dark)", color: "#050913" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -34,8 +36,9 @@ export const viewport: Viewport = {
 };
 
 // Applies the saved theme before first paint so there is no flash of the wrong
-// palette. Kept tiny and dependency-free; falls back to the OS setting.
-const THEME_BOOTSTRAP = `(function(){try{var t=localStorage.getItem("cma.theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`;
+// palette. Kept tiny and dependency-free. Nidaan is dark ("Night cab") until the user
+// picks light, or "system" to follow the OS setting.
+const THEME_BOOTSTRAP = `(function(){var t;try{t=localStorage.getItem("cma.theme")}catch(e){}if(t!=="system"){document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}})()`;
 
 export default function RootLayout({
   children,
@@ -43,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${exo.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
       </head>

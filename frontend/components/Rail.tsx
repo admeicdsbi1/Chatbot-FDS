@@ -1,7 +1,5 @@
 "use client";
 import {
-  Box,
-  ClipboardList,
   Clock,
   Library,
   Plus,
@@ -34,8 +32,8 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 /**
  * The left rail: scope, the reference shelf, recent questions and saved
  * answers. On desktop it is always visible; on mobile AppShell renders it in a
- * drawer. It is deliberately the only navigation in the app — everything else
- * stays one conversation.
+ * drawer. Moving between modules is the Nidaan nav's job (NidaanNav); the rail
+ * keeps to the chat: its scope, its shelf and its history.
  */
 export default function Rail({
   threads,
@@ -102,21 +100,7 @@ export default function Rail({
           : "Set a coach to skip the “which coach type?” question."}
       </p>
 
-      <SectionLabel>Browse</SectionLabel>
-      <a
-        href="/cases"
-        className="flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 text-left text-[0.85rem] text-ink-dim transition hover:bg-line/5 hover:text-accent"
-      >
-        <ClipboardList size={16} aria-hidden /> Nidaan case studies
-      </a>
-      <a
-        href="/viewer/coach.html"
-        target="_blank"
-        rel="noopener"
-        className="flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 text-left text-[0.85rem] text-ink-dim transition hover:bg-line/5 hover:text-accent"
-      >
-        <Box size={16} aria-hidden /> 3D coach model
-      </a>
+      <SectionLabel>Shelf</SectionLabel>
       <button
         type="button"
         onClick={onOpenLibrary}

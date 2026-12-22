@@ -123,7 +123,7 @@ test("cards and the 3D viewer link into the explorer", async ({ page }) => {
 
 test("the header links to the explorer", async ({ page }) => {
   await page.goto("/parts");
-  await page.getByRole("link", { name: "Troubleshooting", exact: true }).click();
+  await page.getByRole("link", { name: "Troubleshoot", exact: true }).first().click();
   await expect(page).toHaveURL(/\/troubleshoot$/);
   await expect(page.locator("h1")).toHaveText("Troubleshooting");
 });

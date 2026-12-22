@@ -77,11 +77,11 @@ export default function SystemGrid({ onPick }: { onPick: (q: string) => void }) 
           <ArrowLeft size={15} aria-hidden /> All areas
         </button>
         <div className="mb-4 flex items-start gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/12 text-accent">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-glow/30 bg-glow/10 text-glow">
             <Icon size={20} aria-hidden />
           </span>
           <div>
-            <h2 className="text-base font-bold text-ink">{open.label}</h2>
+            <h2 className="font-display text-[1.1rem] font-semibold text-ink">{open.label}</h2>
             <p className="text-[0.8rem] text-ink-dim">
               {open.sublabel}
               {live && open.documents > 0 && (
@@ -96,7 +96,7 @@ export default function SystemGrid({ onPick }: { onPick: (q: string) => void }) 
               <button
                 type="button"
                 onClick={() => onPick(q)}
-                className="w-full rounded-xl border border-line/15 bg-bg-card px-3.5 py-3 text-left text-[0.9rem] leading-snug text-ink transition hover:border-accent/50 hover:bg-accent/5 active:scale-[0.995]"
+                className="w-full rounded-xl border border-line/15 bg-bg-card px-3.5 py-3 text-left text-[0.9rem] leading-snug text-ink transition hover:border-glow/50 hover:bg-glow/5 active:scale-[0.995]"
               >
                 {q}
               </button>
@@ -113,7 +113,8 @@ export default function SystemGrid({ onPick }: { onPick: (q: string) => void }) 
   return (
     <div className="mx-auto w-full max-w-reading px-4 py-6">
       <div className="mb-5 text-center">
-        <h2 className="text-lg font-bold text-ink">What are you working on?</h2>
+        <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-glow">Ask Nidaan</p>
+        <h2 className="mt-1 font-display text-[1.45rem] font-semibold text-ink">What are you working on?</h2>
         <p className="mx-auto mt-1 max-w-md text-[0.88rem] leading-snug text-ink-dim">
           Pick an area, or just ask — in English, Hindi or Hinglish. Tap the mic
           if your hands are busy.
@@ -127,12 +128,12 @@ export default function SystemGrid({ onPick }: { onPick: (q: string) => void }) 
               <button
                 type="button"
                 onClick={() => setOpenId(s.id)}
-                className="flex h-full w-full flex-col gap-1.5 rounded-xl border border-line/15 bg-bg-card p-3 text-left transition hover:border-accent/50 hover:bg-accent/5 active:scale-[0.99]"
+                className="flex h-full w-full flex-col gap-1.5 rounded-xl border border-line/10 bg-bg-card/70 p-3 text-left transition hover:-translate-y-0.5 hover:border-glow/50 hover:shadow-glow active:scale-[0.99]"
               >
-                <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent/12 text-accent">
+                <span className="grid h-9 w-9 place-items-center rounded-lg border border-glow/30 bg-glow/10 text-glow">
                   <Icon size={17} aria-hidden />
                 </span>
-                <span className="text-[0.85rem] font-semibold leading-tight text-ink">
+                <span className="font-display text-[0.9rem] font-semibold leading-tight text-ink">
                   {s.label}
                 </span>
                 <span className="text-[0.72rem] leading-tight text-ink-faint">

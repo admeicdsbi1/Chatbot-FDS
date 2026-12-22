@@ -1,11 +1,7 @@
 // Every Nidaan label in one place, so a Hindi set can be added beside it later.
 export const S = {
   app: "Nidaan",
-  tagline: "Learn the fault before you meet it",
-  library: "Case library",
   admin: "Admin",
-  coach3d: "3D coach model",
-  backToChat: "Maintenance assistant",
   logout: "Log out",
   loading: "Loading… the server may take up to a minute to wake up.",
   loadFailed: "Could not load. Check your connection and try again.",
@@ -19,6 +15,7 @@ export const S = {
   },
 
   lib: {
+    published: "published cases",
     rakeTitle: "Cases by coach position",
     rakeHint: "Tap a coach to filter. Darker means more cases.",
     search: "Search title, failure, tags",
@@ -113,6 +110,7 @@ export const S = {
   cards: {
     nav: "Component cards",
     title: "Component cards",
+    layersLabel: "coach layers",
     intro: "How the main Vande Bharat parts work, what the maintenance schedule asks for, the faults the troubleshooting manual lists, and the instructions that apply. Every line links to its page in the document.",
     on: "Fitted on",
     what: "What it is",
@@ -287,5 +285,49 @@ export const S = {
     notAdmin: "This page needs the admin password.",
     unpublish: "Unpublish",
     unpublished: "Unpublished.",
+  },
+
+  // The one navigation of every page (components/nidaan/NidaanNav.tsx)
+  nav: {
+    home: "Home", ask: "Ask", fix: "Fix", troubleshoot: "Troubleshoot", practice: "Practice", cases: "Cases",
+    components: "Components", coach3d: "3D coach", library: "Library", more: "More", login: "Log in", modules: "Modules",
+    main: "Nidaan", close: "Close",
+    theme: { dark: "Theme: dark", light: "Theme: light", system: "Theme: follow device" },
+  },
+
+  // The landing page (app/page.tsx)
+  home: {
+    devanagari: "निदान",
+    line: "Diagnose · Learn · Keep India's trains running",
+    lead: "Fault-finding, maintenance knowledge and practice for the coaches of Indian Railways, worked out from the manuals and built at the depot.",
+    askPlaceholder: "Ask anything about any coach…",
+    askSend: "Ask",
+    examples: ["EP brake stuck on a Vande Bharat coach", "What does the SS-1 schedule cover?", "Axle box running hot: what to check"],
+    open3d: "Open the 3D coach",
+    glimpse: "A Vande Bharat coach in Nidaan's 3D model",
+    readout: {
+      docs: "documents", passages: "passages", procedures: "driver-display procedures", scenes: "with scenes",
+      tables: "fault tables", faults: "faults to practise", cards: "component cards",
+    },
+    modulesTitle: "Modules",
+    modules: {
+      ask: { t: "Ask", d: "Any coach, any system: answers from the manuals, each with its page." },
+      troubleshoot: { t: "Troubleshoot", d: "Pick the fault, see the causes and the driver-display procedure step by step." },
+      practice: { t: "Practice", d: "Fault-finding sets from the manuals' own fault tables, scored." },
+      cases: { t: "Case studies", d: "Real failures from the depots, walked through on the 3D coach." },
+      components: { t: "Component cards", d: "How the main parts work, their schedule items and their faults." },
+      coach3d: { t: "3D coach", d: "Every layer of a Vande Bharat coach, from roof to bogie." },
+      library: { t: "Reference library", d: "The manuals, circulars and schedules behind every answer." },
+    },
+    pathTitle: "From part to practice",
+    path: [
+      { t: "Learn the part", d: "Component cards", href: "/parts" },
+      { t: "Find the fault", d: "Troubleshoot", href: "/troubleshoot" },
+      { t: "Fix by the book", d: "The SMI procedure, step by step", href: "/troubleshoot#driver/ep-brake-stuck" },
+      { t: "Practise", d: "Fault-finding sets", href: "/simulator" },
+    ],
+    trust: "Every value and step comes from Indian Railways manuals, and every answer cites its page.",
+    built: "Built at ICD Sabarmati · Western Railway",
+    by: "For railways, by railways",
   },
 };

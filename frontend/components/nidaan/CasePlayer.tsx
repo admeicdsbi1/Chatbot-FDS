@@ -31,7 +31,7 @@ export default function CasePlayer({ d, related, printHref }: {
   };
   function openAsk() {
     const q = new URLSearchParams({ case: askCtx.case_id, step: askCtx.step_id, parts: askCtx.part_ids.join(","), coach: askCtx.coach_type });
-    setAskSrc("/?" + q.toString());
+    setAskSrc("/ask?" + q.toString());
   }
 
   useEffect(() => {

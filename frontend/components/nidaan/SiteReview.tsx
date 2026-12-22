@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Box, Camera, CloudOff, Film, Loader2, UploadCloud, X } from "lucide-react";
 import NidaanHeader from "./NidaanHeader";
+import PageHead from "./PageHead";
 import { useSession } from "@/lib/nidaan/api";
 import { pageUrl } from "@/lib/nidaan/cards";
 import { enqueue, flush, pending, type Op } from "@/lib/nidaan/outbox";
@@ -85,12 +86,9 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
     <>
       <NidaanHeader session={session} />
       <main className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-4">
-        <header className="space-y-1">
-          <h1 className="text-[1.15rem] font-semibold leading-snug text-ink">{S.rev.title}</h1>
-          <p className="text-[0.82rem] leading-relaxed text-ink-dim">{S.rev.intro}</p>
-        </header>
+        <PageHead eyebrow={S.rev.nav} title={S.rev.title} lead={S.rev.intro} />
 
-        <div className="sticky top-0 z-10 -mx-3 flex flex-wrap items-center gap-2 border-b border-line/15 bg-bg-base/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4">
+        <div className="sticky top-[var(--nav-h)] z-20 -mx-3 flex flex-wrap items-center gap-2 border-b border-line/15 bg-bg-base/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4">
           <span className="text-[0.8rem] font-semibold text-ink" data-counts>{S.rev.counts(done, items.length)}</span>
           {queue.length > 0 && (
             <span className="flex items-center gap-1 text-[0.78rem] text-accent-amber" data-waiting={queue.length}>

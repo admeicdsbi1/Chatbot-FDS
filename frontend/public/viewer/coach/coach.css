@@ -97,8 +97,15 @@ body.night{--stage:#02050B;--stage2:#0B1526}
 
 
 /* ───────── NIDAAN: palette of the Coach Maintenance Assistant, ui=min embed, case card ───────── */
-body{--blue:#0E7490;--blue-dk:#155E75;--blue-mid:#0891B2;--blue-pale:#E6F4F7;--bg:#F4F6FA;--tx:#0D1726;--tx2:#43536B;--tx3:#5D6D84;--sans:'Inter','Segoe UI',Arial,sans-serif}
-body.dark{--blue:#22D3EE;--blue-dk:#0E7490;--blue-mid:#38BDF8;--blue-pale:#10273A;--bg:#070B14;--surf:#0D1424;--tx:#E6EDF7;--tx2:#9FB0C8;--tx3:#8496B0}
+/* 2026-12-22: the "Night cab" look of the Nidaan app (frontend/app/globals.css): navy, cyan glow, saffron */
+body{--blue:#0E7490;--blue-dk:#155E75;--blue-mid:#0891B2;--blue-pale:#E6F4F7;--bg:#F4F6FA;--tx:#0D1726;--tx2:#43536B;--tx3:#5D6D84;--sans:'Inter','Segoe UI',Arial,sans-serif;--saffron:#FF9933;--saffron-ink:#B45309;--tri-white:#CDD5E0;--india-green:#138808}
+body.dark{--blue:#22D3EE;--blue-dk:#0E7490;--blue-mid:#38BDF8;--blue-pale:#0F2236;--bg:#050913;--surf:#0A101F;--line:#1B2944;--line2:#142037;--tx:#E6EDF7;--tx2:#9FB0C8;--tx3:#8496B0;--stage:#050913;--stage2:#121D33;--saffron-ink:#FF9933;--tri-white:#FFFFFF}
+#top{border-top:0;position:relative}
+#top::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--saffron) 0 33.34%,var(--tri-white) 33.34% 66.67%,var(--india-green) 66.67%)}
+.brandhome{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.nmark{width:30px;height:30px;flex:none}.nmark .r1{stroke:var(--blue)}.nmark .r2{stroke:var(--blue);opacity:.25}.nmark .p{stroke:var(--saffron)}
+.nword{font:700 15px var(--disp);letter-spacing:.18em;color:var(--tx)}.nword i{font-style:normal;font-weight:600;letter-spacing:0;color:var(--saffron-ink);margin-left:6px}
+.brand b{color:var(--tx2)}
 html.vb-min #top,html.vb-min #dock,html.vb-min #insets,html.vb-min #hint,html.vb-min #rake{display:none}
 html.vb-min #app{grid-template-rows:1fr}
 #vbcase{position:absolute;left:12px;bottom:12px;z-index:9;width:min(320px,calc(100% - 24px));background:var(--surf);color:var(--tx);border:1px solid var(--line);border-left:4px solid var(--vb-tone,var(--blue));border-radius:8px;padding:10px 12px;font:12px/1.5 var(--sans);box-shadow:0 6px 24px rgba(10,30,70,.16)}

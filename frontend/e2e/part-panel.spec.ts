@@ -54,8 +54,8 @@ test("ask about this part opens the assistant with the question typed in, not se
   await open(page, "?coach=TC&part=VB-1.7");
   const ask = page.locator("#tab-inspect .vbrefs-bar a", { hasText: "Ask about this part" });
   const href = await ask.getAttribute("href");
-  expect(href).toMatch(/^\/\?ask=/);
-  expect(decodeURIComponent(href!.slice(6))).toContain("Vande Bharat Vacuum Circuit Breaker (VB-1.7)");
+  expect(href).toMatch(/^\/ask\?ask=/);   // the chat, at /ask since 2026-12-22
+  expect(decodeURIComponent(href!.slice(9))).toContain("Vande Bharat Vacuum Circuit Breaker (VB-1.7)");
   await expect(page.locator("#tab-inspect .vbrefs-bar a", { hasText: "Related cases" })).toHaveAttribute("href", "/cases?part=VB-1.7");
   await page.goto(href!);
   await expect(page.locator("textarea").first()).toHaveValue(/Vacuum Circuit Breaker \(VB-1\.7\): common defects/);

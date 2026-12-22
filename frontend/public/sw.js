@@ -2,8 +2,8 @@
    Caches the shell so the PWA opens offline; API calls are always network-first. */
 /* Bump on every shell change — `activate` deletes every other cache, so an
    installed PWA picks up the new app shell instead of serving the old one. */
-const CACHE = "coach-maint-v2";
-const SHELL = ["/", "/manifest.json"];
+const CACHE = "nidaan-v3";
+const SHELL = ["/", "/ask", "/manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

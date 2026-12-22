@@ -203,7 +203,7 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
               <Detail sel={sel} manual={manual} smi={smi} onView={setSceneView} presenting={presenting} onPresent={setPresenting} />
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-line/25 px-4 py-5" data-detail="none">
+            <div className="hidden rounded-xl border border-dashed border-line/25 px-4 py-5 lg:block" data-detail="none">
               <p className="text-[0.9rem] font-medium text-ink">{S.ts.pick}</p>
               <p className="mt-1 text-[0.8rem] leading-relaxed text-ink-dim">{S.ts.pickNote}</p>
             </div>
@@ -241,7 +241,7 @@ function Actions({ x, ask, practise }: { x: Place; ask?: string; practise?: stri
           <IdCard size={14} aria-hidden /> {S.ts.card}</a>
       )}
       {ask && (
-        <a href={"/?ask=" + encodeURIComponent(ask)} className={`${act} border border-accent/40 text-accent hover:bg-accent/10`}>
+        <a href={"/ask?ask=" + encodeURIComponent(ask)} className={`${act} border border-accent/40 text-accent hover:bg-accent/10`}>
           <MessageSquare size={14} aria-hidden /> {S.ts.ask}</a>
       )}
     </div>

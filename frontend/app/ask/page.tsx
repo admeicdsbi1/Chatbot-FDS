@@ -9,7 +9,7 @@ import ThinkingPipeline from "@/components/ThinkingPipeline";
 import Disambiguation from "@/components/Disambiguation";
 import ReferenceLibrary from "@/components/ReferenceLibrary";
 import SavedPanel from "@/components/SavedPanel";
-import { ApiError, fetchHealth, sendChat, transcribe } from "@/lib/api";
+import { ApiError, sendChat, transcribe } from "@/lib/api";
 import { speak, stopSpeaking, isTTSSupported } from "@/lib/tts";
 import { S } from "@/lib/nidaan/strings";
 import {
@@ -79,9 +79,10 @@ export default function Page() {
   const [railOpen, setRailOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
-  const [kbLabel, setKbLabel] = useState("Coach maintenance knowledge base");
   // Set when the chat is opened from a Nidaan case ("Ask about this").
   const [caseCtx, setCaseCtx] = useState<CaseContext | null>(null);
+  // A question from the landing page, sent once the saved scope is restored.
+  const [sendNow, setSendNow] = useState("");
 
   const busy = stage !== "idle";
   const messagesRef = useRef<Message[]>([]);
@@ -102,9 +103,12 @@ export default function Page() {
           part_ids: (q.get("parts") || "").split(",").filter(Boolean), coach_type: q.get("coach") || undefined }
       : null;
     setCaseCtx(ctx);
-    // the 3D viewer's "Ask about this part": the question is put in the box, not sent
+    // the 3D viewer's "Ask about this part": the question is put in the box, not sent;
+    // the landing's Ask box adds send=1, and the question goes at once (see the effect below)
     const ask = (q.get("ask") || "").trim().slice(0, 500);
-    if (ask) setInput(ask);
+    if (ask && q.get("send") === "1") setSendNow(ask);
+    else if (ask) setInput(ask);
+    if (q.get("library") === "1") setLibraryOpen(true);
     const activeId = loadActiveThreadId();
     const active = activeId ? t.find((x) => x.id === activeId) : undefined;
     if (active && !ctx && !ask) {   // a case or part question starts a fresh thread
@@ -114,15 +118,6 @@ export default function Page() {
     hydrated.current = true;
   }, []);
 
-  useEffect(() => {
-    fetchHealth().then((h) => {
-      if (h?.chunks) {
-        setKbLabel(
-          `${h.documents ?? "—"} documents · ${h.chunks.toLocaleString()} passages`
-        );
-      }
-    });
-  }, []);
 
   // ---- persist the conversation as it grows ----
   useEffect(() => {
@@ -238,6 +233,12 @@ export default function Page() {
     },
     [busy, voiceOn, scope, caseCtx]
   );
+
+  useEffect(() => {
+    if (!sendNow) return;
+    setSendNow("");
+    ask(sendNow);
+  }, [sendNow, ask]);
 
   // Drop the failed answer and the question it answered, then ask again —
   // otherwise the ⚠️ text would go back to the model as conversation history.
@@ -439,7 +440,6 @@ export default function Page() {
         onOpenRail={() => setRailOpen(true)}
         scope={scope}
         onScope={changeScope}
-        kbLabel={kbLabel}
       />
 
       <Chat
