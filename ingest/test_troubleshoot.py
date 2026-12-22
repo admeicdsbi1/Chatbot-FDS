@@ -154,6 +154,17 @@ def test_steps_must_fit_the_screen_and_the_coach():
     assert not any("step 3" in p for p in attach(s)[1])
 
 
+def test_a_screen_filed_away_from_its_picture_is_checked_on_its_text_page_and_start_is_a_coach():
+    # the knowledge base files some screens' title two pages before the picture: text_p names that page
+    s = scene(screen_p=20)
+    s["softkeys"] = []
+    assert any("does not have 'Atleast one parking brake" in p for p in attach(s)[1])
+    assert attach(dict(s, text_p=18))[1] == []
+    # no effect stated: nothing to check; a start outside the rake is a problem
+    assert attach(scene(effect=None, start=16))[1] == []
+    assert any("start 17" in p for p in attach(scene(start=17))[1])
+
+
 def test_the_committed_scenes_are_attached_to_the_explorer_data():
     scenes = C.load(T.SCENES)["scenes"]
     data = C.load(T.OUT)

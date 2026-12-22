@@ -17,8 +17,9 @@ export type DduStep = {
   part?: string; pn?: string; layer?: number; cam?: string; tone?: "fault" | "info"; near?: boolean; mark?: boolean; where?: string;
 };
 export type DduScene = {
-  unit: "coach" | "bu"; faults: string[]; faults_p: number; effect: string; legend: string; lamp?: string;
-  title: string; screen_p: number; conditions?: string[]; softkeys: string[]; steps: DduStep[];
+  /** start: the coach marked when the scene opens; effect: absent where the SMI states none */
+  unit: "coach" | "bu"; start?: number; faults: string[]; faults_p: number; effect?: string; legend: string; lamp?: string;
+  title: string; screen_p: number; text_p?: number; conditions?: string[]; softkeys: string[]; steps: DduStep[];
 };
 export type TProc = Place & { id: string; t: string; p: number; ddu?: DduScene };
 

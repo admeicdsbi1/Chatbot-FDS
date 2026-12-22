@@ -62,13 +62,14 @@ test("each step's view goes to the right coach: cab steps to C1, unit steps to t
   expect(stepView(none, 5)).toEqual({ type: "vb:view", coach_position: "C5", labels: "focus", camera: "assembled" });
 });
 
-test("parking brake: the alarm, then each step lit on the DDU with its softkey", async ({ page }) => {
-  const s = scene("parking-brake-stuck");
-  await openScene(page, "parking-brake-stuck");
+for (const { id } of scenes) test(`${id}: the alarm, then each step lit on the DDU with its softkey`, async ({ page }) => {
+  const s = scene(id);
+  await openScene(page, id);
   const alarm = page.locator("[data-ddu-alarm]");
   for (const f of s.faults) await expect(alarm).toContainText(f);
   await expect(page.locator("[data-ddu-legend]")).toHaveText(s.legend);
   await expect(page.locator("[data-step]")).toHaveAttribute("data-step", "-1");
+  await expect(page.locator("[data-marked]")).toHaveAttribute("data-marked", String(s.start ?? 5));
 
   for (let k = 0; k < s.steps.length; k++) {
     await page.locator("[data-next]").click();
@@ -82,6 +83,16 @@ test("parking brake: the alarm, then each step lit on the DDU with its softkey",
     await expect(page.locator("[data-step-place]")).toHaveAttribute("data-step-place", st.part || "none");
     if (k === s.steps.length - 1) await expect(page.locator("[data-next]")).toHaveCount(0);
   }
+});
+
+test("a procedure that names its coach opens on it, and a scene with no stated effect shows none", async ({ page }) => {
+  const eol = scene("emergency-off-loop-triggered");
+  expect(eol.effect).toBeUndefined();
+  await openScene(page, "emergency-off-loop-triggered");
+  await expect(page.locator("[data-marked]")).toContainText("C3 TC");   // "check the MCBs of EOL loop in TC coach"
+  await expect(page.locator("[data-step]")).not.toContainText("undefined");
+  await page.locator("[data-next]").click();
+  await expect(page.locator("[data-step-place]")).toContainText("C3 TC");
 });
 
 test("marking a coach on the rake moves the fault steps there, and a basic unit to its trailer", async ({ page }) => {

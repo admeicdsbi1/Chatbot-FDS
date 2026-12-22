@@ -19,7 +19,7 @@ export default function DriverScene({ id, s, smi, onView, presenting, onPresent 
   id: string; s: DduScene; smi?: Doc; onView: (v: View | null) => void; presenting: boolean; onPresent: (on: boolean) => void;
 }) {
   const [step, setStep] = useState(-1);   // -1: the alarm
-  const [marked, setMarked] = useState(DEFAULT_POS);
+  const [marked, setMarked] = useState(s.start ?? DEFAULT_POS);
   const [orig, setOrig] = useState(false);
   const n = s.steps.length;
   const cur = step >= 0 ? s.steps[step] : null;
@@ -67,7 +67,7 @@ export default function DriverScene({ id, s, smi, onView, presenting, onPresent 
         ) : (
           <>
             {s.faults.map((f) => <p key={f} className="mt-1 text-[0.95rem] font-semibold leading-snug text-ink">{f}</p>)}
-            <p className="mt-1 text-[0.8rem] text-ink-dim">{s.effect}.</p>
+            {s.effect && <p className="mt-1 text-[0.8rem] text-ink-dim">{s.effect}.</p>}
           </>
         )}
         <div className="mt-3 flex flex-wrap gap-2">

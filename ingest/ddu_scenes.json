@@ -1,5 +1,5 @@
 {
-  "about": "Driver-display scenes for the troubleshooting explorer: what the DDU shows for a fault and the isolation steps, each step quoted as the SMI En-route Troubleshooting (VB/SMI/E/18) prints it, with the PDF page it is on and the part the 3D coach shows for it. Text keeps the SMI's own spelling as the knowledge base's text and the PDF's text layer give it. 'at': which coach the step is shown on: 'fault' = the coach the presenter marks as faulty, 'cab' = the leading DTC (C1), 'bu' = the DTC/NDTC of the marked coach's basic unit. A step with no part says where its item is not stated in the SMI. 'ask' is the question the site review page (/review) puts to the depot for a step whose place is uncertain; every step with 'where' or 'near' has one. Checked by ingest/build_troubleshoot.py; placements are for depot review.",
+  "about": "Driver-display scenes for the troubleshooting explorer: what the DDU shows for a fault and the isolation steps, each step quoted as the SMI En-route Troubleshooting (VB/SMI/E/18) prints it, with the PDF page it is on and the part the 3D coach shows for it. Text keeps the SMI's own spelling as the knowledge base's text and the PDF's text layer give it. 'at': which coach the step is shown on: 'fault' = the coach the presenter marks as faulty, 'cab' = the leading DTC (C1), 'bu' = the DTC/NDTC of the marked coach's basic unit. A step with no part says where its item is not stated in the SMI. 'ask' is the question the site review page (/review) puts to the depot for a step whose place is uncertain; every step with 'where' or 'near' has one. 'start' is the coach marked when the scene opens (default C5), for a procedure that names its coach. 'effect' is left out where the SMI states none. 'text_p': the page the knowledge base files a screen's title and conditions under, where that is not the page of its picture ('screen_p'). Checked by ingest/build_troubleshoot.py; placements are for depot review.",
   "scenes": {
     "ep-brake-stuck": {
       "unit": "coach",
@@ -63,6 +63,146 @@
         { "t": "Check for any leakages in MR line in that particular BU.", "p": 39, "part": "VB-5.13", "near": true, "at": "bu", "cam": "underframe", "ask": "Where does the MR line run under a basic unit, and where does it usually leak?" },
         { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-4.5", "at": "bu", "cam": "underframe", "ask": "Where are the MR isolation cocks: which coach, which panel, and what do their plates say?" },
         { "t": "If no leakage is found,then directly isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
+      ]
+    },
+    "majority-bp-drop": {
+      "unit": "coach",
+      "faults": ["BP Too Low For Operation, Traction Prohibited"],
+      "faults_p": 24,
+      "effect": "If more than half of TC and DTC coaches BP pressure switches are detecting BP drop the Traction will be prohibited by the TCMS",
+      "legend": "MAJ BP Drop",
+      "title": "Majority BP Drop detected",
+      "screen_p": 26,
+      "softkeys": ["BP Override Settings", "Air Spring", "DIO Screens"],
+      "steps": [
+        { "t": "Ensure that auto brake handle is in \"Charge\" position and MR is healthy in the rake (>7.5Bar)", "p": 26, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "If the auto brake handle is in \"Charge\" position, Verify the BP pressure switch input status(Channel 25) in DIO screen of MCC and PCC_DTC coaches.", "p": 26, "key": "DIO Screens", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Identify the coaches in which the BP pressure switch status is low. Check for any leakages in BP line, in that coach.", "p": 26, "part": "VB-5.13", "at": "fault", "cam": "underframe", "mark": true },
+        { "t": "If the BP is leaking, Isolate the BP for the coach through isolation cock and release the EP brake using isolation cocks", "p": 26, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is a coach's BP isolation cock: which pneumatic panel, and what does its plate say?" },
+        { "t": "Then go to BP override settings screen and do the BP override in that particular coach.", "p": 26, "key": "BP Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "If no leakage is found, then direclty Go to BP override settings screen and do the BP override in that particular coach.", "p": 26, "key": "BP Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
+      ]
+    },
+    "bp-low-pressure": {
+      "unit": "coach",
+      "start": 1,
+      "faults": ["BP Too Low For Operation, Traction Prohibited"],
+      "faults_p": 28,
+      "effect": "Then Majority BP low pressure will be detected and Traction will be prohibited",
+      "legend": "BP Low Pr Sen",
+      "title": "BP Low pressure Detected",
+      "screen_p": 29,
+      "softkeys": [],
+      "steps": [
+        { "t": "Ensure that auto brake handle is in \"Charge\" position and MR is healthy in the rake (>7.5Bar)", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "If the auto brake handle is in \"Charge\" position, Go to the air spring screen and Identify in which cab BP is low.", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Check for any leakages in BP line, in that coach.", "p": 29, "part": "VB-5.13", "at": "fault", "cam": "underframe", "mark": true },
+        { "t": "If the BP is leaking, Isolate the BP for the coach through isolation cocks and release the EP brake using isolation cocks", "p": 29, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is a coach's BP isolation cock: which pneumatic panel, and what does its plate say?" },
+        { "t": "Go to BP override settings screen and do the BP override in that particular coach.", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "If no leakage is found, then directly Go to BP override settings screen and do the BP override in that particular coach.", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
+      ]
+    },
+    "adcr-mismatch-software-detection": {
+      "unit": "coach",
+      "faults": ["DCU Software Feedback detected open. To continue the traction, acknowledge this fault and ensure that all Doors are closed."],
+      "faults_p": 48,
+      "legend": "Adcr Sw fail",
+      "title": "All Doors Closed Relay Mismatch With Software",
+      "screen_p": 50,
+      "text_p": 48,
+      "conditions": [
+        "Door open based traction will be prohibited in following cases.",
+        "1. ADCR input is HIGH(HW TL Status) and all door close status not received through software."
+      ],
+      "softkeys": ["Door", "Door TL", "Door Settings"],
+      "steps": [
+        { "t": "In this case a pop up will be appeared and motor man should ensure the door close status physically, in addition to that there is a status screen available to see the individual door open and close status.", "p": 50, "part": "VB-2.3", "at": "fault", "mark": true },
+        { "t": "After ensuring that doors are closed user should press the pop up acknowledgement.", "p": 50, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Up on the confirmation from the motor man traction is allowed.", "p": 50, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
+      ]
+    },
+    "majority-ep-cock-isolation": {
+      "unit": "coach",
+      "faults": ["More than Half EP cocks are isolated, Traction prohibited in Rake"],
+      "faults_p": 59,
+      "effect": "Traction is prohibited if more than half of the coaches braking is not available due to EP cock isolation",
+      "legend": "MAJ EP COCK ISO",
+      "title": "Majority EP Cock Isolation Detected",
+      "screen_p": 60,
+      "softkeys": ["EP Cock Isolation"],
+      "steps": [
+        { "t": "EP cocks should be healthy more than half of the coaches. For Example: If the total coaches available are 16, at least 9 coaches braking should be in healthy condition.", "p": 60, "part": "VB-4.5", "at": "fault", "cam": "underframe", "tone": "info" },
+        { "t": "Check the EP cock isolation status screen for additional information.", "p": 60, "key": "EP Cock Isolation", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
+      ]
+    },
+    "axle-lock": {
+      "unit": "coach",
+      "faults": ["AXLE LOCK DETECTED"],
+      "faults_p": 62,
+      "effect": "AXLE MAY LOCK , Please ensure Physical condition of the axle",
+      "legend": "AXLE LOCK DET",
+      "title": "AXLE Lock Detected",
+      "screen_p": 63,
+      "softkeys": [],
+      "steps": [
+        { "t": "Axle lock detected , Please check the fault messages for info regarding the locked axle,Ensue the track safety before proceeding further.", "p": 63, "part": "VB-5.5", "at": "fault", "cam": "bogie" }
+      ]
+    },
+    "majority-mr-drop": {
+      "unit": "bu",
+      "faults": ["MR Too Low For Operations, Traction Prohibited"],
+      "faults_p": 64,
+      "effect": "Traction will be prohibited by the TCMS if MR Pressure is less than 6.5 bar",
+      "legend": "MAJ MR DROP",
+      "title": "Majority MR Drop detected",
+      "screen_p": 66,
+      "softkeys": ["MR Override Settings", "Air Spring", "DIO Screens"],
+      "steps": [
+        { "t": "Verify weither the Auxillary supply is ok and Main air compressor is running.", "p": 66, "part": "VB-4.10", "at": "bu", "cam": "underframe" },
+        { "t": "If the Main air compressor are not running, press start all compressor switch to turn on MAC and wait for few minutes.", "p": 66, "part": "VB-4.10", "at": "bu", "cam": "underframe", "where": "Where the start all compressor switch sits is not stated in the SMI.", "ask": "Where is the start all compressor switch?" },
+        { "t": "If the MR pressure is building then the fault will recover automatically at 7.5 Bar.", "p": 66, "part": "VB-4.6", "at": "bu", "cam": "underframe", "tone": "info" },
+        { "t": "If the MR pressure is not increasing, then Verify the MR pressure switch input status(Channel 24) in DIO screen of TC and DTC coaches.", "p": 66, "key": "DIO Screens", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Identify, in which basic unit MR pressure is low.", "p": 66, "part": "VB-4.6", "at": "bu", "cam": "underframe", "mark": true },
+        { "t": "Check for any leakages in MR line in that particular BU.", "p": 66, "part": "VB-5.13", "near": true, "at": "bu", "cam": "underframe", "ask": "Where does the MR line run under a basic unit, and where does it usually leak?" },
+        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "part": "VB-4.5", "at": "bu", "cam": "underframe", "ask": "Where are the MR isolation cocks: which coach, which panel, and what do their plates say?" },
+        { "t": "If no leakage is found,then directly isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "key": "MR Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
+      ]
+    },
+    "emergency-brake-loop-triggered": {
+      "unit": "coach",
+      "faults": ["EBL 1 Triggered", "EBL 2 Triggered", "EBL 3 Triggered", "EBL123 Triggered"],
+      "faults_p": 70,
+      "legend": "EBL Triggrd",
+      "title": "Emergency brake triggered",
+      "screen_p": 72,
+      "softkeys": ["EBL Loops"],
+      "steps": [
+        { "t": "Go to the EBL Loops Screen and verify EBL 1&2 status.", "p": 72, "key": "EBL Loops", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Identify the reason for emergency brake applicaiton.", "p": 72, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Release the emergency brake, if it is applied intentionally.", "p": 72, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "If not check the emergency brake status in rake screen.", "p": 72, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Identify the basic unit/coach in which the emergency brake is applied.", "p": 72, "part": "VB-5.7", "at": "fault", "cam": "bogie", "mark": true },
+        { "t": "Check the EBL MCB status in that particular coach. If the MCB is tripped normalise the MCB.", "p": 72, "part": "VB-3.9", "at": "fault", "cam": "saloon", "ask": "Where is a coach's EBL MCB: which panel, and what is its number?" },
+        { "t": "If the MCB is OK,isolate the EP isolation cock in that particular coach physically, to release the emergency brake.", "p": 72, "part": "VB-4.5", "at": "fault", "cam": "underframe" }
+      ]
+    },
+    "emergency-off-loop-triggered": {
+      "unit": "coach",
+      "start": 3,
+      "faults": ["EOL123 Triggered", "EOL 1 Triggered", "EOL 2 Triggered", "EOL 3 Triggered"],
+      "faults_p": 75,
+      "legend": "EOL Triggrd",
+      "title": "Emergency OFF loop triggered",
+      "screen_p": 77,
+      "text_p": 75,
+      "conditions": [
+        "Following conditions may lead to EOL triggering.",
+        "1. EOL switch operated by Motor man/Guard/From other cab.",
+        "2. Any coach EOL MCB tripping might have happened."
+      ],
+      "softkeys": [],
+      "steps": [
+        { "t": "If the EOL triggering is not an intentional action, Then check the MCBs of EOL loop in TC coach.", "p": 77, "part": "VB-3.9", "at": "fault", "cam": "saloon", "ask": "Where are the MCBs of the EOL loop in the TC coach: which panel, and what are their numbers?" }
       ]
     }
   }

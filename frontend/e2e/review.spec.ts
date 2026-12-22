@@ -57,9 +57,14 @@ test("the list is every uncertain place in the data, with ids the server accepts
   const want = [
     ...DATA.groups.filter((g) => !g.part || g.near).map((g) => `ts:${g.id}`),
     ...DATA.enroute.items.filter((e) => !e.part || e.near).map((e) => `driver:${e.id}`),
-    ...DATA.enroute.items.flatMap((e) => (e.ddu?.steps || []).flatMap((s, k) => (s.where || s.near ? [`ddu:${e.id}:${k + 1}`] : []))),
   ];
   for (const id of want) expect(ids).toContain(id);
+  // every scene question is asked, and once: scenes share places (the compressor switch, the MR cocks)
+  const steps = DATA.enroute.items.flatMap((e) => e.ddu?.steps || []);
+  for (const s of steps) if (s.where || s.near) expect(s.ask).toBeTruthy();
+  const asks = ITEMS.filter((i) => i.kind === "scene").map((i) => i.ask);
+  expect(new Set(asks).size).toBe(asks.length);
+  expect(new Set(asks)).toEqual(new Set(steps.flatMap((s) => (s.ask ? [s.ask] : []))));
   expect(ids).toContain("model:ndtc-compressor");
   expect(ITEMS.find((i) => i.id === ITEM)).toMatchObject({ quote: "Isolate PB applied loop through PB isolation switch", guess: undefined });
 });

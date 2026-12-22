@@ -51,9 +51,11 @@ export function reviewItems(d: Troubleshoot): ReviewItem[] {
       ask: `Where is the equipment for “${e.t}”? The 3D model shows the nearest part.`,
     });
   }
+  const asked = new Set<string>();   // scenes share places (one EP cock, one compressor switch): ask each once
   for (const e of d.enroute.items) {
     e.ddu?.steps.forEach((st, k) => {
-      if (!st.ask) return;
+      if (!st.ask || asked.has(st.ask)) return;
+      asked.add(st.ask);
       const coach = st.at === "cab" ? "DTC" : "NDTC";
       out.push({
         id: `ddu:${e.id}:${k + 1}`, kind: "scene", title: `${e.t} · step ${k + 1}`, ask: st.ask, quote: st.t,

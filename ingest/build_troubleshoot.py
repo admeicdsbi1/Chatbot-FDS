@@ -88,8 +88,10 @@ def attach_scenes(items, scenes, text, names, problems, pdf=None):
         if sid not in by_id:
             problems.append(f"scene {sid}: no en-route procedure has this id")
             continue
-        quotes = [(f, s["faults_p"]) for f in s["faults"]] + [(s["effect"], s["faults_p"]), (s["title"], s["screen_p"])]
-        quotes += [(c, s["screen_p"]) for c in s.get("conditions", [])] + [(k, s["screen_p"]) for k in s["softkeys"]]
+        tp = s.get("text_p", s["screen_p"])   # where the knowledge base files the screen's text, if not by its picture
+        quotes = [(f, s["faults_p"]) for f in s["faults"]] + [(s["title"], tp)]
+        quotes += [(s["effect"], s["faults_p"])] if s.get("effect") else []
+        quotes += [(c, tp) for c in s.get("conditions", [])] + [(k, s["screen_p"]) for k in s["softkeys"]]
         quotes += [(st["t"], st["p"]) for st in s["steps"]] + [(st["case"], st["p"]) for st in s["steps"] if st.get("case")]
         for q, p in quotes:
             miss = on_page(q, text, p, pdf)
@@ -97,6 +99,8 @@ def attach_scenes(items, scenes, text, names, problems, pdf=None):
                 problems.append(f"scene {sid}: p{p} does not have {q[:60]!r} (missing {miss[:5]})")
         if s["unit"] not in ("coach", "bu"):
             problems.append(f"scene {sid}: unit {s['unit']!r}")
+        if s.get("start") is not None and s["start"] not in range(1, 17):
+            problems.append(f"scene {sid}: start {s['start']!r} is not a coach of the 16-coach rake")
         for n, st in enumerate(s["steps"], 1):
             where = f"scene {sid} step {n}"
             if st["at"] not in ("fault", "cab", "bu"):
