@@ -242,7 +242,7 @@ export const S = {
     answered: "Answered",
     pendingTag: "Waiting to upload",
     all: "All",
-    kinds: { equipment: "Equipment table", driver: "Driver display procedure", scene: "Driver display step", model: "3D model position" },
+    kinds: { equipment: "Equipment table", driver: "Driver display procedure", scene: "Driver display step", model: "3D model position", photo: "Reference photo" },
     source: (p: number) => `p. ${p}`,
     shows: "The 3D model shows",
     nearest: "nearest part only",

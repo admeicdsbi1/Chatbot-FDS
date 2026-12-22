@@ -66,6 +66,16 @@ test("the list is every uncertain place in the data, with ids the server accepts
   expect(new Set(asks).size).toBe(asks.length);
   expect(new Set(asks)).toEqual(new Set(steps.flatMap((s) => (s.ask ? [s.ask] : []))));
   expect(ids).toContain("model:ndtc-compressor");
+  expect(ids).toContain("photo:crw-panel");
+  // a hand-written item's 3D link names a real part, by its own name, on a coach type that has it
+  const PARTS: { part_id: string; name: string; coach_types: string[] }[] =
+    JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "backend", "data", "parts.json"), "utf8"));
+  for (const i of ITEMS.filter((x) => (x.kind === "model" || x.kind === "photo") && x.guess)) {
+    const p = PARTS.find((x) => x.part_id === i.guess!.part);
+    expect(p, i.id).toBeTruthy();
+    expect(i.guess!.pn, i.id).toBe(p!.name);
+    expect(p!.coach_types, i.id).toContain(i.guess!.coach);
+  }
   expect(ITEMS.find((i) => i.id === ITEM)).toMatchObject({ quote: "Isolate PB applied loop through PB isolation switch", guess: undefined });
 });
 
