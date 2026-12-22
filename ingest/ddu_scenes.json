@@ -1,5 +1,5 @@
 {
-  "about": "Driver-display scenes for the troubleshooting explorer: what the DDU shows for a fault and the isolation steps, each step quoted as the SMI En-route Troubleshooting (VB/SMI/E/18) prints it, with the PDF page it is on and the part the 3D coach shows for it. Text keeps the SMI's own spelling as the knowledge base's text and the PDF's text layer give it. 'at': which coach the step is shown on: 'fault' = the coach the presenter marks as faulty, 'cab' = the leading DTC (C1), 'bu' = the DTC/NDTC of the marked coach's basic unit. A step with no part says where its item is not stated in the SMI. 'ask' is the question the site review page (/review) puts to the depot for a step whose place is uncertain; every step with 'where' or 'near' has one. 'start' is the coach marked when the scene opens (default C5), for a procedure that names its coach. 'effect' is left out where the SMI states none. 'text_p': the page the knowledge base files a screen's title and conditions under, where that is not the page of its picture ('screen_p'). Checked by ingest/build_troubleshoot.py; placements are for depot review.",
+  "about": "Driver-display scenes for the troubleshooting explorer: what the DDU shows for a fault and the isolation steps, each step quoted as the SMI En-route Troubleshooting (VB/SMI/E/18) prints it, with the PDF page it is on and the part the 3D coach shows for it. Text keeps the SMI's own spelling as the knowledge base's text and the PDF's text layer give it. 'at': which coach the step is shown on: 'fault' = the coach the presenter marks as faulty, 'cab' = the leading DTC (C1), 'bu' = the DTC/NDTC of the marked coach's basic unit. A step with no part says where its item is not stated in the SMI. 'ask' is the question the site review page (/review) puts to the depot for a step whose place is uncertain; every step with 'where' or 'near' has one. 'start' is the coach marked when the scene opens (default C5), for a procedure that names its coach. 'effect' is left out where the SMI states none. 'text_p': the page the knowledge base files a screen's title and conditions under, where that is not the page of its picture ('screen_p'). Where both the knowledge base and the text layer lost a screen's text, it is read off the picture into ingest/ddu_screen_text.json. Checked by ingest/build_troubleshoot.py; placements are for depot review.",
   "scenes": {
     "ep-brake-stuck": {
       "unit": "coach",
@@ -203,6 +203,88 @@
       "softkeys": [],
       "steps": [
         { "t": "If the EOL triggering is not an intentional action, Then check the MCBs of EOL loop in TC coach.", "p": 77, "part": "VB-3.9", "at": "fault", "cam": "saloon", "ask": "Where are the MCBs of the EOL loop in the TC coach: which panel, and what are their numbers?" }
+      ]
+    },
+    "ep-brake-stuck-detected-by-the-bc-pressure-switch": {
+      "unit": "coach",
+      "faults": ["EP Stuck Brake Detected in rake through BC presser switch", "False stuck brake detection through BC presser switch"],
+      "faults_p": 12,
+      "legend": "StckBrkeBCPrs",
+      "title": "Stuck Brake Detected through Min1 brake TL",
+      "screen_p": 13,
+      "conditions": [
+        "EP stuck brake through TL, will be detected because of the following conditions",
+        "1. Train speed is greater than 10 kmph.",
+        "2. MCH is in Coast or Motoring.",
+        "3. Min 1 brake applied TL feedback is high."
+      ],
+      "softkeys": ["Brake", "Min1 Brake Applied Loop"],
+      "steps": [
+        { "t": "Go to brake screen, release the holding brake(Ensure parking brake is applied in this state for safety)", "p": 13, "key": "Brake", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "In case After releasing the holding brake, if all pressure is becoming 0. then go to Min1 brake applied loop screen.", "p": 13, "key": "Min1 Brake Applied Loop", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "If any BC pressure switch is not showing as released, then it is an indication that brake is applied.", "p": 16, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" },
+        { "t": "Verify physically whether Brakes were released in all coaches.", "p": 16, "part": "VB-5.7", "at": "fault", "cam": "bogie", "mark": true },
+        { "t": "BIC / EP Cock should be isolated in that particular coach", "p": 16, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is the EP isolation cock of a bogie: which pneumatic panel, and what does its plate say?" },
+        { "t": "Still traction prohibited , “BAL ISO” switch in CRW Panel should be Keep in “Isolate” position from Occupied CAB", "p": 16, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "ask": "Where is the CRW panel in the driving cab: which wall or cabinet?" },
+        { "t": "Once again release the holding brake and verify BC pressures should “0” in all coaches", "p": 16, "key": "Brake", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Then TCMS system will allow the Traction.", "p": 16, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
+      ]
+    },
+    "train-crossed-the-suspension-fail-speed-limit": {
+      "unit": "coach",
+      "faults": ["Train Crossed Air Suspension Failed Speed Limit"],
+      "faults_p": 33,
+      "effect": "Traction will be prohibited by the TCMS in case, Train has Crossed the max speed limit , which was imposed due to air spring bellow failure",
+      "legend": "Susp Fail Spd",
+      "lamp": "Min1 AS FAILED",
+      "title": "Train Crossed Suspension Fail Speed limit",
+      "screen_p": 34,
+      "conditions": ["Train has crossed the max speed limit, which was imposed due to air spring bellow failure."],
+      "softkeys": ["Air Spring Override Settings", "Air Spring"],
+      "steps": [
+        { "t": "Go to the Air Spring Screen to check the air spring pressures.", "p": 34, "key": "Air Spring", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Verify in which coach the bellow failure has happened.", "p": 34, "part": "VB-5.10", "at": "fault", "cam": "bogie", "mark": true },
+        { "t": "Physically verify the bellow status in that particular coach.", "p": 34, "part": "VB-5.10", "at": "fault", "cam": "bogie" },
+        { "t": "If no leakage is found then isolate the air spring monitoring for that particular coach", "p": 34, "at": "fault", "where": "How a coach's air spring is isolated is not stated in the SMI.", "ask": "How is a coach's air spring isolated when no leakage is found: by an isolation cock (which panel, what plate) or on the DDU?" },
+        { "t": "If motor man wants to get the full speed limit, he must do the override through Air spring over ride settings screens.", "p": 34, "key": "Air Spring Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Then TCMS system will allow the Traction", "p": 36, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
+      ]
+    },
+    "door-open": {
+      "unit": "coach",
+      "faults": ["All Door Not Closed"],
+      "faults_p": 44,
+      "legend": "DOOR OPEN",
+      "title": "Doors in Open Condition",
+      "screen_p": 45,
+      "conditions": [
+        "Door open based traction will be prohibited in following cases.",
+        "1. ADCR input is low(HW TL Status) and",
+        "2. All door close status not received through software."
+      ],
+      "softkeys": ["Door", "Door TL", "Door Settings"],
+      "steps": [
+        { "t": "Verify All door status in Door over view", "p": 46, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "And also Verify Physically whether all doors closed", "p": 46, "part": "VB-2.3", "at": "fault", "mark": true },
+        { "t": "After physical verification of the each door , the Motor man can do the ADCR Bypass from Occupied CAB", "p": 46, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "ask": "Where is the ADCR bypass switch in the driving cab, and what does its plate say?" },
+        { "t": "CAUTION : It is the responsibility of the motorman to ensure the safety.", "p": 45, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" },
+        { "t": "Then TCMS system will allow the Traction.", "p": 46, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
+      ]
+    },
+    "adcr-mismatch-hardware-detection": {
+      "unit": "coach",
+      "faults": ["ADCR Feedback detected open. To continue the traction, acknowledge this fault, Operate ADCR bypass switch and ensure that all Doors are closed."],
+      "faults_p": 53,
+      "legend": "Adcr Hw fail",
+      "title": "All Doors Closed Relay Mismatch With Hardware",
+      "screen_p": 55,
+      "conditions": ["If the ADCR is low(that means all doors closed hardware information is not okay), and all door close software information is okay."],
+      "softkeys": ["Door", "Door TL", "Door Settings"],
+      "steps": [
+        { "t": "In this case a pop up will be appeared and motor man should ensure the door close status physically, in addition to that there is a status screen available to see the individual door open and close status.", "p": 55, "part": "VB-2.3", "at": "fault", "mark": true },
+        { "t": "After ensuring that doors are closed user should press the pop up acknowledgement.", "p": 55, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
+        { "t": "Along with this user has to operate the ADCR bypass switch to make the ADCR status as high.", "p": 55, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "ask": "Where is the ADCR bypass switch in the driving cab, and what does its plate say?" },
+        { "t": "Up on the confirmation and ADCR bypass from motor man traction is allowed.", "p": 55, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]
     }
   }

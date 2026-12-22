@@ -97,15 +97,16 @@ test("a shared link opens its fault; four-column tables show their tests and che
 
 test("a driver display fault with no scene opens its isolation procedure at the page", async ({ page }) => {
   await page.goto("/troubleshoot");
-  const door = DATA.enroute.items.find((e: any) => e.id === "door-open");
-  expect(door.ddu).toBeUndefined();
-  await page.locator('[data-proc="door-open"]').click();
-  await expect(page).toHaveURL(/#driver\/door-open$/);
-  const d = page.locator('[data-detail="driver/door-open"]');
-  await expect(d.getByRole("link", { name: /Open the isolation procedure/ })).toHaveAttribute("href", `${SMI.u}#page=${door.p}`);
-  await expect(d.locator("[data-place]")).toHaveAttribute("data-place", "VB-2.3");
-  const v = await viewerShows(page, "VB-2.3");
-  expect(v.tints).toContain("VB-2.3:fault");
+  const id = "f1-coupler-disconnected-while-running";
+  const f1 = DATA.enroute.items.find((e: any) => e.id === id);
+  expect(f1.ddu).toBeUndefined();
+  await page.locator(`[data-proc="${id}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`#driver/${id}$`));
+  const d = page.locator(`[data-detail="driver/${id}"]`);
+  await expect(d.getByRole("link", { name: /Open the isolation procedure/ })).toHaveAttribute("href", `${SMI.u}#page=${f1.p}`);
+  await expect(d.locator("[data-place]")).toHaveAttribute("data-place", "VB-2.31");
+  const v = await viewerShows(page, "VB-2.31");
+  expect(v.tints).toContain("VB-2.31:fault");
 });
 
 test("cards and the 3D viewer link into the explorer", async ({ page }) => {

@@ -26,6 +26,7 @@ import build_cards as C  # noqa: E402
 
 MAP = os.path.join(C.ROOT, "ingest", "troubleshoot_map.json")
 SCENES = os.path.join(C.ROOT, "ingest", "ddu_scenes.json")   # driver-display scenes, see attach_scenes
+SCREEN_TEXT = os.path.join(C.ROOT, "ingest", "ddu_screen_text.json")   # see screen_pages
 OUT = os.path.join(C.ROOT, "frontend", "data", "troubleshoot.json")
 # the camera presets of the viewer bridge (frontend/public/viewer/viewer-bridge.js CAMERAS)
 CAMERAS = {"exploded", "assembled", "elevation", "underframe", "bogie", "saloon", "cab-nose", "roof", "plan"}
@@ -61,7 +62,8 @@ def words(s):
 def on_page(phrase, text, p, pdf=None):
     """The words of a quoted phrase that are not in the SMI text of page p or a page beside it (the
     knowledge base's page numbers drift by one where a screen image sits between pages). Words the
-    knowledge base's text lost (it dropped some bold lines) are looked up in the PDF's own text layer."""
+    knowledge base's text lost (it dropped some bold lines) are looked up in the PDF's own text layer, with
+    the help-screen text read off the pictures (see with_screens)."""
     win = (p - 1, p, p + 1)
     near = set(words(" ".join(text.get(q, "") for q in win)))
     if pdf:
@@ -81,6 +83,18 @@ def pdf_pages(doc_id):
         return {i + 1: pg.get_text() for i, pg in enumerate(d)}
 
 
+def screen_pages(path=SCREEN_TEXT):
+    """page -> the help-screen text read off its picture, where the knowledge base and the text layer lost
+    it (ingest/ddu_screen_text.json, checked by a second read with ingest/check_screen_text.py)."""
+    return {int(p): " ".join(lines) for p, lines in C.load(path)["pages"].items()}
+
+
+def with_screens(pdf, screens):
+    """The PDF's page texts with each page's help-screen text added."""
+    pdf = pdf or {}
+    return {p: f"{pdf.get(p, '')} {screens.get(p, '')}" for p in set(pdf) | set(screens)}
+
+
 def attach_scenes(items, scenes, text, names, problems, pdf=None):
     """Adds each driver-display scene (ingest/ddu_scenes.json) to its procedure as `ddu`."""
     by_id = {i["id"]: i for i in items}
@@ -91,6 +105,7 @@ def attach_scenes(items, scenes, text, names, problems, pdf=None):
         tp = s.get("text_p", s["screen_p"])   # where the knowledge base files the screen's text, if not by its picture
         quotes = [(f, s["faults_p"]) for f in s["faults"]] + [(s["title"], tp)]
         quotes += [(s["effect"], s["faults_p"])] if s.get("effect") else []
+        quotes += [(s["lamp"], s["faults_p"])] if s.get("lamp") else []
         quotes += [(c, tp) for c in s.get("conditions", [])] + [(k, s["screen_p"]) for k in s["softkeys"]]
         quotes += [(st["t"], st["p"]) for st in s["steps"]] + [(st["case"], st["p"]) for st in s["steps"] if st.get("case")]
         for q, p in quotes:
@@ -192,7 +207,7 @@ def build(chunks, parts, m, cards, scenes=None):
     if pages != sorted(pages):
         problems.append("en-route procedures are not in page order")
     if scenes is not None:
-        attach_scenes(items, scenes, text, names, problems, pdf_pages(smi))
+        attach_scenes(items, scenes, text, names, problems, with_screens(pdf_pages(smi), screen_pages()))
 
     ids = [g["id"] for g in groups] + [i["id"] for i in items]
     for x in {x for x in ids if ids.count(x) > 1}:

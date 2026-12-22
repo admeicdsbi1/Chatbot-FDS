@@ -1,0 +1,54 @@
+{
+  "about": "The text of DDU help screens in the SMI En-route Troubleshooting (VB/SMI/E/18) that the knowledge base and the PDF's text layer lost (the knowledge base kept only their rows of asterisks). Read off the picture on each page, line by line, with the screen's own spelling; a line the screen has scrolled half out of view is left out. Used by ingest/build_troubleshoot.py as a third text of its page for the driver-display scene checks. Each page is read again by OCR with ingest/check_screen_text.py, which must agree word for word before a page is added here.",
+  "pages": {
+    "13": [
+      "Stuck Brake Detected through Min1 brake TL",
+      "FAULT REASON",
+      "EP stuck brake through TL, will be detected because of the following conditions",
+      "1. Train speed is greater than 10 kmph.",
+      "2. MCH is in Coast or Motoring.",
+      "3. Min 1 brake applied TL feedback is high.",
+      "ISOLATION PROCEDURE",
+      "1. Go to brake screen, release the holding brake(Ensure parking brake is applied in this state for safety)",
+      "2. In case After releasing the holding brake, if all pressure is becoming 0. then go to Min1 brake applied loop screen.",
+      "Brake",
+      "Min1 Brake Applied Loop"
+    ],
+    "34": [
+      "Train Crossed Suspension Fail Speed limit",
+      "Train has crossed the max speed limit, which was imposed due to air spring bellow failure.",
+      "ISOLATION PROCEDURE",
+      "1. Go to the Air Spring Screen to check the air spring pressures.",
+      "2. Verify in which coach the bellow failure has happened.",
+      "3. Physically verify the bellow status in that particular coach.",
+      "4. If no leakage is found then isolate the air spring monitoring for that particular coach",
+      "5. If motor man wants to get the full speed limit, he must do the override through Air spring over ride settings screens.",
+      "Air Spring Override Settings",
+      "Air Spring"
+    ],
+    "45": [
+      "Doors in Open Condition",
+      "FAULT REASON",
+      "Door open based traction will be prohibited in following cases.",
+      "1. ADCR input is low(HW TL Status) and",
+      "2. All door close status not received through software.",
+      "ISOLATION PROCEDURE",
+      "Motor man Can do the ADCR bypass from any of the cab,and continue the traction.",
+      "CAUTION : It is the responsibility of the motorman to ensure the safety.",
+      "Door",
+      "Door TL",
+      "Door Settings"
+    ],
+    "55": [
+      "All Doors Closed Relay Mismatch With Hardware",
+      "ISOLATION PROCEDURE",
+      "If the ADCR is low(that means all doors closed hardware information is not okay), and all door close software information is okay.",
+      "1. In this case a pop up will be appeared and motor man should ensure the door close status physically, in addition to that there is a status screen available to see the individual door open and close status.",
+      "2. After ensuring that doors are closed user should press the pop up acknowledgement. Along with this user has to operate the ADCR bypass switch to make the ADCR status as high.",
+      "3. Up on the confirmation and ADCR bypass from motor man traction is allowed.",
+      "Door",
+      "Door TL",
+      "Door Settings"
+    ]
+  }
+}

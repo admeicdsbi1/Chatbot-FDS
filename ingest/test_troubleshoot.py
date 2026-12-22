@@ -165,6 +165,22 @@ def test_a_screen_filed_away_from_its_picture_is_checked_on_its_text_page_and_st
     assert any("start 17" in p for p in attach(scene(start=17))[1])
 
 
+def test_help_screen_text_read_off_its_picture_counts_as_its_page_and_a_lamp_is_checked():
+    s = scene()
+    s["steps"][0]["t"] = "Go to the Air Spring Screen to check the air spring pressures."
+    assert attach(s)[1] != []
+    pdf = T.with_screens({17: "text layer"}, {18: "1. Go to the Air Spring Screen to check the air spring pressures."})
+    assert pdf[17].split() == ["text", "layer"] and "pressures" in pdf[18]
+    assert attach(s, pdf=pdf)[1] == []
+    assert T.with_screens(None, {18: "x"})[18].strip() == "x"   # no PDF on this machine: the screens still count
+    # the committed transcriptions are pages of lines
+    pages = T.screen_pages()
+    assert pages and all(isinstance(p, int) and t.strip() for p, t in pages.items())
+    # the lamp the driver desk shows is quoted from the fault's page
+    assert attach(scene(lamp="Traction prohibited"))[1] == []
+    assert any("Min1 AS FAILED" in p for p in attach(scene(lamp="Min1 AS FAILED"))[1])
+
+
 def test_the_committed_scenes_are_attached_to_the_explorer_data():
     scenes = C.load(T.SCENES)["scenes"]
     data = C.load(T.OUT)
