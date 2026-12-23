@@ -977,7 +977,7 @@ function setMode(mode) {
   applyMaterials();
 }
 
-/* ───────────────────────── the whole train (run mode): the 16 or 20 coaches of FORMATION, cloned from one build of each type ───────────────────────── */
+/* ───────────────────────── the whole train (run mode): the 8, 16 or 20 coaches of FORMATION, cloned from one build of each type ───────────────────────── */
 let consist = null, consistInfo = [], poolLights = [], lodNose = null, consistSig = '';
 const PITCH = 24.1;                                                // coach spacing: the two half-couplers meet at the joint
 function cloneTemplate(root) {
@@ -1013,8 +1013,8 @@ function buildConsist() {
   parts.length = 0; picks.length = 0; spinners.length = 0; fans.length = 0; lights.length = 0; glows.length = 0; decals.length = 0; lamps.length = 0; flashRefs.length = 0; markerRefs.mats.length = 0; markerRefs.glows.length = 0;
   lamps.push(...allLamps); consistInfo = [];
   FORMATION.forEach((T, i) => {
-    const t = tpl[T], rot = i >= 8, { c, map } = cloneTemplate(t.root), info = { i, T, root: c, picks: [], lod: makeLOD(T) };
-    c.position.x = info.lod.position.x = -i * PITCH; if (rot) c.rotation.y = info.lod.rotation.y = Math.PI;        // from the second NDTC (C9) on, the coaches face the other way
+    const t = tpl[T], rot = i >= Math.min(8, FORMATION.length / 2), { c, map } = cloneTemplate(t.root), info = { i, T, root: c, picks: [], lod: makeLOD(T) };
+    c.position.x = info.lod.position.x = -i * PITCH; if (rot) c.rotation.y = info.lod.rotation.y = Math.PI;        // the rear half (on 16 and 20 cars from C9, the second NDTC) faces the other way
     consist.add(c, info.lod);
     t.parts.forEach(q => { if (q.id.startsWith('ohe_')) return; const cx = q.center ? q.center.clone() : new V3(); if (rot) { cx.x = -cx.x; cx.z = -cx.z; } cx.x += c.position.x; parts.push({ g: map.get(q.g), vec: q.vec, layer: q.layer, id: q.id, center: cx, hide: q.hide, coach: i }); });
     t.picks.forEach(m => { if (m.userData.comp && m.userData.comp.startsWith('ohe_')) return; const cm = map.get(m); if (cm) info.picks.push(cm); });
@@ -1502,15 +1502,17 @@ function frame(ts) {
 }
 
 /* ───────────────────────── coach switching, formation strip, train tab ───────────────────────── */
-/* the rake shown: 16 or 20 coaches (a running train is rebuilt) */
+/* the rake shown: 8, 16 or 20 coaches (a running train is rebuilt) */
 function setCars(n) {
   if (!FORMATIONS[n] || FORMATION === FORMATIONS[n]) return;
   FORMATION = FORMATIONS[n];
+  if (!FORMATION.includes(state.type)) { if (state.run) { destroyConsist(); buildConsist(); } setCoach('DTC', 1); return; }   // no NDTC on 8 cars
   if (FORMATION[state.pos - 1] !== state.type) state.pos = FORMATION.indexOf(state.type) + 1;   // off the rake, or another type there
   if (state.run) { destroyConsist(); buildConsist(); applyMaterials(); renderParts($('q').value || ''); select(state.sel); }
   updateCoachUI();
 }
 function setCoach(type, pos) {
+  if (!FORMATION.includes(type)) setCars(16);   // an NDTC picked on the 8-car rake
   state.type = type; state.pos = pos || (FORMATION.indexOf(type) + 1);
   if (type !== 'MC' && type !== 'NDTC') state.variant = 'cc';
   if (state.run) { renderParts($('q').value || ''); select(state.sel); updateCoachUI(); preset(state.preset); return; }          // the whole train is already built: just move the focus
@@ -1532,10 +1534,10 @@ function renderTrain() {
     <div class="form"><label>Zone<select id="inZone">${Object.keys(ZONES).map(z => `<option value="${z}"${z === state.zone ? ' selected' : ''}>${z}  ${ZONES[z]}</option>`).join('')}</select></label><label>Coach no. of C1<input id="inBase" maxlength="6" value="${state.base}"></label><label>Train no.<input id="inNo" maxlength="5" value="${esc(state.trainNo)}"></label><label class="w">Destination board<input id="inDest" maxlength="22" value="${esc(state.dest)}"></label></div>
     <p class="t" style="font-size:11.5px;color:var(--tx3)">Side markings copy what is on the real coaches: the owning-zone code in Hindi and English with a six-digit coach number (top, left), a small LED board reading the coach code and "Vande Bharat" (top, right), the "वंदे भारत EXPRESS" logo and "INDIAN RAILWAYS" lettering (lower body). Positions C1 to C${FORMATION.length} follow the ICF formation revised in 12/2021 (the two 2019 rakes differ); chair cars are coded C and executive cars E. The coach numbers here are illustrative, not a real rake.</p>
     <h4>All ${FORMATION.length} coaches (click to open)</h4>
-    <div class="seg" id="cars" style="margin:4px 0 8px">${Object.keys(FORMATIONS).map(n => `<button type="button" data-cars="${n}" class="${+n === FORMATION.length ? 'on' : ''}">${n} coaches</button>`).join('')}</div>
+    <div class="seg" id="cars" style="margin:4px 0 8px;grid-template-columns:repeat(3,1fr)">${Object.keys(FORMATIONS).map(n => `<button type="button" data-cars="${n}" class="${+n === FORMATION.length ? 'on' : ''}">${n} coaches</button>`).join('')}</div>
     <table class="st form-t"><thead><tr><th>Pos</th><th>Type</th><th>ID</th><th>Seats</th><th>Carries</th></tr></thead><tbody>${FORMATION.map((t, i) => { const C = COACH_TYPES[t]; return `<tr data-pos="${i + 1}" class="${i + 1 === state.pos ? 'sel' : ''}"><td>C${i + 1}</td><td><span class="pill ${C.cls}">${t}</span></td><td class="cid">${esc(coachId(i + 1))}</td><td>${C.seats}</td><td>${t === 'TC' ? 'Pantograph, transformer' : t === 'MC' ? 'Motors, converter' : t === 'DTC' ? 'Cab, compressor' : '415 V contactor, compressor, battery'}</td></tr>`; }).join('')}</tbody></table>
     <h4>Basic units (as numbered on the driver display)</h4><ul class="pl">${BU_NAMES[FORMATION.length].map((b, k) => `<li>BU${b}: C${4 * k + 1} to C${4 * k + 4}, ${FORMATION.slice(4 * k, 4 * k + 4).join(' · ')}${k === 0 ? ' (end unit with front cab)' : k === BU_NAMES[FORMATION.length].length - 1 ? ' (end unit with rear cab)' : ' (middle unit)'}</li>`).join('')}</ul>
-    <div class="note"><b>Reading the formation.</b> The pointed nose is on the DTC, the pantograph on the TC, and the traction motors under the MC. The NDTC is the plain trailer of each middle unit; the two middle units of a 16-car rake meet at their NDTCs. Each 4-car unit has one pantograph; half of the ${FORMATION.length} coaches are powered.</div>`;
+    <div class="note"><b>Reading the formation.</b> The pointed nose is on the DTC, the pantograph on the TC, and the traction motors under the MC. The NDTC is the plain trailer of each middle unit; the two middle units of a 16-car rake meet at their NDTCs, and an 8-car rake has none. Each 4-car unit has one pantograph; half of the ${FORMATION.length} coaches are powered.</div>`;
   const refreshIds = () => document.querySelectorAll('.cid').forEach((el, i) => el.textContent = coachId(i + 1));
   const bind = (id, key, up) => { $(id).oninput = e => { state[key] = up ? e.target.value.toUpperCase() : e.target.value; redrawDecals(); }; };
   bind('inNo', 'trainNo', false); bind('inDest', 'dest', true);

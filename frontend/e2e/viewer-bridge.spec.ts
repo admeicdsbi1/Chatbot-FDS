@@ -179,6 +179,15 @@ test("a 20-coach rake: by deep link, by message and from the train tab", async (
   await page.locator('#cars button[data-cars="16"]').click();
   await expect(page.locator("#tab-train")).toContainText("BU5: C9 to C12, NDTC · MC · TC · MC");
   await expect(page.locator("#rake .rk")).toHaveCount(16);
+
+  // 8 coaches: BU1 and BU6, no NDTC
+  await page.evaluate(() => { const V = (window as any).__coach; V.setCoach("NDTC", 8); V.setCars(8); });
+  await expect(page.locator("#rake .rk")).toHaveCount(8);
+  await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "1");
+  await expect(page.locator("#tab-train")).toContainText("BU6: C5 to C8, MC · TC · MC · DTC");
+  await page.evaluate(() => (window as any).__coach.setCoach("NDTC"));   // picking an NDTC goes back to 16
+  await expect(page.locator("#rake .rk")).toHaveCount(16);
+  await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "8");
 });
 
 test("on a phone the embed shows the notice instead of 3D", async ({ browser }) => {

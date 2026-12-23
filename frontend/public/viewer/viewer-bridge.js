@@ -6,7 +6,7 @@
                hl items are part:tone[:where]; where = any of B1|B2, A1..A4, L|R|centre joined by '-'.
    postMessage (same origin only):
      parent -> viewer  { type: 'vb:view', cars?, ...a case step's `view`, context?, zoom?, pulse? }
-                       cars: the rake, 16 or 20 coaches (coach_position counts in it)
+                       cars: the rake, 8, 16 or 20 coaches (coach_position counts in it)
                        zoom: fly in to focus_part after the camera preset; pulse: the fault tint breathes;
                        labels: 'focus' shows only the focus part's callout
                        context = { case_id, parts: case.parts[], related?: { [part_id]: n } }

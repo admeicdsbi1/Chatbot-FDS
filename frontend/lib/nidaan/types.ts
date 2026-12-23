@@ -19,7 +19,7 @@ export interface Case {
   case_id: string; title: string; summary: string; tags?: string[];
   classification: { system: string; severity: string; failure_mode: string };
   incident: {
-    date: string; depot: string; zone?: string; formation?: "VB-16" | "VB-20" | "NBRR";
+    date: string; depot: string; zone?: string; formation?: "VB-8" | "VB-16" | "VB-20" | "NBRR";
     coach_position: string; coach_type: string; detection_method: string;
     section?: string | null; speed_kmph?: number | null; km_since_last_schedule?: number | null;
     last_schedule?: { type?: string; date?: string } | null; punctuality_loss_min?: number | null;

@@ -17,9 +17,10 @@ export const TONE_BG: Record<Tone, string> = {
 export const ROLE_TONE: Record<string, Tone> = { failed: "fault", contributing: "suspect", "inspected-ok": "ok" };
 const worst = (tones: Tone[]) => tones.sort((a, b) => RANK[b] - RANK[a])[0];
 
-/* ---- rake: C1..C16 or C1..C20 ---- */
+/* ---- rake: C1..C8, C16 or C20 ---- */
 // whole class names, for Tailwind to find
 const COLS: Record<Cars, [string, string]> = {
+  8: ["grid-cols-4", "sm:grid-cols-8"],
   16: ["grid-cols-8", "sm:grid-cols-[repeat(16,minmax(0,1fr))]"],
   20: ["grid-cols-10", "sm:grid-cols-[repeat(20,minmax(0,1fr))]"],
 };

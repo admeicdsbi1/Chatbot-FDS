@@ -145,6 +145,12 @@ def test_coach_formation():
         c["steps"][1]["view"].update(coach_type="DTC", coach_position="C20")
     check("a 20-car case: C13 is its third NDTC, C20 its rear DTC", validate(case(twenty)) == [],
           validate(case(twenty)))
+    check("an 8-car case: C8 is its rear DTC",
+          validate(case(lambda c: (c["incident"].update(formation="VB-8"),
+                                   c["steps"][0]["view"].update(coach_type="DTC", coach_position="C8")))) == [])
+    errs = validate(case(lambda c: (c["incident"].update(formation="VB-8"),
+                                    c["steps"][0]["view"].update(coach_type="NDTC", coach_position="C9"))))
+    check("and it has no C9", paths(errs) == ["$.steps[0].view.coach_position"], errs)
     check("a Namo Bharat case: no formation to check, any type at C1..C20",
           validate(case(lambda c: c["incident"].update(formation="NBRR", coach_position="C3", coach_type="MC"))) == [])
     check("C21 is no coach position",

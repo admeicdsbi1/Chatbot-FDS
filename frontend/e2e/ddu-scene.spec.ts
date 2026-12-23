@@ -42,6 +42,7 @@ test("the scene's rakes are the viewer's rakes", () => {
     }
     for (let k = 0; k < cars / 4; k++) expect(rake.slice(4 * k, 4 * k + 4).filter((x) => x === "TC")).toHaveLength(1);
   }
+  expect(trailerOf(6, 8)).toBe(8);
   // ICF formation revised 12/2021: the middle units meet at their NDTCs
   expect([FORMATIONS[16][7], FORMATIONS[16][8]]).toEqual(["NDTC", "NDTC"]);
 });

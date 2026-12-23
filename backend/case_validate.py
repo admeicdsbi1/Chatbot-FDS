@@ -15,7 +15,7 @@ Two layers:
      - every part id (parts, view.focus_part, view.highlight) is in parts.json;
      - every non-null doc_id is in documents.json, and each cited page exists in
        it (within page_range for a chapter of a shared PDF);
-     - every coach_position is on the rake of incident.formation (16 or 20
+     - every coach_position is on the rake of incident.formation (8, 16 or 20
        coaches) and matches its coach_type there; a Namo Bharat (NBRR) case
        has no formation to check against.
 
@@ -41,8 +41,9 @@ DOCS = {d["doc_id"]: d for d in _load("documents.json")}
 
 # C1..Cn of each incident.formation, as in the viewer's data2.js FORMATIONS: the ICF
 # formation revised 12/2021 (layout drawings TS/DTC-9-0-001 ff.); the 20-car rake has
-# one more NDTC-MC-TC-MC unit.
+# one more NDTC-MC-TC-MC unit, the 8-car rake only the two end units (VB/SMI/E/02).
 FORMATIONS = {
+    "VB-8": ["DTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"],
     "VB-16": ["DTC", "MC", "TC", "MC", "MC", "TC", "MC", "NDTC",
               "NDTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"],
     "VB-20": ["DTC", "MC", "TC", "MC", "MC", "TC", "MC", "NDTC",
