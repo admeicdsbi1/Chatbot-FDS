@@ -130,6 +130,7 @@ def health():
     import embed
     return {
         "status": "ok",
+        "commit": os.environ.get("RENDER_GIT_COMMIT", "")[:7],   # which deploy is answering
         "chunks": len(rag.chunks),
         "retrieval_mode": rag.retrieval_mode(),
         "embedding_shape": rag.embedding_shape(),
