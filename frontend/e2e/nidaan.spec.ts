@@ -216,3 +216,23 @@ test("player: Ask about this opens the chat with the case and follows the step",
   expect(bodies[0].body.case).toEqual({ case_id: ID, step_id: "s2", part_ids: ["VB-5.31", "VB-5.8"], coach_type: "MC" });
   await page.screenshot({ path: path.join(SHOTS, "nidaan-ask-drawer.png") });
 });
+
+test("a Namo Bharat case: tagged in the library, played without the 3D coach or rake strip", async ({ page }) => {
+  const nb = { ...SAMPLE, incident: { ...SAMPLE.incident, formation: "NBRR" } };
+  const { json } = await mockApi(page, "staff", {
+    "GET /api/cases": (r) => json(r, { cases: [{ version: 1, published_at: "2026-12-17", case: nb }] }),
+    [`GET /api/cases/${ID}`]: (r) => json(r, { version: 1, status: "published", published_at: null, case: nb, media: {}, docs: { [DOC_ID]: DOC_URL } }),
+  });
+  await logIn(page, "/cases");
+  await page.waitForURL("**/cases");
+  const card = page.locator(`[data-case="${ID}"]`);
+  await expect(card.locator("[data-nbrr]")).toHaveText("Namo Bharat");
+  await page.getByRole("button", { name: /^C4/ }).first().click();   // not on the Vande Bharat strip
+  await expect(page.getByText("No case matches these filters.")).toBeVisible();
+
+  await page.goto(`/cases/${ID}`);
+  await expect(page.locator("[data-no-viewer]")).toContainText("A Namo Bharat case");
+  await expect(page.locator('iframe[title="3D coach view"]')).toHaveCount(0);
+  await expect(page.locator("[data-bogie]")).toHaveCount(0);
+  await expect(page.getByText("C4 · MC · Namo Bharat")).toBeVisible();
+});

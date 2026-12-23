@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FileText } from "lucide-react";
 import Markdown from "@/components/Markdown";
 import { S } from "@/lib/nidaan/strings";
-import { carsOf, FORMATIONS, type Cars } from "@/lib/nidaan/rake";
+import { carsOf, FORMATIONS, isVB, type Cars } from "@/lib/nidaan/rake";
 import type { Case, Location, Reference, Step, Tone } from "@/lib/nidaan/types";
 
 // Pieces shared by the case player, the print view and the library.
@@ -69,6 +69,7 @@ export function marksOf(c: Case, step: Step) {
 }
 
 export function LocationStrip({ c, step }: { c: Case; step: Step }) {
+  if (!isVB(c)) return null;
   const marks = marksOf(c, step);
   const coach = step.view.coach_position || c.incident.coach_position;
   const here = marks.filter((m) => m.coach === coach);
@@ -112,7 +113,7 @@ export function LocationStrip({ c, step }: { c: Case; step: Step }) {
 export function Facts({ c, version }: { c: Case; version?: number }) {
   const i = c.incident;
   const facts: [string, string | null | undefined][] = [
-    [S.facts.date, i.date], [S.facts.depot, i.depot], [S.facts.coach, `${i.coach_position} · ${i.coach_type} · ${S.ddu.cars(carsOf(c))}`],
+    [S.facts.date, i.date], [S.facts.depot, i.depot], [S.facts.coach, `${i.coach_position} · ${i.coach_type} · ${isVB(c) ? S.ddu.cars(carsOf(c)) : S.player.namoBharat}`],
     [S.facts.detection, i.detection_method], [S.facts.speed, i.speed_kmph != null ? `${i.speed_kmph} km/h` : null],
     [S.facts.lastSchedule, i.last_schedule ? [i.last_schedule.type, i.last_schedule.date].filter(Boolean).join(" · ") : null],
     [S.facts.loss, i.punctuality_loss_min != null ? `${i.punctuality_loss_min} min` : null],

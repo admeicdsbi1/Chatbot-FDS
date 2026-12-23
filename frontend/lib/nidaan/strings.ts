@@ -53,6 +53,8 @@ export const S = {
     openAt: (p: number) => `p.${p}`,
     notInLibrary: "Not in the library yet",
     location: "Where on the train",
+    nbrr: "A Namo Bharat case: the 3D coach and the rake strip are of the Vande Bharat chair car, so they are not shown.",
+    namoBharat: "Namo Bharat",
     bogie: (n: number) => `Bogie ${n}`,
     axle: (n: number) => `Axle ${n}`,
     print: "Print / PDF",

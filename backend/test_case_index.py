@@ -65,6 +65,11 @@ def test_render():
     check("no passage over HARD_MAX", all(len(t) <= case_index.HARD_MAX for _, t in passages))
     long = case_index._split("x" * 2000 + "\n" + "y" * 100)
     check("an over-long line is cut at HARD_MAX", [len(p) for p in long] == [1600, 400 + 1 + 100], [len(p) for p in long])
+    nb = {**SAMPLE, "incident": {**SAMPLE["incident"], "formation": "NBRR"}}
+    check("the overview names the train", "Vande Bharat coach C4" in passages[0][1]
+          and "Namo Bharat coach C4" in case_index.render(nb)[0][1], passages[0][1])
+    check("a Namo Bharat case's passages are tagged Namo Bharat",
+          case_index._chunk(nb, 1, 0, {"section": "Overview", "text": "x"})["coach_type"] == ["Namo Bharat"])
 
 
 def test_parts_in():

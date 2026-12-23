@@ -4,7 +4,7 @@ import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import PageHead from "@/components/nidaan/PageHead";
 import { Rake } from "@/components/nidaan/CaseParts";
 import { listCases, listParts, useSession } from "@/lib/nidaan/api";
-import { CARS, carsOf, type Cars } from "@/lib/nidaan/rake";
+import { CARS, carsOf, isVB, type Cars } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import type { Case, CaseSummary, Part } from "@/lib/nidaan/types";
 
@@ -43,15 +43,17 @@ export default function LibraryPage() {
 
   const name = useMemo(() => Object.fromEntries(parts.map((p) => [p.part_id, p.name])), [parts]);
   const all = cases || [];
-  const lengths = CARS.filter((n) => all.some(({ case: c }) => carsOf(c) === n));
+  // the rake strip is the Vande Bharat chair car's: Namo Bharat cases are not on it
+  const lengths = CARS.filter((n) => all.some(({ case: c }) => isVB(c) && carsOf(c) === n));
   const cars = lengths.includes(picked) ? picked : lengths[0] ?? 16;
+  const onStrip = (c: Case) => isVB(c) && carsOf(c) === cars;
   const options = (k: Filter) => [...new Set(all.flatMap(({ case: c }) => valueOf[k](c)))].sort();
   const shown = all.filter(({ case: c }) =>
     FILTERS.every((k) => !f[k] || valueOf[k](c).includes(f[k]))
-    && (!pos || (carsOf(c) === cars && positionsOf(c).has(pos)))
+    && (!pos || (onStrip(c) && positionsOf(c).has(pos)))
     && (!q || [c.title, c.summary, c.classification.failure_mode, ...(c.tags || [])].join(" ").toLowerCase().includes(q.toLowerCase())));
   const heat: Record<string, number> = {};
-  all.forEach(({ case: c }) => carsOf(c) === cars && positionsOf(c).forEach((p) => (heat[p] = (heat[p] || 0) + 1)));
+  all.forEach(({ case: c }) => onStrip(c) && positionsOf(c).forEach((p) => (heat[p] = (heat[p] || 0) + 1)));
   const max = Math.max(1, ...Object.values(heat));
 
   return (
@@ -108,6 +110,7 @@ export default function LibraryPage() {
                     <div className="mt-2 flex flex-wrap gap-1 text-[0.72rem]">
                       <span className="rounded-full bg-accent/10 px-2 py-0.5 text-accent">{c.classification.system}</span>
                       <span className="rounded-full border border-accent-amber/40 px-2 py-0.5 text-accent-amber">{c.classification.severity}</span>
+                      {!isVB(c) && <span className="rounded-full border border-line/25 px-2 py-0.5 text-ink-dim" data-nbrr>{S.player.namoBharat}</span>}
                     </div>
                     <p className="mt-2 text-[0.78rem] text-ink-dim">
                       <b className="text-accent-red">{S.lib.failed}: </b>

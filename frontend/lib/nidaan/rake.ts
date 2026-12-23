@@ -18,6 +18,8 @@ export const CARS: Cars[] = [16, 20];
 export const BU_NAMES: Record<Cars, number[]> = { 16: [1, 2, 5, 6], 20: [1, 2, 3, 5, 6] };
 
 export const carsOf = (c: Case): Cars => (c.incident.formation === "VB-20" ? 20 : 16);
+/** A Vande Bharat chair-car case; a Namo Bharat (NBRR) one has no 3D coach and no rake strip. */
+export const isVB = (c: Case) => c.incident.formation !== "NBRR";
 /** The basic unit of a coach position, counted 0, 1, 2… from C1 (BU_NAMES gives its number). */
 export const buOf = (pos: number) => Math.floor((pos - 1) / 4);
 /** The coach of a basic unit that carries its compressor: its DTC or NDTC. */

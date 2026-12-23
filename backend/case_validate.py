@@ -16,7 +16,8 @@ Two layers:
      - every non-null doc_id is in documents.json, and each cited page exists in
        it (within page_range for a chapter of a shared PDF);
      - every coach_position is on the rake of incident.formation (16 or 20
-       coaches) and matches its coach_type there.
+       coaches) and matches its coach_type there; a Namo Bharat (NBRR) case
+       has no formation to check against.
 
 Cases are not redacted: they are for railway staff only and keep names, phone
 numbers and photos as the source reports give them (decided 2026-12-23).
@@ -90,7 +91,9 @@ def _plain(e):
 
 
 def _coach_mismatch(position, coach_type, formation):
-    rake = FORMATIONS[formation]
+    rake = FORMATIONS.get(formation)
+    if rake is None:   # NBRR
+        return None
     n = int(position[1:])
     if n > len(rake):
         return f"{position} is beyond the last coach of a {len(rake)}-coach rake ({formation})"

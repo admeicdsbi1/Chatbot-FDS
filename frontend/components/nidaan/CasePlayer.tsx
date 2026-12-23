@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MessageCircle, Printer, X } from "lucide-react";
-import { carsOf } from "@/lib/nidaan/rake";
+import { carsOf, isVB } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import type { CaseDetail, Media } from "@/lib/nidaan/types";
 import { Actions, Analysis, Facts, LocationStrip, Lessons, Narrative, PHASES, RefItem, SelfTest } from "./CaseParts";
@@ -107,8 +107,12 @@ export default function CasePlayer({ d, related, printHref }: {
         </nav>
 
         <div className="min-w-0 space-y-3">
-          <iframe ref={frame} src="/viewer/coach.html?ui=min" title="3D coach view"
-            className={`w-full rounded-xl border border-line/15 bg-bg-sunken ${no3d ? "h-32" : "h-[22rem] sm:h-[28rem]"}`} />
+          {isVB(c) ? (
+            <iframe ref={frame} src="/viewer/coach.html?ui=min" title="3D coach view"
+              className={`w-full rounded-xl border border-line/15 bg-bg-sunken ${no3d ? "h-32" : "h-[22rem] sm:h-[28rem]"}`} />
+          ) : (
+            <p className="rounded-xl border border-line/15 bg-bg-sunken px-3 py-2 text-[0.8rem] text-ink-dim" data-no-viewer>{S.player.nbrr}</p>
+          )}
           <LocationStrip c={c} step={step} />
           <div className="flex justify-between">
             <button type="button" disabled={i === 0} onClick={() => setI(i - 1)}

@@ -53,13 +53,17 @@ def _plain(md):
     return re.sub(r"[*_`#>]+", "", md or "").strip()
 
 
+def train_of(c):
+    return "Namo Bharat" if c["incident"].get("formation") == "NBRR" else "Vande Bharat"
+
+
 def render(c):
     """The case as (section, text) passages, in reading order."""
     i = c["incident"]
     out = [("Overview", "\n".join(filter(None, [
         c["title"],
         f"{c['classification']['system']} · {c['classification']['severity']} · {c['classification']['failure_mode']}",
-        f"{i['date']} · {i['depot']} · coach {i['coach_position']} ({i['coach_type']}) · detected by {i['detection_method']}",
+        f"{i['date']} · {i['depot']} · {train_of(c)} coach {i['coach_position']} ({i['coach_type']}) · detected by {i['detection_method']}",
         c["summary"],
         "Parts: " + "; ".join(f"{p['part_id']} {PART.get(p['part_id'], {}).get('name', '')} ({p['role']})" for p in c["parts"]),
     ])))]
@@ -109,7 +113,7 @@ def _chunk(c, version, k, row):
         "chunk_id": f"{c['case_id']}#v{version}.{k}", "doc_id": c["case_id"], "doc_type": DOC_TYPE,
         "title": f"Case study {c['case_id']}: {c['title']} (a depot incident record, not an instruction)",
         "section": row["section"], "section_num": "", "page_num": "", "printed_page": "",
-        "coach_type": ["Vande Bharat"], "oem": "", "letter_no": "", "issue_date": c["incident"]["date"],
+        "coach_type": [train_of(c)], "oem": "", "letter_no": "", "issue_date": c["incident"]["date"],
         "status": "", "download_url": f"/cases/{c['case_id']}", "text": row["text"],
     }
 
@@ -182,7 +186,7 @@ def brief(case_id, step_id=None):
         "CASE BEING STUDIED (a Nidaan case study: a depot's incident record prepared for training. "
         "It is not an instruction; the numbered Sources below remain the authority for values and procedures.)",
         f"{c['case_id']}: {c['title']} — {c['classification']['system']}, {c['classification']['failure_mode']}, "
-        f"coach {c['incident']['coach_position']} ({c['incident']['coach_type']}), {c['incident']['depot']}",
+        f"{train_of(c)} coach {c['incident']['coach_position']} ({c['incident']['coach_type']}), {c['incident']['depot']}",
         f"Summary: {c['summary']}",
         step and f"Step the user is on ({step['phase']}): {step['title']} — {_plain(step['narrative_md'])}",
         f"Root cause ({c['analysis']['confidence']}): {c['analysis']['root_cause']}",
