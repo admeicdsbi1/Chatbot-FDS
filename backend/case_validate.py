@@ -1,8 +1,7 @@
 """
 case_validate.py — check a Nidaan case file before it is stored or published.
 
-    errors = validate(case)                # [] when the case may be saved as a draft
-    errors = validate(case, publish=True)  # also requires redaction_done
+    errors = validate(case)   # [] when the case may be saved and published
 
 Each error is {"path": "$.steps[2].evidence[0]", "message": "..."} in plain
 language, for the admin upload page.
@@ -17,8 +16,10 @@ Two layers:
      - every non-null doc_id is in documents.json, and each cited page exists in
        it (within page_range for a chapter of a shared PDF);
      - every coach_position is on the rake of incident.formation (16 or 20
-       coaches) and matches its coach_type there;
-     - provenance.redaction_done is true, when publishing.
+       coaches) and matches its coach_type there.
+
+Cases are not redacted: they are for railway staff only and keep names, phone
+numbers and photos as the source reports give them (decided 2026-12-23).
 """
 import json
 import os
@@ -98,7 +99,7 @@ def _coach_mismatch(position, coach_type, formation):
     return None
 
 
-def validate(case, publish=False):
+def validate(case):
     errors = [{"path": e.json_path, "message": _plain(e)}
               for e in sorted(_VALIDATOR.iter_errors(case), key=lambda e: list(e.path))]
     if errors:
@@ -162,8 +163,4 @@ def validate(case, publish=False):
                 where = (f"pages {first}-{last} of the shared PDF" if doc["page_range"]
                          else f"{last} page(s)")
                 err(f"$.references[{i}].pages[{j}]", f"page {page} is outside this document ({where})")
-
-    if publish and not case["provenance"]["redaction_done"]:
-        err("$.provenance.redaction_done",
-            "must be true before publishing: remove names, phone numbers and staff IDs first")
     return errors

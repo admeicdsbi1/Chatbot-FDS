@@ -31,7 +31,7 @@
         "date": { "type": "string", "format": "date" },
         "depot": { "type": "string", "description": "Owning/maintaining depot" },
         "zone": { "type": "string" },
-        "train_no": { "type": ["string", "null"], "description": "null if redacted" },
+        "train_no": { "type": ["string", "null"], "description": "null if not known" },
         "rake_id": { "type": ["string", "null"] },
         "formation": { "enum": ["VB-16", "VB-20"], "description": "The rake: Vande Bharat chair car of 16 or 20 coaches (absent: VB-16). Coach positions count from C1 in this formation." },
         "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-9]|20)$" },
@@ -75,7 +75,7 @@
       "type": "array",
       "items": {
         "type": "object", "required": ["time", "event"], "additionalProperties": false,
-        "properties": { "time": { "type": "string", "description": "ISO datetime or HH:MM" }, "event": { "type": "string" }, "actor": { "type": "string", "description": "Role only (LP, TXR, SSE), never a person's name" } }
+        "properties": { "time": { "type": "string", "description": "ISO datetime or HH:MM" }, "event": { "type": "string" }, "actor": { "type": "string", "description": "Who acted: role and, where the report gives it, name and phone (e.g. 'LP M. Paramdhama/SC')" } }
       }
     },
 
@@ -194,7 +194,7 @@
 
     "provenance": {
       "type": "object",
-      "required": ["prepared_by_role", "source_basis", "redaction_done"],
+      "required": ["prepared_by_role", "source_basis"],
       "additionalProperties": false,
       "properties": {
         "prepared_by_role": { "type": "string", "description": "e.g. SSE/C&W ICD Sabarmati" },
@@ -202,7 +202,7 @@
         "source_basis": { "type": "array", "items": { "type": "string" }, "description": "what the analysis was built from: JIR, TCMS dump, RDSO letter..." },
         "reviewed_by_role": { "type": ["string", "null"] },
         "review_date": { "type": ["string", "null"] },
-        "redaction_done": { "type": "boolean", "description": "true only after names/phone numbers/staff IDs are removed" }
+        "redaction_done": { "type": "boolean", "description": "Not used: cases are not redacted (railway staff only). Kept so older case files still load." }
       }
     }
   },

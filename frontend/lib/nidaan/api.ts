@@ -71,5 +71,5 @@ export const unpublishCase = (id: string, version: number) =>
 export function uploadCase(file: File) {
   const fd = new FormData();
   fd.append("file", file);
-  return call<{ case_id: string; version: number; publish_errors: Problem[] }>("/api/admin/cases", { method: "POST", body: fd });
+  return call<{ case_id: string; version: number }>("/api/admin/cases", { method: "POST", body: fd });
 }

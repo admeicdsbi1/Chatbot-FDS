@@ -109,8 +109,8 @@ test("admin: problems with their path, then preview and publish", async ({ page 
   const { json } = await mockApi(page, "admin", {
     "GET /api/admin/cases": (r) => json(r, { versions: [{ id: ID, version: 1, status: "published", created_by: "admin", published_at: "2026-12-17" }] }),
     "POST /api/admin/cases": (r) => ++uploads === 1
-      ? json(r, { errors: [{ path: "$.incident.coach_position", message: "C3 is TC in the standard formation, not MC" }] }, 422)
-      : json(r, { case_id: ID, version: 2, publish_errors: [] }),
+      ? json(r, { errors: [{ path: "$.incident.coach_position", message: "C3 is TC in the VB-16 formation, not MC" }] }, 422)
+      : json(r, { case_id: ID, version: 2 }),
     [`POST /api/admin/cases/${ID}/2/publish`]: (r) => { published = "v2"; return json(r, { status: "published" }); },
   });
   await logIn(page, "/admin/cases");

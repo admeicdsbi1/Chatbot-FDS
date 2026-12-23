@@ -173,8 +173,7 @@ async def upload(file: UploadFile = File(...), role: str = Depends(admin)):
             info = files[m["file"]]
             case_store.put_media(c["case_id"], version, m["file"], z.read(info),
                                  mimetypes.guess_type(m["file"])[0] or "application/octet-stream")
-    # what still stands between this draft and publishing (redaction)
-    return {"case_id": c["case_id"], "version": version, "publish_errors": validate(c, publish=True)}
+    return {"case_id": c["case_id"], "version": version}
 
 
 @router.post("/api/admin/cases/{case_id}/{version}/publish")
@@ -182,7 +181,7 @@ def publish(case_id: str, version: int, role: str = Depends(admin)):
     row = case_store.get(case_id, version)
     if not row:
         raise HTTPException(404, "No such version")
-    errors = validate(row["json"], publish=True)   # re-checked: parts/documents may have changed
+    errors = validate(row["json"])   # re-checked: parts/documents may have changed
     if errors:
         return JSONResponse({"errors": errors}, 422)
     try:   # the chat passages; a case the chatbot cannot search is not published

@@ -30,7 +30,6 @@ export default function AdminCasesPage() {
     try {
       const r = await uploadCase(file);
       setNote(S.adm.saved(r.case_id, r.version));
-      setBlockers(r.publish_errors);
       setPreview(await getCase(r.case_id, r.version));
       refresh();
     } catch (e) {

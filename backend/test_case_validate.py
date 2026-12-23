@@ -40,8 +40,8 @@ def paths(errors):
 
 
 def test_sample_is_valid():
-    errs = validate(case(), publish=True)
-    check("sample case passes every rule, including publish", errs == [], errs)
+    errs = validate(case())
+    check("sample case passes every rule", errs == [], errs)
 
 
 def test_schema():
@@ -149,13 +149,15 @@ def test_coach_formation():
           paths(validate(case(lambda c: c["incident"].update(coach_position="C21")))) == ["$.incident.coach_position"])
 
 
-def test_redaction_on_publish():
-    def unredacted(c):
-        c["provenance"]["redaction_done"] = False
-    check("draft may be saved before redaction", validate(case(unredacted)) == [])
-    errs = validate(case(unredacted), publish=True)
-    check("publish refused until redaction_done is true",
-          paths(errs) == ["$.provenance.redaction_done"], errs)
+def test_no_redaction():
+    def named(c):
+        del c["provenance"]["redaction_done"]
+        c["timeline"] = [{"time": "11:20", "event": "Parking brake overridden from the C18 cab",
+                          "actor": "TMR M. Somasekhar/SC (8790993471)"}]
+    check("a case keeps names and phone numbers, with no redaction flag", validate(case(named)) == [],
+          validate(case(named)))
+    check("an older case with redaction_done false is still valid",
+          validate(case(lambda c: c["provenance"].update(redaction_done=False))) == [])
 
 
 if __name__ == "__main__":

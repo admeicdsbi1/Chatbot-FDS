@@ -93,7 +93,6 @@ def test_upload_versions_and_publish():
     A, S = token("admin-pw"), token("staff-pw")
     r = upload(A, "case.json", as_json(SAMPLE))
     check("valid case.json stored as v1", r.status_code == 200 and r.json()["version"] == 1, r.text)
-    check("nothing blocks publishing it", r.json()["publish_errors"] == [])
     check("re-upload is v2", upload(A, "case.json", as_json(SAMPLE)).json()["version"] == 2)
     check("staff see nothing until published", client.get("/api/cases", headers=S).json()["cases"] == [])
     cid = SAMPLE["case_id"]
@@ -151,16 +150,14 @@ def test_zip_with_media():
     check("case response links each media id", "/v1/box.jpg" in one["media"]["M1"], one["media"])
 
 
-def test_redaction_blocks_publish():
+def test_unredacted_case_publishes():
     fresh_db()
     A = token("admin-pw")
     c = copy.deepcopy(SAMPLE)
-    c["provenance"]["redaction_done"] = False
-    r = upload(A, "case.json", as_json(c))
-    check("unredacted case saved as a draft with the blocker listed",
-          r.status_code == 200 and [e["path"] for e in r.json()["publish_errors"]] == ["$.provenance.redaction_done"])
+    del c["provenance"]["redaction_done"]
+    check("a case without a redaction flag is stored", upload(A, "case.json", as_json(c)).status_code == 200)
     r = client.post(f"/api/admin/cases/{c['case_id']}/1/publish", headers=A)
-    check("publish refused", r.status_code == 422, r.text)
+    check("and published", r.status_code == 200, r.text)
 
 
 if __name__ == "__main__":
