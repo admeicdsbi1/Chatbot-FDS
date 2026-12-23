@@ -1,0 +1,20 @@
+**Troubleshooting procedure for 110V DC ELD:**
+
+*   When an 110V ELD fault occurs, it is sensed by the DCELD sensor. The system will log a fault, and colour of the DC ELD pictogram which is provided at the bottom of each basic unit, changes from white to yellow.
+*   If the 110V ELD fault persists continuously, please switch off both the BN (Battery Normal) and BD (Battery Direct).
+*   Switch off all circuit breakers.
+*   Switch ON the BD MCCB and corresponding BD loads. Switch ON 081-F01/BATTERY CONTROL MCB before switching BN supply ON, then connect the multimeter's positive probe to the circuit with respect to ground. The baseline reading should be approximately 50% of the battery voltage.
+*   Switch ON the circuit breakers one by one and monitor the multi-meter for any voltage changes
+*   If a voltage change is noticed when a specific circuit breaker is turned on, inspect its related wiring.
+
+**Troubleshooting procedure for 415V ELD:**
+
+*   In Vande Bharat Version 2.0 trains, two independent bus supplies feed the various electrical loads
+*   The 415V AC ELD detects faults in two stages: Stage 1 triggers at 200mA (Alert Stage), and Stage 2 triggers at 1000mA (Action Stage). The system will log appropriate messages for each stage and colour of the 415V AC ELD pictogram which is provided at the Top & Middle for A1 & A2 respectively of each basic unit, changes from white to yellow.
+*   In case of an earth fault on the 415V path of either bus, the system will execute the following steps
+    *   The bus where the ELD is detected will open, and the AUX converters will switch to Independent Mode to identify which Bus Unit (BU) has the earth leak
+    *   Once the BU is identified, the remaining AUX converters will enter Sync Mode, while the ELD-detected AUX converter will remain in Independent Mode
+    *   In case a permanent ELD fault is detected after three retries on the affected BU, the TCMS will initiate the load identification mechanism.
+    *   The TCMS will switch ON the controlled loads one by one to identify which load contains the ELD fault. If the fault is found in a controlled load, the system will isolate that specific load and re-enable the AUX converters in Sync Mode. However, if the ELD fault is on the bus bar, its branching circuits, or within an uncontrolled load (such as the mono-block pump, isolation transformer, or cab AC), the system will declare an 'ELD in Uncontrolled Load' fault and isolate that particular AUX bus.
+*   If the system declares a fault on a specific controlled load, the circuit cable can be verified using a multimeter and a megger to identify which wire is grounded. Once identified, the necessary cable corrections or repairs can be carried out
+*   If the system declares an uncontrolled load fault, first isolate the individual circuit breakers for the main components, such as the mono-block pump, cab AC, and isolation transformer (TXFR). If the fault still persists, you must identify the faulty coach. Coach identification

@@ -1,0 +1,34 @@
+Annexure-A
+
+**Procedure for troubleshooting ELD faults**
+
+1. In case an ELD fault occurs in the train, the TCMS will log the event. This fault can be verified via the DDU Events screen, the Loco net website, or the DDU Downloaded application.
+
+2. If any cable or circuit comes into contact with the train body, an ELD fault will be detected by the system.
+
+3. ELD is classified into 4 types
+* 110V DC ELD
+* 415 V AC ELD
+* ELD in Power Circuit
+* Roof ELD
+
+Typical Faults displayed in the DDU are:
+
+| Fault Description as shown in DDU | Category |
+| :--- | :--- |
+| Uncontrolled load pantry or Cab AC-ELD | AC ELD Action |
+| 415V AC ELD Indication | AC ELD Alert |
+| DC ELD indication | DC ELD Indication |
+| External Short Circuit 'Coach' RMPU | Example for AC ELD Load isolation after Self-Test |
+| Earth Fault At Positive Side | Power Circuit ELD |
+| Earth Fault At Negative Side | Power Circuit ELD |
+| Earth Fault At Transformer Secondary Side | Power Circuit ELD |
+| Earth Fault At Traction Motor Side | Power Circuit ELD |
+| Earth Fault At BCH Side | Power Circuit ELD |
+| VCB Trip Due To Transformer Side Earth Leakage | Power Circuit ELD |
+| Roof ELD Detected in ELD Test, BU is isolated | Roof ELD |
+| Roof ELD Detected | Roof ELD |
+| Roof ELD Detected in BU Combination1 | Roof ELD |
+| Roof ELD Detected in BU Combination2 | Roof ELD |
+
+4. Once an ELD fault is detected by the system, finding the root cause and correcting the circuit is essential to avoid further damage to the circuit and the equipment and subsequent detention of the train.

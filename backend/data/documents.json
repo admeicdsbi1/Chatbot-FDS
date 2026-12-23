@@ -1341,6 +1341,27 @@
   "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Instruction%20of%20ADCR%20VB_SMI_E_01_07.07.2023%20%281%29.pdf"
  },
  {
+  "doc_id": "VB_SMI_ELD_Troubleshooting_2026",
+  "title": "VB/SMI/E/26: Procedure for Troubleshooting ELD (Earth Leakage Detection) Faults in Vande Bharat Rakes",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/26",
+  "issue_date": "2026-09-03",
+  "revision": "",
+  "source": "ICF VB/SMI/E/26, 03.09.2026 (No. MD/D/TrainSet/168/RBContract/186G)",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 9,
+  "page_range": [
+   1,
+   5
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Procedure%20for%20troubleshooting%20ELD%20faults%20VB_SMI_E_26_03.09.2026.pdf"
+ },
+ {
   "doc_id": "VB_SMI_VCB_Check_Drive_2024",
   "title": "VB/SMI/E/02: Special Drive to Check VCB TRIP Train Line (Basic Unit Level) for Vande Bharat Train Set",
   "doc_type": "special_maintenance_instruction",

@@ -1,0 +1,12 @@
+can be done by uncoupling the B1 or B2 inter-vehicle couplers, depending on whether the ELD fault is flagged on the A1 or A2 circuit.
+* Once the faulty coach is identified, trace the 415V path by opening the relevant terminal boards and connectors. Use a multimeter and a megger to identify the specific cable or circuit causing the ELD fault.
+
+**Note 1:** In case of a Stage 1 ELD alert-only condition (between >200mA and <1000mA), the faulty Basic Unit (BU) can be identified by disabling the Sync Contactor using the option on the 'ACU' screen. Disabling the SYNC option forces all auxiliary converters to run in Independent Mode, allowing you to pinpoint the specific BU with the leak. To identify the exact load, switch OFF all circuit breakers (MCBs). If the fault resides on the main bus bar itself, follow the same procedure mentioned above to disconnect the B1/B2 couplers and isolate the coach.
+
+**Note 2:** In case of non-permanent earth in Loads, there would be difficulty in identification of the location of fault.
+
+***
+
+### Typical Representation of ACU Screen
+
+Photograph of the driver display screen "Auxiliary Converter Unit Status" on a 20-car rake. It shows one column for each Basic Unit: BU1, BU2, BU3, BU5, BU6. Softkeys: Sync Enable, Sync Disable, RAKE, Exit; each Basic Unit has a Flt Reset key. Labels in each column: 415 Supply (two lines), 415V Load Cont., S. Supply Cont1, O/P Cont, BN Supply, BMC, BD Supply, MCCB, Battery.

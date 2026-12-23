@@ -1,0 +1,7 @@
+**Troubleshooting procedure for ELD in Power Circuit:**
+* The system will declare the corresponding circuit fault and display the message on the DDU screen after which a physical inspection is required.
+
+**Troubleshooting procedure for Roof ELD:**
+* The system will perform a Roof ELD test and identify the specific Basic Unit (BU), after which a physical inspection is required.
+
+**Note:** While checking for ground faults in the 415V circuit with a megger, ensure that the VCB (Vacuum Circuit Breaker) and pantograph are in the OFF condition.

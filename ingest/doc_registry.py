@@ -1029,6 +1029,23 @@ REGISTRY = [
         "letter_no": "VB/SMI/E/01",
     },
     {
+        # Pages 6-9 are the Rake-41 joint report it encloses: a depot record, told as case
+        # study VB-CASE-2026-001, so only the instruction (Annexure-A) is indexed.
+        "doc_id": "VB_SMI_ELD_Troubleshooting_2026",
+        "path": os.path.join("Vande Bharat", "Procedure for troubleshooting ELD faults VB_SMI_E_26_03.09.2026.pdf"),
+        "page_range": (1, 5),
+        "doc_type": "special_maintenance_instruction",
+        "title": "VB/SMI/E/26: Procedure for Troubleshooting ELD (Earth Leakage Detection) Faults in Vande Bharat Rakes",
+        "source": "ICF VB/SMI/E/26, 03.09.2026 (No. MD/D/TrainSet/168/RBContract/186G)",
+        "system": "VB",
+        "default_oem": None,
+        "coach_type": ["Vande Bharat"],
+        "subsystem": "electrical",
+        "issue_date": "2026-09-03",
+        "letter_no": "VB/SMI/E/26",
+        "force_ocr": True,   # pages 2-5 carry no text layer
+    },
+    {
         "doc_id": "VB_SMI_VCB_Check_Drive_2024",
         "path": os.path.join("Vande Bharat", "Drive to check VCB VB_SMI_E_02_12.03.2024.pdf"),
         "doc_type": "special_maintenance_instruction",
