@@ -11,7 +11,7 @@ import os
 import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-from case_validate import validate
+from case_validate import coach_label, validate
 
 _fails = []
 
@@ -151,6 +151,10 @@ def test_coach_formation():
     errs = validate(case(lambda c: (c["incident"].update(formation="VB-8"),
                                     c["steps"][0]["view"].update(coach_type="NDTC", coach_position="C9"))))
     check("and it has no C9", paths(errs) == ["$.steps[0].view.coach_position"], errs)
+    lab = lambda f, *ns: [coach_label({"formation": f}, f"C{n}") for n in ns]
+    check("painted labels", lab("VB-8", *range(1, 9)) == ["C1", "C2", "E1", "C3", "C4", "C5", "C6", "C7"]
+          and lab("VB-16", 7, 8, 9, 10, 14, 16) == ["C7", "E1", "E2", "C8", "C12", "C14"]
+          and lab("VB-20", 13, 19, 20) == ["C11", "C17", "C18"] and lab("NBRR", 9) == ["C9"])
     check("a Namo Bharat case: no formation to check, any type at C1..C20",
           validate(case(lambda c: c["incident"].update(formation="NBRR", coach_position="C3", coach_type="MC"))) == [])
     check("C21 is no coach position",

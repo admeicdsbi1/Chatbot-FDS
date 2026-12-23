@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FileText } from "lucide-react";
 import Markdown from "@/components/Markdown";
 import { S } from "@/lib/nidaan/strings";
-import { carsOf, FORMATIONS, isVB, type Cars } from "@/lib/nidaan/rake";
+import { carsOf, FORMATIONS, isVB, LABELS, labelIn, type Cars } from "@/lib/nidaan/rake";
 import type { Case, Location, Reference, Step, Tone } from "@/lib/nidaan/types";
 
 // Pieces shared by the case player, the print view and the library.
@@ -17,7 +17,7 @@ export const TONE_BG: Record<Tone, string> = {
 export const ROLE_TONE: Record<string, Tone> = { failed: "fault", contributing: "suspect", "inspected-ok": "ok" };
 const worst = (tones: Tone[]) => tones.sort((a, b) => RANK[b] - RANK[a])[0];
 
-/* ---- rake: C1..C8, C16 or C20 ---- */
+/* ---- rake of 8, 16 or 20 coaches ---- */
 // whole class names, for Tailwind to find
 const COLS: Record<Cars, [string, string]> = {
   8: ["grid-cols-4", "sm:grid-cols-8"],
@@ -36,20 +36,20 @@ export function Rake({ cell, onPick, label, oneRow = true, cars = 16 }: {
     <div role="group" aria-label={label} data-cars={cars}
       className={`grid ${COLS[cars][0]} gap-1 ${oneRow ? COLS[cars][1] : ""}`}>
       {FORMATIONS[cars].map((type, i) => {
-        const pos = `C${i + 1}`, c = cell(pos);
+        const pos = `C${i + 1}`, name = LABELS[cars][i], c = cell(pos);
         const Tag = onPick ? "button" : "div";
         return (
           <Tag
             key={pos}
             {...(onPick ? { type: "button" as const, onClick: () => onPick(pos), "aria-pressed": !!c.selected } : {})}
-            title={c.title || `${pos} · ${type}`}
+            title={c.title ? `${name}: ${c.title}` : `${name} · ${type}`}
             data-pos={pos}
             className={`relative flex flex-col items-center rounded-md border px-0.5 py-1 text-[0.68rem] leading-tight transition ${
               c.selected ? "border-accent ring-2 ring-accent/40" : "border-line/15"
             } ${onPick ? "hover:border-accent/60" : ""}`}
             style={c.heat ? { background: `rgb(var(--accent) / ${0.1 + 0.3 * c.heat})` } : undefined}   // capped so the labels stay readable
           >
-            <b className="text-ink">{pos}</b>
+            <b className="text-ink">{name}</b>
             <span className="text-ink-faint">{type}</span>
             {c.tone && <i className={`absolute -top-1 right-0.5 h-2.5 w-2.5 rounded-full ${TONE_BG[c.tone]}`} aria-hidden />}
           </Tag>
@@ -85,7 +85,7 @@ export function LocationStrip({ c, step }: { c: Case; step: Step }) {
         tone: worst(marks.filter((m) => m.coach === pos).map((m) => m.tone)),
       })} />
       <div className="flex flex-wrap items-start gap-3 text-[0.72rem] text-ink-dim">
-        <span className="pt-4 font-semibold text-ink">{coach} · {FORMATIONS[carsOf(c)][+coach.slice(1) - 1]}</span>
+        <span className="pt-4 font-semibold text-ink">{labelIn(c, coach)} · {FORMATIONS[carsOf(c)][+coach.slice(1) - 1]}</span>
         {[1, 2].map((b) => (
           <div key={b} data-bogie={b}>
             <div className="mb-0.5 font-medium">{S.player.bogie(b)}</div>
@@ -114,7 +114,7 @@ export function LocationStrip({ c, step }: { c: Case; step: Step }) {
 export function Facts({ c, version }: { c: Case; version?: number }) {
   const i = c.incident;
   const facts: [string, string | null | undefined][] = [
-    [S.facts.date, i.date], [S.facts.depot, i.depot], [S.facts.coach, `${i.coach_position} · ${i.coach_type} · ${isVB(c) ? S.ddu.cars(carsOf(c)) : S.player.namoBharat}`],
+    [S.facts.date, i.date], [S.facts.depot, i.depot], [S.facts.coach, `${labelIn(c, i.coach_position)} · ${i.coach_type} · ${isVB(c) ? S.ddu.cars(carsOf(c)) : S.player.namoBharat}`],
     [S.facts.detection, i.detection_method], [S.facts.speed, i.speed_kmph != null ? `${i.speed_kmph} km/h` : null],
     [S.facts.lastSchedule, i.last_schedule ? [i.last_schedule.type, i.last_schedule.date].filter(Boolean).join(" · ") : null],
     [S.facts.loss, i.punctuality_loss_min != null ? `${i.punctuality_loss_min} min` : null],

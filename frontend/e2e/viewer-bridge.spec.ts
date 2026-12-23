@@ -1,6 +1,7 @@
 import { test, expect, type Frame, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { LABELS } from "../lib/nidaan/rake";
 
 // Globals of the viewer page, referenced inside frame.evaluate callbacks.
 declare const COMPONENTS: { id: string; code: string }[];
@@ -175,16 +176,22 @@ test("a 20-coach rake: by deep link, by message and from the train tab", async (
   await page.evaluate(() => window.postMessage({ type: "vb:view", cars: 20, coach_type: "DTC", coach_position: "C20" }, location.origin));
   await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "20");
   await page.locator('.tabs button[data-tab="train"]').click();
-  await expect(page.locator("#tab-train")).toContainText("BU3: C9 to C12, NDTC · MC · TC · MC");
+  await expect(page.locator("#tab-train")).toContainText("BU3: E2 to C10, NDTC · MC · TC · MC");
   await page.locator('#cars button[data-cars="16"]').click();
-  await expect(page.locator("#tab-train")).toContainText("BU5: C9 to C12, NDTC · MC · TC · MC");
+  await expect(page.locator("#tab-train")).toContainText("BU5: E2 to C10, NDTC · MC · TC · MC");
   await expect(page.locator("#rake .rk")).toHaveCount(16);
 
   // 8 coaches: BU1 and BU6, no NDTC
   await page.evaluate(() => { const V = (window as any).__coach; V.setCoach("NDTC", 8); V.setCars(8); });
   await expect(page.locator("#rake .rk")).toHaveCount(8);
   await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "1");
-  await expect(page.locator("#tab-train")).toContainText("BU6: C5 to C8, MC · TC · MC · DTC");
+  await expect(page.locator("#tab-train")).toContainText("BU6: C4 to C7, MC · TC · MC · DTC");
+  await expect(page.locator("#rake .rk b")).toHaveText(LABELS[8]);
+  await page.locator('#rake [data-pos="3"]').click();   // E1: the TC with executive seats
+  expect(await page.evaluate(() => (window as any).__coach.state.variant)).toBe("ec");
+  await page.evaluate(() => window.postMessage({ type: "vb:view", cars: 8, coach_type: "TC", coach_position: "C6" }, location.origin));
+  await expect(page.locator("#tab-train .tag").first()).toHaveText("C5 · TC");
+  expect(await page.evaluate(() => (window as any).__coach.state.variant)).toBe("cc");
   await page.evaluate(() => (window as any).__coach.setCoach("NDTC"));   // picking an NDTC goes back to 16
   await expect(page.locator("#rake .rk")).toHaveCount(16);
   await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "8");

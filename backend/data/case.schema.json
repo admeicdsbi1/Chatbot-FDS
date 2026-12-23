@@ -33,7 +33,7 @@
         "zone": { "type": "string" },
         "train_no": { "type": ["string", "null"], "description": "null if not known" },
         "rake_id": { "type": ["string", "null"] },
-        "formation": { "enum": ["VB-8", "VB-16", "VB-20", "NBRR"], "description": "The rake: Vande Bharat chair car of 8, 16 or 20 coaches (absent: VB-16), or NBRR, a Namo Bharat Rapid Rail rake. Coach positions count from C1 in this formation; an NBRR case is shown without the 3D coach and the rake strip, and its positions are not checked against a formation." },
+        "formation": { "enum": ["VB-8", "VB-16", "VB-20", "NBRR"], "description": "The rake: Vande Bharat chair car of 8, 16 or 20 coaches (absent: VB-16), or NBRR, a Namo Bharat Rapid Rail rake. Coach positions count from C1 at the front, executive coaches included (the app shows the painted label: position C3 of a VB-8 rake is E1, C4 is C3; positions C8 and C9 of VB-16 and VB-20 are E1 and E2); an NBRR case is shown without the 3D coach and the rake strip, and its positions are not checked against a formation." },
         "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-9]|20)$" },
         "coach_type": { "enum": ["DTC", "MC", "TC", "NDTC"] },
         "section": { "type": ["string", "null"], "description": "Block section / station where it occurred" },

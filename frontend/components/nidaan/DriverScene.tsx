@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Play, RotateCcw } from
 import { S } from "@/lib/nidaan/strings";
 import { pageUrl, type Doc } from "@/lib/nidaan/cards";
 import { stepPos, stepView, type DduScene, type DduStep } from "@/lib/nidaan/troubleshoot";
-import { BU_NAMES, buOf, CARS, FORMATIONS, trailerOf, type Cars } from "@/lib/nidaan/rake";
+import { BU_NAMES, buOf, CARS, FORMATIONS, LABELS, trailerOf, type Cars } from "@/lib/nidaan/rake";
 
 /**
  * A driver-display fault played step by step (data: ingest/ddu_scenes.json). First the alarm as the
@@ -95,7 +95,7 @@ function StepPlace({ st, marked, cars }: { st: DduStep; marked: number; cars: Ca
   const pos = stepPos(st, marked, cars);
   return (
     <p className="mt-1.5 text-[0.75rem] text-ink-faint" data-step-place={st.part || "none"}>
-      {st.part ? <>{S.ddu.shownOn}: <span className="text-ink-dim">{st.pn}</span> <span className="font-mono">({st.part} · C{pos} {FORMATIONS[cars][pos - 1]})</span>
+      {st.part ? <>{S.ddu.shownOn}: <span className="text-ink-dim">{st.pn}</span> <span className="font-mono">({st.part} · {LABELS[cars][pos - 1]} {FORMATIONS[cars][pos - 1]})</span>
         {st.near && <span className="ml-1.5 rounded bg-accent-amber/15 px-1 text-accent-amber">{S.ddu.near}</span>}</> : null}
       {st.where && <span className="block text-accent-amber">{st.where}</span>}
     </p>
@@ -113,7 +113,7 @@ function Rake({ s, cars, marked, onMark, onCars, step }: {
       <div className="flex items-center gap-2 text-[0.7rem]">
         <span className="font-semibold uppercase tracking-wide text-ink-faint">{S.ddu.rake}</span>
         <span className="text-accent-red" data-marked={marked}>
-          {bu ? S.ddu.markedBu(BU_NAMES[cars][buOf(marked)], `C${trailerOf(marked, cars)}`) : S.ddu.marked(`C${marked} ${rake[marked - 1]}`)}</span>
+          {bu ? S.ddu.markedBu(BU_NAMES[cars][buOf(marked)], LABELS[cars][trailerOf(marked, cars) - 1]) : S.ddu.marked(`${LABELS[cars][marked - 1]} ${rake[marked - 1]}`)}</span>
         <span className="ml-auto flex gap-0.5" role="group" aria-label={S.ddu.rake}>
           {CARS.map((n) => (
             <button key={n} type="button" onClick={() => onCars(n)} aria-pressed={n === cars} data-cars={n}
@@ -127,11 +127,11 @@ function Rake({ s, cars, marked, onMark, onCars, step }: {
           const pos = i + 1;
           const hit = bu ? buOf(pos) === buOf(marked) : pos === marked;
           return (
-            <button key={pos} type="button" data-coach={pos} onClick={() => onMark(pos)} title={`C${pos} ${t}`}
+            <button key={pos} type="button" data-coach={pos} onClick={() => onMark(pos)} title={`${LABELS[cars][i]} ${t}`}
               className={`relative flex-1 rounded-[3px] border py-1 text-center text-[0.58rem] leading-tight transition ${i % 4 === 3 && i < rake.length - 1 ? "mr-1.5" : ""}
                 ${hit ? (bu && pos !== trailerOf(marked, cars) ? "border-accent-red/50 bg-accent-red/15 text-accent-red" : "border-accent-red bg-accent-red text-white") : "border-line/25 bg-bg-card text-ink-dim hover:border-accent/50"}
                 ${pos === shown ? "ring-2 ring-accent ring-offset-1 ring-offset-bg-card" : ""}`}>
-              <b className="block">C{pos}</b>{t}
+              <b className="block">{LABELS[cars][i]}</b>{t}
             </button>
           );
         })}

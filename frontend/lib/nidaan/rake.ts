@@ -18,9 +18,20 @@ export const CARS: Cars[] = [8, 16, 20];
  *  rake adds BU2 and BU5, a 20-car rake BU3 (its ACU screen is pictured in VB/SMI/E/26, p. 4). */
 export const BU_NAMES: Record<Cars, number[]> = { 8: [1, 6], 16: [1, 2, 5, 6], 20: [1, 2, 3, 5, 6] };
 
+/** What is painted on each coach. The executive coaches are E1 and E2 (on 8 cars the first TC, E1; on 16
+ *  and 20 cars the two NDTCs in the middle) and the C numbers leave them out, so the last coach of a 16-car
+ *  rake is C14. A coach_position ("C9") is always the place counted from the front; show its label. */
+export const LABELS = Object.fromEntries(Object.entries(FORMATIONS).map(([n, f]) => {
+  let c = 0;
+  const exec = n === "8" ? [3] : [8, 9];
+  return [n, f.map((_, i) => exec.includes(i + 1) ? `E${exec.indexOf(i + 1) + 1}` : `C${++c}`)];
+})) as Record<Cars, string[]>;
+
 export const carsOf = (c: Case): Cars => ({ "VB-8": 8, "VB-20": 20 } as Record<string, Cars>)[c.incident.formation || ""] ?? 16;
 /** A Vande Bharat chair-car case; a Namo Bharat (NBRR) one has no 3D coach and no rake strip. */
 export const isVB = (c: Case) => c.incident.formation !== "NBRR";
+/** The painted label of a case's coach position; a Namo Bharat position is shown as the case gives it. */
+export const labelIn = (c: Case, pos: string) => (isVB(c) && LABELS[carsOf(c)][+pos.slice(1) - 1]) || pos;
 /** The basic unit of a coach position, counted 0, 1, 2… from C1 (BU_NAMES gives its number). */
 export const buOf = (pos: number) => Math.floor((pos - 1) / 4);
 /** The coach of a basic unit that carries its compressor: its DTC or NDTC. */

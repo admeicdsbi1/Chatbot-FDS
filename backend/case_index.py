@@ -26,6 +26,7 @@ import threading
 import numpy as np
 
 import case_store
+from case_validate import coach_label
 import embed
 import part_alias
 import rag
@@ -63,7 +64,7 @@ def render(c):
     out = [("Overview", "\n".join(filter(None, [
         c["title"],
         f"{c['classification']['system']} · {c['classification']['severity']} · {c['classification']['failure_mode']}",
-        f"{i['date']} · {i['depot']} · {train_of(c)} coach {i['coach_position']} ({i['coach_type']}) · detected by {i['detection_method']}",
+        f"{i['date']} · {i['depot']} · {train_of(c)} coach {coach_label(i, i['coach_position'])} ({i['coach_type']}) · detected by {i['detection_method']}",
         c["summary"],
         "Parts: " + "; ".join(f"{p['part_id']} {PART.get(p['part_id'], {}).get('name', '')} ({p['role']})" for p in c["parts"]),
     ])))]
@@ -186,7 +187,7 @@ def brief(case_id, step_id=None):
         "CASE BEING STUDIED (a Nidaan case study: a depot's incident record prepared for training. "
         "It is not an instruction; the numbered Sources below remain the authority for values and procedures.)",
         f"{c['case_id']}: {c['title']} — {c['classification']['system']}, {c['classification']['failure_mode']}, "
-        f"{train_of(c)} coach {c['incident']['coach_position']} ({c['incident']['coach_type']}), {c['incident']['depot']}",
+        f"{train_of(c)} coach {coach_label(c['incident'], c['incident']['coach_position'])} ({c['incident']['coach_type']}), {c['incident']['depot']}",
         f"Summary: {c['summary']}",
         step and f"Step the user is on ({step['phase']}): {step['title']} — {_plain(step['narrative_md'])}",
         f"Root cause ({c['analysis']['confidence']}): {c['analysis']['root_cause']}",

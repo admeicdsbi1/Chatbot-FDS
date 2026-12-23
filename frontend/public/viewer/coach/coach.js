@@ -382,7 +382,7 @@ const HI = "'Noto Sans Devanagari','Nirmala UI','Mangal','Kohinoor Devanagari',s
 const inkCol = () => state.mode === 'saffron' ? '#FFF6EA' : '#1B2A5C';
 const ZONES = { NR: 'उरे', WR: 'परे', CR: 'मरे', SR: 'दरे', ER: 'पूरे' };
 const coachNo = n => state.base + n - 1;
-const coachCode = () => (state.variant === 'ec' && (state.type === 'MC' || state.type === 'NDTC')) ? (state.type === 'NDTC' ? 'E1' : 'E2') : 'C' + state.pos;
+const coachCode = () => coachLabel(state.pos);   // NIDAAN: the painted label of the place
 function mkDecal(w, h, draw) { const t = tex(w, h, () => {}); const d = { tex: t, cv: t.image, draw }; decals.push(d); return d; }
 function redrawDecals() { decals.forEach(d => { const c = d.cv.getContext('2d'); c.clearRect(0, 0, d.cv.width, d.cv.height); d.draw(c, d.cv.width, d.cv.height); d.tex.needsUpdate = true; }); }
 const decalMat = d => new THREE.MeshStandardMaterial({ map: d.tex, transparent: true, roughness: .5, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
@@ -648,7 +648,7 @@ function buildCoach(type) {
   for (let i = 0; i < rows; i++) { const x = -7.4 + i * 1.06;[.34, .79, 1.24, -.62, -1.07].forEach(z => ccList.push([x, z])); }
   if (isD) [.4, .85, -.6, -1.05].forEach(z => ccList.push([1.2, z])); else[.4, .85, 1.3].forEach(z => ccList.push([8.55, z]));
   mkSeats(seatCC, ccList, rbox(.5, .12, .44, .05), rbox(.1, .62, .44, .05), rbox(.13, .2, .36, .06), 0xB69A6C, 0xB69A6C, 0xA23A6B);
-  if (isM || isN) {
+  if (!isD) {
     const seatEC = newPart('seats', [0, 0, 0]); seatParts.ec = parts[parts.length - 1];
     const ecList = []; for (let i = 0; i < 13; i++) { const x = -7.1 + i * 1.18;[-1.1, -.55, .55, 1.1].forEach(z => ecList.push([x, z])); }
     mkSeats(seatEC, ecList, rbox(.54, .13, .5, .06), rbox(.11, .66, .5, .06), rbox(.14, .22, .4, .07), 0x6E2A3A, 0x6E2A3A, 0xB9A27A);
@@ -1176,7 +1176,7 @@ function select(id, scrollTab) {
   state.sel = id; const c = COMP_MAP[id], L = LAYERS[c.layer - 1], qty = (QTY_BY[id] && QTY_BY[id][state.type]) || c.qty, oc = ON_COACH[id] && ON_COACH[id][state.type];
   $('tab-inspect').innerHTML = `
     <div class="hd" style="border-left-color:${L.color}"><button class="desel" id="btnDesel" title="Clear the selection (Esc)">Deselect &#10005;</button><span class="tag">${c.code}</span><span class="conf ${c.conf}" title="${CONF[c.conf].title}">${CONF[c.conf].label}</span>
-    <div class="ttl">${esc(c.name)}</div><div class="lyl">Layer ${c.layer} · ${L.name} · qty ${esc(qty)} · on ${state.type} C${state.pos}</div></div>
+    <div class="ttl">${esc(c.name)}</div><div class="lyl">Layer ${c.layer} · ${L.name} · qty ${esc(qty)} · on ${state.type} ${coachLabel(state.pos)}</div></div>
     <h4>What it is</h4><p class="t">${esc(c.desc)}</p>
     <h4>How it works</h4><p class="t">${esc(c.how)}</p>
     ${oc ? `<div class="note" style="margin:0 0 8px;background:var(--blue-pale);border-left-color:var(--blue)"><b style="color:var(--blue)">On this coach (${state.type}).</b> ${esc(oc)}</div>` : ''}
@@ -1283,7 +1283,7 @@ function drawGA() {
   c.strokeStyle = ink; c.fillStyle = ink; c.lineWidth = 1.6; c.font = '600 12px JetBrains Mono, monospace';
   const fit = w - x0 - 16;   // NIDAAN: keep text inside the stage
   c.fillText('GENERAL ARRANGEMENT (schematic)', x0, 104, fit);
-  c.font = '500 11px ' + MONO; c.fillText('C' + state.pos + ' ' + T + ' · ' + COACH_TYPES[T].name + (T === 'DTC' ? ', 44 seats' : T === 'TC' ? ', 78 seats' : (state.variant === 'cc' ? ', 78 seats' : ', 52 seats exec.')), x0, 122, fit);
+  c.font = '500 11px ' + MONO; c.fillText(coachLabel(state.pos) + ' ' + T + ' · ' + COACH_TYPES[T].name + (T === 'DTC' ? ', 44 seats' : (state.variant === 'cc' ? ', 78 seats' : ', 52 seats exec.')), x0, 122, fit);
   c.font = '600 12px ' + MONO;
   c.beginPath(); c.moveTo(x0 - 20, rail); c.lineTo(x0 + bw + 20, rail); c.stroke();
   const yy = m => rail - m * s;
@@ -1317,8 +1317,8 @@ function drawGA() {
   c.lineTo(X(-11.55), py + ph); c.closePath(); c.stroke();
   c.strokeRect(X(-11.55), py, 3.5 * s, ph); if (!isD) c.strokeRect(X(8.07), py, 3.48 * s, ph);
   c.font = '600 9px JetBrains Mono, monospace'; c.fillText('PANTRY / ECC', X(-11.4), py + 12); if (!isD) c.fillText('TOILETS', X(9.3), py + 12); else { c.fillText('EQUIPMENT ROOM', X(3.95), py + 12); c.strokeRect(X(6.4), py + 2, 0, ph - 4); c.fillText('CAB', X(9.2), zc + 3); c.strokeRect(X(9.8), zc - .8 * sy, .9 * s, 1.6 * sy); }
-  const rows = isD ? 8 : (state.variant === 'cc' || isT) ? 15 : 13, pitch = isD || isT || state.variant === 'cc' ? 1.06 : 1.18, st = isD || isT || state.variant === 'cc' ? -7.4 : -7.1;
-  const zs = isD || isT || state.variant === 'cc' ? [.34, .79, 1.24, -.62, -1.07] : [-1.1, -.55, .55, 1.1];
+  const rows = isD ? 8 : state.variant === 'cc' ? 15 : 13, pitch = isD || state.variant === 'cc' ? 1.06 : 1.18, st = isD || state.variant === 'cc' ? -7.4 : -7.1;
+  const zs = isD || state.variant === 'cc' ? [.34, .79, 1.24, -.62, -1.07] : [-1.1, -.55, .55, 1.1];
   for (let i = 0; i < rows; i++) zs.forEach(z => c.strokeRect(X(st + i * pitch - .25), py + ph / 2 - z * sy - .22 * sy, .5 * s, .44 * sy));
   c.fillStyle = dim; along(X(isD ? 12.6 : 12) + 16, py + ph / 2, ['3,240 mm']);
 }
@@ -1511,32 +1511,33 @@ function setCars(n) {
   if (state.run) { destroyConsist(); buildConsist(); applyMaterials(); renderParts($('q').value || ''); select(state.sel); }
   updateCoachUI();
 }
+const seatingOf = pos => EXEC().includes(pos) ? 'ec' : 'cc';
 function setCoach(type, pos) {
   if (!FORMATION.includes(type)) setCars(16);   // an NDTC picked on the 8-car rake
   state.type = type; state.pos = pos || (FORMATION.indexOf(type) + 1);
-  if (type !== 'MC' && type !== 'NDTC') state.variant = 'cc';
+  state.variant = seatingOf(state.pos);
   if (state.run) { renderParts($('q').value || ''); select(state.sel); updateCoachUI(); preset(state.preset); return; }          // the whole train is already built: just move the focus
   clearCoach(); buildCoach(type); state.hov = null;
   if (seatParts.ec) { seatParts.cc.hide = state.variant !== 'cc'; seatParts.ec.hide = state.variant !== 'ec'; }
   redrawDecals(); applyMaterials(); applyScene(); renderParts($('q').value || ''); select(state.sel); updateCoachUI(); preset(state.preset);
 }
 function renderRake() {
-  $('rake').innerHTML = FORMATION.map((t, i) => `<button class="rk ${COACH_TYPES[t].cls}${i + 1 === state.pos ? ' on' : ''}${i % 4 === 3 && i < FORMATION.length - 1 ? ' gap' : ''}" data-pos="${i + 1}" title="C${i + 1}: ${COACH_TYPES[t].name}"><b>C${i + 1}</b><span>${t}</span></button>`).join('');
+  $('rake').innerHTML = FORMATION.map((t, i) => `<button class="rk ${COACH_TYPES[t].cls}${i + 1 === state.pos ? ' on' : ''}${i % 4 === 3 && i < FORMATION.length - 1 ? ' gap' : ''}" data-pos="${i + 1}" title="${coachLabel(i + 1)}: ${COACH_TYPES[t].name}"><b>${coachLabel(i + 1)}</b><span>${t}</span></button>`).join('');
   $('rake').querySelectorAll('button').forEach(b => b.onclick = () => setCoach(FORMATION[b.dataset.pos - 1], +b.dataset.pos));
 }
 const coachId = n => state.zone + ' ' + coachNo(n);
 function renderTrain() {
   const CT = COACH_TYPES[state.type];
-  $('tab-train').innerHTML = `<div class="hd"><span class="tag">C${state.pos} · ${state.type}</span><div class="ttl">${esc(CT.name)}</div><div class="lyl">${esc(CT.bu)} · ${esc(CT.qty)} · ${esc(CT.pw)}</div></div>
+  $('tab-train').innerHTML = `<div class="hd"><span class="tag">${coachLabel(state.pos)} · ${state.type}</span><div class="ttl">${esc(CT.name)}</div><div class="lyl">${esc(CT.bu)} · ${esc(CT.qty)} · ${esc(CT.pw)}</div></div>
     <p class="t">${esc(CT.blurb)}</p>
     <div class="kv">${CT.facts.map(k => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
     <h4>Identification (edit: the 3D decals and boards update)</h4>
     <div class="form"><label>Zone<select id="inZone">${Object.keys(ZONES).map(z => `<option value="${z}"${z === state.zone ? ' selected' : ''}>${z}  ${ZONES[z]}</option>`).join('')}</select></label><label>Coach no. of C1<input id="inBase" maxlength="6" value="${state.base}"></label><label>Train no.<input id="inNo" maxlength="5" value="${esc(state.trainNo)}"></label><label class="w">Destination board<input id="inDest" maxlength="22" value="${esc(state.dest)}"></label></div>
-    <p class="t" style="font-size:11.5px;color:var(--tx3)">Side markings copy what is on the real coaches: the owning-zone code in Hindi and English with a six-digit coach number (top, left), a small LED board reading the coach code and "Vande Bharat" (top, right), the "वंदे भारत EXPRESS" logo and "INDIAN RAILWAYS" lettering (lower body). Positions C1 to C${FORMATION.length} follow the ICF formation revised in 12/2021 (the two 2019 rakes differ); chair cars are coded C and executive cars E. The coach numbers here are illustrative, not a real rake.</p>
+    <p class="t" style="font-size:11.5px;color:var(--tx3)">Side markings copy what is on the real coaches: the owning-zone code in Hindi and English with a six-digit coach number (top, left), a small LED board reading the coach code and "Vande Bharat" (top, right), the "वंदे भारत EXPRESS" logo and "INDIAN RAILWAYS" lettering (lower body). The order of the ${FORMATION.length} coaches follows the ICF formation revised in 12/2021 (the two 2019 rakes differ); chair cars are coded C and executive cars E, and the C numbers leave out the E coaches. The coach numbers here are illustrative, not a real rake.</p>
     <h4>All ${FORMATION.length} coaches (click to open)</h4>
     <div class="seg" id="cars" style="margin:4px 0 8px;grid-template-columns:repeat(3,1fr)">${Object.keys(FORMATIONS).map(n => `<button type="button" data-cars="${n}" class="${+n === FORMATION.length ? 'on' : ''}">${n} coaches</button>`).join('')}</div>
-    <table class="st form-t"><thead><tr><th>Pos</th><th>Type</th><th>ID</th><th>Seats</th><th>Carries</th></tr></thead><tbody>${FORMATION.map((t, i) => { const C = COACH_TYPES[t]; return `<tr data-pos="${i + 1}" class="${i + 1 === state.pos ? 'sel' : ''}"><td>C${i + 1}</td><td><span class="pill ${C.cls}">${t}</span></td><td class="cid">${esc(coachId(i + 1))}</td><td>${C.seats}</td><td>${t === 'TC' ? 'Pantograph, transformer' : t === 'MC' ? 'Motors, converter' : t === 'DTC' ? 'Cab, compressor' : '415 V contactor, compressor, battery'}</td></tr>`; }).join('')}</tbody></table>
-    <h4>Basic units (as numbered on the driver display)</h4><ul class="pl">${BU_NAMES[FORMATION.length].map((b, k) => `<li>BU${b}: C${4 * k + 1} to C${4 * k + 4}, ${FORMATION.slice(4 * k, 4 * k + 4).join(' · ')}${k === 0 ? ' (end unit with front cab)' : k === BU_NAMES[FORMATION.length].length - 1 ? ' (end unit with rear cab)' : ' (middle unit)'}</li>`).join('')}</ul>
+    <table class="st form-t"><thead><tr><th>Coach</th><th>Type</th><th>ID</th><th>Seats</th><th>Carries</th></tr></thead><tbody>${FORMATION.map((t, i) => { const C = COACH_TYPES[t]; return `<tr data-pos="${i + 1}" class="${i + 1 === state.pos ? 'sel' : ''}"><td>${coachLabel(i + 1)}</td><td><span class="pill ${C.cls}">${t}</span></td><td class="cid">${esc(coachId(i + 1))}</td><td>${seatingOf(i + 1) === 'ec' ? '52 executive' : parseInt(C.seats)}</td><td>${t === 'TC' ? 'Pantograph, transformer' : t === 'MC' ? 'Motors, converter' : t === 'DTC' ? 'Cab, compressor' : '415 V contactor, compressor, battery'}</td></tr>`; }).join('')}</tbody></table>
+    <h4>Basic units (as numbered on the driver display)</h4><ul class="pl">${BU_NAMES[FORMATION.length].map((b, k) => `<li>BU${b}: ${coachLabel(4 * k + 1)} to ${coachLabel(4 * k + 4)}, ${FORMATION.slice(4 * k, 4 * k + 4).join(' · ')}${k === 0 ? ' (end unit with front cab)' : k === BU_NAMES[FORMATION.length].length - 1 ? ' (end unit with rear cab)' : ' (middle unit)'}</li>`).join('')}</ul>
     <div class="note"><b>Reading the formation.</b> The pointed nose is on the DTC, the pantograph on the TC, and the traction motors under the MC. The NDTC is the plain trailer of each middle unit; the two middle units of a 16-car rake meet at their NDTCs, and an 8-car rake has none. Each 4-car unit has one pantograph; half of the ${FORMATION.length} coaches are powered.</div>`;
   const refreshIds = () => document.querySelectorAll('.cid').forEach((el, i) => el.textContent = coachId(i + 1));
   const bind = (id, key, up) => { $(id).oninput = e => { state[key] = up ? e.target.value.toUpperCase() : e.target.value; redrawDecals(); }; };
@@ -1547,6 +1548,11 @@ function renderTrain() {
   $('cars').querySelectorAll('button').forEach(b => b.onclick = () => setCars(+b.dataset.cars));
 }
 function updateCoachUI() {
+  if (state.seatPos !== state.pos + '/' + FORMATION.length) {   // another coach: its own seating (the CC / EC buttons then override it)
+    state.seatPos = state.pos + '/' + FORMATION.length; state.variant = seatingOf(state.pos);
+    if (seatParts.ec) { seatParts.cc.hide = state.variant !== 'cc'; seatParts.ec.hide = state.variant !== 'ec'; }
+    redrawDecals();
+  }
   const T = state.type, CT = COACH_TYPES[T], vis = (id, on) => { const e = $(id); if (e) e.style.display = on ? '' : 'none'; };
   document.querySelectorAll('#coachSel button').forEach(b => b.classList.toggle('on', b.dataset.type === T));
   $('coachBlurb').innerHTML = `<b>${esc(CT.name)}</b> · ${esc(CT.qty)}`;

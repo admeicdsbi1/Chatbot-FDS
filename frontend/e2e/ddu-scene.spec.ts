@@ -118,14 +118,14 @@ test("marking a coach on the rake moves the fault steps there, and a basic unit 
   await page.locator("[data-next]").click();   // step 1: in the cab
   await expect(page.locator("[data-step-place]")).toContainText("C1 DTC");
   await page.locator("[data-next]").click();   // step 2: the calipers of the marked coach
-  await expect(page.locator("[data-step-place]")).toContainText("C9 NDTC");
+  await expect(page.locator("[data-step-place]")).toContainText("E2 NDTC");
 
   await page.goto("/troubleshoot#driver/mr-pressure-low");
   await expect(page.locator('[data-scene="mr-pressure-low"]')).toBeVisible();
   await page.locator('[data-coach="14"]').click();
   await expect(page.locator("[data-marked]")).toContainText("BU6");   // as the driver display numbers it
   await page.locator("[data-next]").click();
-  await expect(page.locator("[data-step-place]")).toContainText("C16 DTC");
+  await expect(page.locator("[data-step-place]")).toContainText("C14 DTC");
 });
 
 test("a 20-coach rake: five basic units, the fault moves to its coaches", async ({ page }) => {
@@ -134,10 +134,10 @@ test("a 20-coach rake: five basic units, the fault moves to its coaches", async 
   await page.locator('[data-cars="20"]').click();
   await expect(page.locator("[data-coach]")).toHaveCount(20);
   await page.locator('[data-coach="14"]').click();
-  await expect(page.locator("[data-marked]")).toContainText("BU5 · compressor coach C13");
+  await expect(page.locator("[data-marked]")).toContainText("BU5 · compressor coach C11");
   await page.locator('[data-coach="19"]').click();
-  await expect(page.locator("[data-marked]")).toContainText("BU6 · compressor coach C20");
-  await page.locator('[data-cars="16"]').click();   // C19 is not on a 16-coach rake: back to the scene's start
+  await expect(page.locator("[data-marked]")).toContainText("BU6 · compressor coach C18");
+  await page.locator('[data-cars="16"]').click();   // the 19th coach is not on a 16-coach rake: back to the scene's start
   await expect(page.locator("[data-coach]")).toHaveCount(16);
   await expect(page.locator("[data-marked]")).toHaveAttribute("data-marked", String(scene("mr-pressure-low").start ?? 5));
 });

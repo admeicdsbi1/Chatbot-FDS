@@ -4,7 +4,7 @@ import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import PageHead from "@/components/nidaan/PageHead";
 import { Rake } from "@/components/nidaan/CaseParts";
 import { listCases, listParts, useSession } from "@/lib/nidaan/api";
-import { CARS, carsOf, isVB, type Cars } from "@/lib/nidaan/rake";
+import { CARS, carsOf, isVB, labelIn, type Cars } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import type { Case, CaseSummary, Part } from "@/lib/nidaan/types";
 
@@ -72,7 +72,7 @@ export default function LibraryPage() {
             ))}
           </div>
           <Rake label={S.lib.rakeTitle} cars={cars} onPick={(p) => setPos(pos === p ? "" : p)}
-            cell={(p) => ({ heat: (heat[p] || 0) / max, selected: p === pos, title: `${p}: ${S.lib.count(heat[p] || 0)}` })} />
+            cell={(p) => ({ heat: (heat[p] || 0) / max, selected: p === pos, title: S.lib.count(heat[p] || 0) })} />
           <p className="text-[0.72rem] text-ink-faint">{S.lib.rakeHint}</p>
         </section>
 
@@ -105,7 +105,7 @@ export default function LibraryPage() {
                 <li key={c.case_id}>
                   <a href={`/cases/${encodeURIComponent(c.case_id)}`} data-case={c.case_id}
                     className="block h-full rounded-2xl border border-line/10 bg-bg-card/70 p-4 transition hover:-translate-y-0.5 hover:border-glow/50 hover:shadow-glow">
-                    <p className="font-mono text-[0.68rem] text-ink-faint">{c.incident.date} · {c.incident.depot} · {c.incident.coach_position} {c.incident.coach_type} · v{version}</p>
+                    <p className="font-mono text-[0.68rem] text-ink-faint">{c.incident.date} · {c.incident.depot} · {labelIn(c, c.incident.coach_position)} {c.incident.coach_type} · v{version}</p>
                     <h3 className="mt-1 font-display text-[1rem] font-semibold leading-snug text-ink">{c.title}</h3>
                     <div className="mt-2 flex flex-wrap gap-1 text-[0.72rem]">
                       <span className="rounded-full bg-accent/10 px-2 py-0.5 text-accent">{c.classification.system}</span>

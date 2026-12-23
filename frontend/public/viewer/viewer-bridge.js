@@ -189,7 +189,7 @@
     card.append(x, el('div', entries.length ? STR.inCase : STR.otherPart, { className: 'k' }),
       el('b', `${code} · ${COMP_MAP[ID_OF[code]].name}`));
     entries.forEach(p => {
-      const l = p.location || {}, where = [l.coach_position, l.bogie && `${STR.bogie} ${l.bogie}`, l.axle && `${STR.axle} ${l.axle}`, l.side].filter(Boolean).join(', ');
+      const l = p.location || {}, where = [l.coach_position && coachLabel(+l.coach_position.slice(1)), l.bogie && `${STR.bogie} ${l.bogie}`, l.axle && `${STR.axle} ${l.axle}`, l.side].filter(Boolean).join(', ');
       card.append(el('p', [STR.roles[p.role] || p.role, where].filter(Boolean).join(' · ')));
       if (p.note) card.append(el('p', p.note));
     });

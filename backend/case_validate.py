@@ -50,6 +50,18 @@ FORMATIONS = {
               "NDTC", "MC", "TC", "MC", "NDTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"],
 }
 
+def coach_label(incident, position):
+    """What is painted on the coach at a position: E1/E2 for the executive coaches, and C
+    numbers that leave them out. As LABELS in frontend/lib/nidaan/rake.ts."""
+    rake = FORMATIONS.get(incident.get("formation", "VB-16"))
+    if rake is None:   # NBRR: as the case gives it
+        return position
+    n, executive = int(position[1:]), [3] if len(rake) == 8 else [8, 9]
+    if n in executive:
+        return f"E{executive.index(n) + 1}"
+    return f"C{n - sum(e < n for e in executive)}"
+
+
 # Patterns read as their example, not as a regex.
 _PATTERN_HINT = {
     "^VB-CASE-[0-9]{4}-[0-9]{3}$": "a case id like VB-CASE-2026-001",
