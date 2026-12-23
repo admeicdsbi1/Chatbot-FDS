@@ -4,6 +4,7 @@ import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import PageHead from "@/components/nidaan/PageHead";
 import { Rake } from "@/components/nidaan/CaseParts";
 import { listCases, listParts, useSession } from "@/lib/nidaan/api";
+import { CARS, carsOf, type Cars } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import type { Case, CaseSummary, Part } from "@/lib/nidaan/types";
 
@@ -29,6 +30,7 @@ export default function LibraryPage() {
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState("");
   const [pos, setPos] = useState("");
+  const [picked, setCars] = useState<Cars>(16);   // the rake strip's length: a position means a coach of that rake
   const [f, setF] = useState<Record<Filter, string>>({ system: "", coachType: "", severity: "", depot: "", part: "" });
 
   useEffect(() => {
@@ -41,13 +43,15 @@ export default function LibraryPage() {
 
   const name = useMemo(() => Object.fromEntries(parts.map((p) => [p.part_id, p.name])), [parts]);
   const all = cases || [];
+  const lengths = CARS.filter((n) => all.some(({ case: c }) => carsOf(c) === n));
+  const cars = lengths.includes(picked) ? picked : lengths[0] ?? 16;
   const options = (k: Filter) => [...new Set(all.flatMap(({ case: c }) => valueOf[k](c)))].sort();
   const shown = all.filter(({ case: c }) =>
     FILTERS.every((k) => !f[k] || valueOf[k](c).includes(f[k]))
-    && (!pos || positionsOf(c).has(pos))
+    && (!pos || (carsOf(c) === cars && positionsOf(c).has(pos)))
     && (!q || [c.title, c.summary, c.classification.failure_mode, ...(c.tags || [])].join(" ").toLowerCase().includes(q.toLowerCase())));
   const heat: Record<string, number> = {};
-  all.forEach(({ case: c }) => positionsOf(c).forEach((p) => (heat[p] = (heat[p] || 0) + 1)));
+  all.forEach(({ case: c }) => carsOf(c) === cars && positionsOf(c).forEach((p) => (heat[p] = (heat[p] || 0) + 1)));
   const max = Math.max(1, ...Object.values(heat));
 
   return (
@@ -57,8 +61,15 @@ export default function LibraryPage() {
         <PageHead eyebrow={S.nav.cases} title={S.home.modules.cases.t} lead={S.home.modules.cases.d}
           stats={cases ? [{ v: cases.length, label: S.lib.published }] : undefined} />
         <section className="space-y-2">
-          <h2 className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow">{S.lib.rakeTitle}</h2>
-          <Rake label={S.lib.rakeTitle} onPick={(p) => setPos(pos === p ? "" : p)}
+          <div className="flex items-center gap-2">
+            <h2 className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow">{S.lib.rakeTitle}</h2>
+            {lengths.length > 1 && CARS.map((n) => (
+              <button key={n} type="button" onClick={() => { setCars(n); setPos(""); }} aria-pressed={n === cars} data-cars={n}
+                className={`rounded px-1.5 py-0.5 text-[0.72rem] ${n === cars ? "bg-accent text-white" : "border border-line/25 text-ink-dim hover:text-accent"}`}>
+                {S.ddu.cars(n)}</button>
+            ))}
+          </div>
+          <Rake label={S.lib.rakeTitle} cars={cars} onPick={(p) => setPos(pos === p ? "" : p)}
             cell={(p) => ({ heat: (heat[p] || 0) / max, selected: p === pos, title: `${p}: ${S.lib.count(heat[p] || 0)}` })} />
           <p className="text-[0.72rem] text-ink-faint">{S.lib.rakeHint}</p>
         </section>

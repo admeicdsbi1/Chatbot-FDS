@@ -1,22 +1,31 @@
 /* Vande Bharat coach viewer — coach-type data, formation, numbering and the extra components for DTC / MC / TC / NDTC.
    Confidence tags as in data.js: S = stated in the reference presentations, D = read from their GA drawings, G = general or supplier knowledge. */
 
-/* ───────── formation (SSB slide 3: end BU = DTC-MC-TC-MC, middle BU = NDTC-MC-TC-MC) ───────── */
-const FORMATION = ['DTC', 'MC', 'TC', 'MC', 'NDTC', 'MC', 'TC', 'MC', 'NDTC', 'MC', 'TC', 'MC', 'MC', 'TC', 'MC', 'DTC'];
+/* ───────── formation: ICF layout drawings TS/DTC-9-0-001 ff., Alt. B 12/2021 "coach formation revised"
+   (IRCAMTECH Maintenance Manual V2.0 Vol II ch.1). The two middle Basic Units meet at their NDTCs (C8, C9);
+   the 20-car rake has one more NDTC-MC-TC-MC unit. The two 2019 rakes keep the older order (NDTC at C5 and C9).
+   The app's copy is lib/nidaan/rake.ts; a test keeps them equal. ───────── */
+const FORMATIONS = {
+  16: ['DTC', 'MC', 'TC', 'MC', 'MC', 'TC', 'MC', 'NDTC', 'NDTC', 'MC', 'TC', 'MC', 'MC', 'TC', 'MC', 'DTC'],
+  20: ['DTC', 'MC', 'TC', 'MC', 'MC', 'TC', 'MC', 'NDTC', 'NDTC', 'MC', 'TC', 'MC', 'NDTC', 'MC', 'TC', 'MC', 'MC', 'TC', 'MC', 'DTC']
+};
+let FORMATION = FORMATIONS[16];   // the rake shown; coach.js setCars() switches it
+/* the Basic Unit numbers the driver display shows (BU3 only on 20 cars; BU4 is not used) */
+const BU_NAMES = { 16: [1, 2, 5, 6], 20: [1, 2, 3, 5, 6] };
 
 const COACH_TYPES = {
   DTC: { name: 'Driving Trailer Coach', short: 'DTC', qty: '2 per rake', seats: '44', pw: 'Unpowered', bu: 'End Basic Unit (DTC-MC-TC-MC)', cls: 'c-d',
     blurb: 'The end coach with the driver\'s cab and the pointed, streamlined nose. It carries no traction motors; under the floor it has the compressor, battery and battery charger.',
-    facts: [['Where', 'Both ends of the 16-car train (C1 and C16)'], ['Seats', '44 (chair car)'], ['Underframe (SSB)', 'Compressor, battery, battery charger'], ['Cab', 'Two TCMS displays per cab; 18-inch touch-screen CCMS in new rakes'], ['Bogies', 'Two trailer bogies (same frame as the motor bogie, without motors)']] },
-  MC: { name: 'Motor Coach', short: 'MC', qty: '8 per rake', seats: '78 (52 executive)', pw: 'Powered', bu: 'Every Basic Unit, two per unit', cls: 'c-m',
-    blurb: 'The powered coach: line and traction converter, brake chopper resistor and four frame-suspended traction motors under the floor. Half of the 16 coaches are motor coaches (50 % powering).',
-    facts: [['Where', 'Two per Basic Unit, either side of the TC (8 per rake)'], ['Seats', '78 chair car, or 52 on the MC2/EC executive variant'], ['Underframe (SSB)', 'Line and traction converter, motors, brake chopper resistor'], ['Variants', 'MC1 ×4, MC2/CC ×2, MC2/EC ×1, MC3 ×1: they differ in the 415 V changeover contactor and inter-coach couplers'], ['Bogies', 'Two motor bogies']] },
-  TC: { name: 'Trailer Coach (pantograph coach)', short: 'TC', qty: '4 per rake', seats: '78', pw: 'Unpowered', bu: 'Every Basic Unit, one per unit', cls: 'c-t',
+    facts: [['Where', 'Both ends of the train (C1, and C16 or C20)'], ['Seats', '44 (chair car)'], ['Underframe (SSB)', 'Compressor, battery, battery charger'], ['Cab', 'Two TCMS displays per cab; 18-inch touch-screen CCMS in new rakes'], ['Bogies', 'Two trailer bogies (same frame as the motor bogie, without motors)']] },
+  MC: { name: 'Motor Coach', short: 'MC', qty: '8 per rake (10 on 20 cars)', seats: '78 (52 executive)', pw: 'Powered', bu: 'Every Basic Unit, two per unit', cls: 'c-m',
+    blurb: 'The powered coach: line and traction converter, brake chopper resistor and four frame-suspended traction motors under the floor. Half of the coaches are motor coaches (50 % powering).',
+    facts: [['Where', 'Two per Basic Unit, either side of the TC (8 per rake, 10 on 20 cars)'], ['Seats', '78 chair car, or 52 on the MC2/EC executive variant'], ['Underframe (SSB)', 'Line and traction converter, motors, brake chopper resistor'], ['Variants', 'MC1 ×4, MC2/CC ×2, MC2/EC ×1, MC3 ×1: they differ in the 415 V changeover contactor and inter-coach couplers'], ['Bogies', 'Two motor bogies']] },
+  TC: { name: 'Trailer Coach (pantograph coach)', short: 'TC', qty: '4 per rake (5 on 20 cars)', seats: '78', pw: 'Unpowered', bu: 'Every Basic Unit, one per unit', cls: 'c-t',
     blurb: 'The pantograph coach. Each 4-car Basic Unit has exactly one pantograph, on the roof of its TC, with the vacuum circuit breaker and surge arrester. The main transformer and the auxiliary converter hang under the floor.',
-    facts: [['Where', 'C3, C7, C11 and C14: the third coach of each Basic Unit (4 per rake)'], ['Seats', '78 (chair car)'], ['Roof (SSB)', 'Pantograph, VCB'], ['Underframe (SSB)', 'Transformer, auxiliary converter'], ['Special', 'Low roof area under the pantograph: a slimmer AC duct is used there'], ['Bogies', 'Two trailer bogies']] },
-  NDTC: { name: 'Non-Driving Trailer Coach', short: 'NDTC', qty: '2 per rake', seats: '78 (52 executive)', pw: 'Unpowered', bu: 'Middle Basic Unit (NDTC-MC-TC-MC)', cls: 'c-n',
-    blurb: 'The first coach of each middle Basic Unit. It looks like the other plain-ended coaches but has no cab and no motors. A 415 V changeover contactor is fitted here.',
-    facts: [['Where', 'Start of each of the two middle Basic Units (C5 and C9)'], ['Seats', 'NDTC/CC 78 or NDTC/EC 52 (executive)'], ['Electrical (SSB)', '415 V changeover contactor available in this coach'], ['Bogies', 'Two trailer bogies']] }
+    facts: [['Where', 'C3, C6, C11 and C14 (on 20 cars C3, C6, C11, C15 and C18): one in each Basic Unit, between its two MCs'], ['Seats', '78 (chair car)'], ['Roof (SSB)', 'Pantograph, VCB'], ['Underframe (SSB)', 'Transformer, auxiliary converter'], ['Special', 'Low roof area under the pantograph: a slimmer AC duct is used there'], ['Bogies', 'Two trailer bogies']] },
+  NDTC: { name: 'Non-Driving Trailer Coach', short: 'NDTC', qty: '2 per rake (3 on 20 cars)', seats: '78 (52 executive)', pw: 'Unpowered', bu: 'Middle Basic Unit (MC-TC-MC-NDTC, NDTC-MC-TC-MC)', cls: 'c-n',
+    blurb: 'The trailer of each middle Basic Unit: the two middle units meet at their NDTCs. It looks like the other plain-ended coaches but has no cab and no motors. A 415 V changeover contactor is fitted here.',
+    facts: [['Where', 'C8 and C9 (on 20 cars also C13)'], ['Seats', 'NDTC/CC 78 or NDTC/EC 52 (executive)'], ['Electrical (SSB)', '415 V changeover contactor available in this coach'], ['Bogies', 'Two trailer bogies']] }
 };
 
 /* Which coach types carry a component. Anything not listed is on all four. */

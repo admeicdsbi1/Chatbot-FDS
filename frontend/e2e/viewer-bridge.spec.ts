@@ -163,6 +163,24 @@ test("deep link sets coach, camera, layers, explode, look and highlights", async
   await page.screenshot({ path: path.join(SHOTS, "viewer-deeplink.png") });
 });
 
+test("a 20-coach rake: by deep link, by message and from the train tab", async ({ page }) => {
+  await page.goto("/viewer/coach.html?coach=NDTC&pos=C13&cars=20");
+  await page.waitForFunction(() => (window as any).__coach, null, { timeout: 60_000 });
+  await expect(page.locator("#rake .rk")).toHaveCount(20);
+  await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "13");
+  await expect(page.locator("#brandSub")).toContainText("Coach 13 of 20");
+  await page.evaluate(() => (window as any).__coach.setCars(16));   // C13 is no NDTC on 16 cars: the first NDTC
+  await expect(page.locator("#rake .rk")).toHaveCount(16);
+  await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "8");
+  await page.evaluate(() => window.postMessage({ type: "vb:view", cars: 20, coach_type: "DTC", coach_position: "C20" }, location.origin));
+  await expect(page.locator("#rake .rk.on")).toHaveAttribute("data-pos", "20");
+  await page.locator('.tabs button[data-tab="train"]').click();
+  await expect(page.locator("#tab-train")).toContainText("BU3: C9 to C12, NDTC · MC · TC · MC");
+  await page.locator('#cars button[data-cars="16"]').click();
+  await expect(page.locator("#tab-train")).toContainText("BU5: C9 to C12, NDTC · MC · TC · MC");
+  await expect(page.locator("#rake .rk")).toHaveCount(16);
+});
+
 test("on a phone the embed shows the notice instead of 3D", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile" });
   const page = await ctx.newPage();

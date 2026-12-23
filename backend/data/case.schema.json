@@ -33,7 +33,8 @@
         "zone": { "type": "string" },
         "train_no": { "type": ["string", "null"], "description": "null if redacted" },
         "rake_id": { "type": ["string", "null"] },
-        "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-6])$" },
+        "formation": { "enum": ["VB-16", "VB-20"], "description": "The rake: Vande Bharat chair car of 16 or 20 coaches (absent: VB-16). Coach positions count from C1 in this formation." },
+        "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-9]|20)$" },
         "coach_type": { "enum": ["DTC", "MC", "TC", "NDTC"] },
         "section": { "type": ["string", "null"], "description": "Block section / station where it occurred" },
         "speed_kmph": { "type": ["number", "null"] },
@@ -59,7 +60,7 @@
           "location": {
             "type": "object", "additionalProperties": false,
             "properties": {
-              "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-6])$" },
+              "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-9]|20)$" },
               "bogie": { "enum": [1, 2] },
               "axle": { "enum": [1, 2, 3, 4] },
               "side": { "enum": ["L", "R", "centre"] }
@@ -94,7 +95,7 @@
             "type": "object", "additionalProperties": false,
             "properties": {
               "coach_type": { "enum": ["DTC", "MC", "TC", "NDTC"] },
-              "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-6])$" },
+              "coach_position": { "type": "string", "pattern": "^C([1-9]|1[0-9]|20)$" },
               "camera": { "enum": ["exploded", "assembled", "elevation", "underframe", "bogie", "saloon", "cab-nose", "roof", "plan"] },
               "isolate_layers": { "type": "array", "items": { "enum": [1, 2, 3, 4, 5, 6] } },
               "focus_part": { "type": "string", "pattern": "^VB-[1-6]\\.[0-9]{1,2}$" },

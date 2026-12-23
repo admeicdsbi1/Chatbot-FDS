@@ -126,6 +126,28 @@ def test_coach_formation():
           paths(errs) == ["$.incident.coach_position", "$.steps[0].view.coach_position"], errs)
     check("message names the expected type", "C3 is TC" in errs[0]["message"], errs)
 
+    # the ICF formation revised 12/2021: the two NDTCs meet in the middle, at C8 and C9
+    check("C8 NDTC matches the 16-car formation",
+          validate(case(lambda c: c["steps"][0]["view"].update(coach_type="NDTC", coach_position="C8"))) == [])
+
+    def beyond(c):
+        c["parts"][0]["location"]["coach_position"] = "C17"
+        c["steps"][0]["view"].update(coach_type="NDTC", coach_position="C13")
+    errs = validate(case(beyond))
+    check("a 16-car case may not name C17, and C13 is no NDTC there",
+          paths(errs) == ["$.parts[0].location.coach_position", "$.steps[0].view.coach_position"], errs)
+    check("message names the rake length", "16-coach rake" in errs[0]["message"], errs)
+
+    def twenty(c):
+        c["incident"]["formation"] = "VB-20"
+        c["parts"][0]["location"]["coach_position"] = "C17"
+        c["steps"][0]["view"].update(coach_type="NDTC", coach_position="C13")
+        c["steps"][1]["view"].update(coach_type="DTC", coach_position="C20")
+    check("a 20-car case: C13 is its third NDTC, C20 its rear DTC", validate(case(twenty)) == [],
+          validate(case(twenty)))
+    check("C21 is no coach position",
+          paths(validate(case(lambda c: c["incident"].update(coach_position="C21")))) == ["$.incident.coach_position"])
+
 
 def test_redaction_on_publish():
     def unredacted(c):

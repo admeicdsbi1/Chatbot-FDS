@@ -16,7 +16,8 @@ Two layers:
      - every part id (parts, view.focus_part, view.highlight) is in parts.json;
      - every non-null doc_id is in documents.json, and each cited page exists in
        it (within page_range for a chapter of a shared PDF);
-     - coach_position matches coach_type in the standard 16-car formation;
+     - every coach_position is on the rake of incident.formation (16 or 20
+       coaches) and matches its coach_type there;
      - provenance.redaction_done is true, when publishing.
 """
 import json
@@ -36,14 +37,20 @@ _VALIDATOR = Draft202012Validator(_load("case.schema.json"), format_checker=Form
 PART_IDS = {p["part_id"] for p in _load("parts.json")}
 DOCS = {d["doc_id"]: d for d in _load("documents.json")}
 
-# C1..C16, as in the viewer's data2.js FORMATION.
-FORMATION = ["DTC", "MC", "TC", "MC", "NDTC", "MC", "TC", "MC",
-             "NDTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"]
+# C1..Cn of each incident.formation, as in the viewer's data2.js FORMATIONS: the ICF
+# formation revised 12/2021 (layout drawings TS/DTC-9-0-001 ff.); the 20-car rake has
+# one more NDTC-MC-TC-MC unit.
+FORMATIONS = {
+    "VB-16": ["DTC", "MC", "TC", "MC", "MC", "TC", "MC", "NDTC",
+              "NDTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"],
+    "VB-20": ["DTC", "MC", "TC", "MC", "MC", "TC", "MC", "NDTC",
+              "NDTC", "MC", "TC", "MC", "NDTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"],
+}
 
 # Patterns read as their example, not as a regex.
 _PATTERN_HINT = {
     "^VB-CASE-[0-9]{4}-[0-9]{3}$": "a case id like VB-CASE-2026-001",
-    "^C([1-9]|1[0-6])$": "a coach position from C1 to C16",
+    "^C([1-9]|1[0-9]|20)$": "a coach position from C1 to C20",
     "^VB-[1-6]\\.[0-9]{1,2}$": "a part id like VB-5.8",
 }
 _TYPE_NAMES = {"string": "text", "number": "a number", "integer": "a whole number",
@@ -81,10 +88,13 @@ def _plain(e):
     return e.message
 
 
-def _coach_mismatch(position, coach_type):
-    expected = FORMATION[int(position[1:]) - 1]
-    if expected != coach_type:
-        return f"{position} is {expected} in the standard formation, not {coach_type}"
+def _coach_mismatch(position, coach_type, formation):
+    rake = FORMATIONS[formation]
+    n = int(position[1:])
+    if n > len(rake):
+        return f"{position} is beyond the last coach of a {len(rake)}-coach rake ({formation})"
+    if coach_type and rake[n - 1] != coach_type:
+        return f"{position} is {rake[n - 1]} in the {formation} formation, not {coach_type}"
     return None
 
 
@@ -101,13 +111,18 @@ def validate(case, publish=False):
     evidence_ids = ref_ids | {m["id"] for m in case.get("media", [])}
 
     inc = case["incident"]
-    msg = _coach_mismatch(inc["coach_position"], inc["coach_type"])
+    formation = inc.get("formation", "VB-16")
+    msg = _coach_mismatch(inc["coach_position"], inc["coach_type"], formation)
     if msg:
         err("$.incident.coach_position", msg)
 
     for i, p in enumerate(case["parts"]):
         if p["part_id"] not in PART_IDS:
             err(f"$.parts[{i}].part_id", f"{p['part_id']} is not in the viewer's parts list")
+        at = p.get("location", {}).get("coach_position")
+        msg = at and _coach_mismatch(at, None, formation)
+        if msg:
+            err(f"$.parts[{i}].location.coach_position", msg)
 
     for i, s in enumerate(case["steps"]):
         for j, ev in enumerate(s.get("evidence", [])):
@@ -122,8 +137,8 @@ def validate(case, publish=False):
             if h["part_id"] not in PART_IDS:
                 err(f"$.steps[{i}].view.highlight[{k}].part_id",
                     f"{h['part_id']} is not in the viewer's parts list")
-        if view.get("coach_position") and view.get("coach_type"):
-            msg = _coach_mismatch(view["coach_position"], view["coach_type"])
+        if view.get("coach_position"):
+            msg = _coach_mismatch(view["coach_position"], view.get("coach_type"), formation)
             if msg:
                 err(f"$.steps[{i}].view.coach_position", msg)
 

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MessageCircle, Printer, X } from "lucide-react";
+import { carsOf } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import type { CaseDetail, Media } from "@/lib/nidaan/types";
 import { Actions, Analysis, Facts, LocationStrip, Lessons, Narrative, PHASES, RefItem, SelfTest } from "./CaseParts";
@@ -46,7 +47,7 @@ export default function CasePlayer({ d, related, printHref }: {
   useEffect(() => {
     if (!ready || no3d) return;
     frame.current?.contentWindow?.postMessage(
-      { type: "vb:view", ...step.view, context: { case_id: c.case_id, parts: c.parts, related } }, location.origin);
+      { type: "vb:view", cars: carsOf(c), ...step.view, context: { case_id: c.case_id, parts: c.parts, related } }, location.origin);
   }, [ready, no3d, step, c, related]);
 
   useEffect(() => {

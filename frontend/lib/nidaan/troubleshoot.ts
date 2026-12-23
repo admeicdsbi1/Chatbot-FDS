@@ -3,6 +3,7 @@
 // procedures from the SMI En-route Troubleshooting; where each sits on the coach is the
 // hand-written ingest/troubleshoot_map.json.
 import type { Doc, Fault } from "./cards";
+import { trailerOf, type Cars } from "./rake";
 
 /** Where a fault table or procedure is shown on the 3D coach (absent: not placed yet). */
 export type Place = { part?: string; pn?: string; coach?: string; layer?: number; near?: boolean; card?: boolean; cam?: string };
@@ -23,22 +24,13 @@ export type DduScene = {
 };
 export type TProc = Place & { id: string; t: string; p: number; ddu?: DduScene };
 
-/** The viewer's 16-coach rake (public/viewer/coach/data2.js FORMATION; a test keeps them equal),
- *  in basic units of four. */
-export const FORMATION = ["DTC", "MC", "TC", "MC", "NDTC", "MC", "TC", "MC", "NDTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"];
-export const buOf = (pos: number) => Math.floor((pos - 1) / 4);
-/** The coach of a basic unit that carries its compressor: its DTC or NDTC. */
-export const trailerOf = (pos: number) => {
-  const first = buOf(pos) * 4 + 1;
-  return [0, 1, 2, 3].map((k) => first + k).find((p) => FORMATION[p - 1] === "DTC" || FORMATION[p - 1] === "NDTC")!;
-};
-export function stepPos(s: DduStep, marked: number) {
-  return s.at === "cab" ? 1 : s.at === "bu" ? trailerOf(marked) : marked;
+export function stepPos(s: DduStep, marked: number, cars: Cars = 16) {
+  return s.at === "cab" ? 1 : s.at === "bu" ? trailerOf(marked, cars) : marked;
 }
 /** What the 3D coach shows for a step: its coach, the part in red (or blue for a check), flown in to. */
-export function stepView(s: DduStep, marked: number) {
+export function stepView(s: DduStep, marked: number, cars: Cars = 16) {
   const tone = s.tone || (s.at === "cab" ? "info" : "fault");
-  const base = { type: "vb:view", coach_position: "C" + stepPos(s, marked), labels: "focus" };
+  const base = { type: "vb:view", cars, coach_position: "C" + stepPos(s, marked, cars), labels: "focus" };
   if (!s.part) return { ...base, camera: "assembled" };
   return {
     ...base, focus_part: s.part, camera: s.cam || CAMERA_OF_LAYER[s.layer || 0],

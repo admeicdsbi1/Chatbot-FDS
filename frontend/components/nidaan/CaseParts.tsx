@@ -3,12 +3,12 @@ import { useState } from "react";
 import { FileText } from "lucide-react";
 import Markdown from "@/components/Markdown";
 import { S } from "@/lib/nidaan/strings";
+import { carsOf, FORMATIONS, type Cars } from "@/lib/nidaan/rake";
 import type { Case, Location, Reference, Step, Tone } from "@/lib/nidaan/types";
 
 // Pieces shared by the case player, the print view and the library.
 
 export const PHASES = ["symptom", "detection", "isolation", "investigation", "root-cause", "corrective", "preventive", "lesson"];
-export const FORMATION = ["DTC", "MC", "TC", "MC", "NDTC", "MC", "TC", "MC", "NDTC", "MC", "TC", "MC", "MC", "TC", "MC", "DTC"];
 const RANK: Record<Tone, number> = { fault: 4, suspect: 3, info: 2, ok: 1 };
 // the same four colours the 3D viewer tints with (viewer-bridge.js TONES)
 export const TONE_BG: Record<Tone, string> = {
@@ -17,18 +17,24 @@ export const TONE_BG: Record<Tone, string> = {
 export const ROLE_TONE: Record<string, Tone> = { failed: "fault", contributing: "suspect", "inspected-ok": "ok" };
 const worst = (tones: Tone[]) => tones.sort((a, b) => RANK[b] - RANK[a])[0];
 
-/* ---- rake: C1..C16 ---- */
-export function Rake({ cell, onPick, label, oneRow = true }: {
+/* ---- rake: C1..C16 or C1..C20 ---- */
+// whole class names, for Tailwind to find
+const COLS: Record<Cars, [string, string]> = {
+  16: ["grid-cols-8", "sm:grid-cols-[repeat(16,minmax(0,1fr))]"],
+  20: ["grid-cols-10", "sm:grid-cols-[repeat(20,minmax(0,1fr))]"],
+};
+export function Rake({ cell, onPick, label, oneRow = true, cars = 16 }: {
   cell: (pos: string) => { tone?: Tone; heat?: number; selected?: boolean; title?: string };
   onPick?: (pos: string) => void;
   label: string;
-  /** false: always two rows of 8, for narrow columns (the player's strip) */
+  /** false: always two rows, for narrow columns (the player's strip) */
   oneRow?: boolean;
+  cars?: Cars;
 }) {
   return (
-    <div role="group" aria-label={label}
-      className={`grid grid-cols-8 gap-1 ${oneRow ? "sm:grid-cols-[repeat(16,minmax(0,1fr))]" : ""}`}>
-      {FORMATION.map((type, i) => {
+    <div role="group" aria-label={label} data-cars={cars}
+      className={`grid ${COLS[cars][0]} gap-1 ${oneRow ? COLS[cars][1] : ""}`}>
+      {FORMATIONS[cars].map((type, i) => {
         const pos = `C${i + 1}`, c = cell(pos);
         const Tag = onPick ? "button" : "div";
         return (
@@ -72,12 +78,12 @@ export function LocationStrip({ c, step }: { c: Case; step: Step }) {
     && (!loc.side || loc.side === "centre" || loc.side === side)).map((m) => m.tone));
   return (
     <section aria-label={S.player.location} className="space-y-2">
-      <Rake label={S.player.location} oneRow={false} cell={(pos) => ({
+      <Rake label={S.player.location} oneRow={false} cars={carsOf(c)} cell={(pos) => ({
         selected: pos === coach,
         tone: worst(marks.filter((m) => m.coach === pos).map((m) => m.tone)),
       })} />
       <div className="flex flex-wrap items-start gap-3 text-[0.72rem] text-ink-dim">
-        <span className="pt-4 font-semibold text-ink">{coach} · {FORMATION[+coach.slice(1) - 1]}</span>
+        <span className="pt-4 font-semibold text-ink">{coach} · {FORMATIONS[carsOf(c)][+coach.slice(1) - 1]}</span>
         {[1, 2].map((b) => (
           <div key={b} data-bogie={b}>
             <div className="mb-0.5 font-medium">{S.player.bogie(b)}</div>
@@ -106,7 +112,7 @@ export function LocationStrip({ c, step }: { c: Case; step: Step }) {
 export function Facts({ c, version }: { c: Case; version?: number }) {
   const i = c.incident;
   const facts: [string, string | null | undefined][] = [
-    [S.facts.date, i.date], [S.facts.depot, i.depot], [S.facts.coach, `${i.coach_position} · ${i.coach_type}`],
+    [S.facts.date, i.date], [S.facts.depot, i.depot], [S.facts.coach, `${i.coach_position} · ${i.coach_type} · ${S.ddu.cars(carsOf(c))}`],
     [S.facts.detection, i.detection_method], [S.facts.speed, i.speed_kmph != null ? `${i.speed_kmph} km/h` : null],
     [S.facts.lastSchedule, i.last_schedule ? [i.last_schedule.type, i.last_schedule.date].filter(Boolean).join(" · ") : null],
     [S.facts.loss, i.punctuality_loss_min != null ? `${i.punctuality_loss_min} min` : null],

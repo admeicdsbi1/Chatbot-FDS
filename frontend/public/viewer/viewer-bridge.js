@@ -2,10 +2,11 @@
    It calls the viewer's own functions (window.__coach) and reimplements none of them.
 
    Deep link:  coach.html?coach=MC&pos=C4&part=VB-5.8&cam=bogie&iso=5&explode=60&look=xray
-                         &hl=VB-5.8:fault:B2-A3-L,VB-5.7:suspect&ui=min
+                         &hl=VB-5.8:fault:B2-A3-L,VB-5.7:suspect&ui=min&cars=20
                hl items are part:tone[:where]; where = any of B1|B2, A1..A4, L|R|centre joined by '-'.
    postMessage (same origin only):
-     parent -> viewer  { type: 'vb:view', ...a case step's `view`, context?, zoom?, pulse? }
+     parent -> viewer  { type: 'vb:view', cars?, ...a case step's `view`, context?, zoom?, pulse? }
+                       cars: the rake, 16 or 20 coaches (coach_position counts in it)
                        zoom: fly in to focus_part after the camera preset; pulse: the fault tint breathes;
                        labels: 'focus' shows only the focus part's callout
                        context = { case_id, parts: case.parts[], related?: { [part_id]: n } }
@@ -91,6 +92,7 @@
   function apply(v, ctx) {
     context = ctx || null;
     const S = V.state;
+    if (v.cars) V.setCars(v.cars);
     const pos = v.coach_position ? +v.coach_position.slice(1) : null;
     const type = v.coach_type || (pos ? FORMATION[pos - 1] : null);
     if (type && type !== S.type) V.setCoach(type, pos || undefined);

@@ -1,7 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { buOf, FORMATION, stepPos, stepView, trailerOf, type Troubleshoot } from "../lib/nidaan/troubleshoot";
+import { stepPos, stepView, type Troubleshoot } from "../lib/nidaan/troubleshoot";
+import { BU_NAMES, buOf, CARS, FORMATIONS, trailerOf } from "../lib/nidaan/rake";
 
 // The driver-display scenes (ingest/ddu_scenes.json, checked against the SMI by build_troubleshoot.py)
 // played beside the 3D coach on /troubleshoot.
@@ -20,17 +21,29 @@ async function openScene(page: Page, id: string) {
   await expect(page.locator(`[data-scene=${q(id)}]`)).toBeVisible();
 }
 
-test("the scene's rake is the viewer's rake", () => {
+test("the scene's rakes are the viewer's rakes", () => {
   const js = fs.readFileSync(path.join(root, "public", "viewer", "coach", "data2.js"), "utf8");
-  const m = js.match(/const FORMATION = (\[[^\]]*\]);/);
-  expect(m).toBeTruthy();
-  expect(JSON.parse(m![1].replace(/'/g, '"'))).toEqual(FORMATION);
-  // every basic unit of four has one trailer with the compressor: its DTC or NDTC
-  for (let pos = 1; pos <= 16; pos++) {
-    const t = trailerOf(pos);
-    expect(buOf(t)).toBe(buOf(pos));
-    expect(["DTC", "NDTC"]).toContain(FORMATION[t - 1]);
+  const block = (name: string) => {
+    const m = js.match(new RegExp(`const ${name} = (\\{[^}]*\\});`));
+    expect(m, name).toBeTruthy();
+    return JSON.parse(m![1].replace(/'/g, '"').replace(/(\d+):/g, '"$1":'));
+  };
+  expect(block("FORMATIONS")).toEqual(FORMATIONS);
+  expect(block("BU_NAMES")).toEqual(BU_NAMES);
+  for (const cars of CARS) {
+    const rake = FORMATIONS[cars];
+    expect(rake.length).toBe(cars);
+    expect(BU_NAMES[cars].length).toBe(cars / 4);
+    // every basic unit of four has one trailer with the compressor, its DTC or NDTC, and one pantograph coach
+    for (let pos = 1; pos <= cars; pos++) {
+      const t = trailerOf(pos, cars);
+      expect(buOf(t)).toBe(buOf(pos));
+      expect(["DTC", "NDTC"]).toContain(rake[t - 1]);
+    }
+    for (let k = 0; k < cars / 4; k++) expect(rake.slice(4 * k, 4 * k + 4).filter((x) => x === "TC")).toHaveLength(1);
   }
+  // ICF formation revised 12/2021: the middle units meet at their NDTCs
+  expect([FORMATIONS[16][7], FORMATIONS[16][8]]).toEqual(["NDTC", "NDTC"]);
 });
 
 test("the pilot scenes are in the data, each step the SMI's text and page", () => {
@@ -56,10 +69,12 @@ test("each step's view goes to the right coach: cab steps to C1, unit steps to t
   expect(stepView(fault, 9)).not.toHaveProperty("isolate_layers");   // a red part shows through the body
   expect(stepView(cab, 9)).toMatchObject({ isolate_layers: [cab.layer] });   // a blue one does not
   const unit = mr.steps.find((s) => s.at === "bu")!;
-  expect(stepPos(unit, 7)).toBe(5);   // C7 is in basic unit 2, whose compressor coach is the C5 NDTC
+  expect(stepPos(unit, 7)).toBe(8);   // C7 is in BU2, whose compressor coach is the C8 NDTC
   expect(stepPos(unit, 14)).toBe(16);
+  expect(stepPos(unit, 14, 20)).toBe(13);   // on 20 cars C14 is in the third middle unit, BU5
+  expect(stepView(fault, 18, 20)).toMatchObject({ cars: 20, coach_position: "C18" });
   const none = pb.steps.find((s) => !s.part)!;
-  expect(stepView(none, 5)).toEqual({ type: "vb:view", coach_position: "C5", labels: "focus", camera: "assembled" });
+  expect(stepView(none, 5)).toEqual({ type: "vb:view", cars: 16, coach_position: "C5", labels: "focus", camera: "assembled" });
 });
 
 for (const { id } of scenes) test(`${id}: the alarm, then each step lit on the DDU with its softkey`, async ({ page }) => {
@@ -107,9 +122,23 @@ test("marking a coach on the rake moves the fault steps there, and a basic unit 
   await page.goto("/troubleshoot#driver/mr-pressure-low");
   await expect(page.locator('[data-scene="mr-pressure-low"]')).toBeVisible();
   await page.locator('[data-coach="14"]').click();
-  await expect(page.locator("[data-marked]")).toContainText("Basic unit 4");
+  await expect(page.locator("[data-marked]")).toContainText("BU6");   // as the driver display numbers it
   await page.locator("[data-next]").click();
   await expect(page.locator("[data-step-place]")).toContainText("C16 DTC");
+});
+
+test("a 20-coach rake: five basic units, the fault moves to its coaches", async ({ page }) => {
+  await openScene(page, "mr-pressure-low");
+  await expect(page.locator("[data-coach]")).toHaveCount(16);
+  await page.locator('[data-cars="20"]').click();
+  await expect(page.locator("[data-coach]")).toHaveCount(20);
+  await page.locator('[data-coach="14"]').click();
+  await expect(page.locator("[data-marked]")).toContainText("BU5 · compressor coach C13");
+  await page.locator('[data-coach="19"]').click();
+  await expect(page.locator("[data-marked]")).toContainText("BU6 · compressor coach C20");
+  await page.locator('[data-cars="16"]').click();   // C19 is not on a 16-coach rake: back to the scene's start
+  await expect(page.locator("[data-coach]")).toHaveCount(16);
+  await expect(page.locator("[data-marked]")).toHaveAttribute("data-marked", String(scene("mr-pressure-low").start ?? 5));
 });
 
 test("Present fills the screen and Esc leaves it; the SMI's own screen can be shown", async ({ page }) => {

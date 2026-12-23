@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Play, RotateCcw } from "lucide-react";
 import { S } from "@/lib/nidaan/strings";
 import { pageUrl, type Doc } from "@/lib/nidaan/cards";
-import { buOf, FORMATION, stepPos, stepView, trailerOf, type DduScene, type DduStep } from "@/lib/nidaan/troubleshoot";
+import { stepPos, stepView, type DduScene, type DduStep } from "@/lib/nidaan/troubleshoot";
+import { BU_NAMES, buOf, CARS, FORMATIONS, trailerOf, type Cars } from "@/lib/nidaan/rake";
 
 /**
  * A driver-display fault played step by step (data: ingest/ddu_scenes.json). First the alarm as the
@@ -20,16 +21,17 @@ export default function DriverScene({ id, s, smi, onView, presenting, onPresent 
 }) {
   const [step, setStep] = useState(-1);   // -1: the alarm
   const [marked, setMarked] = useState(s.start ?? DEFAULT_POS);
+  const [cars, setCars] = useState<Cars>(16);
   const [orig, setOrig] = useState(false);
   const n = s.steps.length;
   const cur = step >= 0 ? s.steps[step] : null;
 
   useEffect(() => {
-    if (cur) { onView(stepView(cur, marked)); return; }
+    if (cur) { onView(stepView(cur, marked, cars)); return; }
     // the alarm: the marked coach (or its unit's compressor coach), its first faulty part in red, not yet zoomed
     const first = s.steps.find((x) => x.at !== "cab" && x.part);
-    onView(first ? { ...stepView(first, marked), zoom: false } : null);
-  }, [cur, marked, s, onView]);
+    onView(first ? { ...stepView(first, marked, cars), zoom: false } : null);
+  }, [cur, marked, cars, s, onView]);
   useEffect(() => () => onView(null), [onView]);
 
   const btn = "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.8rem] font-medium transition disabled:opacity-40";
@@ -37,7 +39,8 @@ export default function DriverScene({ id, s, smi, onView, presenting, onPresent 
 
   return (
     <div className="space-y-3" data-scene={id}>
-      <Rake s={s} marked={marked} onMark={setMarked} step={cur} />
+      <Rake s={s} cars={cars} marked={marked} onMark={setMarked} step={cur}
+        onCars={(n) => { setCars(n); if (marked > n) setMarked(s.start ?? DEFAULT_POS); }} />
 
       <Screen s={s} step={step} />
       <p className="text-[0.68rem] leading-snug text-ink-faint">
@@ -62,7 +65,7 @@ export default function DriverScene({ id, s, smi, onView, presenting, onPresent 
           <>
             {cur.case && <p className="mt-1 text-[0.75rem] font-semibold text-ink-dim">{cur.case}</p>}
             <p className="mt-1 text-[0.95rem] leading-snug text-ink">{cur.t}</p>
-            <StepPlace st={cur} marked={marked} />
+            <StepPlace st={cur} marked={marked} cars={cars} />
           </>
         ) : (
           <>
@@ -88,36 +91,45 @@ export default function DriverScene({ id, s, smi, onView, presenting, onPresent 
   );
 }
 
-function StepPlace({ st, marked }: { st: DduStep; marked: number }) {
-  const pos = stepPos(st, marked);
+function StepPlace({ st, marked, cars }: { st: DduStep; marked: number; cars: Cars }) {
+  const pos = stepPos(st, marked, cars);
   return (
     <p className="mt-1.5 text-[0.75rem] text-ink-faint" data-step-place={st.part || "none"}>
-      {st.part ? <>{S.ddu.shownOn}: <span className="text-ink-dim">{st.pn}</span> <span className="font-mono">({st.part} · C{pos} {FORMATION[pos - 1]})</span>
+      {st.part ? <>{S.ddu.shownOn}: <span className="text-ink-dim">{st.pn}</span> <span className="font-mono">({st.part} · C{pos} {FORMATIONS[cars][pos - 1]})</span>
         {st.near && <span className="ml-1.5 rounded bg-accent-amber/15 px-1 text-accent-amber">{S.ddu.near}</span>}</> : null}
       {st.where && <span className="block text-accent-amber">{st.where}</span>}
     </p>
   );
 }
 
-/** The 16-coach rake in basic units: the marked coach (or unit) in red, the step's coach outlined. */
-function Rake({ s, marked, onMark, step }: { s: DduScene; marked: number; onMark: (p: number) => void; step: DduStep | null }) {
-  const bu = s.unit === "bu";
-  const shown = step ? stepPos(step, marked) : bu ? trailerOf(marked) : marked;
+/** The rake of 16 or 20 coaches in basic units: the marked coach (or unit) in red, the step's coach outlined. */
+function Rake({ s, cars, marked, onMark, onCars, step }: {
+  s: DduScene; cars: Cars; marked: number; onMark: (p: number) => void; onCars: (n: Cars) => void; step: DduStep | null;
+}) {
+  const bu = s.unit === "bu", rake = FORMATIONS[cars];
+  const shown = step ? stepPos(step, marked, cars) : bu ? trailerOf(marked, cars) : marked;
   return (
     <div className="space-y-1">
       <div className="flex items-center gap-2 text-[0.7rem]">
         <span className="font-semibold uppercase tracking-wide text-ink-faint">{S.ddu.rake}</span>
         <span className="text-accent-red" data-marked={marked}>
-          {bu ? S.ddu.markedBu(buOf(marked) + 1, `C${trailerOf(marked)}`) : S.ddu.marked(`C${marked} ${FORMATION[marked - 1]}`)}</span>
+          {bu ? S.ddu.markedBu(BU_NAMES[cars][buOf(marked)], `C${trailerOf(marked, cars)}`) : S.ddu.marked(`C${marked} ${rake[marked - 1]}`)}</span>
+        <span className="ml-auto flex gap-0.5" role="group" aria-label={S.ddu.rake}>
+          {CARS.map((n) => (
+            <button key={n} type="button" onClick={() => onCars(n)} aria-pressed={n === cars} data-cars={n}
+              className={`rounded px-1.5 py-0.5 ${n === cars ? "bg-accent text-white" : "border border-line/25 text-ink-dim hover:text-accent"}`}>
+              {S.ddu.cars(n)}</button>
+          ))}
+        </span>
       </div>
       <div className="flex gap-0.5" role="group" aria-label={S.ddu.rake}>
-        {FORMATION.map((t, i) => {
+        {rake.map((t, i) => {
           const pos = i + 1;
           const hit = bu ? buOf(pos) === buOf(marked) : pos === marked;
           return (
             <button key={pos} type="button" data-coach={pos} onClick={() => onMark(pos)} title={`C${pos} ${t}`}
-              className={`relative flex-1 rounded-[3px] border py-1 text-center text-[0.58rem] leading-tight transition ${i % 4 === 3 && i < 15 ? "mr-1.5" : ""}
-                ${hit ? (bu && pos !== trailerOf(marked) ? "border-accent-red/50 bg-accent-red/15 text-accent-red" : "border-accent-red bg-accent-red text-white") : "border-line/25 bg-bg-card text-ink-dim hover:border-accent/50"}
+              className={`relative flex-1 rounded-[3px] border py-1 text-center text-[0.58rem] leading-tight transition ${i % 4 === 3 && i < rake.length - 1 ? "mr-1.5" : ""}
+                ${hit ? (bu && pos !== trailerOf(marked, cars) ? "border-accent-red/50 bg-accent-red/15 text-accent-red" : "border-accent-red bg-accent-red text-white") : "border-line/25 bg-bg-card text-ink-dim hover:border-accent/50"}
                 ${pos === shown ? "ring-2 ring-accent ring-offset-1 ring-offset-bg-card" : ""}`}>
               <b className="block">C{pos}</b>{t}
             </button>
