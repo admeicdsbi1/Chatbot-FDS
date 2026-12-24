@@ -19,7 +19,7 @@
       "steps": [
         { "t": "Go to brake screen, release the holding brake(Ensure parking brake is applied in this state for safety)", "p": 9, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "key": "Brake" },
         { "t": "After releasing the holding brake, If any of the pressure is not becoming 0, then it is an indication that brake is applied.", "p": 9, "part": "VB-5.7", "at": "fault", "cam": "bogie" },
-        { "t": "Isolate the EP brake in that bogie/coach manually using EP isolation cock.", "p": 9, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the two EP isolation cocks (red handles) are in panel B02 of the middle skid, one for each bogie." },
+        { "t": "Isolate the EP brake in that bogie/coach manually using EP isolation cock.", "p": 9, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the two EP isolation cocks (red handles) are side by side at the upper right of panel B02 of the middle skid, one for each bogie. On the DTC seen, the left one is for the cab-side bogie and the right one for the other bogie." },
         { "t": "Verify physically whether Brakes were released in all coaches.", "p": 10, "part": "VB-5.7", "at": "fault", "cam": "bogie", "tone": "info" },
         { "t": "Go to “Min1 Brake Applied Loop” status screen and verify BC pressure switch status of all coaches.", "p": 10, "key": "Min1 Brake Applied Loop", "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]
@@ -40,7 +40,7 @@
         { "case": "CASE 1: If the parking brake applied input is coming because of the MCB tripping then do the following.", "t": "Normalise the MCB.", "p": 19, "part": "VB-3.9", "at": "fault", "cam": "saloon" },
         { "case": "CASE 1", "t": "Give parking brake release command.", "p": 19, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "case": "CASE 2: If the parking brake applied is genuine and we want to release then following should be done.", "t": "Mechanically release the respective coach parking brake", "p": 19, "part": "VB-5.7", "at": "fault", "cam": "bogie" },
-        { "case": "CASE 2", "t": "Isolate respective coach parking brake through isolation cock", "p": 19, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is a coach's parking-brake isolation cock: which pneumatic panel, and what does its plate say?" },
+        { "case": "CASE 2", "t": "Isolate respective coach parking brake through isolation cock", "p": 19, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the parking brake isolation cock is the red handle on the right of panel B01 of the middle skid. The part at the top centre of B01 is the impulse valve, worked as a switch: it is not a cock." },
         { "case": "CASE 2", "t": "Isolate PB applied loop through PB isolation switch", "p": 19, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "site": "The PB isolation switch is in the last row of the CRW panel of the occupied cab, on the rear wall behind the LP (depot, 24 Dec 2026)." },
         { "case": "CASE 2", "t": "Isolate respective coach parking brake through DDU PB override settings.", "p": 19, "key": "PB Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
@@ -61,7 +61,7 @@
         { "t": "If the MR pressure is not increasing, then Go to the air spring screen to check the MR pressure in each basic unit.", "p": 39, "key": "Air Spring", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Identify, in which basic unit MR pressure is low.", "p": 39, "key": "Air Spring", "part": "VB-4.6", "at": "bu", "cam": "underframe", "mark": true },
         { "t": "Check for any leakages in MR line in that particular BU.", "p": 39, "part": "VB-5.13", "near": true, "at": "bu", "cam": "underframe", "ask": "Where does the MR line run under a basic unit, and where does it usually leak?" },
-        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-4.5", "at": "bu", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the MR isolation cock (red handle) is in panel B01 of the middle skid." },
+        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-4.5", "at": "bu", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the MR isolation cock is the red handle at the top left of panel B01 of the middle skid." },
         { "t": "If no leakage is found,then directly isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
     },
@@ -164,7 +164,7 @@
         { "t": "If the MR pressure is not increasing, then Verify the MR pressure switch input status(Channel 24) in DIO screen of TC and DTC coaches.", "p": 66, "key": "DIO Screens", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Identify, in which basic unit MR pressure is low.", "p": 66, "part": "VB-4.6", "at": "bu", "cam": "underframe", "mark": true },
         { "t": "Check for any leakages in MR line in that particular BU.", "p": 66, "part": "VB-5.13", "near": true, "at": "bu", "cam": "underframe", "ask": "Where does the MR line run under a basic unit, and where does it usually leak?" },
-        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "part": "VB-4.5", "at": "bu", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the MR isolation cock (red handle) is in panel B01 of the middle skid." },
+        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "part": "VB-4.5", "at": "bu", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the MR isolation cock is the red handle at the top left of panel B01 of the middle skid." },
         { "t": "If no leakage is found,then directly isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "key": "MR Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
     },
@@ -224,7 +224,7 @@
         { "t": "In case After releasing the holding brake, if all pressure is becoming 0. then go to Min1 brake applied loop screen.", "p": 13, "key": "Min1 Brake Applied Loop", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "If any BC pressure switch is not showing as released, then it is an indication that brake is applied.", "p": 16, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" },
         { "t": "Verify physically whether Brakes were released in all coaches.", "p": 16, "part": "VB-5.7", "at": "fault", "cam": "bogie", "mark": true },
-        { "t": "BIC / EP Cock should be isolated in that particular coach", "p": 16, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the two EP isolation cocks (red handles) are in panel B02 of the middle skid, one for each bogie." },
+        { "t": "BIC / EP Cock should be isolated in that particular coach", "p": 16, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the two EP isolation cocks (red handles) are side by side at the upper right of panel B02 of the middle skid, one for each bogie. On the DTC seen, the left one is for the cab-side bogie and the right one for the other bogie." },
         { "t": "Still traction prohibited , “BAL ISO” switch in CRW Panel should be Keep in “Isolate” position from Occupied CAB", "p": 16, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "site": "The CRW panel is on the cab’s rear wall behind the LP; the panel behind the ALP is TCAS (depot, 24 Dec 2026)." },
         { "t": "Once again release the holding brake and verify BC pressures should “0” in all coaches", "p": 16, "key": "Brake", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Then TCMS system will allow the Traction.", "p": 16, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
@@ -245,7 +245,7 @@
         { "t": "Go to the Air Spring Screen to check the air spring pressures.", "p": 34, "key": "Air Spring", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Verify in which coach the bellow failure has happened.", "p": 34, "part": "VB-5.10", "at": "fault", "cam": "bogie", "mark": true },
         { "t": "Physically verify the bellow status in that particular coach.", "p": 34, "part": "VB-5.10", "at": "fault", "cam": "bogie" },
-        { "t": "If no leakage is found then isolate the air spring monitoring for that particular coach", "p": 34, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: to isolate the air spring itself, use L01 in panel B01 of the middle skid for both bogies, or the red cock in the LB box for one bogie." },
+        { "t": "If no leakage is found then isolate the air spring monitoring for that particular coach", "p": 34, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: to isolate the air spring itself, use L01, the red handle at the bottom centre of panel B01 of the middle skid, for both bogies, or the red cock in the LB box for one bogie." },
         { "t": "If motor man wants to get the full speed limit, he must do the override through Air spring over ride settings screens.", "p": 34, "key": "Air Spring Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Then TCMS system will allow the Traction", "p": 36, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]

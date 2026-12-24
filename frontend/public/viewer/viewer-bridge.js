@@ -154,6 +154,13 @@
       const best = [...near].sort((a, b) => a[1] - b[1])[0][0];
       fly.meshes = fly.meshes.filter(o => rootOf(o) === best);
     }
+    // the pneumatic panels: fly to the brake skid, square-on to the side its cocks are on (a turned coach has it on the other side)
+    const face = fly.meshes.filter(o => o.userData.face);
+    if (face.length) {
+      fly.meshes = face; box.makeEmpty(); face.forEach(o => box.expandByObject(o)); box.getCenter(mid);
+      const yaw = mid.z < 0 ? Math.PI - .25 : -.25, turn = 2 * Math.PI;
+      V.cam.tYaw = yaw + turn * Math.round((V.cam.tYaw - yaw) / turn); V.cam.tPitch = .05;
+    }
     fly.until = performance.now() + 1600; fly.frames = 0;
     requestAnimationFrame(follow);
   }
@@ -164,7 +171,7 @@
     box.makeEmpty(); fly.meshes.forEach(o => box.expandByObject(o));
     box.getCenter(mid); box.getSize(size);
     V.cam.tTgt.copy(mid);
-    V.cam.tDist = Math.max(4, Math.min(30, size.length() * 1.6 + 2.5));
+    V.cam.tDist = Math.max(4, Math.min(30, size.length() * (fly.meshes[0].userData.face ? 1.3 : 1.6) + (fly.meshes[0].userData.face ? 1.6 : 2.5)));
     requestAnimationFrame(follow);
   }
 

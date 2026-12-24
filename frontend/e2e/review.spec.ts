@@ -65,7 +65,7 @@ test("the list is every uncertain place in the data, with ids the server accepts
   const asks = ITEMS.filter((i) => i.kind === "scene").map((i) => i.ask);
   expect(new Set(asks).size).toBe(asks.length);
   expect(new Set(asks)).toEqual(new Set(steps.flatMap((s) => (s.ask ? [s.ask] : []))));
-  expect(ids).toContain("model:ndtc-compressor");
+  expect(ids).toContain("model:underframe-mc");
   expect(ids).toContain("photo:crw-panel");
   // a hand-written item's 3D link names a real part, by its own name, on a coach type that has it
   const PARTS: { part_id: string; name: string; coach_types: string[] }[] =
@@ -85,10 +85,9 @@ test("every item has its place in the order, and the list follows it", () => {
   expect(ITEMS.map((i) => i.id)).toEqual(plan);   // a line whose item has dropped out of the data is removed from PLAN
   for (const i of ITEMS) {
     expect(AREAS).toContain(i.area);
-    expect(i.guess?.coach === "NDTC", i.id).toBe(i.id.startsWith("model:ndtc-"));   // an 8-car rake has no NDTC
+    expect(i.guess?.coach, i.id).not.toBe("NDTC");   // an 8-car rake has no NDTC
   }
-  expect(ITEMS.find((i) => i.id === "ddu:parking-brake-stuck:7")!.shownBy).toBe("Pneumatic panels, end and middle");
-  expect(ITEMS.filter((i) => i.id.startsWith("model:ndtc-")).map((i) => i.priority)).toEqual([4, 4]);
+  expect(ITEMS.find((i) => i.id === ITEM)!.shownBy).toBe("Saloon electrical cabinet");
 });
 
 test("the list is in priority groups, and a place shows only what is there", async ({ page }) => {

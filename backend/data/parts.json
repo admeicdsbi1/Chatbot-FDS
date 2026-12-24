@@ -521,7 +521,9 @@
   "name": "Fresh-water tank, 1,100 L",
   "layer": 4,
   "coach_types": [
+   "DTC",
    "MC",
+   "TC",
    "NDTC"
   ],
   "summary": "Underslung tank supplying toilets and the pantry.",

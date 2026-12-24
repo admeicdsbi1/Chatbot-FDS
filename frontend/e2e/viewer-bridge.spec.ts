@@ -53,7 +53,7 @@ async function settle(frame: Frame) {
   await frame.waitForFunction(() => {
     const V = (window as any).__coach;
     return Math.abs(V.cam.dist - V.cam.tDist) < 0.05 && Math.abs(V.state.explode - V.state.target) < 0.01;
-  }, null, { timeout: 30_000 });
+  }, null, { timeout: 90_000 });   // about 12 drawn frames; software WebGL can take seconds for one
 }
 
 const context = { case_id: SAMPLE.case_id, parts: SAMPLE.parts };
@@ -83,6 +83,7 @@ test("the viewer opened with no parameters behaves as before (rebranded)", async
 });
 
 test("steps through the sample case's views", async ({ page }) => {
+  test.setTimeout(300_000);
   const frame = await openHarness(page);
   await expect(frame.locator("#nomob")).toHaveCount(0);   // 3D runs in a 760 px iframe
   await expect(frame.locator("#top")).toBeHidden();        // ui=min

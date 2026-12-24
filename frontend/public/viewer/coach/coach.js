@@ -112,6 +112,21 @@ function addMesh(g, geo, mat, x = 0, y = 0, z = 0, rot, o = {}) {
   g.add(m); if (!o.noPick) picks.push(m);
   return m;
 }
+// NIDAAN: join a finished part's many small meshes into one per material, so its detail costs few draw calls
+function bake(g) {
+  g.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), sets = new Map(), gone = new Set();
+  g.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const k = [o.material.uuid, o.castShadow, o.userData.face || 0].join(); (sets.get(k) || sets.set(k, []).get(k)).push(o); });
+  sets.forEach(list => {
+    if (list.length < 2) return;
+    const geos = list.map(o => { const q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); q.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); return q; });
+    const all = new THREE.BufferGeometry();
+    [['position', 3], ['normal', 3], ['uv', 2]].forEach(([n, size]) => { const out = new Float32Array(geos.reduce((t, q) => t + q.attributes.position.count * size, 0)); let at = 0; geos.forEach(q => { out.set(q.attributes[n].array, at); at += q.attributes.position.count * size; }); all.setAttribute(n, new THREE.BufferAttribute(out, size)); });
+    const m = addMesh(g, all, list[0].material, 0, 0, 0, null, { noShadow: !list[0].castShadow }); if (list[0].userData.face) m.userData.face = list[0].userData.face;
+    list.forEach(o => { gone.add(o); o.parent.remove(o); o.geometry.dispose(); }); geos.forEach(q => q.dispose());
+  });
+  for (let i = picks.length - 1; i >= 0; i--) if (gone.has(picks[i])) picks.splice(i, 1);
+}
 function newPart(id, vec, parent, registry) {
   const g = new THREE.Group(); g.userData.id = id;
   (parent || coachGroup).add(g);
@@ -722,6 +737,16 @@ function buildCoach(type) {
     g = newPart('cab_desk', [1.4, 0.3, 0]);
     const bk = dk(0x39414A, .3, .6), screen = tex(256, 160, (c, w, h) => { c.fillStyle = '#06101C'; c.fillRect(0, 0, w, h); c.fillStyle = '#143A6B'; c.fillRect(8, 8, w - 16, 28); c.fillStyle = '#7FD0FF'; c.font = '700 20px Arial'; c.fillText('TCMS  130 km/h', 16, 29); c.strokeStyle = '#7FD0FF'; c.lineWidth = 5; c.beginPath(); c.arc(w * .3, h * .66, 34, Math.PI * .85, Math.PI * 2.15); c.stroke(); c.strokeStyle = '#FFB000'; c.beginPath(); c.moveTo(w * .3, h * .66); c.lineTo(w * .3 + 22, h * .66 - 20); c.stroke(); for (let i = 0; i < 6; i++) { c.fillStyle = i % 4 === 2 ? '#FFB000' : '#2ECC71'; c.fillRect(w * .58 + (i % 3) * 36, 56 + Math.floor(i / 3) * 34, 28, 22); } });
     [6.8].forEach(x => { [[-1.0, 1.05], [1.0, 1.05]].forEach(([z, w]) => add(g, new THREE.BoxGeometry(.08, 2.1, w), std(0xD9DDE2, .1, .7), x, 2.37, z * 1.0 - 0.0 + (z > 0 ? 0.0 : 0.0))); add(g, new THREE.BoxGeometry(.04, 1.9, .86), M.glassClear, x, 2.3, 0, null, { noShadow: true }); });
+    // NIDAAN: the panels on the cab's rear wall (depot, 24 Dec 2026): CRW and the MCBs behind the LP on the left, TCAS behind the ALP
+    const wall = (z, w, y, h, draw) => { add(g, rbox(.05, h + .06, w + .05, .015), std(0x8E959C, .5, .5), 6.865, y, z); add(g, new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex(512, Math.round(512 * h / w), draw) }), 6.912, y, z, [0, Math.PI / 2, 0], { noShadow: true }); };
+    const head = (c, w, t) => { c.fillStyle = '#1D2A3A'; c.fillRect(0, 0, w, 46); c.fillStyle = '#fff'; c.font = '700 32px Arial'; c.textAlign = 'center'; c.fillText(t, w / 2, 34); };
+    wall(-.77, .5, 2.42, 1.1, (c, w, h) => {
+      c.fillStyle = '#C9CDD0'; c.fillRect(0, 0, w, h); head(c, w, 'CRW'); const rh = (h - 56) / 7, row = { 0: 'BAL ISO  CAB SEL', 2: 'ADCR BYPASS', 4: 'START ALL MAC', 6: 'PB ISO' };
+      for (let r = 0; r < 7; r++) for (let i = 0; i < 4; i++) { const x = w * (.125 + i * .25), y = 56 + rh * (r + .56), btn = r === 4 && i < 3; c.fillStyle = '#1B1E22'; c.beginPath(); c.arc(x, y, 34, 0, TAU); c.fill(); c.fillStyle = btn ? ['#F2C21A', '#2E9E57', '#2C62B8'][i] : '#3A4048'; c.beginPath(); c.arc(x, y, 24, 0, TAU); c.fill(); if (!btn) { c.fillStyle = '#E9ECEF'; c.fillRect(x - 4, y - 24, 8, 30); } }
+      c.fillStyle = '#15181C'; c.font = '600 21px Arial'; for (const r in row) c.fillText(row[r], w / 2, 56 + rh * +r + 20);
+    });
+    wall(-1.27, .42, 2.42, 1.1, (c, w, h) => { c.fillStyle = '#D5D8DA'; c.fillRect(0, 0, w, h); head(c, w, 'MCB'); const rh = (h - 56) / 6; for (let r = 0; r < 6; r++) { c.fillStyle = '#9AA0A6'; c.fillRect(14, 56 + rh * r + 26, w - 28, rh - 44); for (let i = 0; i < 12; i++) { c.fillStyle = '#F4F5F6'; c.fillRect(20 + i * 40, 56 + rh * r + 32, 34, rh - 56); c.fillStyle = '#15181C'; c.fillRect(30 + i * 40, 56 + rh * r + rh * .42, 14, 26); } } });
+    wall(1.0, .8, 2.42, 1.1, (c, w, h) => { c.fillStyle = '#B9BEC3'; c.fillRect(0, 0, w, h); head(c, w, 'TCAS'); c.strokeStyle = '#6C737A'; c.lineWidth = 5; c.strokeRect(16, 60, w - 32, h - 76); c.fillStyle = '#30363D'; c.fillRect(w - 60, h * .5, 16, 70); for (let i = 0; i < 6; i++) c.fillRect(60, h * .72 + i * 18, w * .45, 7); });
     add(g, rbox(1.1, .85, 2.0, .22), bk, 9.8, 1.75, 0);
     add(g, new THREE.BoxGeometry(.8, .05, 1.7), dk(0x20252B, .3, .6), 9.74, 2.2, 0, [0, 0, -.32]);
     [-.5, .5].forEach(z => { const sm = add(g, new THREE.PlaneGeometry(.5, .31), new THREE.MeshBasicMaterial({ map: screen }), 9.8, 2.3, z, [0, -Math.PI / 2, 0], { noShadow: true }); sm.rotateX(.32); sm.position.x = 9.78; });
@@ -740,15 +765,25 @@ function buildCoach(type) {
   for (let i = 0; i < nb; i++) SIDES.forEach(s => add(g, new THREE.BoxGeometry(.9, .012, .2), lampWhite, -6.86 + i * 1.96, 3.372, s * .78, null, { noShadow: true }));
   dX.forEach(x => add(g, new THREE.BoxGeometry(.6, .012, .5), lampWhite, x, 3.372, 0, null, { noShadow: true }));
   (isD ? [-8, -4, 0, 3.2] : [-8, -4, 0, 4, 8]).forEach(x => { const pl = new THREE.PointLight(0xFFEBD0, 0, 6.5, 1.4); pl.position.set(x, 3.1, 0); g.add(pl); lights.push({ l: pl, base: 1.1, day: .45 }); });
+  const noticeT = tex(160, 256, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#F2C21A'; c.fillRect(8, 8, w - 16, 40); c.fillStyle = '#15181C'; c.font = '700 24px Arial'; c.textAlign = 'center'; c.fillText('CAUTION !!', w / 2, 37); c.font = '700 21px Arial'; c.fillText('EMERGENCY', w / 2, 112); c.fillStyle = '#C92A22'; c.fillRect(30, 126, 100, 90); c.fillStyle = '#7E1520'; c.beginPath(); c.arc(80, 171, 32, 0, TAU); c.fill(); });
   const dlA = newPart('door_lamps', [0, 0.2, 1.4]), dlB = newPart('door_lamps', [0, 0.2, -1.4]), opA = newPart('door_operator', [0, 0.9, 0]), opB = newPart('door_operator', [0, 0.9, 0]);
   [[dlA, opA, 1], [dlB, opB, -1]].forEach(([gr, op, s]) => dX.forEach(x => {
     add(gr, new THREE.BoxGeometry(.22, .09, .03), dk(0x15181C, .3, .5), x, 3.2, s * 1.632);
     add(gr, new THREE.BoxGeometry(.07, .05, .012), lampGreen, x - .05, 3.2, s * 1.65, null, { noShadow: true }); add(gr, new THREE.BoxGeometry(.07, .05, .012), lampRed, x + .05, 3.2, s * 1.65, null, { noShadow: true });
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.5), new THREE.MeshBasicMaterial({ map: glowTex, color: C(0xFFE9B8), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     pool.rotation.x = -Math.PI / 2; pool.position.set(x, -.28, s * 1.95); pool.renderOrder = 4; gr.add(pool); glows.push({ m: pool.material, o: pool, d: 0, n: .7 });
-    add(op, new THREE.BoxGeometry(1.5, .16, .1), dk(0x59626C, .5, .5), x, 3.25, s * 1.52);                                    // operator box above the door, inside
-    add(op, new THREE.CylinderGeometry(.05, .05, .16, 14), dk(0x20252B, .5, .5), x + .62, 3.25, s * 1.45, [Math.PI / 2, 0, 0]);
-    add(op, new THREE.BoxGeometry(1.3, .025, .03), M.steel, x, 3.16, s * 1.48); add(op, new THREE.BoxGeometry(.12, .07, .05), dk(0x3A4048, .6, .5), x - .2, 3.16, s * 1.46);
+    // NIDAAN: the gear above a plug door and on the pillar beside it, from the video of 24 Dec 2026. The cover is hinged along its lower edge.
+    const zi = s * 1.5, open = x === dX[0] && s < 0, red = std(0xC92A22, .25, .45), pl = std(0xD3CEC6, .2, .6), px = x + .72, zp = s * 1.52, faceIn = s > 0 ? [0, Math.PI, 0] : null;
+    add(op, new THREE.BoxGeometry(1.5, .02, .14), M.steel, x, 3.15, zi); add(op, new THREE.BoxGeometry(.12, .07, .05), dk(0x3A4048, .6, .5), x - .2, 3.17, s * 1.45);
+    add(op, new THREE.CylinderGeometry(.035, .035, .18, 16), red, x - .42, 3.2, zi, [0, 0, Math.PI / 2]); [-.115, .115].forEach(d => add(op, new THREE.CylinderGeometry(.036, .036, .05, 16), d < 0 ? M.steel : dk(0x1B1E22, .3, .6), x - .42 + d, 3.2, zi, [0, 0, Math.PI / 2]));
+    add(op, new THREE.BoxGeometry(.72, .15, .02), std(0xC9CED2, .6, .4), x + .2, 3.25, zi); add(op, new THREE.BoxGeometry(.66, .03, .03), std(0xE9ECEF, .1, .5), x + .2, 3.3, zi - s * .02); for (let i = 0; i < 7; i++) add(op, new THREE.CylinderGeometry(.006, .006, .1, 6), dk(0x1B1E22, .1, .8), x - .08 + i * .09, 3.24, zi - s * .022);
+    add(op, new THREE.BoxGeometry(.22, .13, .05), dk(0x30363D, .5, .5), x + .64, 3.25, zi);                                                     // door control unit
+    const cov = new THREE.Group(); cov.position.set(x, 3.13, s * 1.41); cov.rotation.x = open ? -s * 2.5 : 0; cov.userData.id = 'door_operator'; op.add(cov);
+    add(cov, new THREE.BoxGeometry(1.56, .24, .015), pl, 0, .12, 0); add(cov, new THREE.SphereGeometry(.022, 12, 8), dk(0x15181C, .3, .3), -.3, .06, -s * .012); add(cov, new THREE.BoxGeometry(.09, .03, .012), std(0xF0932B, .1, .4), .62, .06, -s * .012);
+    add(op, new THREE.BoxGeometry(.17, 1.9, .03), pl, px, 2.35, zp); const zs = zp - s * .02;                                                  // pillar: notice, speaker, key switch, emergency handle, notices
+    add(op, new THREE.BoxGeometry(.1, .3, .006), std(0xA31F33, .1, .6), px, 2.86, zs); add(op, new THREE.CylinderGeometry(.04, .04, .01, 20), dk(0x20252B, .3, .8), px, 2.62, zs, [Math.PI / 2, 0, 0]); add(op, new THREE.CylinderGeometry(.018, .018, .02, 14), dk(0x15181C, .5, .4), px, 2.52, zs, [Math.PI / 2, 0, 0]);
+    add(op, new THREE.BoxGeometry(.13, .13, .012), std(0xE4DFD8, .2, .4), px, 2.38, zs); add(op, new THREE.BoxGeometry(.09, .09, .014), std(0x7E1520, .2, .5), px, 2.38, zs - s * .002); add(op, new THREE.BoxGeometry(.075, .02, .02), red, px, 2.38, zs - s * .014, [0, 0, .5]);
+    add(op, new THREE.PlaneGeometry(.1, .16), new THREE.MeshBasicMaterial({ map: noticeT }), px, 2.21, zs - s * .004, faceIn, { noShadow: true }); add(op, new THREE.BoxGeometry(.1, .26, .006), std(0xA31F33, .1, .6), px, 1.98, zs);
   }));
   g = newPart('handrails', [0, 0.2, 0]);
   dX.forEach(x => SIDES.forEach(s => [-.55, .55].forEach(d => add(g, new THREE.CylinderGeometry(.022, .022, 1.95, 10), M.steel, x + d, 2.3, s * 1.3))));
@@ -771,65 +806,125 @@ function buildCoach(type) {
   g = newPart('cover_sheet', [0, -1.3, 0]);
   add(g, new THREE.BoxGeometry(ul, .014, 3.0), std(0x8B939C, .85, .4), uc, .96, 0); if (isD) add(g, new THREE.BoxGeometry(TIP - .4 - 8.0, .014, 1.7), std(0x8B939C, .85, .4), (TIP - .4 + 8.0) / 2, .96, 0);
   g = newPart('cable_duct', [0, -1.0, 0]); SIDES.forEach(s => { add(g, new THREE.BoxGeometry(10.8, .05, .2), std(0x3E4650, .6, .5), 0, .9, s * 1.22); add(g, new THREE.BoxGeometry(10.8, .12, .015), std(0x3E4650, .6, .5), 0, .94, s * 1.31); });
-  const eq = (id, vy) => newPart(id, [0, vy, 0]), V = -1.7, cyl = (gr, r, l, m, x, y, z, rot) => add(gr, new THREE.CylinderGeometry(r, r, l, 22), m, x, y, z, rot);
+  const eq = (id, vy) => newPart(id, [0, vy, 0]), V = -1.7, cyl = (gr, r, l, m, x, y, z, rot) => add(gr, new THREE.CylinderGeometry(r, r, l, r < .03 ? 6 : r < .1 ? 12 : 22), m, x, y, z, rot, { noShadow: r < .1 });
+  // NIDAAN: the order and places below are measured from ICF's equipment layouts in the V2 manual, Vol II (pp. 28 DTC, 29 MC,
+  // 30 TC, 32 NDTC) and checked against an 8-car Medha/Knorr-Bremse rake (depot visit, 24 Dec 2026). The faces seen from the
+  // coach's left (-z) are the ones photographed; sizes across the coach are not on the drawings.
+  const Z90 = [Math.PI / 2, 0, 0], X90 = [0, 0, Math.PI / 2], RED = std(0xC92A22, .25, .45), BOX = std(0x9AA0A2, .45, .55), BOX2 = std(0xB4B8B8, .4, .55), DKG = dk(0x2B2F36, .5, .55), PLATE = std(0xD8DCDE, .3, .5), BLK = dk(0x1B1E22, .3, .6), TANK = std(0x8F9698, .5, .5);
+  const bx = (gr, w, h, d, m, x, y, z, rot) => add(gr, new THREE.BoxGeometry(w, h, d), m, x, y, z, rot, { noShadow: Math.max(w, h, d) < .6 }), rb = (gr, w, h, d, m, x, y, z, r = .03) => add(gr, rbox(w, h, d, r), m, x, y, z);
+  const hose = (gr, pts, r, m) => add(gr, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new V3(p[0], p[1], p[2]))), 10, r, 5, false), m || M.rubber, 0, 0, 0, null, { noShadow: true });
+  const tagTex = {}, tag = (gr, text, x, y, z, s, w = .12, h = .04) => {   // small engraved label facing outwards on side s
+    const k = text + w / h; tagTex[k] = tagTex[k] || new THREE.MeshBasicMaterial({ map: tex(256, Math.round(256 * h / w), (c, W, H) => { c.fillStyle = '#F1F3F4'; c.fillRect(0, 0, W, H); c.fillStyle = '#15181C'; c.font = '700 ' + Math.round(H * .72) + 'px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2, W * .92); }) });
+    add(gr, new THREE.PlaneGeometry(w, h), tagTex[k], x, y, z + s * .004, s > 0 ? null : [0, Math.PI, 0], { noShadow: true });
+  };
+  const tankZ = (gr, x, r, l, y, m = TANK, z = 0) => { cyl(gr, r, l, m, x, y, z, Z90); SIDES.forEach(s => { const e = add(gr, new THREE.SphereGeometry(r, 20, 10), m, x, y, z + s * l / 2); e.scale.z = .3; }); [-.3, .3].forEach(k => { const b = add(gr, new THREE.TorusGeometry(r + .006, .012, 4, 22), DKG, x, y, z + k * l, null, { noShadow: true }); bx(gr, .1, .1, .06, DKG, x, .95, z + k * l); }); };
+  const tankX = (gr, x, z, r, l, y) => { cyl(gr, r, l, TANK, x, y, z, X90); [-1, 1].forEach(s => { const e = add(gr, new THREE.SphereGeometry(r, 18, 10), TANK, x + s * l / 2, y, z); e.scale.x = .35; }); };
+  const twin = (gr, x) => { tankX(gr, x, -.26, .19, .62, .72); tankX(gr, x, .26, .19, .62, .72); rb(gr, .14, .2, .13, BOX2, x, .8, 0, .02); [-1, 1].forEach(s => hose(gr, [[x, .8, s * .06], [x + .1, .84, s * .12], [x + .16, .8, s * .2]], .012, M.steel)); };
+  const cock = (gr, x, y, z, s, o = {}) => {       // red butterfly handle with a steel hub; o.h = lying across, o.k = scale
+    const k = o.k || 1; bx(gr, .1 * k, .11 * k, .05, BLK, x, y, z + s * .025);
+    const w = add(gr, new THREE.SphereGeometry(.062 * k, 10, 6), RED, x, y, z + s * .062, null, { noShadow: true }); w.scale.set(o.h ? 1 : .34, o.h ? .34 : 1, .22); cyl(gr, .017 * k, .035, M.steel, x, y, z + s * .072, Z90);
+  };
+  const waterTank = x => {                         // 1,100 L: a cylinder across the coach, bolted covers, a strainer and hose nozzle on each side
+    g = eq('water_tank', V); cyl(g, .37, 2.36, BOX2, x, .59, 0, Z90); [-.8, 0, .8].forEach(z => add(g, new THREE.TorusGeometry(.376, .014, 4, 24), DKG, x, .59, z, null, { noShadow: true }));
+    SIDES.forEach(s => {
+      cyl(g, .4, .035, BOX2, x, .59, s * 1.19, Z90); for (let i = 0; i < 16; i++) cyl(g, .013, .03, M.steel, x + Math.cos(i * TAU / 16) * .365, .59 + Math.sin(i * TAU / 16) * .365, s * 1.215, Z90);
+      cyl(g, .04, .12, M.steel, x + .08, .72, s * 1.26, Z90); cyl(g, .035, .16, M.steel, x + .16, .7, s * 1.3, X90); cyl(g, .05, .05, std(0xD9DDE0, .7, .3), x + .26, .7, s * 1.3, X90); bx(g, .1, .1, .05, BOX2, x - .04, .9, s * 1.27);
+      hose(g, [[x - .4, .5, s * 1.24], [x - .15, .4, s * 1.25], [x + .1, .26, s * 1.24]], .012, M.steel);
+    });
+    bx(g, .1, .06, 1.9, DKG, x - .3, .95, 0); bx(g, .1, .06, 1.9, DKG, x + .3, .95, 0);
+  };
+  const endPanel = (gr, x, zc = 0) => {            // end pneumatic panel: a cabinet with one door on each side
+    rb(gr, .5, .52, 1.5, BOX, x, .66, zc); SIDES.forEach(s => { const z = zc + s * .75; bx(gr, .42, .42, .02, BOX2, x, .66, z + s * .008); [-.13, .13].forEach(y => cyl(gr, .018, .02, M.steel, x + .17, .66 + y, z + s * .025, Z90)); bx(gr, .16, .07, .008, PLATE, x - .06, .76, z + s * .02); hose(gr, [[x - .18, .42, z - s * .1], [x - .2, .34, z - s * .02], [x - .34, .36, z - s * .05]], .014, M.steel); });
+  };
+  /* The brake skid (middle pneumatic panel). Side s faces out; u runs left to right as a person standing there sees it. */
+  const skid = (gr, xc, w, s, zf) => {
+    const from = gr.children.length, k = w / 2.2, X = u => xc - s * -1 * u * k, D = (u, y, z, a, b, c, m) => bx(gr, a * k, b, c, m, X(u), y, zf + s * z), T2 = zf + s * .07;
+    bx(gr, w, .07, .5, BOX, xc, .92, zf - s * .18); bx(gr, w, .09, .05, BOX, xc, .355, zf + s * .02); [-1.09, -.56, -.1, .27, .78, 1.09].forEach(u => D(u, .64, -.02, .035, .5, .08, BOX));
+    for (let i = 0; i < 7; i++) { const o = add(gr, new THREE.CylinderGeometry(.022, .022, .012, 18), BLK, X(-.93 + i * .31), .357, zf + s * .046, Z90, { noShadow: true }); o.scale.x = 3.2; }
+    for (let i = 0; i <= 8; i++) bx(gr, .006, .006, .42, M.steel, X(-1.08 + i * .27), .315, zf - s * .2); [0, .14, .28, .42].forEach(d => bx(gr, w, .006, .006, M.steel, xc, .315, zf - s * d));
+    [-.825, .935].forEach((u, i) => {              // the two electronic control units, one at each end
+      const uw = i ? .27 : .49; D(u, .64, -.02, uw, .46, .16, BLK); for (let n = 0; n < 4; n++) D(u, .5 + n * .095, .065, uw * .88, .075, .015, n % 2 ? BOX2 : DKG); D(u, .845, .07, uw * .5, .035, .01, PLATE);
+    });
+    const board = (u, uw, t) => { D(u, .645, 0, uw, .5, .04, BOX2); tag(gr, t, X(t === 'B01' ? .68 : u), .418, zf + s * .02, s, .11, .04); [-1, 1].forEach(q => { const p = cyl(gr, .012, .17, M.steel, X(u + q * uw * .38), .835, zf + s * .1, Z90); cyl(gr, .024, .012, M.steel, X(u + q * uw * .38), .835, zf + s * .17, Z90); }); };
+    board(-.33, .43, 'B02');                       // EP brake: two isolating cocks at the upper right
+    cyl(gr, .055 * k, .17, BLK, X(-.49), .72, zf + s * .09); cyl(gr, .066 * k, .06, DKG, X(-.49), .79, zf + s * .09); D(-.355, .74, .06, .11, .19, .08, DKG); cyl(gr, .05 * k, .09, DKG, X(-.355), .745, zf + s * .12, Z90);
+    cock(gr, X(-.24), .69, zf + s * .02, s, { k: .9 }); cock(gr, X(-.155), .69, zf + s * .02, s, { k: .9 }); cyl(gr, .045 * k, .09, DKG, X(-.195), .53, zf + s * .07, Z90);
+    [-.47, -.39, -.31].forEach(u => D(u, .5, .04, .055, .11, .05, PLATE)); hose(gr, [[X(-.33), .62, zf + s * .06], [X(-.29), .76, zf + s * .13], [X(-.2), .8, zf + s * .09]], .011);
+    board(.085, .33, 'B07'); D(.05, .7, .06, .17, .16, .08, BOX); cyl(gr, .04 * k, .09, DKG, X(.12), .56, zf + s * .07, Z90); D(.01, .53, .05, .08, .12, .06, PLATE);
+    board(.525, .47, 'B01');                       // MR isolating cock top left, impulse valve top centre, parking brake right, L01 (air spring) bottom centre
+    D(.38, .735, .05, .1, .06, .07, BOX); cock(gr, X(.36), .69, zf + s * .02, s, { h: 1 }); D(.4, .57, .04, .15, .13, .05, PLATE);
+    D(.57, .79, .06, .13, .07, .09, BOX); cyl(gr, .014, .035, RED, X(.49), .79, zf + s * .07, X90); D(.68, .72, .06, .045, .11, .07, BLK); D(.55, .68, .05, .11, .08, .07, DKG);
+    cock(gr, X(.655), .57, zf + s * .02, s, { k: .8 }); cyl(gr, .03, .05, BOX, X(.66), .47, zf + s * .06, Z90);
+    cock(gr, X(.53), .47, zf + s * .02, s, { h: 1, k: .75 }); hose(gr, [[X(.36), .5, zf + s * .06], [X(.33), .4, zf + s * .1], [X(.33), .32, zf + s * .1]], .02, PLATE); hose(gr, [[X(.57), .7, zf + s * .09], [X(.6), .6, zf + s * .12], [X(.64), .66, zf + s * .09]], .009);
+    tag(gr, 'MR', X(.36), .622, zf + s * .07, s, .05, .024); tag(gr, 'PB', X(.575), .57, zf + s * .02, s, .045, .024); tag(gr, 'L01', X(.45), .47, zf + s * .02, s, .05, .024);
+    gr.children.slice(from).forEach(o => { o.userData.face = s; });   // viewer-bridge.js flies to this side of the part
+  };
+  const airUnit = (x0, x1, z, d) => {              // compressor with its cooler at x0 and the twin-tower dryer at x1
+    g = eq('compressor', V); const L = x1 - x0, X = f => x0 + f * L;
+    bx(g, L, .06, .06, BLK, (x0 + x1) / 2, .92, z - d * .38); bx(g, L, .06, .06, BLK, (x0 + x1) / 2, .92, z + d * .38);
+    rb(g, .1, .6, d, BLK, X(.03), .64, z); bx(g, .012, .5, d * .86, dk(0x4A5058, .6, .5), X(.03) - .055, .64, z); for (let i = 0; i < 9; i++) bx(g, .016, .008, d * .86, BLK, X(.03) - .06, .43 + i * .053, z);
+    cyl(g, .17, .3, std(0xA9B0B5, .7, .4), X(.33), .6, z, X90); cyl(g, .13, .32, std(0x8D959E, .7, .4), X(.52), .6, z, X90); [-1, 1].forEach(s => { cyl(g, .085, .22, std(0xBAC0C4, .7, .35), X(.33), .76, z + s * .12, [s * .5, 0, 0]); hose(g, [[X(.05), .62 + s * .14, z - .2], [X(.16), .62 + s * .16, z - .24], [X(.3), .7 + s * .06, z + s * .15]], .028, M.steel); });
+    cyl(g, .075, .2, BLK, X(.5), .81, z - .12, X90); [0, 1].forEach(i => cyl(g, .065, .42, std(0xBFC5C9, .7, .35), X(.8 + i * .11), .62, z - .05)); rb(g, .24 * Math.min(1, L / 1.6), .07, .22, BLK, X(.855), .86, z - .05, .02); bx(g, .1, .34, .07, std(0xEEF0F1, .2, .5), X(.9), .64, z - d * .42); tag(g, 'DRYER', X(.9), .7, z - d * .42 - .036, -1, .09, .03);
+    bx(g, .3, .02, d * .6, DKG, X(.42), .4, z);
+  };
+  const batteryBox = (x, w, kx) => {               // battery box with, on one end, the small box with two handles that is probably the battery disconnector
+    g = eq('battery', V); const e = Math.sign(kx - x); rb(g, w, .6, 2.4, std(0xA39A8E, .4, .6), x, .64, 0, .02); SIDES.forEach(s => { bx(g, w * .94, .5, .015, std(0xB0A79B, .4, .6), x, .64, s * 1.205); [-.4, 0, .4].forEach(q => cyl(g, .018, .02, M.steel, x + q * w, .87, s * 1.215, Z90)); bx(g, .22, .1, .008, PLATE, x + w * .2, .72, s * 1.217); });
+    bx(g, .3, .42, .5, std(0x9C9388, .4, .6), kx, .7, -.72); rb(g, .26, .3, .14, BOX, kx, .7, -1.04, .02); [-.09, .09].forEach(q => hose(g, [[kx + q, .78, -1.11], [kx + q, .77, -1.15], [kx + q, .63, -1.15], [kx + q, .62, -1.11]], .008, BLK)); [.76, .64].forEach(y => bx(g, .1, .06, .01, std(0xB8472F, .3, .6), kx, y, -1.113)); tag(g, 'BD', kx, .82, -1.11, -1, .06, .03);
+  };
+  const mainRes = (gr, x, r, l) => tankZ(gr, x, r, l, .94 - r);
   if (isM) {
-    g = eq('ltc', V);
-    add(g, rbox(3.2, .55, 1.3, .05), std(0x3E4C5E, .55, .45), -2.6, .675, 0); add(g, rbox(3.0, .05, 1.1, .03), std(0x5E6F85, .55, .45), -2.6, .965, 0);
-    for (let i = 0; i < 9; i++) add(g, new THREE.BoxGeometry(.05, .45, .04), std(0x2A3440, .6, .5), -3.9 + i * .33, .66, .67);
-    add(g, new THREE.BoxGeometry(.5, .2, .02), std(0xE9ECEF, 0, .6), -2.6, .74, -.66);
-    g = eq('bcr', V);
-    add(g, rbox(.85, .46, .95, .04), std(0x8A5A2B, .6, .5), -.3, .72, 0); for (let i = 0; i < 9; i++) add(g, new THREE.BoxGeometry(.76, .015, .97), std(0x20150C, .4, .6), -.3, .53 + i * .045, 0);
-    g = eq('cc415', V); add(g, rbox(.9, .4, .6, .04), std(0x4F5B6B, .5, .5), -.3, .75, .95); add(g, new THREE.BoxGeometry(.5, .16, .02), std(0xE9ECEF, 0, .6), -.3, .78, 1.26);
-    g = eq('water_tank', V); add(g, rbox(2.2, .5, 1.05, .1), std(0xAEB6BF, .85, .35), 3.85, .72, 0); cyl(g, .05, .1, dk(0x20252B), 3.3, .99, .2);
-    g = eq('ep_panel', V); [[-5.35, .7, .8], [5.6, .7, .8], [.9, .5, .7]].forEach(([x, w, d]) => { add(g, rbox(w, .45, d, .04), std(0x4B5766, .55, .5), x, .73, 0); cyl(g, .05, .1, std(0xD33F33, .4, .5), x, .98, .15); cyl(g, .018, d + .5, std(0xAEB6BF, .8, .35), x + .1, .6, 0, [Math.PI / 2, 0, 0]); });
-    g = eq('reservoir', V); [1.7, 2.2].forEach(x => cyl(g, .18, 1.0, std(0x6F7A86, .75, .4), x, .72, 0, [Math.PI / 2, 0, 0]));
+    g = eq('ltc', V);                              // two cubicles, doors on the -z side, coolers on the +z side
+    [-3.35, 3.35].forEach((x, i) => {
+      rb(g, 1.83, .6, 1.95, BOX, x, .64, -.27); bx(g, 1.7, .52, .02, BOX2, x, .64, -1.25); [[-1, 1], [1, -1]].forEach(([a]) => bx(g, 1.0, .012, .012, PLATE, x, .62, -1.264, [0, 0, a * .4]));
+      bx(g, .42, .13, .012, DKG, x - .45, .82, -1.264); [-.78, .78].forEach(q => [-.16, .16].forEach(y => bx(g, .05, .04, .03, M.steel, x + q, .64 + y, -1.265))); bx(g, .18, .1, .012, PLATE, x + .5, .82, -1.264); bx(g, .24, .025, .02, M.steel, x + .1, .84, -1.268); if (!i) tag(g, 'UNIT-1', x + .1, .75, -1.262, -1, .2, .05);
+    });
+    [[2.12, .5], [-4.42, .22]].forEach(([x, w]) => { rb(g, w, .24, .34, std(0xDDE1E4, .1, .5), x, .82, -1.1); hose(g, [[x + (x > 0 ? .3 : .12), .5, -1.1], [x + .12, .58, -1.12], [x, .72, -1.1]], .035, DKG); });
+    rb(g, .42, .5, .42, BOX2, -4.86, .67, -1.05); rb(g, .35, .42, .03, BOX, -4.86, .67, -1.265); bx(g, .2, .07, .012, DKG, -4.84, .8, -1.285); [-.08, .08].forEach(q => bx(g, .07, .05, .012, std(0xC9764A, .2, .6), -4.86 + q, .7, -1.285)); cyl(g, .02, .02, M.steel, -4.99, .64, -1.285, Z90); tag(g, 'DC LINK EARTHING', -4.86, .58, -1.283, -1, .28, .04);
+    waterTank(0);
+    g = eq('bcr', V); rb(g, .56, .56, 1.5, std(0x8A7A66, .6, .5), 1.4, .66, -.42); for (let i = 0; i < 9; i++) bx(g, .58, .014, 1.52, std(0x20150C, .4, .6), 1.4, .44 + i * .052, -.42);
+    g = eq('bcr_fan', V); cyl(g, .25, .26, std(0x4A4F57, .5, .5), 1.4, .7, .72); cyl(g, .2, .02, BLK, 1.4, .56, .72); for (let i = 0; i < 6; i++) bx(g, .18, .012, .05, std(0x9AA3AD, .6, .5), 1.4 + Math.cos(i * TAU / 6) * .09, .552, .72 + Math.sin(i * TAU / 6) * .09, [0, -i * TAU / 6, 0]); hose(g, [[1.4, .72, .55], [1.4, .7, .42], [1.4, .7, .3]], .11, std(0x4A4F57, .5, .5));
+    g = eq('cc415', V); rb(g, .5, .4, .5, std(0x4F5B6B, .5, .5), .76, .74, .95); bx(g, .3, .12, .01, PLATE, .76, .8, 1.206);
+    g = eq('line_reactor', V); rb(g, .5, .4, .7, std(0x4A4F57, .5, .5), 2.08, .72, .3); for (let i = 0; i < 5; i++) cyl(g, .27, .03, std(0xB87333, .85, .4), 2.08, .58 + i * .05, .3); [-.18, .18].forEach(z => bx(g, .4, .05, .05, std(0x9AA3AD, .8, .4), 2.08, .94, .3 + z));
     g = eq('converter_cooler', V);
-    add(g, rbox(2.2, .42, .32, .04), std(0x5B6676, .55, .45), -2.6, .74, -.98); for (let i = 0; i < 14; i++) add(g, new THREE.BoxGeometry(.02, .36, .3), std(0x3B4452, .6, .5), -3.55 + i * .15, .74, -.98);
-    cyl(g, .1, .3, std(0x2B6A68, .5, .5), -1.2, .74, -.98, [0, 0, Math.PI / 2]); add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(-1.5, .78, -.98), new V3(-1.3, .9, -.8), new V3(-1.0, .8, -.62)]), 12, .025, 8, false), M.rubber, 0, 0, 0);
-    g = eq('line_reactor', V);
-    add(g, rbox(.8, .4, .8, .05), std(0x4A4F57, .5, .5), -6.4, .74, 0); for (let i = 0; i < 6; i++) cyl(g, .33, .035, std(0xB87333, .85, .4), -6.4, .6 + i * .05, 0, [Math.PI / 2, 0, 0]);
-    [-.2, .2].forEach(z => add(g, new THREE.BoxGeometry(.5, .06, .06), std(0x9AA3AD, .8, .4), -6.4, .96, z)); cyl(g, .045, .1, std(0xC7B79A, .1, .4), -6.4, 1.0, 0);
-    g = eq('bcr_fan', V);
-    cyl(g, .26, .26, std(0x4A4F57, .5, .5), -.3, .74, -.98, [0, 0, 0]); cyl(g, .2, .02, dk(0x1B2027, .4, .6), -.3, .88, -.98); for (let i = 0; i < 6; i++) add(g, new THREE.BoxGeometry(.18, .012, .05), std(0x9AA3AD, .6, .5), -.3 + Math.cos(i * TAU / 6) * .09, .895, -.98 + Math.sin(i * TAU / 6) * .09, [0, -i * TAU / 6, 0]);
-    add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(-.3, .58, -.9), new V3(-.3, .56, -.6), new V3(-.3, .6, -.45)]), 10, .08, 8, false), std(0x4A4F57, .5, .5), 0, 0, 0);
+    [-3.35, 3.35].forEach(x => { rb(g, 1.5, .54, .34, std(0x5B6676, .55, .45), x, .65, .98); for (let i = 0; i < 22; i++) bx(g, .012, .46, .02, BLK, x - .68 + i * .065, .65, 1.16); cyl(g, .08, .22, std(0x2B6A68, .5, .5), x - Math.sign(x) * .84, .55, .98, X90); hose(g, [[x - Math.sign(x) * .84, .62, .98], [x - Math.sign(x) * .86, .8, .85], [x - Math.sign(x) * .8, .82, .7]], .03); });
+    g = eq('reservoir', V); mainRes(g, -1.89, .22, 1.5); mainRes(g, -1.22, .22, 1.5); twin(g, -5.42);
+    g = eq('ep_panel', V); endPanel(g, -4.72, .2); endPanel(g, 4.73); rb(g, .5, .5, .5, BOX, .76, .67, -.95); bx(g, .4, .4, .02, BOX2, .76, .67, -1.21);   // the middle panel is on SSB's drawing, not on ICF's
   }
   if (isT) {
-    g = eq('transformer', V);
-    add(g, rbox(3.4, .62, 1.5, .05), std(0x4A5A4E, .5, .5), -2.4, .66, 0); add(g, rbox(3.1, .05, 1.3, .03), std(0x657A6B, .5, .5), -2.4, .985, 0);
-    for (let i = 0; i < 14; i++) add(g, new THREE.BoxGeometry(.035, .5, .26), std(0x3B483F, .6, .5), -3.85 + i * .22, .66, .88);
-    [-3.0, -1.8].forEach(x => { cyl(g, .05, .22, std(0xC7B79A, .1, .4), x, 1.06, 0); cyl(g, .075, .03, std(0xC7B79A, .1, .4), x, 1.0, 0); });
-    g = eq('tx_conservator', V);
-    cyl(g, .16, 2.3, std(0x4A5A4E, .5, .5), -2.4, .76, .98, [0, 0, Math.PI / 2]); add(g, rbox(.16, .16, .18, .03), std(0xC4B27A, .3, .5), -1.5, .82, .84); cyl(g, .035, .22, std(0x20252B, .5, .5), -1.5, .9, .92, [Math.PI / 2, 0, 0]);
-    add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(-1.5, .8, .78), new V3(-1.5, .9, .84)]), 6, .03, 8, false), M.rubber, 0, 0, 0); cyl(g, .035, .06, std(0xE9ECEF, .1, .5), -3.2, .93, 1.08);
-    g = eq('tx_cooler', V);
-    for (let i = 0; i < 12; i++) add(g, new THREE.BoxGeometry(.03, .5, .32), std(0x4A5A4E, .5, .5), -3.6 + i * .17, .72, -.98); cyl(g, .09, .26, std(0x2B6A68, .5, .5), -1.4, .72, -.98, [0, 0, Math.PI / 2]);
-    g = eq('acu', V);
-    add(g, rbox(2.4, .55, 1.3, .05), std(0x5B6676, .55, .45), 1.7, .70, 0); for (let i = 0; i < 3; i++) { const f = add(g, new THREE.CircleGeometry(.18, 24), dk(0x1B2027, .4, .6), .95 + i * .75, .70, .66); }
-    add(g, new THREE.BoxGeometry(2.2, .05, 1.1), std(0x7B8797, .55, .45), 1.7, .985, 0);
-    g = eq('reservoir', V); [3.4, 3.85].forEach(x => cyl(g, .18, 1.0, std(0x6F7A86, .75, .4), x, .72, 0, [Math.PI / 2, 0, 0]));
-    g = eq('ep_panel', V); [[-5.35, .7, .8], [5.6, .7, .8], [-.25, .5, .7]].forEach(([x, w, d]) => { add(g, rbox(w, .45, d, .04), std(0x4B5766, .55, .5), x, .73, 0); cyl(g, .05, .1, std(0xD33F33, .4, .5), x, .98, .15); cyl(g, .018, d + .5, std(0xAEB6BF, .8, .35), x + .1, .6, 0, [Math.PI / 2, 0, 0]); });
+    g = eq('transformer', V);                      // Secheron: bolted cover, cable terminals under a white cover on the -z side
+    rb(g, 1.62, .5, 2.2, BLK, -3.03, .57, 0, .02); rb(g, 1.72, .035, 2.3, DKG, -3.03, .8, 0, .02); for (let i = 0; i < 13; i++) SIDES.forEach(s => cyl(g, .013, .025, M.steel, -3.81 + i * .13, .826, s * 1.11));
+    for (let i = 0; i < 7; i++) { cyl(g, .036, .12, std(0x8C7F6C, .3, .7), -3.66 + i * .21, .87, -.98); } rb(g, 1.66, .16, .2, std(0xDDE1E4, .1, .5), -3.03, .91, -1.2, .02);
+    [[-3.45, .44, .22], [-2.62, .3, .2]].forEach(([x, w, h]) => bx(g, w, h, .012, RED, x, .58, -1.107)); [[-3.45, .34], [-2.62, .2]].forEach(([x, w]) => bx(g, w, .012, .014, PLATE, x, .62, -1.108));
+    [-3.4, -2.7].forEach(x => { cyl(g, .05, .1, std(0xC7B79A, .1, .4), x, .88, .3); });
+    g = eq('tx_conservator', V); cyl(g, .13, 1.3, BLK, -3.1, .7, 1.24 - .02, X90); rb(g, .14, .12, .14, std(0xC4B27A, .3, .5), -2.3, .74, 1.2); hose(g, [[-2.44, .72, 1.22], [-2.36, .73, 1.21], [-2.3, .74, 1.2]], .025, M.steel);
+    cyl(g, .055, .2, std(0xF2F4F5, .1, .4), -3.98, .6, -1.02); cyl(g, .062, .025, PLATE, -3.98, .71, -1.02); cyl(g, .062, .025, PLATE, -3.98, .49, -1.02); bx(g, .035, .12, .012, std(0xB65A4A, .1, .4), -3.98, .6, -1.074); hose(g, [[-3.98, .72, -1.02], [-3.98, .8, -1.0], [-3.86, .81, -.95]], .018, M.steel);   // silica gel breather, outer end
+    g = eq('tx_cooler', V); rb(g, .95, .5, 1.1, std(0x5F6A66, .5, .5), -1.62, .64, .55); for (let i = 0; i < 14; i++) bx(g, .02, .44, .02, BLK, -2.03 + i * .063, .64, 1.11); cyl(g, .11, .3, std(0x2B6A68, .5, .5), -1.75, .6, -.45, X90); hose(g, [[-2.2, .5, -.8], [-1.95, .52, -.95], [-1.5, .5, -1.0], [-1.25, .5, -.8], [-1.2, .5, -.2]], .05, BLK); rb(g, .12, .16, .12, BOX2, -1.5, .5, -1.0); bx(g, .03, .5, .5, DKG, -1.12, .62, -.95);
+    rb(g, .24, .26, .12, std(0xDDE1E4, .1, .5), -1.38, .74, -1.16); hose(g, [[-1.26, .72, -1.16], [-1.16, .78, -1.18], [-1.0, .84, -1.2]], .012);   // white junction box between the transformer and the ACU
+    g = eq('acu', V);                              // from the transformer end: radiator, narrow cubicle, main cubicle, cubicle with the shore supply socket
+    const zc = -.4, zd = 1.7, zf = zc - zd / 2; rb(g, 3.08, .6, zd, BOX, 1.09, .64, zc, .02);
+    bx(g, .5, .52, .02, BLK, -.18, .64, zf - .008); for (let i = 0; i < 16; i++) bx(g, .47, .008, .012, PLATE, -.18, .4 + i * .032, zf - .022);
+    [[.33, .43], [1.285, 1.42], [2.32, .57]].forEach(([x, w]) => bx(g, w, .52, .02, BOX2, x, .64, zf - .008)); [[.33, .2, .17], [.95, .22, .12], [1.7, .2, .1], [2.2, .22, .24]].forEach(([x, w, h], i) => bx(g, w, h, .01, i === 1 ? DKG : PLATE, x, .64, zf - .022)); [.2, .46, 2.07, 2.56].forEach(x => bx(g, .015, .14, .025, M.steel, x, .6, zf - .03));
+    cyl(g, .07, .1, BOX, 2.52, .85, zf - .06, Z90); cyl(g, .05, .14, std(0xAFC6CC, .4, .4), 2.52, .76, zf - .1); tag(g, 'SHORE SUPPLY', 2.24, .87, zf - .02, -1, .22, .04);
+    waterTank(3.38);
+    g = eq('reservoir', V); mainRes(g, 4.14, .19, 1.4); tankZ(g, -4.74, .2, .5, .7, TANK, -.8);
+    g = eq('ep_panel', V); endPanel(g, -4.72, .45); endPanel(g, 4.7); skid(g, 1.1, 2.1, 1, 1.16);
   }
   if (isD) {
-    g = eq('compressor', V);
-    add(g, rbox(2.3, .6, 1.2, .05), std(0x4A5B72, .55, .45), -3.1, .70, 0); [-3.7, -3.1].forEach(x => cyl(g, .13, .34, std(0x8D959E, .8, .35), x, 1.1, 0)); cyl(g, .22, .6, std(0x2B6A68, .45, .55), -2.2, .7, .0, [Math.PI / 2, 0, 0]); cyl(g, .16, .95, std(0xAEB6BF, .8, .35), -1.4, .75, 0, [Math.PI / 2, 0, 0]);
-    g = eq('battery', V); add(g, rbox(2.4, .5, 1.2, .05), std(0x6B5E3A, .45, .55), .5, .72, 0); for (let i = 0; i < 6; i++) add(g, new THREE.BoxGeometry(.04, .02, 1.1), std(0x3C3523, .4, .6), -.5 + i * .4, .99, 0);
-    g = eq('charger', V); add(g, rbox(1.2, .5, 1.0, .04), std(0x3E4C5E, .55, .45), 2.6, .72, 0); for (let i = 0; i < 7; i++) add(g, new THREE.BoxGeometry(.03, .38, .04), std(0x2A3440, .6, .5), 2.15 + i * .15, .7, .52);
-    g = eq('reservoir', V); [3.9, 4.4].forEach(x => cyl(g, .18, 1.0, std(0x6F7A86, .75, .4), x, .72, 0, [Math.PI / 2, 0, 0]));
-    g = eq('ep_panel', V); [[-5.35, .7, .8], [5.6, .7, .8]].forEach(([x, w, d]) => { add(g, rbox(w, .45, d, .04), std(0x4B5766, .55, .5), x, .73, 0); cyl(g, .05, .1, std(0xD33F33, .4, .5), x, .98, .15); cyl(g, .018, d + .5, std(0xAEB6BF, .8, .35), x + .1, .6, 0, [Math.PI / 2, 0, 0]); });
+    airUnit(-3.14, -.6, .42, 1.1);
+    batteryBox(.75, 1.73, 1.79); waterTank(2.42);
+    g = eq('charger', V); rb(g, .9, .5, .9, std(0x3E4C5E, .55, .45), 3.5, .68, 0); for (let i = 0; i < 7; i++) SIDES.forEach(s => bx(g, .03, .38, .04, DKG, 3.17 + i * .11, .68, s * .45));
+    g = eq('reservoir', V); mainRes(g, -3.55, .32, 2.1); twin(g, -5.42);
+    g = eq('ep_panel', V); endPanel(g, -4.55); endPanel(g, 4.76); skid(g, -1.53, 2.2, -1, -1.16);
   }
   if (isN) {
-    // NIDAAN: the NDTC also carries the compressor and battery box (depot, 21 Dec 2026). Their place on
-    // the NDTC underframe is not in the source PDFs: drawn shorter, in the two free bays between the
-    // reservoirs and the end panel (the bogie frames reach in to x = ±5.7).
-    g = eq('compressor', V);
-    add(g, rbox(.95, .6, 1.2, .05), std(0x4A5B72, .55, .45), 2.5, .70, 0); [2.25, 2.6].forEach(x => cyl(g, .13, .34, std(0x8D959E, .8, .35), x, 1.1, 0)); cyl(g, .2, .6, std(0x2B6A68, .45, .55), 2.75, .7, .0, [Math.PI / 2, 0, 0]);
-    g = eq('battery', V); add(g, rbox(1.5, .5, 1.2, .05), std(0x6B5E3A, .45, .55), 4.45, .72, 0); for (let i = 0; i < 4; i++) add(g, new THREE.BoxGeometry(.04, .02, 1.1), std(0x3C3523, .4, .6), 3.9 + i * .37, .99, 0);
-    g = eq('cc415', V); add(g, rbox(1.4, .45, .9, .04), std(0x4F5B6B, .5, .5), -3.4, .72, 0); for (let i = 0; i < 4; i++) add(g, new THREE.BoxGeometry(.02, .3, .6), dk(0x2A3440), -3.9 + i * .3, .72, .46);
-    g = eq('water_tank', V); add(g, rbox(2.2, .5, 1.05, .1), std(0xAEB6BF, .85, .35), -.9, .72, 0); cyl(g, .05, .1, dk(0x20252B), -1.5, .99, .2);
-    g = eq('reservoir', V); [1.3, 1.8].forEach(x => cyl(g, .18, 1.0, std(0x6F7A86, .75, .4), x, .72, 0, [Math.PI / 2, 0, 0]));
-    g = eq('ep_panel', V); [[-5.35, .7, .8], [5.6, .7, .8], [3.3, .5, .7]].forEach(([x, w, d]) => { add(g, rbox(w, .45, d, .04), std(0x4B5766, .55, .5), x, .73, 0); cyl(g, .05, .1, std(0xD33F33, .4, .5), x, .98, .15); cyl(g, .018, d + .5, std(0xAEB6BF, .8, .35), x + .1, .6, 0, [Math.PI / 2, 0, 0]); });
+    waterTank(-2.9); batteryBox(.95, 1.5, .02); airUnit(1.86, 3.1, 0, 1.5);
+    g = eq('cc415', V); rb(g, .7, .45, .9, std(0x4F5B6B, .5, .5), -3.72, .7, 0); SIDES.forEach(s => bx(g, .4, .14, .01, PLATE, -3.72, .76, s * .456));
+    g = eq('reservoir', V); mainRes(g, 3.5, .3, 2.0);
+    g = eq('ep_panel', V); endPanel(g, -4.7); endPanel(g, 4.7); skid(g, -1.2, 1.9, -1, -1.16);
   }
-  if (!isD) { g = eq('bio_tank', V); add(g, rbox(.9, .4, .5, .08), std(0x8D8A6E, .6, .5), -9.7, .78, 0); cyl(g, .04, .08, dk(0x20252B), -9.9, 1.0, 0); }
+  if (!isD) { g = eq('bio_tank', V); [-10.6, 10.6].forEach(x => SIDES.forEach(s => { rb(g, 1.3, .5, .5, std(0x8D8A6E, .6, .5), x, .7, s * 1.02, .06); cyl(g, .05, .1, DKG, x - .35, .98, s * 1.0); cyl(g, .04, .1, M.steel, x + .4, .45, s * 1.22, Z90); })); }
+  const BAKED = ['ltc', 'bcr', 'bcr_fan', 'cc415', 'line_reactor', 'converter_cooler', 'reservoir', 'ep_panel', 'water_tank', 'transformer', 'tx_conservator', 'tx_cooler', 'acu', 'compressor', 'battery', 'charger', 'bio_tank', 'door_operator'];
+  parts.forEach(p => { if (BAKED.includes(p.id)) bake(p.g); });
   g = eq('iv_coupler', V);
   ends.forEach(e => [-.5, .5].forEach(z => add(g, rbox(.45, .32, .42, .05), std(0x39414A, .5, .55), e * 10.6, .84, z)));
   const perf = tex(64, 64, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#000'; for (let y = 4; y < h; y += 8) for (let x = 4 + ((y / 8) % 2) * 4; x < w; x += 8) { c.beginPath(); c.arc(x, y, 2.2, 0, TAU); c.fill(); } }, [14, 4]);
@@ -1225,7 +1320,7 @@ function renderStatic() {
     <p class="t"><span class="conf S">Source</span> stated in the two reference presentations below. <span class="conf D">Drawing</span> read from the GA drawings inside them. <span class="conf G">General</span> from public supplier information or engineering convention; not in either PDF.</p>
     <h4>Documents</h4><ul class="pl">${SOURCES.map(s => `<li>${s.u ? `<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t)}</li>`).join('')}</ul>
     <div class="note"><b>For maintenance work</b> use the manuals, schedules and RDSO letters in the Maintenance Assistant library: they give the values and the steps. This model explains where things are and how they work.</div>
-    <h4>Limits of this model</h4><ul class="pl"><li>Positions of underframe equipment are read from the GA side view and are approximate.</li><li>The presentations do not give kVA, DC-link voltage, motor kW, bearing type or brake-chopper resistance, so none are shown as facts. Public figures for motor power range from 210 to 252 kW.</li><li>Bogie parts are modelled to be plausible and in proportion; the bogie slide photographs show the real arrangement.</li><li>The cab nose is modelled from photographs of the train (short blunt fibre-reinforced-plastic nose, wide windscreen, blue cheek swoosh) and public reports; the PDFs give no drawings of the cab end, so its exact curves and length are approximate. The pantograph design, lights and cab desk are likewise general.</li><li>Equipment positions under the DTC, TC and NDTC follow the SSB equipment table (what is fitted) but their exact order and sizes are approximate.</li><li>Coach numbers, the zone code, the train number and the destination board are illustrative and editable; the PDFs do not give real coach numbers.</li></ul>`;
+    <h4>Limits of this model</h4><ul class="pl"><li>Underframe equipment is placed from ICF’s layouts in the V2 maintenance manual, Volume II (pp. 28–32), and checked against an 8-car Medha and Knorr-Bremse rake at the depot (24 Dec 2026). Other makes and batches differ. Sizes across the coach are approximate.</li><li>These are not on the layouts or not yet confirmed, so their places are approximate: line reactor, 415 V changeover box, battery charger, battery disconnector (BD), DC link earthing switch box, the middle pneumatic panel of the MC, and the brake skid of the TC.</li><li>The presentations do not give kVA, DC-link voltage, motor kW, bearing type or brake-chopper resistance, so none are shown as facts. Public figures for motor power range from 210 to 252 kW.</li><li>Bogie parts are modelled to be plausible and in proportion; the bogie slide photographs show the real arrangement.</li><li>The cab nose is modelled from photographs of the train (short blunt fibre-reinforced-plastic nose, wide windscreen, blue cheek swoosh) and public reports; the PDFs give no drawings of the cab end, so its exact curves and length are approximate. The pantograph design, lights and cab desk are likewise general.</li><li>Coach numbers, the zone code, the train number and the destination board are illustrative and editable; the PDFs do not give real coach numbers.</li></ul>`;
 }
 function renderLayers() {
   $('layers').innerHTML = '';
@@ -1265,11 +1360,11 @@ function preset(p) {
 function setExplode(e) { state.target = e; $('explode').value = Math.round(e * 100); $('exv').textContent = Math.round(e * 100) + '%'; }
 
 /* ───────────────────────── 2D GA drawing ───────────────────────── */
-const EQ_GA = {
-  MC: [[-5.35, .7, 'End pneum. panel', 0], [-2.6, 3.2, 'Line & traction converter', 12], [-.3, .85, 'Brake chopper res.', 0], [.9, .5, 'Mid pneum.', 12], [3.85, 2.2, 'Fresh water 1,100 L', 0], [5.6, .8, 'End pneum. panel', 12]],
-  TC: [[-5.35, .7, 'End panel', 0], [-2.4, 3.4, 'Main transformer', 12], [1.7, 2.4, 'Auxiliary converter', 0], [3.65, .9, 'Air reservoirs', 12], [5.6, .7, 'End panel', 0]],
-  DTC: [[-5.35, .7, 'End panel', 0], [-3.1, 2.3, 'Compressor + dryer', 12], [.5, 2.4, 'Battery box', 0], [2.6, 1.2, 'Charger', 12], [4.15, 1.0, 'Reservoirs', 0], [5.6, .7, 'End panel', 12]],
-  NDTC: [[-5.35, .7, 'End panel', 0], [-3.4, 1.4, '415 V contactor', 12], [-.9, 2.2, 'Fresh water tank', 0], [1.55, 1.0, 'Reservoirs', 12], [2.5, .95, 'Compressor + dryer', 24], [3.3, .5, 'Mid panel', 0], [4.45, 1.5, 'Battery box', 12], [5.6, .7, 'End panel', 0]]
+const EQ_GA = {   // NIDAAN: same places as the 3D underframe (V2 manual, Vol II, pp. 28-32)
+  MC: [[-5.42, .7, 'Reservoirs', 24], [-4.72, .5, 'End panel', 0], [-3.35, 1.83, 'Converter, unit 1', 12], [-1.55, 1.1, 'Air reservoirs', 0], [0, .75, 'Water tank 1,100 L', 12], [1.4, .56, 'Brake resistor', 0], [3.35, 1.83, 'Converter', 12], [4.73, .5, 'End panel', 0]],
+  TC: [[-4.72, .5, 'End panel', 0], [-3.03, 1.65, 'Main transformer', 12], [-1.62, .95, 'Oil cooler', 0], [1.09, 3.08, 'Auxiliary converter', 12], [3.38, .75, 'Water tank', 0], [4.14, .4, 'Reservoir', 12], [4.75, .5, 'End panel', 24]],
+  DTC: [[-5.42, .7, 'Reservoirs', 24], [-4.55, .5, 'End panel', 0], [-3.55, .64, 'Main reservoir', 12], [-1.7, 2.4, 'Compressor + brake skid', 24], [.75, 1.73, 'Battery box', 12], [2.42, .75, 'Water tank', 0], [3.5, .9, 'Charger', 12], [4.76, .5, 'End panel', 0]],
+  NDTC: [[-4.7, .5, 'End panel', 0], [-3.72, .7, '415 V contactor', 12], [-2.9, .75, 'Water tank', 24], [-1.2, 1.9, 'Brake skid', 0], [.95, 1.5, 'Battery box', 12], [2.48, 1.24, 'Compressor + dryer', 0], [3.5, .6, 'Main reservoir', 12], [4.7, .5, 'End panel', 24]]
 };
 function drawGA() {
   const cv = $('ga'), dpr = Math.min(devicePixelRatio || 1, 2), r = cv.parentElement.getBoundingClientRect();
@@ -1325,8 +1420,8 @@ function drawGA() {
 
 /* ───────────────────────── callout pins ───────────────────────── */
 const PINS = {
-  DTC: [['nose', 'Streamlined cab nose', 'r'], ['windscreen', 'Cab windscreen', 'r'], ['headlight', 'LED headlight', 'r'], ['front_coupler', 'Front coupler + cover', 'r'], ['rmpu', 'Roof-mounted AC unit', 'r'], ['doors', 'Plug door', 'l'], ['gangway', 'Sealed gangway', 'l'], ['seats', 'Seating, 44', 'l'], ['cab_desk', 'Driver desk + displays', 'r'], ['compressor', 'Oil-free compressor', 'l'], ['battery', 'Battery box', 'l'], ['charger', 'Battery charger', 'r'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l']],
-  MC: [['rmpu', 'Roof-mounted AC unit', 'r'], ['windows', 'Continuous flush windows', 'l'], ['doors', 'Plug doors + sliding step', 'r'], ['gangway', 'Sealed gangway + fairing', 'r'], ['seats', 'Seating', 'l'], ['ceiling', 'Ceiling duct + diffuser', 'l'], ['ltc', 'Line & traction converter', 'l'], ['bcr', 'Brake chopper resistor', 'r'], ['water_tank', 'Fresh-water tank 1,100 L', 'r'], ['motor', 'Frame-suspended motors', 'l'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l'], ['coupler', 'Semi-permanent coupler', 'r']],
+  DTC: [['nose', 'Streamlined cab nose', 'r'], ['windscreen', 'Cab windscreen', 'r'], ['headlight', 'LED headlight', 'r'], ['front_coupler', 'Front coupler + cover', 'r'], ['rmpu', 'Roof-mounted AC unit', 'r'], ['doors', 'Plug door', 'l'], ['gangway', 'Sealed gangway', 'l'], ['seats', 'Seating, 44', 'l'], ['cab_desk', 'Driver desk + displays', 'r'], ['compressor', 'Oil-free compressor', 'l'], ['ep_panel', 'Brake skid and end panels', 'l'], ['battery', 'Battery box', 'l'], ['charger', 'Battery charger', 'r'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l']],
+  MC: [['rmpu', 'Roof-mounted AC unit', 'r'], ['windows', 'Continuous flush windows', 'l'], ['doors', 'Plug doors + sliding step', 'r'], ['gangway', 'Sealed gangway + fairing', 'r'], ['seats', 'Seating', 'l'], ['ceiling', 'Ceiling duct + diffuser', 'l'], ['ltc', 'Line & traction converters', 'l'], ['bcr', 'Brake chopper resistor', 'r'], ['water_tank', 'Fresh-water tank 1,100 L', 'r'], ['motor', 'Frame-suspended motors', 'l'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l'], ['coupler', 'Semi-permanent coupler', 'r']],
   TC: [['pantograph', 'Pantograph', 'r'], ['vcb', 'Vacuum circuit breaker', 'r'], ['surge_arrester', 'Surge arrester', 'l'], ['low_roof', 'Low-roof pocket + sleek duct', 'l'], ['rmpu', 'Roof-mounted AC unit', 'r'], ['windows', 'Continuous flush windows', 'l'], ['doors', 'Plug doors', 'r'], ['seats', 'Seating', 'l'], ['transformer', 'Main transformer', 'l'], ['acu', 'Auxiliary converter', 'r'], ['reservoir', 'Air reservoirs', 'r'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l']],
   NDTC: [['rmpu', 'Roof-mounted AC unit', 'r'], ['windows', 'Continuous flush windows', 'l'], ['doors', 'Plug doors', 'r'], ['gangway', 'Sealed gangway', 'r'], ['seats', 'Seating', 'l'], ['ceiling', 'Ceiling duct + diffuser', 'l'], ['cc415', '415 V changeover contactor', 'l'], ['compressor', 'Oil-free compressor', 'l'], ['battery', 'Battery box', 'r'], ['water_tank', 'Fresh-water tank', 'r'], ['livery', 'Coach ID + brand plates', 'l'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l'], ['coupler', 'Semi-permanent coupler', 'r']]
 };

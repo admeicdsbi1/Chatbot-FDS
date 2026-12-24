@@ -61,6 +61,7 @@ test("every module tile and path step opens its page", async ({ page, request })
 });
 
 test("3D glimpse: its pictures load and every link opens the viewer at a real part", async ({ page, request }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });   // the views take turns on a timer: hold still what is checked
   await mockApi(page);
   await page.goto("/");
   const g = page.locator("[data-glimpse]");

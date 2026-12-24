@@ -171,3 +171,23 @@ test("the coach flies in to one bogie's calipers on the marked coach", async ({ 
   expect(Math.abs(Math.abs(at.x) - 7.45)).toBeLessThan(0.5);   // one bogie (at +-7.45), not both
   expect(at.labels).toBe("focus");
 });
+
+test("a brake-cock step shows the brake skid from the side its cocks are on", async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.goto("/troubleshoot#driver/parking-brake-stuck");   // openScene() keeps the 3D view out
+  await page.addStyleTag({ content: "nextjs-portal{display:none}" });
+  for (const coach of [3, 14]) {   // both are TCs, one in each half of the rake
+    await page.locator(`[data-coach="${coach}"]`).click();
+    for (let k = 0; k < 8 && !(await page.locator("[data-step]").innerText()).includes("Isolate respective coach parking brake"); k++) await page.locator("[data-next]").click();
+    await expect(page.locator("[data-site]")).toContainText("red handle on the right of panel B01");
+    await expect.poll(() => page.frame({ url: /coach\.html/ }), { timeout: 30_000 }).toBeTruthy();
+    const cam = await page.frame({ url: /coach\.html/ })!.waitForFunction((pos) => {
+      const V = (window as any).__coach;
+      if (!V || V.state.sel !== "ep_panel" || V.state.pos !== pos || V.cam.tDist > 8) return false;
+      return { z: V.cam.tTgt.z, side: Math.cos(V.cam.tYaw), pitch: V.cam.tPitch };
+    }, coach, { timeout: 120_000 }).then((h) => h.jsonValue()) as { z: number; side: number; pitch: number };
+    expect(Math.abs(cam.z)).toBeGreaterThan(0.6);   // one side of the coach, not its middle
+    expect(Math.sign(cam.side)).toBe(Math.sign(cam.z));
+    expect(cam.pitch).toBeLessThan(0.2);
+  }
+});

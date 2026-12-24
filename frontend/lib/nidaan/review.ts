@@ -47,10 +47,6 @@ const WALK = [
   "Close-up: the plate of every large box",
 ];
 const MODEL: ModelItem[] = [
-  { id: "model:ndtc-compressor", kind: "model", title: "Main air compressor on the NDTC", part: "VB-4.10", pn: "Oil-free air compressor and air dryer", coach: "NDTC",
-    ask: "Where under the NDTC are the main air compressor and its dryer?", note: "Drawn in a free underframe bay (21 Dec 2026), not from a drawing." },
-  { id: "model:ndtc-battery", kind: "model", title: "Battery box on the NDTC", part: "VB-4.11", pn: "Battery box (110 V DC)", coach: "NDTC",
-    ask: "Where under the NDTC is the battery box?", note: "Drawn in a free underframe bay (21 Dec 2026), not from a drawing." },
   { id: "model:bc-pressure-switch", kind: "model", title: "BC pressure switch", part: "VB-5.29", pn: "Brake cylinder units", coach: "TC",
     ask: "Where is a coach's BC pressure switch, the one the Min1 brake applied loop screen reads: which panel, and what does its plate say?",
     note: "The procedure for EP stuck through the BC pressure switch points here. The 3D model shows the brake cylinders; the switch is not drawn, and the SMI does not say where it is." },
@@ -64,16 +60,19 @@ const MODEL: ModelItem[] = [
     ask: "Which axle ends carry the axle earthing unit (ERCU)?",
     note: `Its troubleshooting table points here. ${GENERAL}` },
   { id: "model:underframe-dtc", kind: "model", title: "Underframe of the DTC: what hangs where", part: "VB-4.1", pn: "Underframe with centre sill", coach: "DTC",
-    ask: "In what order does the equipment hang under a DTC, and on which side?",
-    note: "The 3D model draws, from the gangway end to the cab: end panel, compressor with dryer, battery box, battery charger, two air reservoirs, end panel. The order and sizes are approximate.",
+    ask: "Is the 3D model right for the DTC, and where are the battery charger and the battery disconnector?",
+    known: "Redrawn from ICF's layout (V2 manual, Volume II, p. 28) and the depot photos of 24 Dec 2026. From the gangway end to the cab: reservoirs, end panel, main reservoir, compressor with the brake skid in front of it on the left, battery box, water tank, end panel.",
+    note: "Not on the layout, so approximate: the battery charger and the battery disconnector.",
     shots: WALK },
   { id: "model:underframe-mc", kind: "model", title: "Underframe of an MC: what hangs where", part: "VB-4.1", pn: "Underframe with centre sill", coach: "MC",
-    ask: "In what order does the equipment hang under an MC, and on which side? Do the MCs of one basic unit differ?",
-    note: "The 3D model draws, from the electrical cabinet end to the other end: line reactor, end panel, traction converter with its cooler, brake resistor with its fan and the 415 V changeover box, middle panel, two air reservoirs, water tank, end panel. The order is approximate.",
+    ask: "Which panel of an MC carries its EP, MR and parking brake cocks? And is the DC link earthing switch box at the electrical cabinet end or the other end?",
+    known: "Redrawn from ICF's layout (V2 manual, Volume II, p. 29) and the depot video of 24 Dec 2026. From the electrical cabinet end to the other end: end panel, converter, two air reservoirs, water tank across the coach, brake resistor, converter, end panel.",
+    note: "ICF's layout has no middle pneumatic panel on an MC; the SSB presentation has one. Approximate: that panel, the line reactor, the 415 V changeover box and the earthing switch box.",
     shots: WALK },
   { id: "model:underframe-tc", kind: "model", title: "Underframe of the TC: what hangs where", part: "VB-4.1", pn: "Underframe with centre sill", coach: "TC",
-    ask: "In what order does the equipment hang under a TC, and on which side?",
-    note: "The 3D model draws, from the electrical cabinet end to the other end: end panel, transformer with its cooler and conservator, middle panel, auxiliary converter, two air reservoirs, end panel. The order is approximate.",
+    ask: "Where does the TC's brake skid (panels B01 and B02) hang: on which side, and beside which equipment?",
+    known: "Redrawn from ICF's layout (V2 manual, Volume II, p. 30) and the depot video of 24 Dec 2026. From the electrical cabinet end to the other end: end panel, transformer, oil cooler, auxiliary converter, water tank, air reservoir, end panel.",
+    note: "On ICF's layout the skid is between the transformer and the auxiliary converter; on the rake seen it is not there. The model puts it behind the auxiliary converter, on the right side: approximate.",
     shots: [...WALK, "Close-up: the transformer's oil level gauge, silica gel breather, oil pump and cooler"] },
   { id: "model:pb-manual-release", kind: "model", title: "Parking brake: manual release handles", part: "VB-5.7", pn: "Compact brake caliper units", coach: "TC",
     ask: "Where on each axle is the parking brake released by hand, and from which side is it reached?",
@@ -105,10 +104,6 @@ const MODEL: ModelItem[] = [
     ask: "Do the axle boxes carry temperature strips or probes, and where on the box?",
     note: `For the hot axle case. ${GENERAL}`,
     shots: ["Wide: one axle box from the side", "Close-up: the strip or probe, readable", "Close-up: the end cover of each axle box type on the bogie (plain, speed sensor, earthing)"] },
-  { id: "model:toilet-tank", kind: "model", title: "Bio-toilet tank and toilets: which end", part: "VB-4.16", pn: "Bio-vacuum toilet retention tank", coach: "TC",
-    ask: "At which end of the coach are the toilets, and is the tank under them?",
-    note: "The 3D model draws the tank at the opposite end from the toilets, which is probably wrong.",
-    shots: ["Wide: the tank from the side of the coach, with the nearest bogie in view", "Close-up: the tank's plate and valves"] },
   { id: "model:saloon-safety", kind: "model", title: "Alarm unit, fire extinguishers and emergency window", part: "VB-3.23", pn: "Passenger emergency alarm unit", coach: "TC",
     ask: "How many alarm units, extinguishers and emergency windows does a coach have, and where?",
     note: `Counts and places in the 3D model are typical ones. ${GENERAL}`,
@@ -174,12 +169,11 @@ export const PLAN: Record<Priority, [id: string, area: Area][]> = {
   1: [
     ["photo:rake-identity", "ends"],
     ["photo:pneumatic-panels", "under"],
-    ["ddu:parking-brake-stuck:7", "under"],
-    ["model:bc-pressure-switch", "under"],
+    ["model:bc-pressure-switch", "under"],
     ["model:pb-manual-release", "bogie"],
     ["model:air-spring-fittings", "bogie"],
-    ["photo:crw-panel", "cab"],
-    ["photo:electrical-cabinet", "inside"],
+    ["photo:crw-panel", "cab"],
+    ["photo:electrical-cabinet", "inside"],
     ["ddu:emergency-off-loop-triggered:1", "inside"],
   ],
   2: [
@@ -203,7 +197,6 @@ export const PLAN: Record<Priority, [id: string, area: Area][]> = {
     ["model:earthing-unit", "bogie"],
     ["model:axle-temp-strips", "bogie"],
     ["model:aux-compressor", "under"],
-    ["model:toilet-tank", "under"],
     ["model:saloon-door", "inside"],
     ["ts:monoblock-water-pump-cec", "under"],
     ["ts:pail-light-ensave", "inside"],
@@ -212,19 +205,14 @@ export const PLAN: Record<Priority, [id: string, area: Area][]> = {
   4: [
     ["photo:front-coupler", "ends"],
     ["photo:tc-roof", "roof"],
-    ["model:ndtc-compressor", "under"],
-    ["model:ndtc-battery", "under"],
   ],
 };
 /** What a document already says about a question from the data, and the item whose photos can answer it. */
 const EXTRA: Record<string, { known?: string; shownBy?: string }> = {
-  "ddu:parking-brake-stuck:7": { shownBy: "photo:pneumatic-panels", known: "Knorr-Bremse: the PB release cock in panel B01 of the middle skid (ICF, 22 Jun 2026). Faiveley: the RIPB cock on the brake panel (towing procedure Rev-01)." },
-  "model:bc-pressure-switch": { shownBy: "photo:pneumatic-panels" },
+  "model:bc-pressure-switch": { shownBy: "photo:pneumatic-panels" },
   "ddu:emergency-off-loop-triggered:1": { shownBy: "photo:electrical-cabinet" },
   "driver:f1-coupler-disconnected-while-running": { shownBy: "model:f1-f2-couplers" },
   "driver:f2-coupler-disconnected-while-running": { shownBy: "model:f1-f2-couplers" },
-  "model:ndtc-compressor": { known: "An 8-car rake has no NDTC: leave this for a 16-car or 20-car rake." },
-  "model:ndtc-battery": { known: "An 8-car rake has no NDTC: leave this for a 16-car or 20-car rake." },
 };
 const PLACED = new Map(Object.entries(PLAN).flatMap(([p, l]) => l.map(([id, area], k) => [id, { priority: +p as Priority, area, k }] as const)));
 
