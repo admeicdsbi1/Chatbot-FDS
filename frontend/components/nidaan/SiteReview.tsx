@@ -7,8 +7,8 @@ import { useSession } from "@/lib/nidaan/api";
 import { pageUrl } from "@/lib/nidaan/cards";
 import { enqueue, flush, pending, type Op } from "@/lib/nidaan/outbox";
 import {
-  COACHES, EMPTY, MAX_VIDEO, PLACES, listAnswers, reviewItems, shrink,
-  type Answer, type Media, type MediaKind, type ReviewItem, type Saved,
+  AREAS, COACHES, EMPTY, MAX_VIDEO, PLACES, listAnswers, reviewItems, shrink,
+  type Answer, type Area, type Media, type MediaKind, type ReviewItem, type Saved,
 } from "@/lib/nidaan/review";
 import { S } from "@/lib/nidaan/strings";
 import type { Troubleshoot } from "@/lib/nidaan/troubleshoot";
@@ -26,6 +26,7 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ text: string; bad?: string[] } | null>(null);
   const [filter, setFilter] = useState<Filter>("open");
+  const [area, setArea] = useState<Area | "all">("all");
 
   const reload = useCallback(async () => {
     setQueue(await pending().catch(() => []));
@@ -77,7 +78,9 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
   const waitingAnswer = new Set(queue.filter((o) => o.op === "answer").map((o) => o.item));
   const answered = (i: ReviewItem) => !!server[i.id]?.answer || waitingAnswer.has(i.id);
   const done = items.filter(answered).length;
-  const shown = items.filter((i) => filter === "all" || (filter === "answered") === answered(i));
+  const inFilter = items.filter((i) => filter === "all" || (filter === "answered") === answered(i));
+  const shown = inFilter.filter((i) => area === "all" || i.area === area);
+  const groups = ([1, 2, 3, 4] as const).map((p) => ({ p, list: shown.filter((i) => i.priority === p) })).filter((g) => g.list.length);
   const ids = new Set(items.map((i) => i.id));
   const closed = Object.entries(server).filter(([id, s]) => !ids.has(id) && s.answer);
   const chip = (on: boolean) => `rounded-full border px-3 py-1 text-[0.78rem] ${on ? "border-accent bg-accent/10 font-semibold text-accent" : "border-line/25 text-ink-dim"}`;
@@ -87,9 +90,10 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
       <NidaanHeader session={session} />
       <main className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-4">
         <PageHead eyebrow={S.rev.nav} title={S.rev.title} lead={S.rev.intro} />
+        <ul className="list-disc space-y-1 pl-5 text-[0.8rem] leading-snug text-ink-dim">{S.rev.tips.map((t) => <li key={t}>{t}</li>)}</ul>
 
         <div className="sticky top-[var(--nav-h)] z-20 -mx-3 flex flex-wrap items-center gap-2 border-b border-line/15 bg-bg-base/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4">
-          <span className="text-[0.8rem] font-semibold text-ink" data-counts>{S.rev.counts(done, items.length)}</span>
+          <span className="hidden text-[0.8rem] font-semibold text-ink sm:inline" data-counts>{S.rev.counts(done, items.length)}</span>
           {queue.length > 0 && (
             <span className="flex items-center gap-1 text-[0.78rem] text-accent-amber" data-waiting={queue.length}>
               <CloudOff size={14} aria-hidden /> {S.rev.waiting(queue.length)}</span>
@@ -103,6 +107,12 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
             <button key={f} type="button" onClick={() => setFilter(f)} className={chip(filter === f)} data-filter={f} aria-pressed={filter === f}>
               {S.rev[f]} {f === "open" ? items.length - done : f === "answered" ? done : items.length}</button>
           ))}
+          <div className="-mx-3 flex w-[calc(100%+1.5rem)] gap-1.5 overflow-x-auto px-3 pb-0.5">
+            {(["all", ...AREAS] as const).map((a) => (
+              <button key={a} type="button" onClick={() => setArea(a)} className={`shrink-0 ${chip(area === a)}`} data-area={a} aria-pressed={area === a}>
+                {S.rev.areas[a]} {a === "all" ? inFilter.length : inFilter.filter((i) => i.area === a).length}</button>
+            ))}
+          </div>
         </div>
         {msg && (
           <div role="status" className={`text-[0.8rem] ${msg.bad ? "text-accent-red" : "text-ink-dim"}`} data-msg>
@@ -110,9 +120,16 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
           </div>
         )}
 
-        <ul className="space-y-3">
-          {shown.map((i) => <li key={i.id}><ItemCard item={i} saved={server[i.id]} queue={queue.filter((o) => o.item === i.id)} put={put} /></li>)}
-        </ul>
+        {groups.map(({ p, list }) => (
+          <section key={p} className="space-y-3 pt-2" data-priority={p}>
+            <h2 className="text-[1rem] font-semibold leading-snug text-ink">{p}. {S.rev.priority[p][0]}
+              <span className="block text-[0.78rem] font-normal text-ink-dim">{S.rev.priority[p][1]}</span></h2>
+            <ul className="space-y-3">
+              {list.map((i) => <li key={i.id}><ItemCard item={i} saved={server[i.id]} queue={queue.filter((o) => o.item === i.id)} put={put} /></li>)}
+            </ul>
+          </section>
+        ))}
+        {!groups.length && <p className="text-[0.85rem] text-ink-dim">{S.rev.nothing}</p>}
 
         {closed.length > 0 && (
           <section className="space-y-1 pt-3">
@@ -168,7 +185,7 @@ function ItemCard({ item, saved, queue, put }: {
     <details className="group rounded-xl border border-line/15 bg-bg-card" data-item={item.id} data-status={status}>
       <summary className="flex cursor-pointer list-none items-start gap-2 px-3.5 py-3">
         <span className="min-w-0 flex-1">
-          <span className="block text-[0.68rem] font-semibold uppercase tracking-wide text-accent">{S.rev.kinds[item.kind]}</span>
+          <span className="block text-[0.68rem] font-semibold uppercase tracking-wide text-accent">{S.rev.areas[item.area]} · {S.rev.kinds[item.kind]}</span>
           <span className="block text-[0.9rem] font-medium leading-snug text-ink">{item.title}</span>
         </span>
         <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.68rem] font-semibold ${tag}`}>
@@ -184,6 +201,14 @@ function ItemCard({ item, saved, queue, put }: {
               {item.src.doc?.t ? `${item.src.doc.t}, ` : ""}{S.rev.source(item.src.p)}</a>}
           </p>
         )}
+        {item.known && <p className="text-[0.82rem] leading-snug text-ink" data-known><b>{S.rev.known}</b> {item.known}</p>}
+        {item.shots && (
+          <div data-shots>
+            <span className={label}>{S.rev.shots}</span>
+            <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-[0.85rem] leading-snug text-ink">{item.shots.map((t) => <li key={t}>{t}</li>)}</ol>
+          </div>
+        )}
+        {item.shownBy && <p className="text-[0.82rem] leading-snug text-ink">{S.rev.shownBy(item.shownBy)}</p>}
         {item.note && <p className="text-[0.78rem] text-accent-amber">{item.note}</p>}
 
         <div className="rounded-lg bg-bg-sunken px-3 py-2 text-[0.8rem]">

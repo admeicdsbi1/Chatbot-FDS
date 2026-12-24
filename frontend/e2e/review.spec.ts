@@ -1,7 +1,7 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { reviewItems } from "../lib/nidaan/review";
+import { AREAS, PLAN, reviewItems } from "../lib/nidaan/review";
 import type { Troubleshoot } from "../lib/nidaan/troubleshoot";
 
 // The site review (/review) against a stand-in for backend/review.py.
@@ -77,6 +77,33 @@ test("the list is every uncertain place in the data, with ids the server accepts
     expect(p!.coach_types, i.id).toContain(i.guess!.coach);
   }
   expect(ITEMS.find((i) => i.id === ITEM)).toMatchObject({ quote: "Isolate PB applied loop through PB isolation switch", guess: undefined });
+});
+
+test("every item has its place in the order, and the list follows it", () => {
+  const plan = Object.values(PLAN).flat().map(([id]) => id);
+  expect(new Set(plan).size).toBe(plan.length);
+  expect(ITEMS.map((i) => i.id)).toEqual(plan);   // a line whose item has dropped out of the data is removed from PLAN
+  for (const i of ITEMS) {
+    expect(AREAS).toContain(i.area);
+    expect(i.guess?.coach === "NDTC", i.id).toBe(i.id.startsWith("model:ndtc-"));   // an 8-car rake has no NDTC
+  }
+  expect(ITEMS.find((i) => i.id === "ddu:parking-brake-stuck:7")!.shownBy).toBe("Pneumatic panels, end and middle");
+  expect(ITEMS.filter((i) => i.id.startsWith("model:ndtc-")).map((i) => i.priority)).toEqual([4, 4]);
+});
+
+test("the list is in priority groups, and a place shows only what is there", async ({ page }) => {
+  await fakeApi(page);
+  await asRole(page, "admin");
+  await page.goto("/review");
+  await expect(page.locator("[data-priority]")).toHaveCount(4);
+  await expect(page.locator("[data-item]").first()).toHaveAttribute("data-item", "photo:rake-identity");
+  await page.addStyleTag({ content: "nextjs-portal{display:none}" });
+  await page.locator('[data-area="cab"]').click();
+  await expect(page.locator("[data-item]")).toHaveCount(ITEMS.filter((i) => i.area === "cab").length);
+  const card = page.locator('[data-item="photo:crw-panel"]');
+  await card.locator("summary").click();
+  await expect(card.locator("[data-shots] li")).toHaveCount(4);
+  await expect(card.locator("[data-known]")).toContainText("PB ISO");
 });
 
 test("the page is for the admin only", async ({ page }) => {
@@ -157,7 +184,7 @@ test("a photo is made small on the phone, and a retried upload keeps its id", as
   const jpg = body.subarray(body.indexOf(Buffer.from([0xff, 0xd8, 0xff])));
   const sof = jpg.findIndex((b, i) => b === 0xff && (jpg[i + 1] === 0xc0 || jpg[i + 1] === 0xc2));
   const h = jpg.readUInt16BE(sof + 5), w = jpg.readUInt16BE(sof + 7);
-  expect([w, h]).toEqual([1600, 1200]);
+  expect([w, h]).toEqual([2400, 1800]);
   expect(jpg.length).toBeLessThan(original / 2);
 });
 
