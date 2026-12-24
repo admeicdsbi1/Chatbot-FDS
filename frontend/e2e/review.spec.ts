@@ -7,7 +7,7 @@ import type { Troubleshoot } from "../lib/nidaan/troubleshoot";
 // The site review (/review) against a stand-in for backend/review.py.
 const DATA: Troubleshoot = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "troubleshoot.json"), "utf8"));
 const ITEMS = reviewItems(DATA);
-const ITEM = "ddu:parking-brake-stuck:8";
+const ITEM = "ddu:emergency-off-loop-triggered:1";
 const API = "http://localhost:8000/api/review";
 
 type Call = { method: string; url: string; body: Buffer | null; type: string };
@@ -61,7 +61,7 @@ test("the list is every uncertain place in the data, with ids the server accepts
   for (const id of want) expect(ids).toContain(id);
   // every scene question is asked, and once: scenes share places (the compressor switch, the MR cocks)
   const steps = DATA.enroute.items.flatMap((e) => e.ddu?.steps || []);
-  for (const s of steps) if (s.where || s.near) expect(s.ask).toBeTruthy();
+  for (const s of steps) if (s.where || s.near) expect(s.ask || s.site).toBeTruthy();
   const asks = ITEMS.filter((i) => i.kind === "scene").map((i) => i.ask);
   expect(new Set(asks).size).toBe(asks.length);
   expect(new Set(asks)).toEqual(new Set(steps.flatMap((s) => (s.ask ? [s.ask] : []))));
@@ -76,7 +76,7 @@ test("the list is every uncertain place in the data, with ids the server accepts
     expect(i.guess!.pn, i.id).toBe(p!.name);
     expect(p!.coach_types, i.id).toContain(i.guess!.coach);
   }
-  expect(ITEMS.find((i) => i.id === ITEM)).toMatchObject({ quote: "Isolate PB applied loop through PB isolation switch", guess: undefined });
+  expect(ITEMS.find((i) => i.id === ITEM)).toMatchObject({ quote: "If the EOL triggering is not an intentional action, Then check the MCBs of EOL loop in TC coach." });
 });
 
 test("every item has its place in the order, and the list follows it", () => {
@@ -161,7 +161,7 @@ test("a photo is made small on the phone, and a retried upload keeps its id", as
     const g = c.getContext("2d")!;
     for (let i = 0; i < 400; i++) { g.fillStyle = `hsl(${i * 7},60%,50%)`; g.fillRect((i * 97) % 4000, (i * 61) % 3000, 300, 200); }
     const b: Blob = await new Promise((ok) => c.toBlob((x) => ok(x!), "image/jpeg", 0.95));
-    const input = document.querySelector<HTMLInputElement>('[data-item="ddu:parking-brake-stuck:8"] [data-shoot="wide"]')!;
+    const input = document.querySelector<HTMLInputElement>('[data-item="ddu:emergency-off-loop-triggered:1"] [data-shoot="wide"]')!;
     const dt = new DataTransfer();
     dt.items.add(new File([b], "IMG_0001.jpg", { type: "image/jpeg" }));
     input.files = dt.files;

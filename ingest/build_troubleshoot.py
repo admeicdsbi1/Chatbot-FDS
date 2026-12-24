@@ -124,7 +124,7 @@ def attach_scenes(items, scenes, text, names, problems, pdf=None):
                 problems.append(f"{where}: softkey {st['key']!r} is not on the screen")
             if st.get("cam") and st["cam"] not in CAMERAS:
                 problems.append(f"{where}: no viewer camera {st['cam']!r}")
-            if (st.get("where") or st.get("near")) and not st.get("ask"):
+            if (st.get("where") or st.get("near")) and not (st.get("ask") or st.get("site")):
                 problems.append(f"{where}: an uncertain place needs a question for the site review ('ask')")
             pid = st.get("part")
             if not pid:

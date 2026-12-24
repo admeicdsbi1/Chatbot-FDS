@@ -98,6 +98,7 @@ function StepPlace({ st, marked, cars }: { st: DduStep; marked: number; cars: Ca
       {st.part ? <>{S.ddu.shownOn}: <span className="text-ink-dim">{st.pn}</span> <span className="font-mono">({st.part} · {LABELS[cars][pos - 1]} {FORMATIONS[cars][pos - 1]})</span>
         {st.near && <span className="ml-1.5 rounded bg-accent-amber/15 px-1 text-accent-amber">{S.ddu.near}</span>}</> : null}
       {st.where && <span className="block text-accent-amber">{st.where}</span>}
+      {st.site && <span className="mt-0.5 block text-ink-dim" data-site>{st.site}</span>}
     </p>
   );
 }

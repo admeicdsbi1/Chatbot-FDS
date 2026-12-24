@@ -74,7 +74,7 @@ test("each step's view goes to the right coach: cab steps to C1, unit steps to t
   expect(stepPos(unit, 14)).toBe(16);
   expect(stepPos(unit, 14, 20)).toBe(13);   // on 20 cars C14 is in the third middle unit, BU5
   expect(stepView(fault, 18, 20)).toMatchObject({ cars: 20, coach_position: "C18" });
-  const none = pb.steps.find((s) => !s.part)!;
+  const none = { ...fault, part: undefined };   // a step whose place is not known: the coach only
   expect(stepView(none, 5)).toEqual({ type: "vb:view", cars: 16, coach_position: "C5", labels: "focus", camera: "assembled" });
 });
 

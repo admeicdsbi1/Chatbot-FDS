@@ -174,21 +174,12 @@ export const PLAN: Record<Priority, [id: string, area: Area][]> = {
   1: [
     ["photo:rake-identity", "ends"],
     ["photo:pneumatic-panels", "under"],
-    ["ddu:parking-brake-stuck:7", "under"],
-    ["ddu:ep-brake-stuck:3", "under"],
-    ["ddu:majority-bp-drop:4", "under"],
-    ["ddu:mr-pressure-low:7", "under"],
-    ["model:bc-pressure-switch", "under"],
-    ["ddu:train-crossed-the-suspension-fail-speed-limit:4", "under"],
+    ["ddu:parking-brake-stuck:7", "under"],
+    ["model:bc-pressure-switch", "under"],
     ["model:pb-manual-release", "bogie"],
     ["model:air-spring-fittings", "bogie"],
-    ["photo:crw-panel", "cab"],
-    ["ddu:ep-brake-stuck-detected-by-the-bc-pressure-switch:6", "cab"],
-    ["ddu:parking-brake-stuck:8", "cab"],
-    ["ddu:mr-pressure-low:2", "cab"],
-    ["ddu:door-open:3", "cab"],
-    ["photo:electrical-cabinet", "inside"],
-    ["ddu:emergency-brake-loop-triggered:6", "inside"],
+    ["photo:crw-panel", "cab"],
+    ["photo:electrical-cabinet", "inside"],
     ["ddu:emergency-off-loop-triggered:1", "inside"],
   ],
   2: [
@@ -227,17 +218,8 @@ export const PLAN: Record<Priority, [id: string, area: Area][]> = {
 };
 /** What a document already says about a question from the data, and the item whose photos can answer it. */
 const EXTRA: Record<string, { known?: string; shownBy?: string }> = {
-  "ddu:parking-brake-stuck:7": { shownBy: "photo:pneumatic-panels", known: "Knorr-Bremse: the PB release cock in panel B01 of the middle skid (ICF, 22 Jun 2026). Faiveley: the RIPB cock on the brake panel (towing procedure Rev-01)." },
-  "ddu:ep-brake-stuck:3": { shownBy: "photo:pneumatic-panels", known: "Knorr-Bremse: two cocks in panel B02. Faiveley: the RIBK cock on the brake panel (both from the towing procedure Rev-01). Which cock serves which bogie is not stated." },
-  "ddu:majority-bp-drop:4": { shownBy: "photo:pneumatic-panels", known: "On a DTC the towing procedure Rev-01 shows a BP isolating cock in the driver's desk, at the bottom left on the LP's side. For the other coaches it is not stated." },
-  "ddu:mr-pressure-low:7": { shownBy: "photo:pneumatic-panels" },
-  "ddu:train-crossed-the-suspension-fail-speed-limit:4": { shownBy: "photo:pneumatic-panels" },
-  "model:bc-pressure-switch": { shownBy: "photo:pneumatic-panels" },
-  "ddu:ep-brake-stuck-detected-by-the-bc-pressure-switch:6": { shownBy: "photo:crw-panel", known: "CRW means Cab Rear Wall. Still to say: which side of the wall, behind the LP or the ALP." },
-  "ddu:parking-brake-stuck:8": { shownBy: "photo:crw-panel", known: "ICF's letter of 22 Jun 2026 shows PB ISO in the last row of the CRW panel of the occupied cab." },
-  "ddu:mr-pressure-low:2": { shownBy: "photo:crw-panel", known: "The CRW panel sheet shows START ALL MAC, a yellow push button, in the fifth row." },
-  "ddu:door-open:3": { shownBy: "photo:crw-panel", known: "The CRW panel sheet shows ADCR BYPASS in the third row." },
-  "ddu:emergency-brake-loop-triggered:6": { shownBy: "photo:electrical-cabinet" },
+  "ddu:parking-brake-stuck:7": { shownBy: "photo:pneumatic-panels", known: "Knorr-Bremse: the PB release cock in panel B01 of the middle skid (ICF, 22 Jun 2026). Faiveley: the RIPB cock on the brake panel (towing procedure Rev-01)." },
+  "model:bc-pressure-switch": { shownBy: "photo:pneumatic-panels" },
   "ddu:emergency-off-loop-triggered:1": { shownBy: "photo:electrical-cabinet" },
   "driver:f1-coupler-disconnected-while-running": { shownBy: "model:f1-f2-couplers" },
   "driver:f2-coupler-disconnected-while-running": { shownBy: "model:f1-f2-couplers" },

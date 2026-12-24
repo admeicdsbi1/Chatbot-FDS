@@ -1,5 +1,5 @@
 {
-  "about": "Driver-display scenes for the troubleshooting explorer: what the DDU shows for a fault and the isolation steps, each step quoted as the SMI En-route Troubleshooting (VB/SMI/E/18) prints it, with the PDF page it is on and the part the 3D coach shows for it. Text keeps the SMI's own spelling as the knowledge base's text and the PDF's text layer give it. 'at': which coach the step is shown on: 'fault' = the coach the presenter marks as faulty, 'cab' = the leading DTC (C1), 'bu' = the DTC/NDTC of the marked coach's basic unit. A step with no part says where its item is not stated in the SMI. 'ask' is the question the site review page (/review) puts to the depot for a step whose place is uncertain; every step with 'where' or 'near' has one. 'start' is the coach marked when the scene opens (default C5), for a procedure that names its coach. 'effect' is left out where the SMI states none. 'text_p': the page the knowledge base files a screen's title and conditions under, where that is not the page of its picture ('screen_p'). Where both the knowledge base and the text layer lost a screen's text, it is read off the picture into ingest/ddu_screen_text.json. Checked by ingest/build_troubleshoot.py; placements are for depot review.",
+  "about": "Driver-display scenes for the troubleshooting explorer: what the DDU shows for a fault and the isolation steps, each step quoted as the SMI En-route Troubleshooting (VB/SMI/E/18) prints it, with the PDF page it is on and the part the 3D coach shows for it. Text keeps the SMI's own spelling as the knowledge base's text and the PDF's text layer give it. 'at': which coach the step is shown on: 'fault' = the coach the presenter marks as faulty, 'cab' = the leading DTC (C1), 'bu' = the DTC/NDTC of the marked coach's basic unit. A step with no part says where its item is not stated in the SMI. 'ask' is the question the site review page (/review) puts to the depot for a step whose place is uncertain; every step with 'where' or 'near' has one, unless 'site' gives the depot's answer to it. 'start' is the coach marked when the scene opens (default C5), for a procedure that names its coach. 'effect' is left out where the SMI states none. 'text_p': the page the knowledge base files a screen's title and conditions under, where that is not the page of its picture ('screen_p'). Where both the knowledge base and the text layer lost a screen's text, it is read off the picture into ingest/ddu_screen_text.json. Checked by ingest/build_troubleshoot.py; placements are for depot review.",
   "scenes": {
     "ep-brake-stuck": {
       "unit": "coach",
@@ -19,7 +19,7 @@
       "steps": [
         { "t": "Go to brake screen, release the holding brake(Ensure parking brake is applied in this state for safety)", "p": 9, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "key": "Brake" },
         { "t": "After releasing the holding brake, If any of the pressure is not becoming 0, then it is an indication that brake is applied.", "p": 9, "part": "VB-5.7", "at": "fault", "cam": "bogie" },
-        { "t": "Isolate the EP brake in that bogie/coach manually using EP isolation cock.", "p": 9, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is the EP isolation cock of a bogie: which pneumatic panel, and what does its plate say?" },
+        { "t": "Isolate the EP brake in that bogie/coach manually using EP isolation cock.", "p": 9, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the two EP isolation cocks (red handles) are in panel B02 of the middle skid, one for each bogie." },
         { "t": "Verify physically whether Brakes were released in all coaches.", "p": 10, "part": "VB-5.7", "at": "fault", "cam": "bogie", "tone": "info" },
         { "t": "Go to “Min1 Brake Applied Loop” status screen and verify BC pressure switch status of all coaches.", "p": 10, "key": "Min1 Brake Applied Loop", "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]
@@ -41,7 +41,7 @@
         { "case": "CASE 1", "t": "Give parking brake release command.", "p": 19, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "case": "CASE 2: If the parking brake applied is genuine and we want to release then following should be done.", "t": "Mechanically release the respective coach parking brake", "p": 19, "part": "VB-5.7", "at": "fault", "cam": "bogie" },
         { "case": "CASE 2", "t": "Isolate respective coach parking brake through isolation cock", "p": 19, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is a coach's parking-brake isolation cock: which pneumatic panel, and what does its plate say?" },
-        { "case": "CASE 2", "t": "Isolate PB applied loop through PB isolation switch", "p": 19, "at": "fault", "where": "Where the PB isolation switch sits is not stated in the SMI.", "ask": "Where is the PB isolation switch for the PB applied loop: which coach, which panel?" },
+        { "case": "CASE 2", "t": "Isolate PB applied loop through PB isolation switch", "p": 19, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "site": "The PB isolation switch is in the last row of the CRW panel of the occupied cab, on the rear wall behind the LP (depot, 24 Dec 2026)." },
         { "case": "CASE 2", "t": "Isolate respective coach parking brake through DDU PB override settings.", "p": 19, "key": "PB Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
     },
@@ -56,12 +56,12 @@
       "softkeys": ["MAC Control Settings", "Air Spring"],
       "steps": [
         { "t": "Verify weither the Auxillary supply is ok and Main air compressor is running.", "p": 39, "part": "VB-4.10", "at": "bu", "cam": "underframe" },
-        { "t": "If the Main air compressor are not running, press start all compressor switch to turn on MAC and wait for few minutes.", "p": 39, "part": "VB-4.10", "at": "bu", "cam": "underframe", "where": "Where the start all compressor switch sits is not stated in the SMI.", "ask": "Where is the start all compressor switch?" },
+        { "t": "If the Main air compressor are not running, press start all compressor switch to turn on MAC and wait for few minutes.", "p": 39, "part": "VB-4.10", "at": "bu", "cam": "underframe", "site": "The start all compressor switch is the yellow push button in the fifth row of the CRW panel, on the cab’s rear wall behind the LP (depot, 24 Dec 2026)." },
         { "t": "If the MR pressure is building then the fault will recover automatically at 7.5 Bar.", "p": 39, "part": "VB-4.6", "at": "bu", "cam": "underframe", "tone": "info" },
         { "t": "If the MR pressure is not increasing, then Go to the air spring screen to check the MR pressure in each basic unit.", "p": 39, "key": "Air Spring", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Identify, in which basic unit MR pressure is low.", "p": 39, "key": "Air Spring", "part": "VB-4.6", "at": "bu", "cam": "underframe", "mark": true },
         { "t": "Check for any leakages in MR line in that particular BU.", "p": 39, "part": "VB-5.13", "near": true, "at": "bu", "cam": "underframe", "ask": "Where does the MR line run under a basic unit, and where does it usually leak?" },
-        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-4.5", "at": "bu", "cam": "underframe", "ask": "Where are the MR isolation cocks: which coach, which panel, and what do their plates say?" },
+        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-4.5", "at": "bu", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the MR isolation cock (red handle) is in panel B01 of the middle skid." },
         { "t": "If no leakage is found,then directly isolate the MR monitoring for that paticular BU DTC/NDTC coach through MR override settings.", "p": 39, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
     },
@@ -78,7 +78,7 @@
         { "t": "Ensure that auto brake handle is in \"Charge\" position and MR is healthy in the rake (>7.5Bar)", "p": 26, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "If the auto brake handle is in \"Charge\" position, Verify the BP pressure switch input status(Channel 25) in DIO screen of MCC and PCC_DTC coaches.", "p": 26, "key": "DIO Screens", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Identify the coaches in which the BP pressure switch status is low. Check for any leakages in BP line, in that coach.", "p": 26, "part": "VB-5.13", "at": "fault", "cam": "underframe", "mark": true },
-        { "t": "If the BP is leaking, Isolate the BP for the coach through isolation cock and release the EP brake using isolation cocks", "p": 26, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is a coach's BP isolation cock: which pneumatic panel, and what does its plate say?" },
+        { "t": "If the BP is leaking, Isolate the BP for the coach through isolation cock and release the EP brake using isolation cocks", "p": 26, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Depot visit of 24 Dec 2026: on the pneumatic panels, as shown. On a DTC, ICF’s towing procedure (Rev-01) shows a BP isolating cock in the driver’s desk, at the bottom left on the LP’s side." },
         { "t": "Then go to BP override settings screen and do the BP override in that particular coach.", "p": 26, "key": "BP Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "If no leakage is found, then direclty Go to BP override settings screen and do the BP override in that particular coach.", "p": 26, "key": "BP Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
@@ -97,7 +97,7 @@
         { "t": "Ensure that auto brake handle is in \"Charge\" position and MR is healthy in the rake (>7.5Bar)", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "If the auto brake handle is in \"Charge\" position, Go to the air spring screen and Identify in which cab BP is low.", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Check for any leakages in BP line, in that coach.", "p": 29, "part": "VB-5.13", "at": "fault", "cam": "underframe", "mark": true },
-        { "t": "If the BP is leaking, Isolate the BP for the coach through isolation cocks and release the EP brake using isolation cocks", "p": 29, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is a coach's BP isolation cock: which pneumatic panel, and what does its plate say?" },
+        { "t": "If the BP is leaking, Isolate the BP for the coach through isolation cocks and release the EP brake using isolation cocks", "p": 29, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Depot visit of 24 Dec 2026: on the pneumatic panels, as shown. On a DTC, ICF’s towing procedure (Rev-01) shows a BP isolating cock in the driver’s desk, at the bottom left on the LP’s side." },
         { "t": "Go to BP override settings screen and do the BP override in that particular coach.", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "If no leakage is found, then directly Go to BP override settings screen and do the BP override in that particular coach.", "p": 29, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
@@ -159,12 +159,12 @@
       "softkeys": ["MR Override Settings", "Air Spring", "DIO Screens"],
       "steps": [
         { "t": "Verify weither the Auxillary supply is ok and Main air compressor is running.", "p": 66, "part": "VB-4.10", "at": "bu", "cam": "underframe" },
-        { "t": "If the Main air compressor are not running, press start all compressor switch to turn on MAC and wait for few minutes.", "p": 66, "part": "VB-4.10", "at": "bu", "cam": "underframe", "where": "Where the start all compressor switch sits is not stated in the SMI.", "ask": "Where is the start all compressor switch?" },
+        { "t": "If the Main air compressor are not running, press start all compressor switch to turn on MAC and wait for few minutes.", "p": 66, "part": "VB-4.10", "at": "bu", "cam": "underframe", "site": "The start all compressor switch is the yellow push button in the fifth row of the CRW panel, on the cab’s rear wall behind the LP (depot, 24 Dec 2026)." },
         { "t": "If the MR pressure is building then the fault will recover automatically at 7.5 Bar.", "p": 66, "part": "VB-4.6", "at": "bu", "cam": "underframe", "tone": "info" },
         { "t": "If the MR pressure is not increasing, then Verify the MR pressure switch input status(Channel 24) in DIO screen of TC and DTC coaches.", "p": 66, "key": "DIO Screens", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Identify, in which basic unit MR pressure is low.", "p": 66, "part": "VB-4.6", "at": "bu", "cam": "underframe", "mark": true },
         { "t": "Check for any leakages in MR line in that particular BU.", "p": 66, "part": "VB-5.13", "near": true, "at": "bu", "cam": "underframe", "ask": "Where does the MR line run under a basic unit, and where does it usually leak?" },
-        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "part": "VB-4.5", "at": "bu", "cam": "underframe", "ask": "Where are the MR isolation cocks: which coach, which panel, and what do their plates say?" },
+        { "t": "If any leakage is there,then isolate the MR cocks physically and isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "part": "VB-4.5", "at": "bu", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the MR isolation cock (red handle) is in panel B01 of the middle skid." },
         { "t": "If no leakage is found,then directly isolate the MR monitoring for that paticular BU DTC/TC coach through MR override settings.", "p": 66, "key": "MR Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" }
       ]
     },
@@ -182,7 +182,7 @@
         { "t": "Release the emergency brake, if it is applied intentionally.", "p": 72, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "If not check the emergency brake status in rake screen.", "p": 72, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Identify the basic unit/coach in which the emergency brake is applied.", "p": 72, "part": "VB-5.7", "at": "fault", "cam": "bogie", "mark": true },
-        { "t": "Check the EBL MCB status in that particular coach. If the MCB is tripped normalise the MCB.", "p": 72, "part": "VB-3.9", "at": "fault", "cam": "saloon", "ask": "Where is a coach's EBL MCB: which panel, and what is its number?" },
+        { "t": "Check the EBL MCB status in that particular coach. If the MCB is tripped normalise the MCB.", "p": 72, "part": "VB-3.9", "at": "fault", "cam": "saloon", "site": "Each coach has its own EBL MCB, in that coach’s own electrical panel (depot, 24 Dec 2026)." },
         { "t": "If the MCB is OK,isolate the EP isolation cock in that particular coach physically, to release the emergency brake.", "p": 72, "part": "VB-4.5", "at": "fault", "cam": "underframe" }
       ]
     },
@@ -224,8 +224,8 @@
         { "t": "In case After releasing the holding brake, if all pressure is becoming 0. then go to Min1 brake applied loop screen.", "p": 13, "key": "Min1 Brake Applied Loop", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "If any BC pressure switch is not showing as released, then it is an indication that brake is applied.", "p": 16, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" },
         { "t": "Verify physically whether Brakes were released in all coaches.", "p": 16, "part": "VB-5.7", "at": "fault", "cam": "bogie", "mark": true },
-        { "t": "BIC / EP Cock should be isolated in that particular coach", "p": 16, "part": "VB-4.5", "at": "fault", "cam": "underframe", "ask": "Where is the EP isolation cock of a bogie: which pneumatic panel, and what does its plate say?" },
-        { "t": "Still traction prohibited , “BAL ISO” switch in CRW Panel should be Keep in “Isolate” position from Occupied CAB", "p": 16, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "ask": "Where is the CRW panel in the driving cab: which wall or cabinet?" },
+        { "t": "BIC / EP Cock should be isolated in that particular coach", "p": 16, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: the two EP isolation cocks (red handles) are in panel B02 of the middle skid, one for each bogie." },
+        { "t": "Still traction prohibited , “BAL ISO” switch in CRW Panel should be Keep in “Isolate” position from Occupied CAB", "p": 16, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "site": "The CRW panel is on the cab’s rear wall behind the LP; the panel behind the ALP is TCAS (depot, 24 Dec 2026)." },
         { "t": "Once again release the holding brake and verify BC pressures should “0” in all coaches", "p": 16, "key": "Brake", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Then TCMS system will allow the Traction.", "p": 16, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]
@@ -245,7 +245,7 @@
         { "t": "Go to the Air Spring Screen to check the air spring pressures.", "p": 34, "key": "Air Spring", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Verify in which coach the bellow failure has happened.", "p": 34, "part": "VB-5.10", "at": "fault", "cam": "bogie", "mark": true },
         { "t": "Physically verify the bellow status in that particular coach.", "p": 34, "part": "VB-5.10", "at": "fault", "cam": "bogie" },
-        { "t": "If no leakage is found then isolate the air spring monitoring for that particular coach", "p": 34, "at": "fault", "where": "How a coach's air spring is isolated is not stated in the SMI.", "ask": "How is a coach's air spring isolated when no leakage is found: by an isolation cock (which panel, what plate) or on the DDU?" },
+        { "t": "If no leakage is found then isolate the air spring monitoring for that particular coach", "p": 34, "part": "VB-4.5", "at": "fault", "cam": "underframe", "site": "Knorr-Bremse 8-car rake, depot visit of 24 Dec 2026: to isolate the air spring itself, use L01 in panel B01 of the middle skid for both bogies, or the red cock in the LB box for one bogie." },
         { "t": "If motor man wants to get the full speed limit, he must do the override through Air spring over ride settings screens.", "p": 34, "key": "Air Spring Override Settings", "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "Then TCMS system will allow the Traction", "p": 36, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]
@@ -266,7 +266,7 @@
       "steps": [
         { "t": "Verify All door status in Door over view", "p": 46, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
         { "t": "And also Verify Physically whether all doors closed", "p": 46, "part": "VB-2.3", "at": "fault", "mark": true },
-        { "t": "After physical verification of the each door , the Motor man can do the ADCR Bypass from Occupied CAB", "p": 46, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "ask": "Where is the ADCR bypass switch in the driving cab, and what does its plate say?" },
+        { "t": "After physical verification of the each door , the Motor man can do the ADCR Bypass from Occupied CAB", "p": 46, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "site": "The ADCR bypass switch is in the third row of the CRW panel, on the cab’s rear wall behind the LP (depot, 24 Dec 2026)." },
         { "t": "CAUTION : It is the responsibility of the motorman to ensure the safety.", "p": 45, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" },
         { "t": "Then TCMS system will allow the Traction.", "p": 46, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]
@@ -283,7 +283,7 @@
       "steps": [
         { "t": "In this case a pop up will be appeared and motor man should ensure the door close status physically, in addition to that there is a status screen available to see the individual door open and close status.", "p": 55, "part": "VB-2.3", "at": "fault", "mark": true },
         { "t": "After ensuring that doors are closed user should press the pop up acknowledgement.", "p": 55, "part": "VB-3.11", "at": "cab", "cam": "cab-nose" },
-        { "t": "Along with this user has to operate the ADCR bypass switch to make the ADCR status as high.", "p": 55, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "ask": "Where is the ADCR bypass switch in the driving cab, and what does its plate say?" },
+        { "t": "Along with this user has to operate the ADCR bypass switch to make the ADCR status as high.", "p": 55, "part": "VB-3.11", "near": true, "at": "cab", "cam": "cab-nose", "site": "The ADCR bypass switch is in the third row of the CRW panel, on the cab’s rear wall behind the LP (depot, 24 Dec 2026)." },
         { "t": "Up on the confirmation and ADCR bypass from motor man traction is allowed.", "p": 55, "part": "VB-3.11", "at": "cab", "cam": "cab-nose", "tone": "info" }
       ]
     }

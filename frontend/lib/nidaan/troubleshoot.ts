@@ -16,6 +16,8 @@ export type DduStep = {
   ask?: string;
   t: string; p: number; case?: string; key?: string; at: "fault" | "cab" | "bu";
   part?: string; pn?: string; layer?: number; cam?: string; tone?: "fault" | "info"; near?: boolean; mark?: boolean; where?: string;
+  /** where it is, as found on the rake: the depot's answer to the review's question */
+  site?: string;
 };
 export type DduScene = {
   /** start: the coach marked when the scene opens; effect: absent where the SMI states none */
