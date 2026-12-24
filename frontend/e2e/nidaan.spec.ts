@@ -131,6 +131,32 @@ test("admin: problems with their path, then preview and publish", async ({ page 
   expect(published).toBe("v2");
 });
 
+test("admin: a draft can be deleted after a confirmation, a published version cannot", async ({ page }) => {
+  let rows = [
+    { id: ID, version: 1, status: "draft", created_by: "admin", published_at: null },
+    { id: ID, version: 2, status: "published", created_by: "admin", published_at: "2026-12-23" },
+  ];
+  let deletes = 0;
+  const { json } = await mockApi(page, "admin", {
+    "GET /api/admin/cases": (r) => json(r, { versions: rows }),
+    [`DELETE /api/admin/cases/${ID}/1`]: (r) => { deletes++; rows = rows.slice(1); return json(r, { status: "deleted" }); },
+  });
+  await logIn(page, "/admin/cases");
+  const del = page.getByRole("button", { name: "Delete" });
+  await expect(del).toHaveCount(1);   // the draft's row only
+  await page.screenshot({ path: path.join(SHOTS, "nidaan-admin-delete.png") });
+
+  page.once("dialog", (d) => d.dismiss());
+  await del.click();
+  expect(deletes).toBe(0);
+
+  page.once("dialog", (d) => d.accept());
+  await del.click();
+  await expect(page.getByText(`Deleted the draft ${ID} v1.`)).toBeVisible();
+  await expect(del).toHaveCount(0);
+  expect(deletes).toBe(1);
+});
+
 test("phone: the player stacks and the 3D slot shows the notice", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile" });
   const page = await ctx.newPage();

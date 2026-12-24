@@ -4,7 +4,7 @@ import { Upload } from "lucide-react";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import PageHead from "@/components/nidaan/PageHead";
 import CasePlayer from "@/components/nidaan/CasePlayer";
-import { getCase, listVersions, NidaanError, publishCase, unpublishCase, uploadCase, useSession } from "@/lib/nidaan/api";
+import { deleteDraft, getCase, listVersions, NidaanError, publishCase, unpublishCase, uploadCase, useSession } from "@/lib/nidaan/api";
 import { S } from "@/lib/nidaan/strings";
 import type { CaseDetail, Problem, VersionRow } from "@/lib/nidaan/types";
 
@@ -71,6 +71,18 @@ export default function AdminCasesPage() {
     }
   }
 
+  async function remove(id: string, v: number) {
+    if (!confirm(S.adm.removeAsk(id, v))) return;
+    try {
+      await deleteDraft(id, v);
+      if (preview?.case.case_id === id && preview.version === v) reset();
+      setNote(S.adm.removed(id, v));
+    } catch {
+      setNote(S.loadFailed);
+    }
+    refresh();
+  }
+
   if (session && !isAdmin)
     return (<><NidaanHeader session={session} />
       <p className="p-5 text-[0.85rem] text-ink-dim">{S.adm.notAdmin} <a className="text-accent underline" href="/login?next=/admin/cases">{S.login.submit}</a></p></>);
@@ -131,7 +143,10 @@ export default function AdminCasesPage() {
                     <td className="space-x-2 whitespace-nowrap">
                       <button type="button" onClick={() => open(v.id, v.version)} className="text-accent underline">{S.adm.preview}</button>
                       {v.status !== "published" ? (
-                        <button type="button" onClick={() => publish(v.id, v.version)} className="text-accent underline">{S.adm.publish}</button>
+                        <>
+                          <button type="button" onClick={() => publish(v.id, v.version)} className="text-accent underline">{S.adm.publish}</button>
+                          <button type="button" onClick={() => remove(v.id, v.version)} className="text-accent-red underline">{S.adm.remove}</button>
+                        </>
                       ) : (
                         <button type="button" onClick={() => unpublish(v.id, v.version)} className="text-accent-red underline">{S.adm.unpublish}</button>
                       )}

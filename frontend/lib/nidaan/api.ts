@@ -68,6 +68,8 @@ export const publishCase = (id: string, version: number) =>
   call<{ status: string }>(`/api/admin/cases/${encodeURIComponent(id)}/${version}/publish`, { method: "POST" });
 export const unpublishCase = (id: string, version: number) =>
   call<{ status: string }>(`/api/admin/cases/${encodeURIComponent(id)}/${version}/unpublish`, { method: "POST" });
+export const deleteDraft = (id: string, version: number) =>
+  call<{ status: string }>(`/api/admin/cases/${encodeURIComponent(id)}/${version}`, { method: "DELETE" });
 export function uploadCase(file: File) {
   const fd = new FormData();
   fd.append("file", file);

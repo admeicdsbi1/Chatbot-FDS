@@ -272,7 +272,7 @@ export const S = {
 
   adm: {
     title: "Publish a case",
-    drop: "Drop case.json, or a .zip with case.json and its photos/PDFs",
+    drop: "Drop the case's .zip file (case.json alone only if the case has no photos or PDFs)",
     choose: "Choose file",
     uploading: "Checking and saving…",
     errors: (n: number) => `${n} problem${n === 1 ? "" : "s"} to fix in the case file`,
@@ -288,6 +288,9 @@ export const S = {
     notAdmin: "This page needs the admin password.",
     unpublish: "Unpublish",
     unpublished: "Unpublished.",
+    remove: "Delete",
+    removeAsk: (id: string, v: number) => `Delete the draft ${id} v${v} and its photos and PDFs? This cannot be undone.`,
+    removed: (id: string, v: number) => `Deleted the draft ${id} v${v}.`,
   },
 
   // The one navigation of every page (components/nidaan/NidaanNav.tsx)

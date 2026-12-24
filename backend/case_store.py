@@ -83,6 +83,21 @@ def unpublish(case_id, version):
     return bool(rows)
 
 
+def delete_draft(case_id, version):
+    """Delete one draft version and its media for good. Returns the version's status as
+    found: "draft" when it was deleted, "published" when it was left alone, None when
+    absent. The media go first, so a failure leaves the draft listed to try again."""
+    row = get(case_id, version)
+    if not row:
+        return None
+    if row["status"] != "draft":
+        return row["status"]
+    for m in row["json"].get("media", []):
+        delete_media(case_id, version, m["file"])
+    _query("DELETE FROM cases WHERE id = ?1 AND version = ?2 AND status = 'draft'", (case_id, version))
+    return "draft"
+
+
 def list_versions():
     """Every stored version, without the case JSON (admin list)."""
     return _query("SELECT id, version, status, created_by, published_at FROM cases "
@@ -150,6 +165,13 @@ def put_media(case_id, version, file, data, content_type):
     url = _presign("PUT", _object_url(case_id, version, file), 300)
     r = requests.put(url, data=data, headers={"Content-Type": content_type}, timeout=60)
     r.raise_for_status()
+
+
+def delete_media(case_id, version, file):
+    """Remove one media file; one that is already gone is not an error."""
+    r = requests.delete(_presign("DELETE", _object_url(case_id, version, file), 300), timeout=30)
+    if r.status_code != 404:
+        r.raise_for_status()
 
 
 def media_url(case_id, version, file):

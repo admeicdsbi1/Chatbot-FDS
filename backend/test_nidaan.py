@@ -133,7 +133,10 @@ def test_upload_errors():
     r = upload(A, "bundle.zip", as_zip(SAMPLE, include_case=False))
     check("zip without case.json refused", r.status_code == 422 and "no case.json" in r.json()["errors"][0]["message"])
     r = upload(A, "case.json", as_json(with_media(SAMPLE)))
-    check("media named but not uploaded is refused at its path",
+    check("case.json without its media: one message that asks for the zip",
+          r.status_code == 422 and len(r.json()["errors"]) == 1 and ".zip" in r.json()["errors"][0]["message"], r.text)
+    r = upload(A, "bundle.zip", as_zip(with_media(SAMPLE), {"other.jpg": b"x"}))
+    check("a media file missing from the zip is refused at its path",
           r.status_code == 422 and r.json()["errors"][0]["path"] == "$.media[0].file", r.text)
     check("nothing was stored", client.get("/api/admin/cases", headers=A).json()["versions"] == [])
 
@@ -148,6 +151,36 @@ def test_zip_with_media():
           uploaded == [(SAMPLE["case_id"], 1, "box.jpg", 6, "image/jpeg")], uploaded)
     one = client.get(f"/api/cases/{SAMPLE['case_id']}?version=1", headers=A).json()
     check("case response links each media id", "/v1/box.jpg" in one["media"]["M1"], one["media"])
+
+
+def test_delete_draft():
+    fresh_db()
+    A, S, cid = token("admin-pw"), token("staff-pw"), SAMPLE["case_id"]
+    for _ in range(2):
+        upload(A, "bundle.zip", as_zip(with_media(SAMPLE), {"box.jpg": b"x"}))
+    client.post(f"/api/admin/cases/{cid}/2/publish", headers=A)
+    gone, url = [], f"/api/admin/cases/{cid}"
+    left = lambda: [v["version"] for v in client.get("/api/admin/cases", headers=A).json()["versions"]]
+
+    check("staff cannot delete", client.delete(f"{url}/1", headers=S).status_code == 403)
+    case_store.delete_media = lambda *a: gone.append(a)
+    check("a published version is refused", client.delete(f"{url}/2", headers=A).status_code == 409)
+    check("and keeps its row and media", left() == [1, 2] and gone == [], (left(), gone))
+
+    def fail(*a):
+        raise RuntimeError("storage down")
+    case_store.delete_media = fail
+    try:
+        client.delete(f"{url}/1", headers=A)
+    except RuntimeError:
+        pass
+    check("when the media cannot be removed the draft stays listed", left() == [1, 2], left())
+
+    case_store.delete_media = lambda *a: gone.append(a)
+    check("the draft is deleted", client.delete(f"{url}/1", headers=A).status_code == 200)
+    check("with only its own media", left() == [2] and gone == [(cid, 1, "box.jpg")], (left(), gone))
+    check("readers still get the published version", client.get(f"/api/cases/{cid}", headers=S).json()["version"] == 2)
+    check("a missing version is 404", client.delete(f"{url}/1", headers=A).status_code == 404)
 
 
 def test_unredacted_case_publishes():

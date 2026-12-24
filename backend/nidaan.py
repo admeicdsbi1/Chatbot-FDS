@@ -9,6 +9,7 @@ nidaan.py — API for Nidaan, the case-study studio (included by main.py).
   POST /api/admin/cases                    admin: upload case.json or a .zip of case.json + media
   POST /api/admin/cases/{id}/{v}/publish   admin (also indexes the case for the chatbot)
   POST /api/admin/cases/{id}/{v}/unpublish admin
+  DELETE /api/admin/cases/{id}/{v}         admin: a draft and its media, for good
 
 Login is two shared passwords (staff, admin), like Swatch Coach, with no
 accounts and no auth service. The token is HMAC-signed "role.expiry", sent as a
@@ -158,6 +159,9 @@ async def upload(file: UploadFile = File(...), role: str = Depends(admin)):
     c, files, errors = _read_upload(data, file.filename or "the file")
     if not errors:
         errors = validate(c)
+    if not errors and not files and c.get("media"):   # case.json picked instead of the zip
+        errors = [{"path": "case.json", "message": f"{c['case_id']} needs its {len(c['media'])} photos/PDFs too. "
+                   f"Upload the whole .zip file (for example {c['case_id']}.zip), not case.json on its own"}]
     if not errors:
         for i, m in enumerate(c.get("media", [])):
             if m["file"] not in files:
@@ -200,3 +204,13 @@ def unpublish(case_id: str, version: int, role: str = Depends(admin)):
         raise HTTPException(404, "No such version")
     case_index.refresh(case_id)   # falls back to an older published version, or drops the case
     return {"case_id": case_id, "version": version, "status": "draft"}
+
+
+@router.delete("/api/admin/cases/{case_id}/{version}")
+def delete(case_id: str, version: int, role: str = Depends(admin)):
+    status = case_store.delete_draft(case_id, version)
+    if status is None:
+        raise HTTPException(404, "No such version")
+    if status != "draft":
+        raise HTTPException(409, "This version is published. Unpublish it first")
+    return {"case_id": case_id, "version": version, "status": "deleted"}
