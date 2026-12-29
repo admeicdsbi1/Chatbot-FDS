@@ -1,0 +1,20 @@
+Subject: Brake modes on the Vande Bharat Sleeper
+
+Wabtec lists five brake modes: emergency, service, holding, pneumatic back-up and parking. Service braking is blended: the regenerative brake in the motor coaches is used first and the EP friction brake supplies the balance. Emergency, holding, parking and back-up braking are all friction braking.
+
+
+On the slide:
+- Regenerative (electro-dynamic)
+- Traction motors act as generators. Used first in service braking.
+- Electric braking (motor coaches)
+- Electrically controlled friction brake that supplies the balance of service braking.
+- Friction braking (disc brakes)
+- Part of the service brake, applied automatically as speed nears zero.
+- Friction braking (disc brakes)
+- Maximum, load-weighed friction brake through the safety loop. Fail-safe.
+- Friction braking (disc brakes)
+- Controlled by brake pipe pressure through the distributor valve.
+- Friction braking (disc brakes)
+- Spring-applied, air-released. Holds the stabled train.
+- Friction braking (disc brakes)
+- Source: Wabtec brake system training – brake modes. Service braking is blended: electro-dynamic first, friction for the balance.

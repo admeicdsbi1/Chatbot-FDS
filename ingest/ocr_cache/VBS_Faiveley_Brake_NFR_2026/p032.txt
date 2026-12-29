@@ -1,0 +1,13 @@
+Subject: What triggers the emergency brake
+
+According to Wabtec, in manual or ATP driving the emergency brake is triggered by the dead-man device, the mushroom push button or the master controller emergency position. In all modes it is also triggered when no cab is activated, when main reservoir pressure falls below 6.5 bar, by ATP, when the brake loop is not energised, or when the links between cars are lost. Note "no cab activated": this is important for the loco attachment protocol.
+
+
+On the slide:
+- Dead-man (VCD) not acknowledged in the active cab
+- Emergency stop push button (mushroom button)
+- Master controller in the emergency position
+- Main reservoir pressure below 6.5 bar
+- ATP emergency braking (e.g. over-speed)
+- Loss of the pneumatic or electrical links between two cars
+- The emergency brake is an irreversible mode, applied manually or automatically. Correction Slip-1 also tests it from the master controller "EB" position, the driver's brake valve and the assistant's emergency brake handle. Source: Wabtec brake training; IRCAMTECH Correction Slip-1.

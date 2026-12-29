@@ -1,0 +1,12 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN TWIN PIPE MODE (IN DEAD CONDITION), Annexure-I
+
+Step 7 (continued).
+C. Manually release parking brakes in each axle of each coach by pulling the parking brake release handle.
+D. Ensure that all brakes are in released condition in Trainset by shaking the brake pad and ensuring the gap between brake pad and brake disc.
+
+Step 8.
+A. Connect the locomotive CBC coupler to Trainset CBC coupler as per guideline.
+B. Connect the BP and MR hoses of Trainset with that of the locomotive (BP & FP) i.e. BP to BP & MR to FP.
+C. Charge the Trainset by opening the BP and FP cut off angle cocks of Locomotive.
+D. Open the cut off angle cocks of BP line and MR line in front DTC to allow air from locomotive. Angle cock of rear DTC to be kept close.
+E. Pressure gauge installed in Driver desk will start rising.

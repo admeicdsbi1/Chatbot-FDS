@@ -1,0 +1,19 @@
+Subject: Active and inactive cab: only the leading DBV controls the BP
+
+The brake valve isolator EVIM is an electro-pneumatic valve. On drawing FZ0418310-A01 and Wabtec slide 31 it is shown open in its de-energised, spring position, and closed when energised. Wabtec gives the states as: active cab, powered on, EVIM off, so the module is connected; inactive cab, powered off, EVIM on, so the module is cut off. In the continuity test, a BP reduction made from the front must be seen in the rear DTC. Because the rear cab is isolated only while its EVIM is energised and has operating air, a loss of EVIM supply in the rear DTC lets it return to open, and the rear relay valve, with its DBV in "Charge", then refills the brake pipe. Other causes are a closed BP cock or a gauge fault.
+
+
+On the slide:
+- EVIM 01.24: de-energised – open
+- Module 01.26 connected to the brake pipe The DBV charges and vents the BP
+- EVIM 01.24: energised – closed
+- Module 01.26 cut off from the brake pipe The rear DBV, left in "Charge", has no effect
+- BP drop made from the front must appear at the rear
+- Brake pipe continuity test (Correction Slip-1): apply through the DBV and check the BP drop in the other end DTC
+- If the BP does not fall at the rear:
+- Rear EVIM not energised (no supply at X7 or no operating air) or stuck – it stays open and the rear relay valve refills the BP from the main pipe
+- A BP cock closed or a coupling not made – air trapped beyond it
+- Rear gauge or TCMS reading fault
+- Check cab status and EVIM supply (X7) in the rear DTC
+- Close RIBP 01.23 in the rear DTC and repeat: BP now falls → rear EVIM fault; still holds → BP blocked
+- Compare the rear gauge with TCMS; restore RIBP afterwards

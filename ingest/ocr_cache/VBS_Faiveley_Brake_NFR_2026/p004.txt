@@ -1,0 +1,19 @@
+Subject: Key terms used in this presentation
+
+These are the terms used throughout. The most important idea is the pilot pressure: every friction brake mode works by setting a pilot pressure on the relay valve, which then fills the brake cylinders from the auxiliary reservoir.
+
+
+| Term | Simple meaning |
+|---|---|
+| MR / Main pipe (MP) | Compressed air from the compressor unit (AGTU), stored in the main reservoir and carried along the train in the main pipe |
+| Brake pipe (BP) | Train pipe kept at 5 kg/cm². Reducing BP pressure applies the pneumatic back-up brake |
+| Auxiliary reservoir (AR) | 70 L reservoir 04.15 on each brake unit; the air that actually fills the brake cylinders |
+| Brake cylinder (BC) | Actuator that presses the pads on the wheel-mounted brake disc |
+| Pilot (control) pressure | A small control pressure that tells the relay valve how much brake to give |
+| Relay valve | 04.41, one per bogie. Copies the pilot into a large BC flow from the AR. Two control ports: back-up, and service/emergency |
+| Distributor valve (DV) | N-JMR 04.32. Senses BP changes and gives graduated application and release |
+| EP valve | Electrically operated (solenoid) air valve: EVF apply, EVSF release, EVSB remote release, EVSOC emergency |
+| VPR / load weighing | Variable pressure regulator 04.35 regulates its output according to the car load, measured from the air springs; input air for the service, emergency and back-up brakes |
+| BCE / TCMS | Brake control electronics (one per bogie) / train control and management system |
+| WSP | Wheel slide protection: speed sensors and dump valves that prevent wheel locking |
+| Safety loop | Train line kept energised in normal running; when it is de-energised, the emergency brake applies |

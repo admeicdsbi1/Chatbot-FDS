@@ -1,0 +1,11 @@
+Subject: Train and brake control architecture
+
+The rake is built from four-car basic units, half of the cars motored. Two pipes run through the train, the main pipe and the brake pipe, together with the safety loop train line. Each car has one brake unit and one brake control electronics unit per bogie. The master controller demand goes through TCMS to the master BCE in the DTC over RS 485, and from there to the other BCEs on the Echelon network. The BCE applies friction braking based on the electro-dynamic brake achieved, reported by the propulsion system. The system has mastership and bogie-level redundancy.
+
+
+On the slide:
+- End basic unit (4 cars). Rakes: 8 / 12 / 16 cars, 50% motored
+- Master BCE (DTC) RS 485 to TCMS
+- Other BCEs Echelon (ECN) network
+- Design requirements (Wabtec, Vande Bharat Sleeper): EB stopping distance 1100 m max.; double pipe (BP, MP); bogie control with redundancy; WMD with parking in all axles.
+- Redundancy If the master BCE fails, a BCE in MC1 takes mastership. If one BCE in a car is offline, the other controls both bogies, including WSP.

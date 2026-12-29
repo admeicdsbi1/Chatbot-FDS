@@ -1,0 +1,19 @@
+Subject: Driver's cab (DTC): valves, switches and gauges
+
+These are the valves, switches and gauges in the DTC cab. Correction Slip-1 requires MR 8 to 10 bar and BP 5 bar on the cab gauges. The guard emergency brake valve vents the brake pipe directly. The function of the BP pressure switch is not stated in the sources.
+
+
+| Item | Function | Normal position |
+|---|---|---|
+| 01.18/01 DBV (back-up brake) | Sets the brake pipe pressure through module 01.26. Handle positions include "Charge" (DDU) | Charge |
+| 01.16/01 guard emergency brake valve | Vents the brake pipe to atmosphere – applies the brakes. Probably the "assistant emergency brake handle" checked in Correction Slip-1 | Not operated |
+| Horn module 01.27/01: EVCTLT 01.03/01, EVCTHT 01.03/02 | Solenoid valves for the low-tone (HLT 01.04/01) and high-tone (HHT 01.05/01) horns; air via filter 01.19/01 and H ISO 01.14/01 (Rev C03) | De-energised |
+| 03.01/01 TCG transducer (0–10 bar) | Sends brake pipe pressure to TCMS. TCMS prohibits traction if BP is below 3.5 bar in any cab, or below 4.5 bar in both cabs (DDU) | – |
+| 03.04/01 BPPS (4.0 / 4.5 bar) | Brake pipe pressure switch (on the BP line in the drawing). Function not stated in the sources. Wabtec slide 41 lists 03.04 for the MP line – conflicts with the drawing | – |
+| 01.01/01 duplex gauge MR–BP; 01.02/01 BP gauge | Main reservoir and brake pipe pressure in the cab | MR 8–10 bar; BP 5 bar |
+| 01.03/01 duplex gauge AR–BC | Auxiliary reservoir and brake cylinder pressure | – |
+| Master controller; passenger emergency brake | Electrical inputs (service / emergency demand) – not pneumatic valves | – |
+
+
+On the slide:
+- Gauge values: Correction Slip-1 daily check. Interpretations marked "probably" / "not stated" should be confirmed with the OEM.

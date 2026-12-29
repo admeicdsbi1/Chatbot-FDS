@@ -1,0 +1,14 @@
+Subject: Regenerative (electro-dynamic) brake
+
+Regenerative (electro-dynamic) brake. The driver asks for braking with the master controller. The traction motors in the motor coaches work as generators, creating a braking torque. The energy is returned through the traction converter and transformer to the 25 kV OHE. Its effect fades at low speed, so friction braking completes the stop. Main components: Master controller · TCMS · traction converter (LTC) · traction motors · transformer.
+
+
+On the slide:
+- The driver asks for braking with the master controller.
+- The traction motors in the motor coaches work as generators, creating a braking torque.
+- The energy is returned through the traction converter and transformer to the 25 kV OHE.
+- Its effect fades at low speed, so friction braking completes the stop.
+- Main components: Master controller · TCMS · traction converter (LTC) · traction motors · transformer
+- Master controller brake demand
+- Traction converter motor coaches
+- Traction motors work as generators

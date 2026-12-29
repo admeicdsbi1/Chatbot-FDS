@@ -1,0 +1,11 @@
+Subject: Air supply and driver's cab on the line diagram
+
+This extract of the Faiveley drawing shows the cab end of the DTC. On the right is the air generation and treatment unit, which fills the main pipe. On the left is the back-up brake module 01.26, which makes the brake pipe, and the separate horn module 01.27 (drawing Rev C03). In between are the cab gauges, the guard emergency valve and the BP transducer, and at the cab end the angle cocks and hoses of the brake pipe and main pipe.
+
+
+On the slide:
+- Extract from drawing FZ0418310-A01 Rev. C03, 23.07.2024 (Vehicle DTC)
+- AGTU 13.01/01 Compressor, dryer, 200 L main reservoir and isolating cock AG IC 13.23. Fills the main pipe.
+- Back-up brake module 01.26/01, horn module 01.27/01 01.26 makes the brake pipe from main pipe air, set by the DBV 01.18/01. 01.27 holds the horn valves.
+- Cab gauges and valves Gauges MR–BP, BP and AR–BC; guard emergency valve 01.16/01; BP transducer 03.01/01.
+- End cocks and hoses BP ISO 02.11/01 and MP ISO 02.01/01 with hoses and dummy couplings at the cab end.

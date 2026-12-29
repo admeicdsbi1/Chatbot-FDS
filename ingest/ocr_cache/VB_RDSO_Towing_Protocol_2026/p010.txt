@@ -1,0 +1,7 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN TWIN PIPE MODE (IN DEAD CONDITION), Annexure-I
+
+Step 14. The Trainset will work in Pneumatic Brake Mode. MR, BP and BC Gauge in cabs show the pressures.
+
+Step 15. Precautions:
+- Never Isolate MR charging cock from brake panel of coach otherwise there will be no pressure in brake cylinder. (The pictures of the KBI and the Faiveley brake panel mark this cock NEVER CLOSE.)
+- After every stop, verify BP pressure above 4.8 kg/cm² in last DTC before start.

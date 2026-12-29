@@ -1362,6 +1362,46 @@
   "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Procedure%20for%20troubleshooting%20ELD%20faults%20VB_SMI_E_26_03.09.2026.pdf"
  },
  {
+  "doc_id": "VB_RDSO_Towing_Protocol_2026",
+  "title": "RDSO: Towing Procedure for Vande Bharat Trainsets by Locomotive (dead rake, twin pipe and single pipe)",
+  "doc_type": "instruction_letter",
+  "letter_no": "MC/EMU/BKS/Trainset",
+  "issue_date": "2026-12-07",
+  "revision": "",
+  "source": "RDSO MC/EMU/BKS/Trainset, 07.12.2026",
+  "coach_type": [
+   "Vande Bharat",
+   "Vande Bharat Sleeper"
+  ],
+  "subsystem": "brakes",
+  "oem": "",
+  "status": "",
+  "page_count": 12,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/RDSO%20towing%20procedure%20of%20Vande%20Bharat%20by%20locomotive%20MC_EMU_BKS_Trainset_07.12.2026.pdf"
+ },
+ {
+  "doc_id": "VBS_Faiveley_Brake_NFR_2026",
+  "title": "Braking System of the Vande Bharat Sleeper DTC (Faiveley / Wabtec), training presentation",
+  "doc_type": "training_presentation",
+  "letter_no": "",
+  "issue_date": "2026-12",
+  "revision": "",
+  "source": "N.F. Railway, Mechanical Department, Maligaon, December 2026",
+  "coach_type": [
+   "Vande Bharat Sleeper"
+  ],
+  "subsystem": "brakes",
+  "oem": "FAIVELEY",
+  "status": "",
+  "page_count": 55,
+  "page_range": [
+   1,
+   40
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Braking%20system%20of%20Vande%20Bharat%20Sleeper%20DTC%20Faiveley%20NF%20Railway.pdf"
+ },
+ {
   "doc_id": "VB_SMI_VCB_Check_Drive_2024",
   "title": "VB/SMI/E/02: Special Drive to Check VCB TRIP Train Line (Basic Unit Level) for Vande Bharat Train Set",
   "doc_type": "special_maintenance_instruction",

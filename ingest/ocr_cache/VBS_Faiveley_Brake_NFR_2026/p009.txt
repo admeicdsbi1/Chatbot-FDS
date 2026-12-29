@@ -1,0 +1,14 @@
+Subject: Holding brake
+
+Holding brake. Applied automatically when the speed nears zero, to hold the train at stops. It is a set percentage of the service brake and is load-weighed. It uses the same EP valves and the same path through EVSOC as the service brake. It is released slowly to help traction pick-up and to avoid rolling back. Main components: Same as service brake: BCE · EP valves · EVSOC · relay valve.
+
+
+On the slide:
+- Applied automatically when the speed nears zero, to hold the train at stops.
+- It is a set percentage of the service brake and is load-weighed.
+- It uses the same EP valves and the same path through EVSOC as the service brake.
+- It is released slowly to help traction pick-up and to avoid rolling back.
+- Main components: Same as service brake: BCE · EP valves · EVSOC · relay valve
+- Speed nears zero detected by BCE
+- EVSOC 04.37 energised: passes pilot
+- Train held slow release on traction pick-up

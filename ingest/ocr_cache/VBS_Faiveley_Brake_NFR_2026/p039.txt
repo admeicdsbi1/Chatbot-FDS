@@ -1,0 +1,12 @@
+Subject: Application summary
+
+A summary of how each brake is commanded, what sets the relay valve pilot, what happens to the brake pipe, and how the brake is released.
+
+
+| Brake | Command | Sets the relay pilot | BP during braking | Release |
+|---|---|---|---|---|
+| Back-up | BP reduced (DBV or hauling loco) | Distributor valve 04.32 (port 1) | Falls | Recharge BP to 5 kg/cm² |
+| Service (EP) | Master controller → TCMS → BCE | EVF 04.34 / EVSF 04.36 via EVSOC (port 2) | Stays at 5 kg/cm² | EVSF vents the pilot |
+| Holding | BCE, at near-zero speed | Same EP valves (part service brake) | Stays at 5 kg/cm² | Slow release on traction pick-up |
+| Emergency | Safety loop opens | EVSOC 04.37 with VPR pressure via RIBK | Stays (about 5 bar with EB from the master controller); falls if EB is made by the DBV or BP is lost | Reset the safety loop |
+| Regenerative | Master controller → TCMS → propulsion | None (electric) | Stays at 5 kg/cm² | Converter removes torque |

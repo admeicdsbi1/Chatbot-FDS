@@ -1,0 +1,18 @@
+Subject: How the brake pipe is made from MR air (module 01.26/01)
+
+As per drawing Rev C03, main pipe air passes filter 01.19 on the main-pipe tapping and enters the module through check valve 01.28 and isolating cock 01.21. The pressure limiting valve 01.25 supplies a constant 5 kg/cm² to the driver's brake valve through port 4. In the "Charge" position the DBV passes this 5 bar into the 3 litre control reservoir, which is the pilot of the P1K relay valve 01.22. The relay valve is supplied directly with main pipe air and fills or vents the brake pipe until it equals the pilot, so the brake pipe is held at 5 kg/cm². The output passes RIBP 01.23 and the brake valve isolator EVIM 01.24, which is open only in the active cab. In the vent condition, the DBV vents the 3 litre reservoir, which is connected at DBV OUT, port 3, through its own exhaust, and the relay valve vents the brake pipe. Sources: drawing FZ0418310-A01 Rev C03; Wabtec brake training; Wabtec Vande Bharat Brakes Architecture, slides 16 and 17 (fill and vent condition). Rev B15 showed a 2 litre reservoir, check valve 01.08 and the filter inside the module.
+
+
+On the slide:
+- Check valve 01.28 module port MP IN
+- Pressure limiting valve 01.25 – 5 kg/cm²
+- Relay valve 01.22 P1K: fills / vents BP
+- EVIM 01.24 brake valve isolator
+- Brake pipe "BP OUT", 5 kg/cm²
+- operating air. EVIM de-energised (spring) = open: active cab. Energised = closed: inactive cab
+- MR air passes filter 01.19, then enters the module through check valve 01.28 and cock 01.21.
+- Pressure limiting valve 01.25 gives a constant 5 kg/cm² to the DBV (port 4).
+- The DBV passes 5 bar out of port 3 (DBV OUT) into the 3 L control reservoir: the relay valve pilot. Applying lowers it.
+- Relay valve 01.22 fills or vents the BP with MR air until BP equals the pilot.
+- The air passes RIBP 01.23 and EVIM 01.24 (open only in the active cab) to the brake pipe.
+- Vent (DBV applied): the DBV vents the 3 L reservoir (on DBV OUT, port 3) through its exhaust; the relay valve then vents the BP. BP cannot exceed 5 kg/cm².

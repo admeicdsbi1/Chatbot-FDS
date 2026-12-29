@@ -1,0 +1,19 @@
+Subject: Back-up brake: circuit and sequence
+
+Back-up brake. Driver's brake valve (or a hauling loco) reduces the BP. N-JMR DV 04.32 senses the drop (graduated application). The DV, supplied with load-weighed air from the VPR, sends pilot air to relay port 1. The relay valve fills the brake cylinders from the 70 L AR, through the WSP dump valves. Release: BP recharged to 5 kg/cm² → DV vents the pilot → relay valve exhausts BC.
+
+
+On the slide:
+- 04.07 · 04.48 RIPF 04.08 filter · check valve · cock
+- 70 L AR 04.15 brake supply air
+- BCE (per bogie) demand from TCMS
+- EP valves EVF 04.34 · EVSF 04.36
+- N-JMR DV 04.32 distributor valve
+- Relay valve 04.41 port 2: SB / EB · port 1: back-up
+- WSP dump valves RIC 04.45 · 07.10 / 07.11
+- Brake cylinders → disc brakes
+- Driver's brake valve (or a hauling loco) reduces the BP.
+- N-JMR DV 04.32 senses the drop (graduated application).
+- The DV, supplied with load-weighed air from the VPR, sends pilot air to relay port 1.
+- The relay valve fills the brake cylinders from the 70 L AR, through the WSP dump valves.
+- Release: BP recharged to 5 kg/cm² → DV vents the pilot → relay valve exhausts BC.

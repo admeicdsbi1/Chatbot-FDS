@@ -1,0 +1,19 @@
+Subject: Holding brake: circuit and sequence
+
+Holding brake. As the speed nears zero, the BCE applies a set percentage of the service brake. It uses the same EP valves and relay valve as the service brake (same circuit as shown). It is load-weighed, so the holding force suits the car load. On traction pick-up it is released slowly, to aid starting and avoid rolling back. Release: Slow, controlled release when traction is applied.
+
+
+On the slide:
+- 04.07 · 04.48 RIPF 04.08 filter · check valve · cock
+- 70 L AR 04.15 brake supply air
+- BCE (per bogie) demand from TCMS
+- EP valves EVF 04.34 · EVSF 04.36
+- N-JMR DV 04.32 distributor valve
+- Relay valve 04.41 port 2: SB / EB · port 1: back-up
+- WSP dump valves RIC 04.45 · 07.10 / 07.11
+- Brake cylinders → disc brakes
+- As the speed nears zero, the BCE applies a set percentage of the service brake.
+- It uses the same EP valves and relay valve as the service brake (same circuit as shown).
+- It is load-weighed, so the holding force suits the car load.
+- On traction pick-up it is released slowly, to aid starting and avoid rolling back.
+- Release: Slow, controlled release when traction is applied.

@@ -1,0 +1,11 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN SINGLE PIPE MODE IN THE CONDITION WHEN TWIN PIPE IS NOT POSSIBLE (IN DEAD CONDITION), Annexure-I
+
+Follow the steps as prescribed for twin pipe except the procedure in steps S. Nos. 2, 5 & 8:
+
+1. (in place of step 2)
+A. Ensure that the train is electrically isolated i.e. all the VCBs are open and Pantos are down. Remove the Cab Occupation Key.
+B. Ensure the position of the Direction selector switch is in Neutral position in the Master controller Panel.
+C. Ensure the Master Controller handle is in "0" position.
+D. Keep the Auto brake controller handle at Release position.
+
+2. (in place of step 5) The BP & MR Isolating Cock in the driver desk of both DTCs, available in LP left bottom side, should be in Normal (open) position, for KBI and for FTIL.

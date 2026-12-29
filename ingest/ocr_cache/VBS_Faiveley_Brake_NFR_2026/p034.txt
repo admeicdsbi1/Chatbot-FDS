@@ -1,0 +1,12 @@
+Subject: Regenerative brake and blending with the EP brake
+
+Service braking is blended. TCMS passes the brake demand to the propulsion system and the brake electronics. The propulsion system in the motor coaches gives as much electro-dynamic braking as it can and reports the effort achieved; the BCE supplies the balance with the EP friction brake. The bars are only an illustration of the principle: electric braking fades at low speed, so friction braking takes over.
+
+
+On the slide:
+- Master controller brake demand
+- Propulsion (LTC) motor coaches
+- BCE (each car) friction balance
+- Traction motors as generators
+- How a service brake demand is shared (illustration, not measured values)
+- Electro-dynamic braking is used first; the BCE adds friction braking for the balance, based on the ED achieved. The DTC has no traction motors, so it always brakes by friction. Emergency braking is fully friction.

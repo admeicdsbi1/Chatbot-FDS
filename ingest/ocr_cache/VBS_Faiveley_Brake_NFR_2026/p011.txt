@@ -1,0 +1,12 @@
+Subject: Pneumatic back-up brake
+
+Pneumatic back-up brake. Pure pneumatic brake, controlled by varying the brake pipe pressure. The driver reduces BP with the driver's brake valve; a hauling loco can do the same. The N-JMR distributor valve senses the drop and sends pilot air to the relay valve. Its air comes from the VPR, so the brake is load-weighed. Used when EP braking is not available, and when the rake is towed. Main components: Driver's brake valve · back-up brake module 01.26 · brake pipe · N-JMR DV 04.32 · relay valve port 1.
+
+
+On the slide:
+- Pure pneumatic brake, controlled by varying the brake pipe pressure.
+- The driver reduces BP with the driver's brake valve; a hauling loco can do the same.
+- The N-JMR distributor valve senses the drop and sends pilot air to the relay valve. Its air comes from the VPR, so the brake is load-weighed.
+- Used when EP braking is not available, and when the rake is towed.
+- Main components: Driver's brake valve · back-up brake module 01.26 · brake pipe · N-JMR DV 04.32 · relay valve port 1
+- Driver's brake valve reduces BP

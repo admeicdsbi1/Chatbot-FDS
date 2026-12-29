@@ -1,0 +1,19 @@
+Subject: Service brake (EP): circuit and sequence
+
+Service brake (EP). Master controller demand reaches the BCE through TCMS; the BCE also reads the load (TPL) and the ED brake achieved. The BCE energises EVF 04.34 and EVSF 04.36: 6 bar air from regulator 04.51 builds the pilot. EVSOC (energised) passes the EP pilot to relay port 2; TPIL 04.38 feeds the pilot pressure back to the BCE. The relay valve fills the brake cylinders from the 70 L AR. The BP stays at 5 kg/cm². Release: EVF and EVSF de-energised → EVSF (normally open) vents the pilot → relay valve exhausts BC.
+
+
+On the slide:
+- 04.07 · 04.48 RIPF 04.08 filter · check valve · cock
+- 70 L AR 04.15 brake supply air
+- BCE (per bogie) demand from TCMS
+- EP valves EVF 04.34 · EVSF 04.36
+- N-JMR DV 04.32 distributor valve
+- Relay valve 04.41 port 2: SB / EB · port 1: back-up
+- WSP dump valves RIC 04.45 · 07.10 / 07.11
+- Brake cylinders → disc brakes
+- Master controller demand reaches the BCE through TCMS; the BCE also reads the load (TPL) and the ED brake achieved.
+- The BCE energises EVF 04.34 and EVSF 04.36: 6 bar air from regulator 04.51 builds the pilot.
+- EVSOC (energised) passes the EP pilot to relay port 2; TPIL 04.38 feeds the pilot pressure back to the BCE.
+- The relay valve fills the brake cylinders from the 70 L AR. The BP stays at 5 kg/cm².
+- Release: EVF and EVSF de-energised → EVSF (normally open) vents the pilot → relay valve exhausts BC.

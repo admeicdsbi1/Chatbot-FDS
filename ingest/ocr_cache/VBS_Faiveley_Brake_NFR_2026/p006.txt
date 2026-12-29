@@ -1,0 +1,17 @@
+Subject: How a friction brake is produced: from air to stopping force
+
+Air is produced by the AGTU, stored in the main reservoir and carried in the main pipe. In each car it charges the 70 litre auxiliary reservoir of the brake unit. The relay valve, one per bogie, fills the brake cylinders from this reservoir through the wheel slide protection dump valves. The relay valve has two pilot ports. Port 1 is set by the distributor valve for the back-up brake. Port 2 is fed through the emergency valve EVSOC: when it is energised it passes the EP pilot for service and holding braking; when the safety loop de-energises it, it passes the load-weighed VPR pressure for emergency braking.
+
+
+On the slide:
+- AGTU Buran 10 compressor + 975 air dryer
+- Main pipe runs along the train
+- 70 L AR 04.15 one per brake unit
+- Relay valve 04.41 one per bogie
+- Brake actuator + caliper on each wheel disc
+- Distributor valve 04.32 back-up brake – from BP
+- EP valves EVF 04.34 / EVSF 04.36 service and holding – from BCE
+- VPR 04.35 via RIBK 04.42 load-weighed emergency pressure
+- EVSOC 04.37 Energised (safety loop closed): passes the EP pilot. De-energised (loop open): passes the VPR pressure.
+- The key idea Every friction brake uses the same relay valve and the same 70 L AR. Only the pilot differs: the DV sets port 1; the EVSOC sets port 2, passing the EP pilot in service and the VPR pressure in emergency.
+- Electric (regenerative) braking uses no air: it works through the traction motors of the motor coaches.

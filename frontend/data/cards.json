@@ -1310,8 +1310,8 @@
     }
    ],
    "library": {
-    "documents": 18,
-    "passages": 126
+    "documents": 19,
+    "passages": 128
    }
   },
   "VB-1.7": {
@@ -2369,8 +2369,8 @@
     }
    ],
    "library": {
-    "documents": 14,
-    "passages": 115
+    "documents": 15,
+    "passages": 117
    }
   },
   "VB-4.13": {
@@ -6500,8 +6500,8 @@
     }
    ],
    "library": {
-    "documents": 6,
-    "passages": 38
+    "documents": 7,
+    "passages": 39
    }
   },
   "VB-4.4": {
@@ -8512,8 +8512,8 @@
     }
    ],
    "library": {
-    "documents": 6,
-    "passages": 45
+    "documents": 7,
+    "passages": 46
    }
   },
   "VB-5.7": {
@@ -8840,8 +8840,8 @@
     }
    ],
    "library": {
-    "documents": 5,
-    "passages": 24
+    "documents": 6,
+    "passages": 25
    }
   },
   "VB-5.8": {
@@ -9470,8 +9470,8 @@
     }
    ],
    "library": {
-    "documents": 12,
-    "passages": 79
+    "documents": 13,
+    "passages": 81
    }
   },
   "VB-5.5": {
@@ -10518,8 +10518,8 @@
    ],
    "safety": [],
    "library": {
-    "documents": 11,
-    "passages": 44
+    "documents": 12,
+    "passages": 46
    }
   },
   "VB-3.10": {

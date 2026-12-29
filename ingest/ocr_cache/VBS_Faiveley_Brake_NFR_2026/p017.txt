@@ -1,0 +1,21 @@
+Subject: How main reservoir pressure is built (AGTU 13.01/01)
+
+Air is drawn in through the intake filter and compressed in two stages by the oil-free Buran 10 compressor, with an intercooler and water separator between the stages and an aftercooler after them. It is then filtered, dried in the twin-tower 975 dryer and passed through a final filter and the minimum pressure valve into the 200 litre main reservoir, protected by an 11 bar safety valve. The AGTU isolating cock 13.23 connects it to the main pipe. The compressor pressure switch is set at 7.5 and 10 bar; a second switch at 6.5 and 7 bar matches the Wabtec emergency-brake trigger for low main reservoir pressure. Main pipe air feeds the brake unit through filter 04.07, check valve 04.48 and cock RIPF 04.08; the air suspension through cock 05.02 and the charging check valve (drawing Rev C03 shows its settings as 4.2 to 4.5 bar and 3.5 to 3.8 bar; older documents gave 7.8 and 6.9 bar), and, through filter 01.19, the cab back-up brake module and horn module.
+
+
+On the slide:
+- Compressor LP stage safety valve AG SV1
+- Intercooler AG IC + water separator
+- Compressor HP stage safety valve AG SV2
+- Filter AG FC1 13.24 drain valve WSDR 13.25
+- 975 air dryer 13.12/01 · twin tower
+- Min. pressure valve AG MPV 13.15
+- Safety valve AG SV 13.14 – 11.0 bar
+- Main reservoir 200 L MPR 13.16; auto drain 13.21
+- Buran 10 oil-free two-stage piston compressor with 975 air dryer
+- CPS 13.35/01 (7.5 / 10.0 bar): compressor pressure switch; AGTU controlled by TCMS CPS1 13.36/01 (6.5 / 7.0 bar): main pipe pressure switch (drawing); its setting matches the EB trigger "MR below 6.5 bar" TMP 13.196/01: MR transducer (4–20 mA) to TCMS; test point 13.195/01. TCMS prohibits traction below 6.5 bar MR and recovers at 7.5 bar (DDU) Magnet valve 13.30/01: operates the automatic drain valve 13.21/01; drain cock 13.29/01
+- Main pipe air feeds, in each car
+- Brake unit: 70 L AR via filter 04.07, check valve 04.48 and RIPF 04.08
+- Air suspension via cock 05.02 and charging check valve 05.09 (Rev C03 settings 4.2–4.5 / 3.5–3.8 bar – brakes are charged first)
+- Cab (DTC): back-up brake module 01.26 and horn module 01.27, via filter 01.19
+- Pantograph: separate auxiliary compressor unit in the TC (Buran 0, 25 L). Daily check (Correction Slip-1): MR 8 to 10 bar.

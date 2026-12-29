@@ -1,0 +1,19 @@
+Subject: Emergency brake: circuit and sequence
+
+Emergency brake. A trigger opens the safety loop (see the next slide). EVSOC 04.37 (normally open) is de-energised and connects relay port 2 to the emergency supply. VPR 04.35 supplies load-weighed pressure, preset for AW0 (empty) and AW3 (full) loads, through RIBK 04.42. The relay valve gives maximum BC pressure for that load from the AR; WSP stays active. Release: irreversible mode (Wabtec). Loop reset → EVSOC energised → pilot vented through EVSF.
+
+
+On the slide:
+- 04.07 · 04.48 RIPF 04.08 filter · check valve · cock
+- 70 L AR 04.15 brake supply air
+- BCE (per bogie) demand from TCMS
+- EP valves EVF 04.34 · EVSF 04.36
+- N-JMR DV 04.32 distributor valve
+- Relay valve 04.41 port 2: SB / EB · port 1: back-up
+- WSP dump valves RIC 04.45 · 07.10 / 07.11
+- Brake cylinders → disc brakes
+- A trigger opens the safety loop (see the next slide).
+- EVSOC 04.37 (normally open) is de-energised and connects relay port 2 to the emergency supply.
+- VPR 04.35 supplies load-weighed pressure, preset for AW0 (empty) and AW3 (full) loads, through RIBK 04.42.
+- The relay valve gives maximum BC pressure for that load from the AR; WSP stays active.
+- Release: irreversible mode (Wabtec). Loop reset → EVSOC energised → pilot vented through EVSF.

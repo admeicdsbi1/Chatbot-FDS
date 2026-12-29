@@ -1,0 +1,15 @@
+Subject: Parking brake circuit
+
+The parking brake is part of the brake actuators. Its release pressure comes from regulator 06.01, set at 6.5 bar, through the PB valve 06.06 and the cock RIPB. On drawing Rev C03 the regulator is fed from the main pipe after filter 04.07, upstream of check valve 04.48, so it does not depend on RIPF. The driver applies and releases it with a push button in the cab. For towing, RIPB is closed and each actuator is released by hand.
+
+
+On the slide:
+- Main pipe air after filter 04.07, before 04.48
+- Regulator 06.01 set 6.5 bar (release pressure)
+- PB valve 06.06 (EVPB) bistable; coils EVFSA / EVFSR
+- Cock RIPB 06.04 parking isolation
+- Brake actuators parking function
+- Pressure switch 06.05 PB pressure, 4.5 / 5.5 bar (Rev C03)
+- Spring-applied: air pressure holds the parking brake released; when the PB valve removes it, the spring applies the brake.
+- The driver controls it with a push button in the cab; pressure switch 06.05 senses the parking brake circuit pressure.
+- For towing, RIPB 06.04 is closed and each actuator is released by its manual release handle (Part 3, step 7).

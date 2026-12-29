@@ -1,0 +1,15 @@
+Subject: Valve states in each brake mode
+
+This table shows the state of the three EP valves in each mode, as given by Wabtec. In service braking all three are energised. On release, EVF and EVSF are de-energised and the normally open EVSF vents the pilot. In emergency, the normally open EVSOC is de-energised by the safety loop.
+
+
+| Condition | EVF 04.34 (apply) normally closed | EVSF 04.36 (release) normally open | EVSOC 04.37 (emergency) normally open | Result |
+|---|---|---|---|---|
+| Service brake applied | Energised | Energised (closed) | Energised | EP pilot builds; relay valve applies |
+| Service brake released | De-energised | De-energised (open – vents pilot) | Energised | Pilot vented; brakes release |
+| Emergency brake | – | – | De-energised | VPR pressure to relay valve; maximum braking |
+| Back-up brake | – | – | – | DV sends pilot to relay port 1 |
+
+
+On the slide:
+- Service brake: "energised to apply". Emergency brake: "de-energised to apply" – the EVSOC is held energised by the safety loop. Source: Wabtec brake training (EP valve data and brake unit architecture). "–" = not stated in the source.

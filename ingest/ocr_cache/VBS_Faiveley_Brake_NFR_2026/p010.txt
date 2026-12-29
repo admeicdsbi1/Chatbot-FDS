@@ -1,0 +1,13 @@
+Subject: Emergency brake
+
+Emergency brake. Works on the "de-energised to apply" principle: the safety loop must stay energised for the brakes to stay off. When the loop opens, the emergency valve EVSOC de-energises and sends load-weighed pressure to the relay valve. It is pure friction braking, applied without the brake electronics, and Wabtec describes it as an irreversible mode. Main components: Safety loop · EVSOC 04.37 · VPR 04.35 · RIBK 04.42 · relay valve 04.41.
+
+
+On the slide:
+- Works on the "de-energised to apply" principle: the safety loop must stay energised for the brakes to stay off.
+- When the loop opens, the emergency valve EVSOC de-energises and sends load-weighed pressure to the relay valve.
+- It is pure friction braking, applied without the brake electronics, and Wabtec describes it as an irreversible mode.
+- Main components: Safety loop · EVSOC 04.37 · VPR 04.35 · RIBK 04.42 · relay valve 04.41
+- Emergency trigger safety loop opens
+- Relay valve full load-weighed pilot
+- Maximum braking WSP still active

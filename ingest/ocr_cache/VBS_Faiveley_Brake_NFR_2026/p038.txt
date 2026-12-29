@@ -1,0 +1,12 @@
+Subject: How the brakes work together
+
+In normal service the electric brake is used first and the EP brake supplies the balance. Near standstill the holding brake takes over. If the EP brake is not available, the back-up brake works through the brake pipe. Any emergency trigger gives full friction braking through the emergency valves. In all friction modes WSP is active, and the same relay valves and reservoir are used.
+
+
+On the slide:
+- Electro-dynamic first; EP friction supplies the balance (blending by TCMS and BCE).
+- As speed nears zero, ED fades; the holding brake holds the train and releases slowly on traction pick-up.
+- The driver uses the driver's brake valve: the back-up brake works through the BP and the distributor valve.
+- Any safety-loop trigger: EVSOC gives full load-weighed friction braking (irreversible mode).
+- WSP protects the wheels; the same relay valves and 70 L AR are used.
+- The parking brake holds the train with the air removed.

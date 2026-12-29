@@ -1,0 +1,15 @@
+Subject: The Faiveley brake unit on the DT car
+
+This is the brake unit of the DT car with its identification plate. The layout of the plate matches the panel one to one, so every valve can be located from it. The three red cocks in the second row are the suspension cock, the brake supply cock RIPF and the emergency brake cock RIBK. The separate red cock on the right is the parking brake cock RIPB.
+
+
+On the slide:
+- Identification plate: Brake Unit, DT Car, ICF, Train-18 – Part No. FT0053702-200
+- Red cocks (row 2) 05.02 SUSP · 04.08 MR (RIPF) · 04.42 RIBK
+- Red cock (right) 06.04 PB (RIPB)
+- Top row 04.33 BP and 04.48 MR check valves · 04.39 AVR
+- Grey switches 07.09 BC1 / BC2 · 06.05 PB
+- Left middle 05.09 CCV (air-spring charging) · 04.35 VPR
+- Bottom left 04.32 N-JMR distributor valve
+- Bottom, large 04.41/01 and 04.41/02 relay valves
+- Bottom centre 04.37 EVSOC · 04.51 regulator · EP valves

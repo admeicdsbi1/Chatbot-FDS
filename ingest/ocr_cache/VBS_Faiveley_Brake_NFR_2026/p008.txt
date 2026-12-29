@@ -1,0 +1,14 @@
+Subject: Service brake (EP friction)
+
+Service brake (EP friction). The brake demand reaches the brake electronics (BCE) of each bogie, together with the car load from the TPL transducers. The BCE energises the EP application valve; the release valve closes ("energised to apply"). The EP pilot passes through the energised emergency valve EVSOC 04.37 to the relay valve, which fills the brake cylinders from the AR. The BCE applies only the balance not met by the regenerative brake. Main components: BCE · EP valves EVF 04.34 (apply), EVSF 04.36 (release) · regulator 04.51 · EVSOC 04.37 · relay valve 04.41 · pilot transducers TPIL 04.38.
+
+
+On the slide:
+- The brake demand reaches the brake electronics (BCE) of each bogie, together with the car load from the TPL transducers.
+- The BCE energises the EP application valve; the release valve closes ("energised to apply").
+- The EP pilot passes through the energised emergency valve EVSOC 04.37 to the relay valve, which fills the brake cylinders from the AR.
+- The BCE applies only the balance not met by the regenerative brake.
+- Main components: BCE · EP valves EVF 04.34 (apply), EVSF 04.36 (release) · regulator 04.51 · EVSOC 04.37 · relay valve 04.41 · pilot transducers TPIL 04.38
+- EP valves EVF apply · EVSF release
+- EVSOC 04.37 energised: passes pilot
+- Brake cylinders air from 70 L AR

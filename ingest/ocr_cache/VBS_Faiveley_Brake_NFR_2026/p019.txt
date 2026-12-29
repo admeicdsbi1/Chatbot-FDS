@@ -1,0 +1,19 @@
+Subject: Driver's cab (DTC): isolating cocks
+
+These are the isolating cocks at the cab end of the DTC. The two cocks inside the back-up brake module, 01.21 and RIBP 01.23, are normally open. The brake valve isolator EVIM is automatic. At a free cab end, the BP and MP angle cocks are closed with dummy couplings fitted; under the RDSO towing protocol, the front DTC angle cocks are opened after the loco hoses are connected, and those of the rear DTC are kept closed. The function of the 1-inch cocks 02.15 and 02.16 is not described in the sources.
+
+
+| Item | Function | Normal position |
+|---|---|---|
+| 01.21/01 isolating cock (vented) | Isolates the module supply – pressure limiting valve 01.25, relay valve 01.22 and EVIM 01.24 operating air – for maintenance and troubleshooting (Wabtec; drawing Rev C03). Horn supply not affected | Open |
+| 01.23/01 RIBP (with microswitch) | Isolates the back-up brake relay valve 01.22 from the brake pipe; its microswitch (X8) reports the cock position (Rev B14) | Open |
+| 01.24/01 EVIM – brake valve isolator | Electro-pneumatic valve (connector X7). De-energised (spring) = open: active cab, module connected to the BP. Energised = closed: inactive cab, module cut off | Automatic |
+| 01.14/01 H ISO | Isolates the horn module 01.27 (Rev C03; in Rev B15 the horn cock was 01.04/01 inside module 01.26) | Open |
+| 13.23/01 AG IC (with microswitch) | Isolates the AGTU from the main pipe; the microswitch reports its position | Open |
+| 02.11/01 BP ISO, 02.01/01 MP ISO | Cab-end angle cocks (with vent) on BP and MP; hoses 02.13 / 02.03, dummy couplings 02.07 | Closed at a free end; front DTC opened after the loco hoses are connected; rear DTC kept closed (RDSO) |
+| 02.16/01 (BP), 02.15/01 (MP) | 1-inch cocks without vent, inboard of the angle cocks. Function not described in the sources | Open (assumed) |
+| 02.11/02 BP ISO, 02.01/02 MP ISO | Inner-end angle cocks to the next car (hoses 02.14 / 02.04) | Open |
+
+
+On the slide:
+- Drawing note: "All cocks shown open, other components shown with no pressure and no voltage applied". Sources: drawing FZ0418310-A01 Rev C03; Faiveley manual FZ0418310-E00MUM; Wabtec brake training.

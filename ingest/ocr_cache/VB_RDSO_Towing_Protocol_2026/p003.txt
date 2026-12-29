@@ -1,0 +1,8 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN TWIN PIPE MODE (IN DEAD CONDITION), Annexure-I
+
+Step 1. Place the wooden wedges at both the ends of the front wheels of DTC.
+
+Step 2.
+A. Ensure that the train is electrically isolated i.e. all the VCBs are open and Pantos are down. Remove the Cab Occupation Key.
+B. Ensure the position of the Direction selector switch is in Neutral position in the Master controller Panel.
+C. Ensure the Master Controller handle is in "0" position.

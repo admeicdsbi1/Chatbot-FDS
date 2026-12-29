@@ -1,0 +1,7 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN TWIN PIPE MODE (IN DEAD CONDITION), Annexure-I
+
+Step 3. Remove the FRP Nose cone cover and keep the removed covers inside the coach behind the cab.
+
+Step 4. In all DTC/NDTC coaches, switch off the battery connector MCCB manually, located near to the Battery box, to prevent discharging of Battery.
+
+Step 5. Close the BP & MR Isolating Cock in the driver desk of both DTCs, available in LP left bottom side. (Pictures show the cocks in Normal and in Closed position for KBI and for FTIL.)

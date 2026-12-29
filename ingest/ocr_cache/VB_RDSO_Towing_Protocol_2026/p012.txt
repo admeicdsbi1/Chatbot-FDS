@@ -1,0 +1,13 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN SINGLE PIPE MODE (IN DEAD CONDITION), Annexure-I, continued
+
+3. (in place of step 8)
+A. Connect the locomotive CBC coupler to Trainset CBC coupler as per guideline.
+B. Connect the BP hoses of Trainset with that of the locomotive BP.
+C. Ensure MR Angle cock in isolated condition.
+D. Charge the Trainset by opening the BP cut off angle cocks of Locomotive.
+E. Open the cut off angle cocks of BP line in front DTC to allow air from locomotive. Angle cock of rear DTC to be kept close.
+F. Both BP & MR Pressure gauge installed in Driver desk will start rising.
+
+4. Single Coach isolation: In case there is any defect / leakage in MR pipe line in the coach, the leaky coach can be isolated by closing MR Pipe Angle cock from both side of the Leaky coach and adjacent coach.
+
+5. Precautions: Never Isolate MR charging cock from brake panel of coach otherwise there will be no pressure in brake cylinder. After every stop, verify BP pressure above 4.8 kg/cm² in last DTC before start.

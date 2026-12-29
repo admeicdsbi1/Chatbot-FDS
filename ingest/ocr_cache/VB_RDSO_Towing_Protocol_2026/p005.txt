@@ -1,0 +1,5 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN TWIN PIPE MODE (IN DEAD CONDITION), Annexure-I
+
+Step 6. Isolate the EP brake of each coach:
+A. KB (Knorr-Bremse) brake system: Rotate the two knobs clockwise to 3 O'clock position to close the line from B02 panel as shown in the picture.
+B. Faiveley brake system: Rotate the knob anti-clockwise to 12 O'clock position to close the line from the brake panel as shown in the picture. (Position of the knobs with direction of desired rotation is indicated.) The cock marked in the pneumatic diagram is 04.42/01.

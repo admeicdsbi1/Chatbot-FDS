@@ -1046,6 +1046,36 @@ REGISTRY = [
         "force_ocr": True,   # pages 2-5 carry no text layer
     },
     {
+        "doc_id": "VB_RDSO_Towing_Protocol_2026",
+        "path": os.path.join("Vande Bharat", "RDSO towing procedure of Vande Bharat by locomotive MC_EMU_BKS_Trainset_07.12.2026.pdf"),
+        "doc_type": "instruction_letter",
+        "title": "RDSO: Towing Procedure for Vande Bharat Trainsets by Locomotive (dead rake, twin pipe and single pipe)",
+        "source": "RDSO MC/EMU/BKS/Trainset, 07.12.2026",
+        "system": "VB",
+        "default_oem": None,
+        "coach_type": ["Vande Bharat", "Vande Bharat Sleeper"],
+        "subsystem": "brakes",
+        "issue_date": "2026-12-07",
+        "letter_no": "MC/EMU/BKS/Trainset",
+        "force_ocr": True,   # pages transcribed by hand: the steps sit in a table with pictures
+    },
+    {
+        # A railway officer's training deck, not an OEM or RDSO document. Its page texts are the
+        # slides' own tables and speaker notes. Slides 41-55 retell the RDSO towing letter above.
+        "doc_id": "VBS_Faiveley_Brake_NFR_2026",
+        "path": os.path.join("Vande Bharat", "Braking system of Vande Bharat Sleeper DTC Faiveley NF Railway.pdf"),
+        "page_range": (1, 40),
+        "doc_type": "training_presentation",
+        "title": "Braking System of the Vande Bharat Sleeper DTC (Faiveley / Wabtec), training presentation",
+        "source": "N.F. Railway, Mechanical Department, Maligaon, December 2026",
+        "system": "VB",
+        "default_oem": "FAIVELEY",
+        "coach_type": ["Vande Bharat Sleeper"],
+        "subsystem": "brakes",
+        "issue_date": "2026-12",
+        "force_ocr": True,
+    },
+    {
         "doc_id": "VB_SMI_VCB_Check_Drive_2024",
         "path": os.path.join("Vande Bharat", "Drive to check VCB VB_SMI_E_02_12.03.2024.pdf"),
         "doc_type": "special_maintenance_instruction",

@@ -207,6 +207,7 @@ _DOC_TYPE_LABELS = {
     "maintenance_manual": "Maintenance Manual",
     "oem_manual": "OEM Manual",
     "oem_presentation": "OEM Presentation",
+    "training_presentation": "Training Presentation",
     "report": "Report",
     "correction_slip": "Correction Slip",
 }

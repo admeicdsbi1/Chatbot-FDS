@@ -1,0 +1,17 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN TWIN PIPE MODE (IN DEAD CONDITION), Annexure-I
+
+Step 9. Speed when towed:
+A. The Trainset can proceed with max. 60 kmph speed.
+B. For normal speed operation, overflow valve in B01 (KBI) to be adjusted to fill Air spring bellows in every Car.
+C. Charging Check Valve in panel (FTIL) to be adjusted to fill Air spring bellows in every Car.
+D. Maximum speed of the hauling to be restricted to 60 kmph until unless charging check valve (overflow valve) has been properly adjusted and charging of air springs are confirmed.
+
+Step 10. Do pressure continuity test as per following steps:
+A. Continuity Test from Locomotive to DTC
+I. Driver's Action: Charge the Brake Pipe (BP) and Feed Pipe (FP) of the train and check the gauges in the loco cab. BP Gauge: 5.0 ± 0.1 kg/cm². FP Gauge: 6.0 ± 0.1 kg/cm².
+II. Guard's Confirmation: That the gauges in the rear DTC achieved at least the minimum required pressure: Rear BP Gauge: Minimum 4.8 kg/cm². Rear MR Gauge: Minimum 5.8 kg/cm².
+III. Driver's Action: Move the A-9 automatic brake valve handle toward the application position to reduce the BP pressure to 4.0 kg/cm².
+IV. Guard's Confirmation: Rear DTC BP gauge pressure drops to between 3.6 to 4.0 kg/cm².
+V. Fault Protocol: If the rear BP pressure does not fall within 50 seconds, there may be discontinuity (blockage) in the brake pipe. Fault must be located and fixed and the entire test must be repeated from starting.
+B. Continuity test from DTC to Locomotive
+I. Recharging Brake Pipe (BP) Pressure: The Driver moves the A-9 automatic brake valve handle to the 'RELEASE' position and verifies 5.0 ± 0.1 kg/cm² on the locomotive's BP Gauge. The Guard confirms a minimum of 4.8 kg/cm² on the BP Gauge in the rear DTC. Isolate the air supply by moving the automatic brake valve handle to 'HANDLE OFF/NEUTRAL' (if available) or by closing the BP isolating cock handle located between the additional C-2 relay valve and the locomotive's brake pipe.

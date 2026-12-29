@@ -1,0 +1,11 @@
+Research Designs & Standards Organisation, Lucknow
+No. MC/EMU/BKS/Trainset
+Date: As signed (07.12.2026)
+To: Principal Chief Mechanical Engineers of all Zonal Railways and Konkan Railway; Rail Coach Factory, Kapurthala; Modern Coach Factory, Raebareli; Integral Coach Factory, Chennai
+
+Sub: Towing procedure for Vande Bharat trainsets by Locomotive.
+Ref.: Railway Board letter no. 2023/Safety(DM)/10/1 dated 27.11.2026.
+
+In reference to the subject cited above, recently a case of an empty rake of Vande Bharat running with very poor brake power on 24.10.2026 over Ranchi division of SER was reported. In this regard, Railway Board vide letter referred above has advised RDSO to issue instructions to all Zonal Railways giving the correct procedure of running Vande Bharat trains on single pipe fitted with the brake system of M/s Faiveley Transport and M/s Knorr-Bremse.
+
+Accordingly, a detailed protocol for towing a Vande Bharat rake by a locomotive in twin pipe working and in single pipe working mode has been prepared with the rake in dead condition. However, single pipe working need to be avoided as there will be issue in charging of air spring and also delayed response of brake system in application and release both. A copy of the same is enclosed herewith as Annexure-I for strict compliance.

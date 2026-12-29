@@ -1,0 +1,13 @@
+Subject: How the brake modes differ
+
+The six modes differ in where the braking force comes from, whether it is load-weighed, how they are controlled and who commands them. Service, holding, emergency and back-up braking are all load-weighed. The service and holding brakes are load-weighed by the BCE, which receives the car load from the TPL transducers. The VPR 04.35 regulates its output according to the car load measured from the air springs, and Wabtec states that it serves as the input air supply for the service, emergency and back-up brakes; for the emergency brake it is preset for AW0 and AW3 loads. The emergency brake applies when its control signal, the safety loop, is removed: this is what makes it fail-safe.
+
+
+| Brake | Braking force | Load-weighed? | Control principle | Commanded by | Typical use |
+|---|---|---|---|---|---|
+| Regenerative | Electric (motor coaches) |  | Electrical demand | Master controller → TCMS | Service braking, used first |
+| Service (EP) | Friction | Yes – BCE uses the car load from the TPL load transducers | Energised to apply | Master controller → TCMS → BCE | Service braking balance |
+| Holding | Friction | Yes – part of the service brake | Automatic, part of service brake | BCE at near-zero speed | Holding the train at stops |
+| Emergency | Friction | Yes – VPR 04.35, preset for AW0 and AW3 | De-energised to apply | Safety loop | Emergencies; irreversible mode |
+| Back-up | Friction | Yes – the DV is supplied with load-weighed air from the VPR | Brake pipe pressure | Driver's brake valve / hauling loco | EP not available; towing |
+| Parking | Friction |  | Released by air pressure | PB push button | Stabled train |

@@ -1,0 +1,13 @@
+Subject: Wheel slide protection (WSP) and redundancy
+
+Wheel slide protection works at axle level. Both BCEs of a car read all four speed sensors. In normal conditions BCE 1 controls bogie 1 and BCE 2 controls bogie 2; if one is offline, the other takes over both. Each dump valve has two coils, one for fill and one for vent, for redundancy. WSP stays active in emergency braking.
+
+
+On the slide:
+- Dump valve 1 twin coil: fill + vent
+- Dump valve 2 twin coil: fill + vent
+- Dump valve 3 twin coil: fill + vent
+- Dump valve 4 twin coil: fill + vent
+- How WSP works The BCE reads each axle speed and its deceleration. If an axle starts to slide, it reduces that axle's BC pressure through the dump valve, then restores it.
+- Both BCEs read all four speed sensors; each dump valve has separate fill and vent coils controlled by either BCE.
+- If one BCE is offline, the other controls WSP of both bogies, so WSP is secured at car level.

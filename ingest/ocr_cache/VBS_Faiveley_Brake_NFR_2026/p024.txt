@@ -1,0 +1,15 @@
+Subject: Brake unit pneumatic circuit (simplified)
+
+This simplified circuit shows the whole brake unit. Supply air from the main pipe passes filter 04.07, check valve 04.48 and the supply cock RIPF, and charges the 70 litre auxiliary reservoir. The brake pipe can also charge it through check valve 04.33, which joins between 04.48 and RIPF, so closing RIPF isolates both supplies. Each relay valve feeds its bogie through bogie cock RIC 04.45 and the WSP dump valves. Three pilot paths feed the relay valve: the EP valves from the 6 bar regulator for service and holding brakes, the emergency valve EVSOC with load-weighed air from the VPR through RIBK, and the distributor valve driven by the brake pipe for the back-up brake.
+
+
+On the slide:
+- 04.07 · 04.48 RIPF 04.08 filter · check valve · cock
+- 70 L AR 04.15 brake supply air
+- BCE (per bogie) demand from TCMS
+- EP valves EVF 04.34 · EVSF 04.36
+- N-JMR DV 04.32 distributor valve
+- Relay valve 04.41 port 2: SB / EB · port 1: back-up
+- WSP dump valves RIC 04.45 · 07.10 / 07.11
+- Brake cylinders → disc brakes
+- One brake unit per car; one relay valve, WSP set and brake cylinders per bogie (one bogie shown). Based on drawing FZ0418310-A01 and the Wabtec brake unit architecture.

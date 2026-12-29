@@ -1,0 +1,10 @@
+Subject: Traction interlocks on BP and MR pressure (TCMS)
+
+These DDU screens show the traction interlocks managed by TCMS. Traction is prohibited when the brake pipe pressure is below 3.5 bar in any cab, or below 4.5 bar in both cabs, and when main reservoir pressure is below 6.5 bar; the MR fault recovers automatically at 7.5 bar. The DDU compares the BP of each cab, so the logic uses the BP measured in each DTC, not the pressure switch BPPS 03.04. The reasons for the two BP conditions are not stated on the DDU. A reduction to below 3.5 bar, about a full service application, at either end can only be a real application or a loss of brake pipe; a smaller reduction is accepted only when it is seen at both ends. Because the 4.5 bar condition needs the BP to fall in both DTCs, a rear back-up brake module that refills the brake pipe also defeats this interlock.
+
+
+On the slide:
+- DDU screens, train 252576, 28.11.2026
+- BP – traction prohibited if BP below 3.5 bar in any cab, or BP below 4.5 bar in both cabs DDU check: auto brake handle in "Charge"; MR healthy (above 7.5 bar)
+- MR – traction prohibited if MR below 6.5 bar Recovers automatically when MR builds to 7.5 bar Check: auxiliary supply and main air compressors running
+- Link with the continuity test The 4.5 bar condition needs the BP to fall in both DTCs. If the rear module refills the BP, a front reduction above 3.5 bar brakes the train but does not prohibit traction.

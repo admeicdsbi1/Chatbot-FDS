@@ -1,0 +1,12 @@
+Subject: Points to remember
+
+Six points to take away from Part 2.
+
+
+On the slide:
+- The 70 L AR is charged by MR through 04.48, and by BP through 04.33 if MR is lost.
+- Closing RIPF 04.08 cuts off both supplies: the car loses friction braking once the AR is used.
+- Service braking is "energised to apply"; the BP stays at 5 kg/cm².
+- Emergency braking is "de-energised to apply": opening the safety loop de-energises EVSOC.
+- Service, holding, emergency and back-up braking are load-weighed (emergency: VPR preset for AW0 and AW3).
+- ED braking is used first; the DTC always brakes by friction, through the EP brake.

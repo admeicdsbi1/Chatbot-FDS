@@ -1,0 +1,14 @@
+Subject: Parking brake
+
+Parking brake. Used to hold a stabled train. Spring-applied, air-released: the spring applies it; air pressure holds it released. Wabtec: "50% spring applied PB", parking on all axles. Controlled by a push button in the driver's cab through the PB valve 06.06. Can be released by hand on each actuator (used in towing). Main components: PB push button · PB valve 06.06 · regulator 06.01 · cock RIPB 06.04 · pressure switch 06.05 · brake actuators.
+
+
+On the slide:
+- Used to hold a stabled train.
+- Spring-applied, air-released: the spring applies it; air pressure holds it released. Wabtec: "50% spring applied PB", parking on all axles.
+- Controlled by a push button in the driver's cab through the PB valve 06.06.
+- Can be released by hand on each actuator (used in towing).
+- Main components: PB push button · PB valve 06.06 · regulator 06.01 · cock RIPB 06.04 · pressure switch 06.05 · brake actuators
+- PB valve 06.06 apply / release
+- Release pressure from regulator 06.01
+- Brake actuators parking function

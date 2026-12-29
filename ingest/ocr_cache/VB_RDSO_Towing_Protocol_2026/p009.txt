@@ -1,0 +1,10 @@
+PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN TWIN PIPE MODE (IN DEAD CONDITION), Annexure-I
+
+Step 10 (continued), pressure continuity test from DTC to Locomotive:
+II. Test: The Guard opens the Emergency brake valve handle in the rear DTC to drop the BP pressure down to 3.6 kg/cm². Once the rear DTC's BP Gauge reaches 3.6 kg/cm², the Guard should close the Emergency brake valve. The Driver to confirm that the pressure registered on the locomotive's BP gauge has dropped into the range of 3.6 to 4.0 kg/cm².
+III. Fault Protocol: If the locomotive gauge stays high (above 4.0 kg/cm²) after 50 seconds, it indicates a blockage or a closed angle cock somewhere along the train (lack of brake continuity), which must be located and fixed before departure.
+C. Recharging and Restoring Normal Operation: Once continuity is assured and the Guard confirms that the rear emergency brake valve (or angle cock) is closed, the Driver restores the air supply to the Brake Pipe. The Driver opens the BP isolating cock (or moves the automatic brake valve handle out of 'HANDLE OFF/NEUTRAL' to 'RELEASE'/'RUN') to recharge the system. The Driver checks 5.0 ± 0.1 kg/cm² on the leading cab's BP gauge. Finally, the Guard confirms that at least 4.8 kg/cm² is restored on the rear DTC's BP gauge, completing the test.
+
+Step 11. Remove the wooden wedges at both the ends.
+Step 12. Trial movement to be taken for a short distance @ 5-6 kmph to ensure that there is no brake binding.
+Step 13. Brake feel test to be done as per standard protocol.
