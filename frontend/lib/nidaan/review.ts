@@ -158,6 +158,7 @@ const PHOTO: ModelItem[] = [
     shots: ["Wide: the open nose from the front", "Close-up: the hoses and angle cocks with their plates"] },
   { id: "photo:tc-roof", kind: "photo", title: "Roof of the TC: pantograph, VCB and the rest", part: "VB-1.7", pn: "Vacuum Circuit Breaker (VCB)", coach: "TC",
     ask: "In what order do the pantograph, VCB, voltage transformer, surge arrester and earthing switch sit on the roof?",
+    known: "ICF's layout (V2 manual, Volume II, p. 30) shows them all in a low part of the roof at the electrical-panel end, about 4.4 m long, with an AC unit next to it. The pantograph is on the inner side. The order of the other items cannot be read there, so the model shows it approximately.",
     note: "Only from a safe place such as a foot overbridge. Go to the roof platform only with the OHE off, earthed and a permit in hand.",
     shots: ["Wide: the whole roof from above", "Close-up: each item, only from the roof platform under a permit"] },
 ];

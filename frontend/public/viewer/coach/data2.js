@@ -38,7 +38,6 @@ const COACH_TYPES = {
 /* Which coach types carry a component. Anything not listed is on all four. */
 const ONLY = {
   ltc: ['MC'], bcr: ['MC'], motor: ['MC'], gearbox: ['MC'], tm_duct: ['MC'], cc415: ['MC', 'NDTC'],
-  lavatory: ['MC', 'TC', 'NDTC'], bio_tank: ['MC', 'TC', 'NDTC'],
   pantograph: ['TC'], vcb: ['TC'], surge_arrester: ['TC'], low_roof: ['TC'], transformer: ['TC'], acu: ['TC'],
   horn: ['DTC'], nose: ['DTC'], windscreen: ['DTC'], wipers: ['DTC'], headlight: ['DTC'], cab_door: ['DTC'], front_coupler: ['DTC'], deflector: ['DTC'], cab_desk: ['DTC'],
   compressor: ['DTC', 'NDTC'], battery: ['DTC', 'NDTC'], charger: ['DTC'],
@@ -50,16 +49,19 @@ const ONLY = {
 const QTY_BY = {
   seats: { DTC: '44 seats', MC: '78 CC / 52 EC', TC: '78 CC / 52 EC (8-car E1)', NDTC: '78 CC / 52 EC' },
   gangway: { DTC: '1 end (rear)' }, end_wall: { DTC: '1 end (rear)' }, coupler: { DTC: '1 semi-permanent (rear)' }, iv_coupler: { DTC: '1 end (rear)' },
-  doors: { DTC: '2 passenger + 2 cab doors' }, windows: { DTC: '2 × 6 bays' }, bogie_frame: { MC: '2 motor-bogie frames', DTC: '2 trailer-bogie frames', TC: '2 trailer-bogie frames', NDTC: '2 trailer-bogie frames' },
-  ecc: { DTC: '2 cabinet groups' }, partition: { DTC: '1 partition + cab bulkhead' }, pis: { DTC: '1 set' }
+  doors: { DTC: '4 passenger + 2 cab doors' }, windows: { MC: '2 × 8 bays + 2 small', TC: '2 × 8 bays + 2 small', NDTC: '2 × 8 bays + 2 small', DTC: '2 × 5 bays + 3 small' }, bogie_frame: { MC: '2 motor-bogie frames', DTC: '2 trailer-bogie frames', TC: '2 trailer-bogie frames', NDTC: '2 trailer-bogie frames' },
+  ecc: { DTC: '2 cabinets behind the cab' }, partition: { DTC: '2 partitions + cab bulkhead' }, rmpu: { DTC: '2 units + 1 for the cab' }, lavatory: { DTC: '1 PRM toilet' }, bio_tank: { DTC: 'Rear end only' }
 };
 
 /* Extra paragraph shown in the Inspector as "On this coach" */
 const ON_COACH = {
-  rmpu: { DTC: 'On the DTC the unit sits over the equipment room behind the cab, because the nose takes the front of the roof.', TC: 'On the TC the RMPU is at the opposite end from the pantograph pocket, which has only a slim duct.' },
-  roof_skin: { DTC: 'The straight roof stops where the nose begins; from there the roof is part of the fibre-composite nose.', TC: 'The roof is split into two full-height halves with a lowered pocket in the middle for the pantograph.' },
+  rmpu: { DTC: 'On the DTC the front unit sits just behind the cab, over the pantry and the front door. The cab has a small unit of its own.', TC: 'On the TC the pantograph pocket takes the electrical-panel end, so that unit is moved inwards, next to the pocket. The other one is in the usual place.' },
+  ecc: { DTC: 'On the DTC two cabinets stand behind the cab’s rear wall: the control-relay (CRW) cabinet on the left and the train-protection (TPWS/TCAS) cabinet on the right, seen facing the cab. The control panel of the AC units is beside the rear partition.' },
+  lavatory: { DTC: 'The DTC has one large toilet for persons with mobility restrictions, at the rear beside the entrance, and a wheelchair space inside the saloon next to it.' },
+  doors: { DTC: 'The front plug doors are behind the cab and the pantry, not at the coach end; the rear ones are at the very end. The cab has its own hinged doors.' },
+  roof_skin: { DTC: 'The straight roof stops where the nose begins; from there the roof is part of the fibre-composite nose.', TC: 'About 4.4 m of roof at the electrical-panel end is lowered to a pocket for the pantograph and the 25 kV equipment.' },
   ceiling: { TC: 'Under the pantograph pocket the roof is lower, so a sleek duct replaces the normal ceiling duct (SSB slide on the pantograph coach).' },
-  seats: { DTC: '44 seats only: the rest of the length is the equipment room and the cab.', MC: '78 seats in the chair-car layout; the MC2/EC variant has 52 revolving executive seats.', NDTC: 'The NDTC exists as NDTC/CC (78) and NDTC/EC (52, executive).' },
+  seats: { DTC: '44 seats only: the cab, its cabinets, the pantry and a large PRM toilet take the rest. One seat is for the companion of a wheelchair user.', MC: '78 seats in the chair-car layout; the MC2/EC variant has 52 revolving executive seats.', NDTC: 'The NDTC exists as NDTC/CC (78) and NDTC/EC (52, executive).' },
   coupler: { DTC: 'Only the rear end has the semi-permanent coupler; the front has the nose-mounted coupler (see Front coupler).' },
   bogie_frame: { MC: 'Under a motor coach the same frame carries the frame-suspended motors and gear units.', DTC: 'Under a trailer coach the frame is the same but the motor mounts are empty (the PDFs state motor and trailer bogies were standardised).', TC: 'Under a trailer coach the frame is the same but the motor mounts are empty (the PDFs state motor and trailer bogies were standardised).', NDTC: 'Under a trailer coach the frame is the same but the motor mounts are empty (the PDFs state motor and trailer bogies were standardised).' },
   disc: { DTC: 'The trailer bogie keeps wheel-mounted discs, so braking effort on trailer coaches is mechanical only; the motor coaches add electro-dynamic braking.', TC: 'The trailer bogie keeps wheel-mounted discs, so braking effort on trailer coaches is mechanical only; the motor coaches add electro-dynamic braking.', NDTC: 'The trailer bogie keeps wheel-mounted discs, so braking effort on trailer coaches is mechanical only; the motor coaches add electro-dynamic braking.' }
@@ -69,7 +71,7 @@ const EXTRA = [
 /* ───────────── LAYER 1 · ROOF ───────────── */
 { id: 'pantograph', code: 'VB-1.6', layer: 1, qty: '1 per Basic Unit (on the TC)', conf: 'S',
   name: 'Pantograph (25 kV current collector)',
-  kv: [['Count', 'One per 4-car Basic Unit (4 per rake)'], ['Location', 'Roof of the trailer coach (TC)'], ['Contact', 'Carbon strips on a collector head'], ['Make / model', 'Not given in the PDFs; shape here is a typical single-arm design']],
+  kv: [['Count', 'One per 4-car Basic Unit (4 per rake)'], ['Location', 'Roof of the trailer coach (TC), over the electrical-panel end'], ['Contact', 'Carbon strips on a collector head'], ['Make / model', 'Not given in the PDFs; shape here is a typical single-arm design']],
   desc: 'The movable arm on the roof that touches the overhead contact wire and brings the 25 kV single-phase supply into the train. Only the TC of each Basic Unit has one, so one pantograph feeds four coaches.',
   how: 'Compressed air raises the arm until the carbon strip presses on the contact wire with a steady, controlled force; springs and a lower-arm linkage keep that force the same as the wire height changes. The current goes through roof cable and the vacuum circuit breaker to the main transformer under the floor. The driver or TCMS lowers it at neutral sections or on a fault. Use the Pantograph button in the dock to raise or lower it.',
   parts: ['Base frame on four insulators', 'Lower arm and upper arm (single-arm linkage)', 'Raising air bag and lowering spring', 'Collector head with two carbon strips and horn tips', 'Balance rods and flexible earthing braids', 'Air hose and control valve'],
@@ -89,8 +91,8 @@ const EXTRA = [
   note: 'Two of the four line failures in 15 lakh km were arrester insulators flashing over during an OHE voltage surge. Check the ribs for tracking marks and carbon at every roof inspection.' },
 { id: 'low_roof', code: 'VB-1.9', layer: 1, qty: '1 pocket', conf: 'S',
   name: 'Low-roof pocket and sleek AC duct (pantograph coach)',
-  kv: [['Why', 'Head-room under the pantograph is limited'], ['AC duct', 'Slimmer duct for the low roof area (SSB slide)'], ['Effect', 'Normal ceiling duct cannot be extended into the pocket']],
-  desc: 'On the TC the roof in the middle is lowered so the folded pantograph stays inside the vehicle gauge. The air-conditioning duct cannot follow that low roof, so a sleek duct and a smaller diffuser serve it.',
+  kv: [['Where', 'About 4.4 m at the electrical-panel end (V2 manual Vol II, p. 30)'], ['Why', 'Head-room under the pantograph is limited'], ['AC duct', 'Slimmer duct for the low roof area (SSB slide)'], ['Effect', 'Normal ceiling duct cannot be extended into the pocket']],
+  desc: 'On the TC the roof at the electrical-panel end is lowered so the folded pantograph stays inside the vehicle gauge. The air-conditioning duct cannot follow that low roof, so a sleek duct and a smaller diffuser serve it.',
   how: 'The SSB slide explains the difficulty: below the pantograph there is not enough head-room to extend the ordinary AC duct, and the standard diffuser would not deliver enough conditioned air to the low-roof area, so a special sleek duct is used.',
   parts: ['Lowered roof sheets with stepped transitions', 'Sleek AC duct', 'Pantograph mounting pads', 'Roof insulation'] },
 { id: 'horn', code: 'VB-1.10', layer: 1, qty: '1 pair', conf: 'G',
@@ -293,7 +295,7 @@ const EXTRA = [
   parts: ['Low-level LED lamps', 'Battery feed and relay', 'Exit markers'] },
 { id: 'pea_unit', code: 'VB-3.23', layer: 3, qty: '1 per door area', conf: 'G',
   name: 'Passenger emergency alarm unit',
-  kv: [['Where', 'On the wall by each door'], ['Use', 'Call the crew or stop the train in an emergency'], ['Make', 'Not stated in the PDFs']],
+  kv: [['Where', 'On the wall facing each entrance (ETBU on ICF’s layout)'], ['Use', 'Call the crew or stop the train in an emergency'], ['Make', 'Not stated in the PDFs']],
   desc: 'The red push-button units by the doors. A passenger presses one to speak to the crew or to raise an alarm.',
   how: 'The signal goes to the TCMS and to the driver\'s display, with the coach and the location of the unit. The driver decides whether to stop; the brake is not applied by the button alone on a running train.',
   parts: ['Push button and indicator', 'Microphone and speaker', 'Wiring to the TCMS'] },
@@ -311,7 +313,7 @@ const EXTRA = [
   parts: ['Stainless pole', 'Floor and ceiling brackets'] },
 { id: 'extinguisher', code: 'VB-3.26', layer: 3, qty: '2 per coach (approx.)', conf: 'G',
   name: 'Fire extinguishers',
-  kv: [['Where', 'Wall racks near the vestibules'], ['Type and size', 'Not stated in the PDFs']],
+  kv: [['Where', 'Beside the electrical panel; on the DTC by the rear door'], ['Type and size', 'Not stated in the PDFs']],
   desc: 'The red cylinders on the saloon wall. They are the first response to a small fire while the fire-detection system and the crew deal with the cause.',
   how: 'Each hangs in a bracket with a pin and a hose. The fire-detection system (smoke detectors) warns the crew first, so the extinguisher is the manual backup.',
   parts: ['Cylinder', 'Bracket', 'Pin and hose', 'Pressure gauge'] },

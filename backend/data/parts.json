@@ -9,7 +9,7 @@
    "TC",
    "NDTC"
   ],
-  "summary": "The self-contained air-conditioning plant of the coach. Compressor, condenser fans, evaporator coil and blowers sit in one roof package, so no air-conditioning equipment is hung under the floor where it would suffer from ballast and dust.",
+  "summary": "The self-contained air-conditioning plant of the coach: two units, one near each end. Compressor, condenser fans, evaporator coil and blowers sit in one roof package, so no air-conditioning equipment is hung under the floor where it would suffer from ballast and dust.",
   "synonyms_en": [
    "RMPU",
    "roof mounted package unit",
@@ -61,7 +61,7 @@
    "TC",
    "NDTC"
   ],
-  "summary": "A louvered inlet on the roof lets filtered fresh air into the RMPU. At the opposite roof end sits the external emergency-brake indication lamp.",
+  "summary": "A louvered inlet on the roof lets filtered fresh air into the RMPU. The emergency-brake (passenger alarm) indication lamp, PAIL on ICF’s layout, is on the side wall near one end of the coach.",
   "synonyms_en": [
    "fresh air filter",
    "fresh air damper",
@@ -400,6 +400,7 @@
   "name": "Vacuum-assisted bio-toilet (Evac) and PRM toilet",
   "layer": 3,
   "coach_types": [
+   "DTC",
    "MC",
    "TC",
    "NDTC"
@@ -821,7 +822,7 @@
   "coach_types": [
    "TC"
   ],
-  "summary": "On the TC the roof in the middle is lowered so the folded pantograph stays inside the vehicle gauge. The air-conditioning duct cannot follow that low roof, so a sleek duct and a smaller diffuser serve it.",
+  "summary": "On the TC the roof at the electrical-panel end is lowered so the folded pantograph stays inside the vehicle gauge. The air-conditioning duct cannot follow that low roof, so a sleek duct and a smaller diffuser serve it.",
   "synonyms_en": [
    "low roof",
    "low roof duct"
@@ -1126,6 +1127,7 @@
   "name": "Bio-vacuum toilet retention tank",
   "layer": 4,
   "coach_types": [
+   "DTC",
    "MC",
    "TC",
    "NDTC"

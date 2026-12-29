@@ -10527,6 +10527,7 @@
    "name": "Vacuum-assisted bio-toilet (Evac) and PRM toilet",
    "short": "Vacuum toilet",
    "coaches": [
+    "DTC",
     "MC",
     "TC",
     "NDTC"
