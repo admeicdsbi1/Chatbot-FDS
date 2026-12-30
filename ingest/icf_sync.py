@@ -4,6 +4,7 @@ icf_sync.py — what is new on ICF's own Vande Bharat page (CAIs and SMIs, Railn
     python ingest/icf_sync.py             # read the page, download what is new, say what changed
     python ingest/icf_sync.py --notify    # the same, with a Windows notification when something is new
     python ingest/icf_sync.py --dry-run   # only say it: nothing downloaded or written
+    pythonw ingest/icf_sync.py --notify --log <file>    # as the daily task "Nidaan ICF check" runs it
 
 The page is on the railway's internal network, so this runs on a PC on Railnet; the servers of the
 app cannot reach it. What the last run saw is kept in ingest/icf_portal.json (in git), one record a
@@ -171,6 +172,7 @@ def notify(title, body):
         "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($id)"
         ".Show([Windows.UI.Notifications.ToastNotification]::new($x))")
     subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], check=False,
+                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                    env={**os.environ, "ICF_TITLE": title, "ICF_BODY": body}, timeout=30)
 
 
@@ -178,7 +180,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--notify", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--log", help="add what is said to this file instead of the screen")
     args = ap.parse_args()
+    if args.log:
+        os.makedirs(os.path.dirname(os.path.abspath(args.log)), exist_ok=True)
+        sys.stdout = sys.stderr = open(args.log, "a", encoding="utf-8", buffering=1)
+        print(f"\n--- {datetime.datetime.now():%Y-%m-%d %H:%M}")
     today = datetime.date.today().isoformat()
 
     try:
@@ -186,6 +193,8 @@ def main():
     except OSError as err:
         sys.exit(f"ICF's page cannot be reached (is this PC on Railnet?): {err}")
     if len(rows) < FEWEST:
+        if args.notify:
+            notify("ICF Vande Bharat page: check failed", "The page looks different. Ask Claude to look at icf_sync.py")
         sys.exit(f"only {len(rows)} rows on ICF's page; its layout may have changed. Nothing written.")
 
     old = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else []
@@ -232,5 +241,6 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if sys.stdout:                      # there is none under pythonw
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     main()
