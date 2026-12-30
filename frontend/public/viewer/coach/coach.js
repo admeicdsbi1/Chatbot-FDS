@@ -13,7 +13,7 @@ const TAU = Math.PI * 2;
 
 /* ───────────────────────── state ───────────────────────── */
 const state = {
-  explode: 0.8, target: 0.8, mode: 'classic', variant: 'cc', labels: true, sim: true, edges: false, dark: false, type: 'DTC', pos: 1, zone: 'NR', base: 193472, trainNo: '22436', dest: 'NEW DELHI', panto: true, cut: false, preset: 'iso',
+  explode: 0.8, target: 0.8, mode: 'classic', variant: 'cc', labels: true, sim: false, edges: false, dark: false, type: 'DTC', pos: 1, zone: 'NR', base: 193472, trainNo: '22436', dest: 'NEW DELHI', panto: true, cut: false, preset: 'iso',
   vis: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true }, iso: null, sel: 'nose', hov: null, t: 0, ga: false,
   guides: true, run: false, speed: 90, runX: 0, exBefore: .8, night: false, lights: true, lead: true, darkBefore: false
 };
@@ -284,17 +284,26 @@ function buildBogie(root, o) {
     put(g, new THREE.CylinderGeometry(.014, .014, 2.7, 8), mat(0xB9A27A, .7, .4), 0, .79, s * .36, [0, 0, Math.PI / 2]);
     AX.forEach(ax => { const d = Math.sign(ax); put(g, new THREE.CylinderGeometry(.014, .014, .22, 8), mat(0xB9A27A, .7, .4), ax + d * .36, .70, s * .36 + (s * .39) * 0); put(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(ax + d * .36, .6, s * .36), new V3(ax + d * .36, .55, s * .55), new V3(ax + d * .36, Y + .17, s * .72)]), 14, .016, 6, false), M.rubber, 0, 0, 0); });
   });
-  g = comp('earthing', [0, -0.5, 0.6]);
-  AX.forEach(ax => { put(g, rbox(.16, .16, .14, .03), mat(0x3A3F46, .5, .5), ax, Y, 1.0); put(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(ax, Y + .08, 1.0), new V3(ax - .1, Y + .3, .9), new V3(ax - .1, .8, .72)]), 14, .012, 6, false), M.rubber, 0, 0, 0); });
-  g = comp('speed_sensor', [0, -0.5, -0.6]);
-  AX.forEach(ax => { put(g, new THREE.CylinderGeometry(.045, .045, .12, 12), mat(0x3A3F46, .5, .5), ax, Y, -1.0, [Math.PI / 2, 0, 0]); put(g, new THREE.CylinderGeometry(.03, .03, .04, 10), mat(0x2B6A68, .4, .5), ax, Y, -1.07, [Math.PI / 2, 0, 0]); put(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(ax, Y + .05, -1.07), new V3(ax + .1, Y + .3, -.95), new V3(ax + .1, .8, -.72)]), 14, .01, 6, false), M.rubber, 0, 0, 0); });
+  // NIDAAN: axle ends as in the V2 manual, Vol II, p. 201 (ICF drawing TS/MC-0-2-001) and pp. 410-416. Bogie 2 is
+  // bogie 1 turned half round, so E flips both x and z. Seen facing the coach's axle-1 end (+x; right is +z):
+  //   speed sensors on the right of bogie 1 and the left of bogie 2, one on every axle;
+  //   earthing units on the other side: on the inner axle only (axles 2 and 3), on a TC on every axle;
+  //   on a DTC the outer axles (1 and 4) carry pulse generators on the earthing side.
+  const E = o.bogie === 2 ? -1 : 1, INNER = -1.35 * E, OUTER = 1.35 * E;
+  const cableUp = (g, x, z, r) => put(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(x, Y + .07, z * 1.04), new V3(x + .1, Y + .3, z * .93), new V3(x + .1, .8, z * .72)]), 14, r, 6, false), M.rubber, 0, 0, 0);
+  g = comp('earthing', [0, -0.5, -0.6 * E]);
+  (o.type === 'TC' ? AX : [INNER]).forEach(ax => { put(g, rbox(.16, .16, .14, .03), mat(0x3A3F46, .5, .5), ax, Y, -E); cableUp(g, ax, -E, .012); });
+  g = comp('speed_sensor', [0, -0.5, 0.6 * E]);
+  AX.forEach(ax => { put(g, new THREE.CylinderGeometry(.045, .045, .12, 12), mat(0x3A3F46, .5, .5), ax, Y, E, [Math.PI / 2, 0, 0]); put(g, new THREE.CylinderGeometry(.03, .03, .04, 10), mat(0x2B6A68, .4, .5), ax, Y, E * 1.07, [Math.PI / 2, 0, 0]); cableUp(g, ax, E, .01); });
+  if (o.type === 'DTC') { put(g, new THREE.CylinderGeometry(.075, .075, .16, 16), mat(0x7A838E, .7, .4), OUTER, Y, -E, [Math.PI / 2, 0, 0]); cableUp(g, OUTER, -E, .012); }
   g = comp('anti_roll', [0, 0.5, 0]);
   put(g, new THREE.CylinderGeometry(.035, .035, 1.62, 12), mat(0x7A838E, .8, .4), -.62, .50, 0, [Math.PI / 2, 0, 0]);
   [-1, 1].forEach(s => { put(g, new THREE.BoxGeometry(.06, .3, .045), mat(0x4C5560, .6, .5), -.62, .62, s * .8); put(g, new THREE.CylinderGeometry(.015, .015, .26, 8), mat(0x9AA3AD, .8, .4), -.62, .78, s * .86); put(g, new THREE.CylinderGeometry(.045, .045, .08, 12), mat(0x20252B, .5, .5), -.62, .50, s * .68, [Math.PI / 2, 0, 0]); });
   g = comp('bump_stop', [0, 0.7, 0]);
   [-1, 1].forEach(s => { put(g, rbox(.22, .14, .14, .03), M.rubber, 0, .83, s * .3); put(g, new THREE.BoxGeometry(.26, .04, .2), mat(0x7A838E, .7, .45), 0, .75, s * .3); });
   g = comp('height_valve', [.4, 0.8, 0]);
-  put(g, new THREE.BoxGeometry(.11, .11, .14), mat(0x3A6EA5, .5, .5), .62, .88, .62); put(g, new THREE.CylinderGeometry(.012, .012, .3, 8), mat(0x9AA3AD, .8, .4), .62, .73, .7); put(g, new THREE.BoxGeometry(.2, .018, .02), mat(0x9AA3AD, .8, .4), .72, .83, .66);
+  [-1, 1].forEach(s => { const x = s * .62, z = s * .62;   // one beside each air spring (pp. 410-416)
+    put(g, new THREE.BoxGeometry(.11, .11, .14), mat(0x3A6EA5, .5, .5), x, .88, z); put(g, new THREE.CylinderGeometry(.012, .012, .3, 8), mat(0x9AA3AD, .8, .4), x, .73, z + s * .08); put(g, new THREE.BoxGeometry(.2, .018, .02), mat(0x9AA3AD, .8, .4), x + s * .1, .83, z + s * .04); });
   g = comp('aux_reservoir', [0, 0.9, 0]);
   [-1, 1].forEach(s => put(g, new THREE.CylinderGeometry(.09, .09, .85, 16), mat(0x6F7A86, .75, .4), s * .52, .80, 0, [Math.PI / 2, 0, 0]));
   // primary vertical dampers (axlebox to frame)
@@ -977,7 +986,7 @@ function buildCoach(type) {
   /* ── L5 bogies ── */
   [-7.45, 7.45].forEach(bx => {
     const root = new THREE.Group(); root.position.x = bx; coachGroup.add(root);
-    const res = buildBogie(root, { trailer: !isM });
+    const res = buildBogie(root, { trailer: !isM, type: type, bogie: bx > 0 ? 1 : 2 });
     res.comps.forEach(c => parts.push({ g: c.g, vec: new V3(c.vec[0], c.vec[1] - 2.55, c.vec[2]), layer: 5, id: c.id, bogieRoot: root }));
     res.spin.forEach(s => { s.obj.userData.spin = true; spinners.push(s); });
   });
@@ -1097,6 +1106,7 @@ function matFor(mesh) {
 }
 let edgesBuilt = false;
 function applyMaterials() {
+  wake();
   picks.forEach(m => { m.material = matFor(m); });
   if (state.edges || state.mode === 'blueprint') {
     if (!edgesBuilt) { picks.forEach(m => { if (m.isInstancedMesh || !m.geometry || m.geometry.attributes.position.count > 20000) return; const l = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), new THREE.LineBasicMaterial({ color: 0x1B2B45, transparent: true, opacity: .45 })); l.userData.edge = true; m.add(l); }); edgesBuilt = true; }
@@ -1201,6 +1211,7 @@ function destroyConsist() {
 
 /* ───────────────────────── lights, night scene, run mode ───────────────────────── */
 function applyLights() {
+  wake();
   const on = state.lights, lead = state.lead;
   M.led.color.copy(on ? LAMP_ON : LAMP_OFF);
   lamps.forEach(x => x.m.color.copy(on ? x.on : x.off));
@@ -1241,14 +1252,14 @@ function setRun(on) {
     state.building = true; $('btnRun').disabled = true; $('btnRun').textContent = `Building the ${FORMATION.length}-car train…`;
     setTimeout(() => {
       try {
-        state.exBefore = state.target; state.run = true; buildConsist();
+        state.exBefore = state.target; state.simBefore = state.sim; state.run = true; buildConsist();
         document.body.classList.add('running'); $('btnRun').classList.add('on'); state.sim = true; $('tSim').checked = true;
         preset('assembled'); applyScene(); applyMaterials(); renderParts($('q').value || ''); select(state.sel);
       } catch (e) { console.error(e); state.run = false; destroyConsist(); coachGroup.visible = true; setCoach(state.type, state.pos); }
       state.building = false; $('btnRun').disabled = false; label();
     }, 40);
   } else {
-    state.run = false; destroyConsist(); document.body.classList.remove('running'); $('btnRun').classList.remove('on'); label();
+    state.run = false; state.sim = $('tSim').checked = !!state.simBefore; destroyConsist(); document.body.classList.remove('running'); $('btnRun').classList.remove('on'); label();
     coachGroup.visible = true; coachGroup.position.y = 0; coachGroup.rotation.z = 0;
     setCoach(state.type, state.pos); setExplode(state.exBefore); applyScene();
   }
@@ -1520,7 +1531,7 @@ function ensureLab() {
 function labClear() { for (let i = lab.scene.children.length - 1; i >= 0; i--) { const o = lab.scene.children[i]; if (o.userData.lab) lab.scene.remove(o); } lab.list = []; lab.spin = []; }
 function buildLabBogie() {
   labClear(); const root = new THREE.Group(); root.userData.lab = true; lab.scene.add(root);
-  const res = buildBogie(root, { cad: lab.cad, noPick: true, trailer: state.type !== 'MC' }); lab.list = res.comps; lab.spin = res.spin;
+  const res = buildBogie(root, { cad: lab.cad, noPick: true, trailer: state.type !== 'MC', type: state.type, bogie: 1 }); lab.list = res.comps; lab.spin = res.spin;
 }
 function createGear(teeth, R, hole, th) {
   const sh = new THREE.Shape(), st = TAU / teeth, rr = R - Math.min(.06, R * .14);
@@ -1604,13 +1615,37 @@ $('mx').onclick = () => { $('modal').classList.remove('open'); lab.type = null; 
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal') { $('modal').classList.remove('open'); lab.type = null; } });
 
 /* ───────────────────────── frame loop ───────────────────────── */
+/* NIDAAN: the view is drawn only while something in it moves or has just changed, not 60 times a second (a parked
+   coach kept a depot PC busy). wake() asks for drawing, shadows included; the pointer over the view asks without
+   shadows; the camera, the explode, the pantograph and the flasher are watched here. Once a second it is drawn
+   anyway, so nothing missed stays wrong for long. */
+const idle = { until: 0, shadows: true, at: 0, drew: false, flash: null, n: 0, slow: 0 };
+function wake(ms) { idle.until = Math.max(idle.until, performance.now() + (ms || 250)); idle.shadows = true; }
+['pointerdown', 'pointerup', 'click', 'input', 'change', 'keydown', 'message', 'resize'].forEach(t => window.addEventListener(t, () => wake(), true));
+['pointermove', 'wheel'].forEach(t => window.addEventListener(t, e => { if (e.target === $('gl')) idle.until = Math.max(idle.until, performance.now() + 150); }, { capture: true, passive: true }));
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => { redrawDecals(); wake(); });
+const camMoves = c => Math.abs(c.yaw - c.tYaw) + Math.abs(c.pitch - c.tPitch) > 3e-4 || Math.abs(c.dist - c.tDist) > 2e-3 || c.tgt.distanceTo(c.tTgt) > 1e-3;
 let last = performance.now();
 function frame(ts) {
-  const dt = Math.min(.05, (ts - last) / 1000); last = ts;
-  if (state.sim || state.run) state.t += dt;
+  const gap = (ts - last) / 1000, dt = Math.min(.05, gap); last = ts;
+  state.t += dt;
   const k = 1 - Math.exp(-9 * dt);
   state.explode += (state.target - state.explode) * k;
-  if (renderer && !state.ga) {
+  if (Math.abs(state.target - state.explode) < 5e-4) state.explode = state.target;
+  const flash = state.lights && state.lead && Math.sin(state.t * 7) > 0;
+  const moves = state.run || state.sim || state.explode !== state.target || (pan && Math.abs(pan.k - (state.panto ? 1 : 0)) > .002), late = ts - idle.at > 1000;
+  const draw = moves || late || idle.shadows || ts < idle.until || camMoves(cam) || (flashRefs.length > 0 && flash !== idle.flash);
+  if (draw) {
+    if (idle.drew && !idle.fixed) {   // a slow PC: under 22 frames a second while moving, draw fewer pixels
+      idle.n++; idle.slow += (gap - idle.slow) * .1;
+      if (idle.n > 30 && idle.slow > .045 && renderer) { idle.fixed = true; renderer.setPixelRatio(Math.min(renderer.getPixelRatio(), .8)); }
+    }
+    idle.at = ts; idle.flash = flash;
+    if (renderer) renderer.shadowMap.needsUpdate = moves || late || idle.shadows;
+    idle.shadows = ts < idle.until && idle.shadows;
+  }
+  idle.drew = draw;
+  if (draw && renderer && !state.ga) {
     const st = $('stage'), w = st.clientWidth, h = st.clientHeight;
     if (renderer.domElement.width !== Math.floor(w * renderer.getPixelRatio())) renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -1625,10 +1660,10 @@ function frame(ts) {
       const sg = consist || coachGroup; sg.position.y = Math.sin(state.t * 13) * .004 * sw; if (!consist) sg.rotation.z = Math.sin(state.t * 6.1) * .0012 * sw; updateConsist(dt);
     }
     if (state.sim || state.run) { const om = state.run ? state.speed / 3.6 / .476 : 6; spinners.forEach(s => s.obj.rotation.z -= dt * om); fans.forEach(f => f.rotation.y += dt * 14); }
-    flashRefs.forEach(x => { const on = state.lights && state.lead && Math.sin(state.t * 7) > 0; x.m.opacity = on ? (state.night ? .9 : .3) : 0; x.o.visible = on; });
+    flashRefs.forEach(x => { const on = flash; x.m.opacity = on ? (state.night ? .9 : .3) : 0; x.o.visible = on; });
     processHover(); renderer.render(scene, camera); drawCallouts(w, h);
   }
-  if (state.ga) drawGA();
+  if (draw && state.ga) drawGA();
   if (lab.type && lab.r) {
     const a = document.querySelector('.mcv'), w = a.clientWidth, h = a.clientHeight;
     if (lab.type === 'ns') { const cv = $('m2d'), dpr = Math.min(devicePixelRatio || 1, 2); if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; } const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); drawNS(c, w, h); }
@@ -1748,7 +1783,7 @@ function init() {
   } catch (e) { $('nogl').style.display = 'flex'; renderParts(); select(state.sel); updateCoachUI(); requestAnimationFrame(frame); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;   // NIDAAN: asked for in frame()
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(32, 1, .3, 1800);
   scene.environment = makeEnv(renderer); key = addLights(scene, true);
   hemiL = scene.children.find(c => c.isHemisphereLight); fillL = scene.children.filter(c => c.isDirectionalLight)[1];
@@ -1758,7 +1793,7 @@ function init() {
   if (FORMATIONS[q.get('cars')]) FORMATION = FORMATIONS[q.get('cars')];
   setCoach(COACH_TYPES[qt] ? qt : 'DTC'); setMode('classic');
   window.__coach = { state, parts, cam, select, deselect, preset, setMode, setCoach, setCars, setScene, setRun, applyLights, scene, renderer,
-    applyMaterials, setExplode, renderLayers, updateCoachUI, setDark, camera };   // NIDAAN: used by viewer-bridge.js
+    applyMaterials, setExplode, renderLayers, updateCoachUI, setDark, camera, wake };   // NIDAAN: used by viewer-bridge.js
   requestAnimationFrame(frame);
 }
 init();

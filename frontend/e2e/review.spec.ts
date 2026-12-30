@@ -65,12 +65,10 @@ test("the list is every uncertain place in the data, with ids the server accepts
   const asks = ITEMS.filter((i) => i.kind === "scene").map((i) => i.ask);
   expect(new Set(asks).size).toBe(asks.length);
   expect(new Set(asks)).toEqual(new Set(steps.flatMap((s) => (s.ask ? [s.ask] : []))));
-  expect(ids).toContain("model:underframe-mc");
-  expect(ids).toContain("photo:crw-panel");
   // a hand-written item's 3D link names a real part, by its own name, on a coach type that has it
   const PARTS: { part_id: string; name: string; coach_types: string[] }[] =
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "backend", "data", "parts.json"), "utf8"));
-  for (const i of ITEMS.filter((x) => (x.kind === "model" || x.kind === "photo") && x.guess)) {
+  for (const i of ITEMS.filter((x) => ["model", "photo", "text"].includes(x.kind) && x.guess)) {
     const p = PARTS.find((x) => x.part_id === i.guess!.part);
     expect(p, i.id).toBeTruthy();
     expect(i.guess!.pn, i.id).toBe(p!.name);
@@ -80,29 +78,50 @@ test("the list is every uncertain place in the data, with ids the server accepts
 });
 
 test("every item has its place in the order, and the list follows it", () => {
-  const plan = Object.values(PLAN).flat().map(([id]) => id);
+  const plan = AREAS.flatMap((a) => PLAN[a]);
   expect(new Set(plan).size).toBe(plan.length);
   expect(ITEMS.map((i) => i.id)).toEqual(plan);   // a line whose item has dropped out of the data is removed from PLAN
   for (const i of ITEMS) {
-    expect(AREAS).toContain(i.area);
+    expect(PLAN[i.area]).toContain(i.id);
     expect(i.guess?.coach, i.id).not.toBe("NDTC");   // an 8-car rake has no NDTC
+    if (i.words) expect(i.shots, i.id).toBeUndefined();   // a question in words asks for no photos
   }
   expect(ITEMS.find((i) => i.id === ITEM)!.shownBy).toBe("Saloon electrical cabinet");
+  // settled by ICF's drawings or at the depot on 24 Dec 2026: not asked again
+  for (const id of ["model:speed-sensors", "model:earthing-unit", "model:bc-pressure-switch", "photo:driver-desk", "photo:pneumatic-panels", "photo:motor-bogie"])
+    expect(plan).not.toContain(id);
 });
 
-test("the list is in priority groups, and a place shows only what is there", async ({ page }) => {
+test("the list goes place by place, and can show only what needs a photo", async ({ page }) => {
   await fakeApi(page);
   await asRole(page, "admin");
   await page.goto("/review");
-  await expect(page.locator("[data-priority]")).toHaveCount(4);
-  await expect(page.locator("[data-item]").first()).toHaveAttribute("data-item", "photo:rake-identity");
+  await expect(page.locator("[data-group]")).toHaveCount(AREAS.length);
   await page.addStyleTag({ content: "nextjs-portal{display:none}" });
-  await page.locator('[data-area="cab"]').click();
-  await expect(page.locator("[data-item]")).toHaveCount(ITEMS.filter((i) => i.area === "cab").length);
-  const card = page.locator('[data-item="photo:crw-panel"]');
+  await page.screenshot({ path: path.join(__dirname, "..", "e2e-shots", "review.png") });
+  await page.locator('[data-area="bogie"]').click();
+  await expect(page.locator("[data-item]")).toHaveCount(PLAN.bogie.length);
+  await expect(page.locator("[data-item]").first()).toHaveAttribute("data-item", "text:axle-ends");
+  await page.locator('[data-area="all"]').click();
+  await page.locator('[data-how="photo"]').click();
+  await expect(page.locator("[data-item]")).toHaveCount(ITEMS.filter((i) => !i.words).length);
+  const card = page.locator('[data-item="photo:electrical-cabinet"]');
   await card.locator("summary").click();
-  await expect(card.locator("[data-shots] li")).toHaveCount(4);
-  await expect(card.locator("[data-known]")).toContainText("PB ISO");
+  await expect(card.locator("[data-shots] li")).toHaveCount(3);
+});
+
+test("a question is answered in words, with no place to pick", async ({ page }) => {
+  const api = await fakeApi(page);
+  await asRole(page, "admin");
+  const card = await openItem(page, "text:axle-ends");
+  await expect(card.locator("[data-known]")).toContainText("TS/MC-0-2-001");
+  await expect(card.locator("[data-place-select], [data-coach-type], [data-plate]")).toHaveCount(0);
+  await card.locator("[data-note]").fill("Yes, axle 2 left and axle 3 right.");
+  await card.locator('[data-correct="true"]').click();
+  await page.screenshot({ path: path.join(__dirname, "..", "e2e-shots", "review-words.png") });
+  await card.locator("[data-save]").click();
+  await expect(card).toHaveAttribute("data-status", "answered");
+  expect(api.answers["text:axle-ends"].answer).toEqual({ coaches: [], place: "", plate: "", note: "Yes, axle 2 left and axle 3 right.", correct: true });
 });
 
 test("the page is for the admin only", async ({ page }) => {

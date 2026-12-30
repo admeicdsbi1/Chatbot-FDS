@@ -136,9 +136,9 @@ def remove(case_id):
 
 def refresh(case_id):
     """Index the case's latest published version, or drop it if none is left."""
-    row = case_store.get(case_id)
-    if row and row.get("chunks"):
-        put(row["json"], row["version"], json.loads(row["chunks"]))
+    row, chunks = case_store.get(case_id), case_store.chunks(case_id)
+    if row and chunks:
+        put(row["json"], row["version"], json.loads(chunks[case_id]))
     else:
         remove(case_id)
 
@@ -149,9 +149,10 @@ def load():
         print("case_index: D1 not configured; no case studies in chat")
         return
     try:
+        chunks = case_store.chunks()
         for r in case_store.published():
-            if r.get("chunks"):
-                put(r["json"], r["version"], json.loads(r["chunks"]))
+            if r["id"] in chunks:
+                put(r["json"], r["version"], json.loads(chunks[r["id"]]))
         print(f"case_index: {len(_cases)} published case(s)")
     except Exception as e:   # the chatbot must still start if D1 is unreachable
         print(f"case_index: load failed ({e}); no case studies in chat")

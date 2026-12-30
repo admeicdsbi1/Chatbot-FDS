@@ -15,7 +15,7 @@ const LAYERS = [
 
 const CONF = {
   S: { label: 'Source', title: 'Stated in the reference presentations' },
-  D: { label: 'Drawing', title: 'Read from the ICF General Arrangement drawings in those presentations' },
+  D: { label: 'Drawing', title: 'Read from an ICF drawing: the General Arrangement in those presentations, or the drawing named under Source' },
   G: { label: 'General', title: 'General engineering / public supplier reference. Not stated in the two PDFs' }
 };
 
@@ -280,7 +280,7 @@ const COMPONENTS = [
   kv: [['Not in sources', 'Bearing type and size']],
   desc: 'Housings containing the axle bearings; they also carry speed sensors for wheel-slide protection.',
   how: 'The primary suspension acts on the axle box.',
-  parts: ['Housing', 'Bearing', 'WSP speed sensor', 'Earth-return brush'] },
+  parts: ['Housing', 'Bearing', 'WSP speed sensor (one side of the axle)', 'Earth-return unit (other side, not on every axle)'] },
 { id: 'primary', code: 'VB-5.9', layer: 5, qty: '8 coil sets', conf: 'S',
   name: 'Primary helical coil springs',
   kv: [['Failures', '10 cases; improper heat treatment and stamping-mark notches'], ['Warranty', '12 primary coil springs'], ['Remedy', 'All springs in doubt replaced during SS-1; failures stopped']],

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import Link from "next/link";
 import { ArrowRight, Box, ClipboardList, Cpu, GraduationCap, Library, MessageSquare, ShieldCheck, Wrench } from "lucide-react";
 import NidaanNav from "@/components/nidaan/NidaanNav";
 import AskBox from "@/components/home/AskBox";
@@ -13,15 +13,7 @@ export const metadata: Metadata = { title: `${S.app} · ${S.home.line}` };
 
 const H = S.home, M = H.modules, R = H.readout;
 
-export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  // The chat lived here until 2026-12-22: old links (the 3D viewer's "Ask about this part", a case's
-  // "Ask about this", bookmarks) carry ?ask= or ?case= and go on to it.
-  const sp = await searchParams;
-  if (sp.ask !== undefined || sp.case !== undefined) {
-    const q = new URLSearchParams();
-    for (const [k, v] of Object.entries(sp)) for (const x of [v].flat()) if (x !== undefined) q.append(k, x);
-    redirect(`/ask?${q}`);
-  }
+export default function Home() {
   const c = counts();
   const modules = [
     { key: "ask", href: "/ask", icon: MessageSquare, ...M.ask, stat: "LHB · ICF · VB · Amrit Bharat · Metro" },
@@ -69,7 +61,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
               const Icon = m.icon;
               return (
                 <li key={m.key} className={k === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}>
-                  <a href={m.href} data-module={m.key} {...(m.href.endsWith(".html") ? { target: "_blank", rel: "noopener" } : {})}
+                  <Link href={m.href} data-module={m.key} {...(m.href.endsWith(".html") ? { target: "_blank", rel: "noopener", prefetch: false } : {})}
                     className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-bg-card/70 p-4 transition hover:-translate-y-0.5 hover:border-glow/50 hover:shadow-glow">
                     <span aria-hidden className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-glow/5 blur-2xl transition group-hover:bg-glow/15" />
                     <span className="grid h-10 w-10 place-items-center rounded-xl border border-glow/30 bg-glow/10 text-glow">
@@ -91,7 +83,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                     )}
                     <p className="mt-3 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-faint">{m.stat}</p>
                     <ArrowRight size={16} aria-hidden className="absolute right-4 top-5 text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-glow" />
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -104,7 +96,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {H.path.map((p, k) => (
               <li key={p.t}>
-                <a href={p.href} data-path-step={k + 1}
+                <Link href={p.href} data-path-step={k + 1}
                   className="group flex h-full items-center gap-3 rounded-2xl border border-line/10 bg-bg-card/50 p-3.5 transition hover:border-glow/50">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-saffron/80 font-mono text-[0.95rem] font-semibold text-saffron-ink">{k + 1}</span>
                   <span className="min-w-0">
@@ -112,7 +104,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                     <span className="block text-[0.75rem] text-ink-dim">{p.d}</span>
                   </span>
                   {k < H.path.length - 1 && <ArrowRight size={16} aria-hidden className="ml-auto hidden shrink-0 text-ink-faint lg:block" />}
-                </a>
+                </Link>
               </li>
             ))}
           </ol>

@@ -165,6 +165,46 @@ test("deep link sets coach, camera, layers, explode, look and highlights", async
   await page.screenshot({ path: path.join(SHOTS, "viewer-deeplink.png") });
 });
 
+test("axle ends as in ICF drawing TS/MC-0-2-001 (V2 manual, Vol II, p. 201)", async ({ page }) => {
+  await page.goto("/viewer/coach.html?coach=MC&ui=min");
+  await page.waitForFunction(() => (window as any).__vb, null, { timeout: 60_000 });
+  // axle number and side of every earthing unit and sensor: axle 1 is at +x; facing it, L is -z
+  const ends = (type: string) => page.evaluate((type) => {
+    const V = (window as any).__coach;
+    V.setCoach(type); V.state.explode = V.state.target = 0;
+    const at = (id: string) => [...new Set(V.parts.filter((p: any) => p.id === id).flatMap((p: any) => p.g.children.map((m: any) => {
+      const bogie = p.bogieRoot.position.x > 0 ? 1 : 2, x = m.position.x, z = m.position.z;
+      return Math.abs(z) < .9 ? null : (bogie - 1) * 2 + (x > 0 ? 1 : 2) + (z < 0 ? "L" : "R");   // a cable is drawn from the origin
+    }).filter(Boolean)))].sort();
+    return { earthing: at("earthing"), sensors: at("speed_sensor"), valves: V.parts.filter((p: any) => p.id === "height_valve").map((p: any) => p.g.children.length / 3) };
+  }, type);
+  const SENSORS = ["1R", "2R", "3L", "4L"];
+  for (const t of ["MC", "NDTC"]) expect(await ends(t), t).toEqual({ earthing: ["2L", "3R"], sensors: SENSORS, valves: [2, 2] });
+  expect(await ends("TC")).toEqual({ earthing: ["1L", "2L", "3R", "4R"], sensors: SENSORS, valves: [2, 2] });
+  expect(await ends("DTC")).toEqual({ earthing: ["2L", "3R"], sensors: ["1L", ...SENSORS, "4R"].sort(), valves: [2, 2] });   // 1L and 4R: pulse generators
+});
+
+test("a still view is not drawn over and over, and a change is drawn at once", async ({ page }) => {
+  await page.goto("/viewer/coach.html?coach=TC&ui=min");
+  await page.waitForFunction(() => (window as any).__vb, null, { timeout: 60_000 });
+  await settle(page.mainFrame());
+  await page.waitForTimeout(1500);
+  // counted per animation frame, not per second: a frame can take a second on a busy PC without a graphics card
+  const draws = (until: { ms: number } | { frames: number }, act?: string) => page.evaluate(([until, act]) => new Promise<number>((ok) => {
+    const R = (window as any).__coach.renderer, was = R.render.bind(R);
+    let n = 0;
+    R.render = (...a: unknown[]) => { n++; was(...a); };
+    const done = () => { R.render = was; ok(n); };
+    if (act) (window as any).__coach.preset(act);
+    if ("ms" in until) { setTimeout(done, until.ms); return; }
+    let left = until.frames;
+    const tick = () => { if (left-- > 0) requestAnimationFrame(tick); else done(); };
+    requestAnimationFrame(tick);
+  }), [until, act] as const);
+  expect(await draws({ ms: 3000 })).toBeLessThanOrEqual(4);   // once a second
+  expect(await draws({ frames: 4 }, "bogie")).toBeGreaterThanOrEqual(3);
+});
+
 test("a 20-coach rake: by deep link, by message and from the train tab", async ({ page }) => {
   await page.goto("/viewer/coach.html?coach=NDTC&pos=C13&cars=20");
   await page.waitForFunction(() => (window as any).__coach, null, { timeout: 60_000 });

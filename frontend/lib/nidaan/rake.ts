@@ -39,3 +39,6 @@ export const trailerOf = (pos: number, cars: Cars = 16) => {
   const first = buOf(pos) * 4 + 1;
   return [0, 1, 2, 3].map((k) => first + k).find((p) => FORMATIONS[cars][p - 1] === "DTC" || FORMATIONS[cars][p - 1] === "NDTC")!;
 };
+
+/** The embedded 3D viewer, opened on the coach type it will first show, so that it builds one coach and not two. */
+export const viewerSrc = (coach?: string | null) => "/viewer/coach.html?ui=min" + (coach ? `&coach=${encodeURIComponent(coach)}` : "");

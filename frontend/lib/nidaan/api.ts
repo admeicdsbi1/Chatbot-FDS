@@ -6,6 +6,7 @@ import type { CaseDetail, CaseSummary, Part, Problem, VersionRow } from "./types
 // The Nidaan login: a signed token from POST /api/auth/login, kept on this device.
 export interface Session { token: string; role: "staff" | "admin"; expires: number }
 const KEY = "cma.v1.nidaan.session";
+const KEPT = "cma.v1.nidaan.kept.";   // answers kept on this device, see useKept
 
 export function getSession(): Session | null {
   try {
@@ -16,8 +17,16 @@ export function getSession(): Session | null {
   }
 }
 
+/** End the session on this device, with the cases kept on it. */
+function forget() {
+  try {
+    localStorage.removeItem(KEY);
+    Object.keys(localStorage).filter((k) => k.startsWith(KEPT)).forEach((k) => localStorage.removeItem(k));
+  } catch { /* storage blocked */ }
+}
+
 export function logout() {
-  try { localStorage.removeItem(KEY); } catch { /* storage blocked */ }
+  forget();
   location.href = "/login";
 }
 
@@ -44,7 +53,7 @@ export async function call<T>(path: string, init: RequestInit = {}): Promise<T> 
   });
   const body = await r.json().catch(() => ({}));
   if (r.status === 401 && path !== "/api/auth/login") {
-    try { localStorage.removeItem(KEY); } catch { /* storage blocked */ }
+    forget();
     location.replace("/login?next=" + encodeURIComponent(location.pathname + location.search));
   }
   if (!r.ok) throw new NidaanError(r.status, body.errors || [], body.detail || `HTTP ${r.status}`);
@@ -74,4 +83,28 @@ export function uploadCase(file: File) {
   const fd = new FormData();
   fd.append("file", file);
   return call<{ case_id: string; version: number }>("/api/admin/cases", { method: "POST", body: fd });
+}
+
+/**
+ * A slow read, shown at once from this device's copy of the last answer and brought up to date when the new
+ * one comes (the API is on a small server: seconds, more when it has slept). An unchanged answer keeps the
+ * same object, so nothing on the page starts again. `load` runs when `on` is true; `failed` only without a copy.
+ */
+export function useKept<T>(key: string, load: () => Promise<T>, on: boolean): { v: T | null; failed: boolean } {
+  const [r, setR] = useState<{ v: T | null; failed: boolean }>({ v: null, failed: false });
+  useEffect(() => {
+    if (!on) return;
+    let raw: string | null = null, gone = false;
+    try {
+      raw = localStorage.getItem(KEPT + key);
+      if (raw) setR({ v: JSON.parse(raw), failed: false });
+    } catch { raw = null; }
+    load().then((v) => {
+      const now = JSON.stringify(v);
+      if (now !== raw) { try { localStorage.setItem(KEPT + key, now); } catch { /* storage full or blocked */ } }
+      if (!gone && now !== raw) setR({ v, failed: false });
+    }).catch(() => { if (!gone) setR((x) => ({ v: x.v, failed: !x.v })); });
+    return () => { gone = true; };
+  }, [key, on]);   // eslint-disable-line react-hooks/exhaustive-deps
+  return r;
 }

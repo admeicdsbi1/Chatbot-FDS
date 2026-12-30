@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Box, ClipboardList, Cpu, GraduationCap, Home, Library, LogIn, LogOut, Menu, MessageSquare, Monitor, Moon,
@@ -39,6 +40,13 @@ function ThemeButton() {
       <Icon size={17} aria-hidden />
     </button>
   );
+}
+
+/** A link of the bar. Inside the app the next page opens without loading everything again; the 3D viewer is a page
+    of its own, and a link to the page already open (Library, from the chat) loads it afresh. */
+function Go({ href, ...rest }: React.ComponentPropsWithoutRef<"a"> & { href: string }) {
+  const path = usePathname();
+  return href.includes(".html") || href.split("?")[0] === path ? <a href={href} {...rest} /> : <Link href={href} {...rest} />;
 }
 
 const isOn = (path: string, href: string) =>
@@ -86,13 +94,13 @@ export default function NidaanNav({ session = null, tools, onMenu, tabs = true }
               <Menu size={19} aria-hidden />
             </button>
           )}
-          <a href="/" className="flex shrink-0 items-center gap-2" aria-label={N.main}>
+          <Go href="/" className="flex shrink-0 items-center gap-2" aria-label={N.main}>
             <NidaanMark size={30} />
             <span className={onMenu ? "hidden sm:block" : ""}><Wordmark /></span>
-          </a>
+          </Go>
           <nav aria-label={N.main} className={`ml-3 hidden items-center gap-0.5 ${compact ? "2xl:flex" : "lg:flex"}`}>
-            {ITEMS.map((i) => <a key={i.href} href={i.href} {...ext(i)} className={link(isOn(path, i.href))}
-              aria-current={isOn(path, i.href) ? "page" : undefined}>{i.label}</a>)}
+            {ITEMS.map((i) => <Go key={i.href} href={i.href} {...ext(i)} className={link(isOn(path, i.href))}
+              aria-current={isOn(path, i.href) ? "page" : undefined}>{i.label}</Go>)}
           </nav>
           {(compact || admin.length > 0) && (
             <div className="relative hidden lg:block" data-nav-menu>
@@ -107,10 +115,10 @@ export default function NidaanNav({ session = null, tools, onMenu, tabs = true }
                     const Icon = i.icon, on = isOn(path, i.href);
                     return (
                       <li key={i.href} role="none" className={"wide" in i ? "2xl:hidden" : ""}>
-                        <a role="menuitem" href={i.href} {...ext(i as Item)} aria-current={on ? "page" : undefined}
+                        <Go role="menuitem" href={i.href} {...ext(i as Item)} aria-current={on ? "page" : undefined}
                           className={`flex min-h-[40px] items-center gap-2 rounded-lg px-2.5 text-[0.84rem] font-medium ${on ? "bg-glow/10 text-glow" : "text-ink-dim hover:bg-line/5 hover:text-ink"}`}>
                           <Icon size={16} aria-hidden className="text-glow" /> {i.label}
-                        </a>
+                        </Go>
                       </li>
                     );
                   })}
@@ -120,8 +128,8 @@ export default function NidaanNav({ session = null, tools, onMenu, tabs = true }
                         <button type="button" role="menuitem" onClick={logout} className="flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 text-[0.84rem] font-medium text-ink-dim hover:bg-line/5 hover:text-ink">
                           <LogOut size={16} aria-hidden className="text-glow" /> {S.logout}</button>
                       ) : (
-                        <a role="menuitem" href={`/login?next=${encodeURIComponent(path)}`} className="flex min-h-[40px] items-center gap-2 rounded-lg px-2.5 text-[0.84rem] font-medium text-ink-dim hover:bg-line/5 hover:text-ink">
-                          <LogIn size={16} aria-hidden className="text-glow" /> {N.login}</a>
+                        <Go role="menuitem" href={`/login?next=${encodeURIComponent(path)}`} className="flex min-h-[40px] items-center gap-2 rounded-lg px-2.5 text-[0.84rem] font-medium text-ink-dim hover:bg-line/5 hover:text-ink">
+                          <LogIn size={16} aria-hidden className="text-glow" /> {N.login}</Go>
                       )}
                     </li>
                   )}
@@ -136,7 +144,7 @@ export default function NidaanNav({ session = null, tools, onMenu, tabs = true }
             {s ? (
               <button type="button" onClick={logout} className={link(false)}><LogOut size={15} aria-hidden /> {S.logout}</button>
             ) : (
-              <a href={`/login?next=${encodeURIComponent(path)}`} className={link(false)}><LogIn size={15} aria-hidden /> {N.login}</a>
+              <Go href={`/login?next=${encodeURIComponent(path)}`} className={link(false)}><LogIn size={15} aria-hidden /> {N.login}</Go>
             )}
           </span>
         </div>
@@ -150,10 +158,10 @@ export default function NidaanNav({ session = null, tools, onMenu, tabs = true }
             {TABS.map((i) => {
               const on = isOn(path, i.href), Icon = i.icon;
               return (
-                <a key={i.href} href={i.href} aria-current={on ? "page" : undefined}
+                <Go key={i.href} href={i.href} aria-current={on ? "page" : undefined}
                   className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[0.68rem] font-semibold ${on ? "text-glow" : "text-ink-dim"}`}>
                   <Icon size={20} aria-hidden /> {i.label}
-                </a>
+                </Go>
               );
             })}
             <button type="button" onClick={() => setMore(true)} aria-expanded={more}
@@ -178,9 +186,9 @@ export default function NidaanNav({ session = null, tools, onMenu, tabs = true }
                 const Icon = i.icon;
                 return (
                   <li key={i.href}>
-                    <a href={i.href} {...ext(i as Item)} className="flex min-h-[52px] items-center gap-2 rounded-xl border border-line/10 bg-bg-card px-3 text-[0.85rem] font-medium text-ink">
+                    <Go href={i.href} {...ext(i as Item)} className="flex min-h-[52px] items-center gap-2 rounded-xl border border-line/10 bg-bg-card px-3 text-[0.85rem] font-medium text-ink">
                       <Icon size={18} aria-hidden className="text-glow" /> {i.label}
-                    </a>
+                    </Go>
                   </li>
                 );
               })}
@@ -189,8 +197,8 @@ export default function NidaanNav({ session = null, tools, onMenu, tabs = true }
                   <button type="button" onClick={logout} className="flex min-h-[52px] w-full items-center gap-2 rounded-xl border border-line/10 bg-bg-card px-3 text-[0.85rem] font-medium text-ink">
                     <LogOut size={18} aria-hidden className="text-glow" /> {S.logout}</button>
                 ) : (
-                  <a href={`/login?next=${encodeURIComponent(path)}`} className="flex min-h-[52px] items-center gap-2 rounded-xl border border-line/10 bg-bg-card px-3 text-[0.85rem] font-medium text-ink">
-                    <LogIn size={18} aria-hidden className="text-glow" /> {N.login}</a>
+                  <Go href={`/login?next=${encodeURIComponent(path)}`} className="flex min-h-[52px] items-center gap-2 rounded-xl border border-line/10 bg-bg-card px-3 text-[0.85rem] font-medium text-ink">
+                    <LogIn size={18} aria-hidden className="text-glow" /> {N.login}</Go>
                 )}
               </li>
             </ul>

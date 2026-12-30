@@ -176,8 +176,9 @@
   }
 
   /* pulse: the fault tint breathes while a scene shows it */
-  let pulse = false;
+  let pulse = false, breathed = 0;
   (function breathe(t) {
+    if (pulse && t - breathed > 60) { breathed = t; V.wake(1); }   // the viewer draws only when asked to: 15 times a second is enough here
     if (pulse) tinted.forEach((m, k) => { if (k.endsWith('fault') && m.emissive) m.emissiveIntensity = 0.55 + 0.45 * Math.sin(t / 260); });
     requestAnimationFrame(breathe);
   })(0);

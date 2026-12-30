@@ -1,6 +1,8 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, ChevronRight, FileText, GraduationCap, IdCard, MessageSquare, Search, X } from "lucide-react";
+import { viewerSrc } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import DriverScene from "./DriverScene";
 import { entryColumns, pageUrl, type Doc, type Fault } from "@/lib/nidaan/cards";
@@ -35,6 +37,7 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
   const [presenting, setPresenting] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
+  const src = useRef("");   // the viewer opens on the coach of the link followed; later picks reach it by message
   const detail = useRef<HTMLDivElement>(null);
   const manual = data.docs[data.trouble_doc];
   const smi = data.docs[data.enroute.d];
@@ -114,6 +117,7 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
     };
   }, [presenting]);
 
+  if (mounted) src.current ||= viewerSrc(place?.coach);
   const chip = "rounded-lg px-2.5 py-1.5 text-left text-[0.8rem] leading-snug transition";
   const h2 = "text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-accent";
 
@@ -195,7 +199,7 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
         <div ref={stage} data-stage={presenting ? "present" : undefined}
           className={presenting ? "fixed inset-0 z-50 grid gap-4 bg-bg-base p-4 lg:grid-cols-[minmax(0,1fr)_30rem]" : "space-y-4 lg:sticky lg:top-16"}>
           {mounted ? (
-            <iframe ref={frame} src="/viewer/coach.html?ui=min" title="3D coach view"
+            <iframe ref={frame} src={src.current} title="3D coach view"
               className={`w-full rounded-xl border border-line/15 bg-bg-sunken ${presenting ? "h-full min-h-[16rem]" : "h-[16rem] sm:h-[22rem]"} ${no3d ? "hidden" : sel ? "" : "hidden lg:block"}`} />
           ) : <div className="hidden h-[22rem] rounded-xl border border-line/15 bg-bg-sunken lg:block" />}
           {sel ? (
@@ -229,20 +233,20 @@ function Actions({ x, ask, practise }: { x: Place; ask?: string; practise?: stri
   return (
     <div className="flex flex-wrap gap-2">
       {practise && (
-        <a href={`/simulator?eq=${encodeURIComponent(practise)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`} data-practise={practise}>
-          <GraduationCap size={14} aria-hidden /> {S.ts.practise}</a>
+        <Link href={`/simulator?eq=${encodeURIComponent(practise)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`} data-practise={practise}>
+          <GraduationCap size={14} aria-hidden /> {S.ts.practise}</Link>
       )}
       {x.part && (
         <a href={viewerHref(x)} target="_blank" rel="noopener" className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
           <Box size={14} aria-hidden /> {S.ts.open3d}</a>
       )}
       {x.card && (
-        <a href={`/parts/${encodeURIComponent(x.part!)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`} data-card-link={x.part}>
-          <IdCard size={14} aria-hidden /> {S.ts.card}</a>
+        <Link href={`/parts/${encodeURIComponent(x.part!)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`} data-card-link={x.part}>
+          <IdCard size={14} aria-hidden /> {S.ts.card}</Link>
       )}
       {ask && (
-        <a href={"/ask?ask=" + encodeURIComponent(ask)} className={`${act} border border-accent/40 text-accent hover:bg-accent/10`}>
-          <MessageSquare size={14} aria-hidden /> {S.ts.ask}</a>
+        <Link href={"/ask?ask=" + encodeURIComponent(ask)} className={`${act} border border-accent/40 text-accent hover:bg-accent/10`}>
+          <MessageSquare size={14} aria-hidden /> {S.ts.ask}</Link>
       )}
     </div>
   );

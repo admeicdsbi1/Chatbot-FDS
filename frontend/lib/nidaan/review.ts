@@ -3,20 +3,22 @@ import type { Doc } from "./cards";
 import { viewerHref, type Place, type Troubleshoot } from "./troubleshoot";
 
 /**
- * The site review (/review): "where is this on the train?" for every placement the data is unsure of,
- * answered at the depot with photos. The list is worked out from the data, so it follows it:
+ * The site review (/review): "where is this on the train?" for every placement the data is unsure of, and what
+ * else the app needs to know, answered in words or with photos. Part of the list is worked out from the data,
+ * so it follows it:
  *  - a troubleshooting table with no part, or only the nearest modelled one   ts:<table id>
  *  - a driver-display procedure shown on the nearest part                      driver:<procedure id>
  *  - a driver-display scene step with a question (`ask`, ingest/ddu_scenes.json) ddu:<scene>:<step>
- *  - a 3D model position drawn without a drawing (MODEL below)                 model:<slug>
- *  - a reference photo the explorer and scenes would use (PHOTO below)         photo:<slug>
+ * and part is written here:
+ *  - a question that a sentence answers (TEXT below)                           text:<slug>
+ *  - a place or a panel that needs a photo (PHOTO below)                       model:<slug>, photo:<slug>
  * Once a placement is fixed in the data its item drops out; its answer stays on the server.
- * PLAN below gives the order: by what the app needs first, and the place on the rake to stand at.
+ * PLAN below gives the order: place by place, and in each the most needed first.
  * The API is backend/review.py (admin only).
  */
 export type ReviewItem = {
   id: string;
-  kind: "equipment" | "driver" | "scene" | "model" | "photo";
+  kind: "equipment" | "driver" | "scene" | "model" | "photo" | "text";
   title: string;
   ask: string;
   quote?: string;                       // the source's own words for the step
@@ -25,134 +27,85 @@ export type ReviewItem = {
   note?: string;
   known?: string;                       // what a document already says: confirm it on the rake
   shots?: string[];                     // the photos and videos to take, in order
-  shownBy?: string;                     // the title of the item whose photos can answer this one too
-  priority: Priority;
+  shownBy?: string;                     // the title of the item whose answer settles this one too
+  words?: boolean;                      // a sentence answers it: photos are optional
   area: Area;
 };
-export type Priority = 1 | 2 | 3 | 4;
-export type Area = "cab" | "inside" | "under" | "bogie" | "ends" | "roof";
-export const AREAS: Area[] = ["cab", "inside", "under", "bogie", "ends", "roof"];
+export type Area = "under" | "bogie" | "inside" | "ends" | "roof" | "rake" | "cases";
+export const AREAS: Area[] = ["under", "bogie", "inside", "ends", "roof", "rake", "cases"];
 
-/** 3D model positions drawn without a drawing: the parts the explorer and the scenes send people to
- *  that the viewer grades "General" (from general engineering, not the reference documents). */
-type Draft = Omit<ReviewItem, "priority" | "area">;
-type ModelItem = Omit<Draft, "guess"> & { part?: string; pn?: string; coach?: string };
-const GENERAL = "Drawn from general engineering, not from a drawing.";
-/** The same walk for each underframe: the model's positions are set from these. */
-const WALK = [
-  "Close-up: the painted coach label and number, first, so the photos can be told apart",
-  "Wide: left side, 5 or 6 square-on photos from one bogie to the other, each overlapping the last",
-  "Wide: right side, the same",
-  "Video: a slow walk along each side, one clip a side",
-  "Close-up: the plate of every large box",
+type Draft = Omit<ReviewItem, "area">;
+type Written = Omit<Draft, "guess"> & { part?: string; pn?: string; coach?: string };
+
+/** Questions a sentence can answer, at the train or from the desk: no photo needed. */
+const TEXT: Written[] = [
+  { id: "text:mc-big-tank", kind: "text", title: "MC: is the big tank for water or for air?", part: "VB-4.1", pn: "Underframe with centre sill", coach: "MC",
+    ask: "The big tank with bolted covers, across the middle of an MC: is it the fresh water tank, or an MR air tank?",
+    known: "ICF's layout (V2 manual, Volume II, p. 29) has a 1,100 litre fresh water tank there. At the depot it was taken for the MR tank. A filling pipe or a water level gauge means water." },
+  { id: "text:mc-brake-panel", kind: "text", title: "MC: which panel has its brake cocks?", part: "VB-4.5", pn: "End pneumatic panels and middle pneumatic panel", coach: "MC",
+    ask: "Which panel of an MC carries the EP, MR and parking brake cocks, and on which side of the coach is it?",
+    known: "Settled on 24 Dec 2026 for the middle skid of a Knorr rake: EP cocks in B02; MR, parking brake and air spring cocks in B01. ICF's layout has no middle panel on an MC; the SSB presentation has one." },
+  { id: "text:tc-brake-skid", kind: "text", title: "TC: where does the brake skid hang?", part: "VB-4.1", pn: "Underframe with centre sill", coach: "TC",
+    ask: "On a TC, on which side is the brake skid (panels B01 and B02), and what hangs next to it?",
+    known: "ICF's layout has it between the transformer and the auxiliary converter; on the coach seen it was not there. The 3D model puts it behind the auxiliary converter, on the right side." },
+  { id: "text:battery-switch", kind: "text", title: "DTC: battery disconnector and charger", part: "VB-4.11", pn: "Battery box (110 V DC)", coach: "DTC",
+    ask: "Is the box with two square switches and two handles, on the end of the battery box, the battery disconnector? And where is the battery charger?",
+    known: "ICF's towing procedure Rev-01 puts the disconnector beside the battery box, on DTCs and NDTCs. The box asked about is K in the question picture ask_4_boxes.jpg." },
+  { id: "text:mc-earthing-switch", kind: "text", title: "MC: DC link earthing switch box", part: "VB-4.1", pn: "Underframe with centre sill", coach: "MC",
+    ask: "Is the DC link earthing switch box of an MC at the electrical cabinet end or at the other end, and on which side?" },
+  { id: "text:faiveley-panels", kind: "text", title: "Faiveley rake: where are the brake cocks?", part: "VB-4.5", pn: "End pneumatic panels and middle pneumatic panel", coach: "TC",
+    ask: "On a rake with Faiveley brakes, where are the EP, MR, parking brake and air spring cocks, and what is written on their panel?",
+    known: "The Knorr rake is settled (24 Dec 2026): B02 has the EP cocks, B01 the MR, parking brake and air spring cocks, the LB box one bogie's air spring cock. The scenes describe that rake only." },
+  { id: "text:axle-ends", kind: "text", title: "MC: earthing units and speed sensors on the axle ends", part: "VB-5.12", pn: "Axle earthing brush", coach: "MC",
+    ask: "Does a real MC agree with ICF's drawing: only two earthing units, on axle 2 and axle 3, on opposite sides of the coach?",
+    known: "ICF drawing TS/MC-0-2-001 (V2 manual, Volume II, p. 201), facing the axle 1 end: speed sensors on the right of axles 1 and 2 and on the left of axles 3 and 4; earthing units on the left of axle 2 and on the right of axle 3. A TC has an earthing unit on all four axles. The 3D model now follows this." },
+  { id: "text:axle-temp-strips", kind: "text", title: "Axle box: temperature strips", part: "VB-5.31", pn: "Axle-bearing temperature probes", coach: "TC",
+    ask: "Which coaches carry temperature strips on the axle boxes, and where on the box are they stuck?" },
+  { id: "text:air-spring-test-point", kind: "text", title: "Air spring: test point", part: "VB-5.25", pn: "Air-spring levelling valve", coach: "TC",
+    ask: "On which side of the air spring is its test point, how far does it stick out, and what is its thread size?",
+    known: "Each bogie has two levelling valves, one beside each air spring (V2 manual, Volume II, pp. 410 to 416)." },
+  { id: "text:f1-f2-couplers", kind: "text", title: "F1 and F2 couplers", part: "VB-2.31", pn: "Coupler air hoses and jumper cables", coach: "DTC",
+    ask: "Are F1 and F2 the electrical jumper couplers on the coach end wall, next to COMS 1 and COMS 2? Which is on the left and which on the right, facing the end wall?",
+    known: "The instruction on torque wrenches for inter-vehicle couplers (VB/SMI/E/19, Fig. 1) names F1, F2, COMS 1 and COMS 2 on the end wall. The procedures for a disconnected F1 or F2 do not say where they are." },
+  { id: "text:saloon-safety", kind: "text", title: "Alarm units, extinguishers and emergency windows", part: "VB-3.23", pn: "Passenger emergency alarm unit", coach: "TC",
+    ask: "How many passenger alarm units, fire extinguishers and emergency windows does one coach have, and where are they?",
+    note: "The numbers and places in the 3D model are typical ones." },
+  { id: "text:rakes", kind: "text", title: "Which rakes have which brakes?",
+    ask: "What is the number of the 8-car Knorr rake seen on 24 Dec 2026, and which rakes at the depot have Faiveley brakes?" },
+  { id: "text:order-20-car", kind: "text", title: "20-car rake: order of the painted labels",
+    ask: "On a 20-car rake, what is painted on each coach from the front to the rear? In particular, where are E1 and E2?",
+    known: "The app uses C1 to C7, E1, E2, C8 to C18. A letter on Rake 87 suggests that E2 is between C11 and C12." },
+  { id: "text:case-001", kind: "text", title: "VB-CASE-2026-001", ask: "Has the firm replied, and what does it say was the cause?" },
+  { id: "text:case-002", kind: "text", title: "VB-CASE-2026-002", ask: "What did the firm's report on the temperature strips say? And is the label painted on the coach C7?" },
+  { id: "text:case-003", kind: "text", title: "VB-CASE-2026-003", ask: "Which rake was it, which of its two DTCs, and are its brakes Knorr or Faiveley?" },
+  { id: "text:case-004", kind: "text", title: "VB-CASE-2026-004", ask: "Which rake was it, what did the joint report say, and what has ICF decided about the test point?" },
+  { id: "text:case-005", kind: "text", title: "VB-CASE-2026-005", ask: "What did the inquiry find, which cocks were closed, and which rake was it?" },
+  { id: "text:case-006", kind: "text", title: "VB-CASE-2026-006", ask: "What does the joint inspection report say was the cause, and what did the temperature strips read?" },
+  { id: "text:case-007", kind: "text", title: "VB-CASE-2026-007", ask: "Which rake was it, and what do the firm's report and the brake computer's data say?" },
+  { id: "text:case-008", kind: "text", title: "VB-CASE-2026-008", ask: "What was repaired on each of the three doors, which side was the platform on, and which fault codes were stored?" },
+  { id: "text:case-009", kind: "text", title: "VB-CASE-2026-009", ask: "Has the node been replaced since 20 Dec 2026, and which fault codes were noted?" },
 ];
-const MODEL: ModelItem[] = [
-  { id: "model:bc-pressure-switch", kind: "model", title: "BC pressure switch", part: "VB-5.29", pn: "Brake cylinder units", coach: "TC",
-    ask: "Where is a coach's BC pressure switch, the one the Min1 brake applied loop screen reads: which panel, and what does its plate say?",
-    known: "Faiveley: two switches, one for each bogie, in the brake unit (items 07.09/01 and 07.09/02, plate: falling 0.4 bar, rising 0.6 bar), before the bogie isolating cock. Still open for Knorr rakes.",
-    note: "The procedure for EP stuck through the BC pressure switch points here. The 3D model shows the brake cylinders; the switch is not drawn, and the SMI does not say where it is." },
-  { id: "model:f1-f2-couplers", kind: "model", title: "F1 and F2 couplers", part: "VB-2.31", pn: "Coupler air hoses and jumper cables", coach: "DTC",
-    ask: "Which are the F1 and F2 couplers, where are they, and what do their plates say?",
-    note: `The SMI names them (pp. 89–90) but not where they are; the 3D model shows the coupler hoses and jumper cables. ${GENERAL}` },
-  { id: "model:speed-sensors", kind: "model", title: "Axle speed sensors", part: "VB-5.20", pn: "Axle speed sensors", coach: "MC",
-    ask: "On which axle boxes, and on which side, are the speed sensors?",
-    note: `The axle lock procedure points here. ${GENERAL}` },
-  { id: "model:earthing-unit", kind: "model", title: "Axle earthing unit (ERCU)", part: "VB-5.12", pn: "Axle earthing brush", coach: "MC",
-    ask: "Which axle ends carry the axle earthing unit (ERCU)?",
-    note: `Its troubleshooting table points here. ${GENERAL}` },
-  { id: "model:underframe-dtc", kind: "model", title: "Underframe of the DTC: what hangs where", part: "VB-4.1", pn: "Underframe with centre sill", coach: "DTC",
-    ask: "Is the 3D model right for the DTC, and where are the battery charger and the battery disconnector?",
-    known: "Redrawn from ICF's layout (V2 manual, Volume II, p. 28) and the depot photos of 24 Dec 2026. From the gangway end to the cab: reservoirs, end panel, main reservoir, compressor with the brake skid in front of it on the left, battery box, water tank, end panel.",
-    note: "Not on the layout, so approximate: the battery charger and the battery disconnector.",
-    shots: WALK },
-  { id: "model:underframe-mc", kind: "model", title: "Underframe of an MC: what hangs where", part: "VB-4.1", pn: "Underframe with centre sill", coach: "MC",
-    ask: "Is the big tank with bolted covers, across the middle of an MC, for water or for MR air? Which panel carries the MC's EP, MR and parking brake cocks? And is the DC link earthing switch box at the electrical cabinet end or the other end?",
-    known: "Redrawn from ICF's layout (V2 manual, Volume II, p. 29) and the depot video of 24 Dec 2026. From the electrical cabinet end to the other end: end panel, converter, two air reservoirs, water tank across the coach, brake resistor, converter, end panel. ICF's layout has a 1,100 litre fresh water tank across the middle; at the depot the tank was taken for the MR tank.",
-    note: "ICF's layout has no middle pneumatic panel on an MC; the SSB presentation has one. Approximate: that panel, the line reactor, the 415 V changeover box and the earthing switch box.",
-    shots: [...WALK, "Close-up: the big tank's plate, and its filling nozzle or drain cock with the pipe that goes to it"] },
-  { id: "model:underframe-tc", kind: "model", title: "Underframe of the TC: what hangs where", part: "VB-4.1", pn: "Underframe with centre sill", coach: "TC",
-    ask: "Where does the TC's brake skid (panels B01 and B02) hang: on which side, and beside which equipment?",
-    known: "Redrawn from ICF's layout (V2 manual, Volume II, p. 30) and the depot video of 24 Dec 2026. From the electrical cabinet end to the other end: end panel, transformer, oil cooler, auxiliary converter, water tank, air reservoir, end panel.",
-    note: "On ICF's layout the skid is between the transformer and the auxiliary converter; on the rake seen it is not there. The model puts it behind the auxiliary converter, on the right side: approximate.",
-    shots: [...WALK, "Close-up: the transformer's oil level gauge, silica gel breather, oil pump and cooler"] },
+
+/** Places and labels that only a photo can settle. */
+const PHOTO: Written[] = [
   { id: "model:pb-manual-release", kind: "model", title: "Parking brake: manual release handles", part: "VB-5.7", pn: "Compact brake caliper units", coach: "TC",
     ask: "Where on each axle is the parking brake released by hand, and from which side is it reached?",
     known: "ICF's procedure of 22 Jun 2026 releases it at 4 axles (4 places) of the coach; the towing procedure Rev-01 has a handle to pull on each axle.",
     note: "The 3D model does not draw the handles.",
     shots: ["Wide: one bogie from the side, with the handle or cable in view", "Close-up: the handle and its cable", "Wide: the same bogie from the other side, to show whether it can be reached from there"] },
-  { id: "model:air-spring-fittings", kind: "model", title: "Air spring: test point, levelling valve and rod", part: "VB-5.25", pn: "Air-spring levelling valve", coach: "TC",
-    ask: "Where are the air spring's test point, levelling valve and rod, and how far do they stick out?",
-    note: `For the case of 22499, where ballast broke a test point. ${GENERAL}`,
-    shots: ["Wide: the whole air spring with the bogie frame around it", "Close-up: the test point, with a hand or a scale beside it", "Close-up: the levelling valve with its rod, both ends of the rod in view", "Note: the test point's thread size, if you know it"] },
-  { id: "model:battery-disconnector", kind: "model", title: "Battery disconnector (BD) switch", part: "VB-4.11", pn: "Battery box (110 V DC)", coach: "DTC",
-    ask: "Where exactly is the battery disconnector: which side of the coach, and how far from the battery box?",
-    known: "ICF's towing procedure Rev-01 puts it beside the battery box, on DTCs and NDTCs.",
-    note: "The 3D model does not draw it. The towing case needs it.",
-    shots: ["Wide: the battery box with the disconnector in view", "Close-up: the disconnector with its window and plate"] },
   { id: "model:aux-compressor", kind: "model", title: "Auxiliary compressor (raises the pantograph)", part: "VB-1.6", pn: "Pantograph (25 kV current collector)", coach: "TC",
     ask: "Where is the auxiliary compressor, and what does its plate say?",
     note: "The shop schedules list one with its own dryer; the 3D model does not draw it.",
     shots: ["Wide: where it sits, with the nearest large equipment in view", "Close-up: its plate"] },
-  { id: "model:plug-door", kind: "model", title: "Plug door: operator, control unit and emergency handles", part: "VB-2.23", pn: "Plug-door operator and lock", coach: "TC",
-    ask: "Where are the door control unit (DCU), the isolating lock, and the inside and outside emergency handles?",
-    note: "The plug door has the most faults of any equipment in the practice tables (23) and three driver-display procedures.",
-    shots: ["Wide: one door from inside, closed, with everything around it", "Close-up: the operator above the door with its cover open, if maintenance has it open", "Close-up: the isolating lock and the inside emergency handle", "Close-up: the outside emergency handle and the step", "Video: the door opening and closing once"] },
   { id: "model:saloon-door", kind: "model", title: "Saloon sliding door: sensor, drive and controller", part: "VB-3.6", pn: "Vestibule partition with touch-free sliding door", coach: "TC",
     ask: "Where are the sliding door's sensor, drive, controller and switch?",
     note: "The practice tables have 22 faults for this door.",
     shots: ["Wide: the partition and door from the saloon", "Close-up: the drive with its cover open, if maintenance has it open", "Close-up: the sensor and the switch"] },
-  { id: "model:axle-temp-strips", kind: "model", title: "Axle box: temperature strip and probe", part: "VB-5.31", pn: "Axle-bearing temperature probes", coach: "TC",
-    ask: "Do the axle boxes carry temperature strips or probes, and where on the box?",
-    note: `For the hot axle case. ${GENERAL}`,
-    shots: ["Wide: one axle box from the side", "Close-up: the strip or probe, readable", "Close-up: the end cover of each axle box type on the bogie (plain, speed sensor, earthing)"] },
-  { id: "model:saloon-safety", kind: "model", title: "Alarm unit, fire extinguishers and emergency window", part: "VB-3.23", pn: "Passenger emergency alarm unit", coach: "TC",
-    ask: "How many alarm units, extinguishers and emergency windows does a coach have, and where?",
-    note: `Counts and places in the 3D model are typical ones. ${GENERAL}`,
-    shots: ["Video: a slow walk through one coach from end to end", "Close-up: one alarm unit, one extinguisher and one emergency window with its hammer"] },
-];
-
-/** Photos of the real train the explorer and the scenes would use: panels the remaining procedures are
- *  worked on, and the desk and display the scenes redraw. */
-const PHOTO: ModelItem[] = [
-  { id: "photo:rake-identity", kind: "photo", title: "This rake: coach labels, numbers and brake make",
-    ask: "What is painted on each of the 8 coaches, front to rear, and is the brake system Knorr-Bremse or Faiveley?",
-    known: "Expected on an 8-car rake: C1 C2 E1 C3 C4 C5 C6 C7, with C1 and C7 as DTC, E1 and C5 as TC, and the rest MC.",
-    note: "Take this first. Knorr and Faiveley rakes have different panels and cocks, so every brake photo depends on it. Put the rake number, make and builder's year in the note.",
-    shots: ["Close-up: the label and six-digit number of each coach, C1 to C7 in order", "Close-up: the maker's plate on a brake panel", "Close-up: the builder's plate"] },
-  { id: "photo:crw-panel", kind: "photo", title: "CRW panel: whole, and each switch",
-    ask: "Photograph the whole CRW panel square-on so every switch and MCB plate can be read; then close-ups of the CAB SELECTOR, TRACTION SELECTION and BAL ISO switches and the CCU MCB (061-F02).",
-    known: "The CRW panel sheet shows six rows of switches, with BAL ISO and CAB SELECTOR in the top row, START ALL MAC in the fifth and PB ISO in the last. Check that this rake's panel is the same.",
-    note: "The procedures still without a scene are worked on this panel (SMI pp. 78–90).",
-    shots: ["Wide: the cab's rear wall from the desk, so it shows which side the panel is on", "Wide: the whole panel square-on, every label readable", "Close-up: each row of switches", "Close-up: the MCB rows, with their numbers"] },
-  { id: "photo:shunting-panel", kind: "photo", title: "Shunting operation panel on the driver desk", part: "VB-3.11", pn: "Driver's cab: desk, displays and seat", coach: "DTC",
-    ask: "Photograph the shunting operation panel square-on so each switch and push button can be read: Mode Selector, Direction selection, TE/BE switch (33 / 67 / 100 %), Drive and Brake push buttons, Speed limit push button.",
-    note: "For shunting through the redundant master controller (SMI pp. 87–88).",
-    shots: ["Wide: the desk with the shunting panel in view", "Close-up: the panel square-on, every label readable"] },
-  { id: "photo:driver-desk", kind: "photo", title: "Driver desk, whole", part: "VB-3.11", pn: "Driver's cab: desk, displays and seat", coach: "DTC",
-    ask: "Photograph the whole driver desk from the driver's seat; then close-ups of the lamp panel (MIN 1 BRK APPLIED, Min1 AS FAILED and the rest), the master controller and the auto brake handle.",
-    note: "Every scene's cab steps show the desk of the 3D model; a real photo lets them match the train.",
-    shots: ["Wide: the whole desk from the driver's seat", "Wide: the desk from the left and from the right", "Close-up: the lamp panel", "Close-up: the master controller, direction switch and cab key", "Close-up: the auto brake handle and the emergency push button"] },
-  { id: "photo:ddu-screens", kind: "photo", title: "Driver display (DDU) screens", part: "VB-3.11", pn: "Driver's cab: desk, displays and seat", coach: "DTC",
-    ask: "Photograph the DDU square-on: the main screen with its legend buttons at the bottom right, and one legend's help screen.",
-    note: "The scenes redraw the DDU from the SMI's screen prints; a real photo lets the redraw match the train. Only look at the maintenance menus: select no override.",
-    shots: ["Close-up: the main screen", "Close-up: the screen of one basic unit", "Close-up: the legend's help screens", "Close-up: Maint. Mode, then Train Settings: the menu lists only"] },
-  { id: "photo:pneumatic-panels", kind: "photo", title: "Pneumatic panels, end and middle", part: "VB-4.5", pn: "End pneumatic panels and middle pneumatic panel", coach: "TC",
-    ask: "Photograph each pneumatic panel (end and middle) square-on so every cock and its plate can be read, on one coach of each type if they differ.",
-    known: "On Knorr-Bremse rakes ICF puts the parking brake release cock in panel B01 of the middle skid (letter of 22 Jun 2026) and the two EP brake cocks in B02 (towing procedure Rev-01). Faiveley rakes have a different panel.",
-    note: "The scenes' EP, BP, MR and parking-brake isolation cocks are on these panels; the SMI does not say which is on which. Good photos here answer several questions below.",
-    shots: ["Wide: the middle skid from the coach side, with a bogie in view to show how far along it is", "Close-up: the skid with its covers on, every panel label readable (B01, B02 and the rest)", "Close-up: B01 open, square-on", "Close-up: B02 open, square-on", "Close-up: each end panel, open if maintenance has it open", "Repeat on one DTC, one MC and one TC if they differ"] },
   { id: "photo:electrical-cabinet", kind: "photo", title: "Saloon electrical cabinet", part: "VB-3.9", pn: "Electrical control cabinet (GA: electrical panel)", coach: "TC",
     ask: "Photograph the saloon electrical cabinet open, square-on so every MCB number and label can be read, on one coach of each type if they differ.",
-    note: "The MCBs the scenes name (EBL, EOL, parking brake) are here; the SMI does not give their numbers.",
+    known: "Each coach has its own emergency brake loop MCB in its panel (24 Dec 2026).",
+    note: "The MCBs the scenes name (EBL, EOL, parking brake) are here; the SMI does not give their numbers. The labels cannot be read in the video sent earlier.",
     shots: ["Wide: the coach end with the cabinet in view", "Close-up: the MCB rows square-on, every number and label readable, on one DTC, one MC and one TC", "Close-up: the list inside the cabinet door, if there is one"] },
-  { id: "photo:motor-bogie", kind: "photo", title: "Motor bogie, whole", part: "VB-5.1", pn: "Bolsterless welded bogie frame", coach: "MC",
-    ask: "Photograph one motor bogie of an MC from the side, the end and underneath.",
-    note: "The bogie in the 3D model is drawn to be plausible, not from a drawing.",
-    shots: ["Wide: square-on from the side, whole bogie", "Wide: from the coach end", "Wide: from the pit, showing motors and gear cases", "Close-up: a brake caliper with its cylinder", "Video: a slow walk past the bogie"] },
-  { id: "photo:trailer-bogie", kind: "photo", title: "Trailer bogie, whole", part: "VB-5.1", pn: "Bolsterless welded bogie frame", coach: "TC",
-    ask: "Photograph one trailer bogie of a TC or DTC from the side, the end and underneath.",
-    note: "The bogie in the 3D model is drawn to be plausible, not from a drawing.",
-    shots: ["Wide: square-on from the side, whole bogie", "Wide: from the pit, showing the brake discs", "Close-up: the pipes and hoses to the calipers", "Close-up: anything on the DTC's leading bogie that other bogies do not have"] },
   { id: "photo:front-coupler", kind: "photo", title: "Front coupler and hoses behind the nose cone", part: "VB-2.14", pn: "Front coupler (behind the nose cone)", coach: "DTC",
     ask: "Photograph the front coupler with its BP and MR hoses and angle cocks, only if the nose cover is already off.",
     note: "For the towing case.",
@@ -164,59 +117,29 @@ const PHOTO: ModelItem[] = [
     shots: ["Wide: the whole roof from above", "Close-up: each item, only from the roof platform under a permit"] },
 ];
 
-/** The order of the list, by what the app needs first: 1 what staff must find during a failure, 2 where the 3D
- *  model puts the main equipment, 3 smaller fittings, 4 what an 8-car rake or a pit visit cannot show. A new item
- *  that is not here comes at the end of 3; a line whose item has dropped out is removed (the test says so). */
-export const PLAN: Record<Priority, [id: string, area: Area][]> = {
-  1: [
-    ["photo:rake-identity", "ends"],
-    ["photo:pneumatic-panels", "under"],
-    ["model:bc-pressure-switch", "under"],
-    ["model:pb-manual-release", "bogie"],
-    ["model:air-spring-fittings", "bogie"],
-    ["photo:crw-panel", "cab"],
-    ["photo:electrical-cabinet", "inside"],
-    ["ddu:emergency-off-loop-triggered:1", "inside"],
-  ],
-  2: [
-    ["model:underframe-dtc", "under"],
-    ["model:underframe-mc", "under"],
-    ["model:underframe-tc", "under"],
-    ["photo:motor-bogie", "bogie"],
-    ["photo:trailer-bogie", "bogie"],
-    ["model:f1-f2-couplers", "ends"],
-    ["driver:f1-coupler-disconnected-while-running", "ends"],
-    ["driver:f2-coupler-disconnected-while-running", "ends"],
-    ["ddu:mr-pressure-low:6", "under"],
-    ["model:battery-disconnector", "under"],
-    ["photo:driver-desk", "cab"],
-    ["photo:ddu-screens", "cab"],
-    ["photo:shunting-panel", "cab"],
-    ["model:plug-door", "inside"],
-  ],
-  3: [
-    ["model:speed-sensors", "bogie"],
-    ["model:earthing-unit", "bogie"],
-    ["model:axle-temp-strips", "bogie"],
-    ["model:aux-compressor", "under"],
-    ["model:saloon-door", "inside"],
-    ["ts:monoblock-water-pump-cec", "under"],
-    ["ts:pail-light-ensave", "inside"],
-    ["model:saloon-safety", "inside"],
-  ],
-  4: [
-    ["photo:front-coupler", "ends"],
-    ["photo:tc-roof", "roof"],
-  ],
+/** The list, place by place, the most needed first in each. What is settled is taken off it (the answer stays on
+ *  the server); a new item from the data that is not here comes last, under "Inside". */
+export const PLAN: Record<Area, string[]> = {
+  under: ["text:mc-brake-panel", "text:faiveley-panels", "text:battery-switch", "text:tc-brake-skid", "text:mc-big-tank",
+    "text:mc-earthing-switch", "ddu:mr-pressure-low:6", "model:aux-compressor", "ts:monoblock-water-pump-cec"],
+  bogie: ["text:axle-ends", "model:pb-manual-release", "text:air-spring-test-point", "text:axle-temp-strips"],
+  inside: ["ddu:emergency-off-loop-triggered:1", "photo:electrical-cabinet", "model:saloon-door", "text:saloon-safety", "ts:pail-light-ensave"],
+  ends: ["text:f1-f2-couplers", "driver:f1-coupler-disconnected-while-running", "driver:f2-coupler-disconnected-while-running", "photo:front-coupler"],
+  roof: ["photo:tc-roof"],
+  rake: ["text:rakes", "text:order-20-car"],
+  cases: ["text:case-001", "text:case-002", "text:case-003", "text:case-004", "text:case-005", "text:case-006", "text:case-007", "text:case-008", "text:case-009"],
 };
-/** What a document already says about a question from the data, and the item whose photos can answer it. */
-const EXTRA: Record<string, { known?: string; shownBy?: string }> = {
-  "model:bc-pressure-switch": { shownBy: "photo:pneumatic-panels" },
+/** Items from the data: those a sentence answers, and the item that settles them too. */
+const EXTRA: Record<string, { words?: boolean; shownBy?: string }> = {
+  "ddu:mr-pressure-low:6": { words: true },
   "ddu:emergency-off-loop-triggered:1": { shownBy: "photo:electrical-cabinet" },
-  "driver:f1-coupler-disconnected-while-running": { shownBy: "model:f1-f2-couplers" },
-  "driver:f2-coupler-disconnected-while-running": { shownBy: "model:f1-f2-couplers" },
+  "driver:f1-coupler-disconnected-while-running": { words: true, shownBy: "text:f1-f2-couplers" },
+  "driver:f2-coupler-disconnected-while-running": { words: true, shownBy: "text:f1-f2-couplers" },
+  "ts:monoblock-water-pump-cec": { words: true },
+  "ts:pail-light-ensave": { words: true },
 };
-const PLACED = new Map(Object.entries(PLAN).flatMap(([p, l]) => l.map(([id, area], k) => [id, { priority: +p as Priority, area, k }] as const)));
+const PLACED = new Map(AREAS.flatMap((area) => PLAN[area].map((id) => [id, area] as const)));
+const ORDER = [...PLACED.keys()];
 
 const guess = (x: Place) => (x.part ? { ...x, href: viewerHref(x) } : undefined);
 
@@ -250,15 +173,15 @@ export function reviewItems(d: Troubleshoot): ReviewItem[] {
       });
     });
   }
-  for (const m of [...MODEL, ...PHOTO]) {
+  for (const m of [...TEXT, ...PHOTO]) {
     const { part, pn, coach, ...rest } = m;
     out.push({ ...rest, guess: part ? guess({ part, pn, coach }) : undefined });
   }
   const title = (id?: string) => out.find((i) => i.id === id)?.title;
-  const at = (i: Draft) => PLACED.get(i.id) ?? { priority: 3 as Priority, area: "inside" as Area, k: 99 };
+  const at = (i: Draft) => (PLACED.has(i.id) ? ORDER.indexOf(i.id) : ORDER.length);
   return out
-    .sort((a, b) => at(a).priority - at(b).priority || at(a).k - at(b).k)
-    .map((i) => ({ ...i, ...EXTRA[i.id], shownBy: title(EXTRA[i.id]?.shownBy), priority: at(i).priority, area: at(i).area }));
+    .sort((a, b) => at(a) - at(b))
+    .map((i) => ({ ...i, words: i.kind === "text" || !!EXTRA[i.id]?.words, shownBy: title(EXTRA[i.id]?.shownBy), area: PLACED.get(i.id) ?? "inside" }));
 }
 
 /** Where on the train: the choices of the answer form (free text goes in the note). */

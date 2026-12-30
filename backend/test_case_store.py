@@ -39,6 +39,7 @@ def fresh_db():
         db.commit()
         return rows
     case_store._query = query
+    case_store.forget()
 
 
 with open(os.path.join(HERE, "test_fixtures", "case_sample.json"), encoding="utf-8") as f:
@@ -74,6 +75,50 @@ def test_published_is_latest_published_version():
     check("readers get v2 once it is published", row["version"] == 2 and row["published_at"], row)
     check("published() lists each case once", [r["version"] for r in case_store.published()] == [2])
     check("publishing a missing version reports False", case_store.publish(cid, 9) is False)
+
+
+def test_published_is_kept_in_memory():
+    fresh_db()
+    cid = SAMPLE["case_id"]
+    case_store.add_version(SAMPLE, "admin")
+    case_store.publish(cid, 1, '["passages"]')
+    asked, query = [], case_store._query
+    case_store._query = lambda sql, params=(): asked.append(sql) or query(sql, params)
+    case_store.published(), case_store.published(), case_store.get(cid)
+    check("the list and a published case need one D1 read", len(asked) == 1, asked)
+    check("which leaves the chat vectors behind", "chunks" not in case_store.published()[0])
+    check("chunks() has them, for one case or all", case_store.chunks() == case_store.chunks(cid) == {cid: '["passages"]'}
+          and case_store.chunks("VB-CASE-2099-001") == {})
+    case_store.unpublish(cid, 1)
+    check("unpublishing shows at once", case_store.published() == [] and case_store.get(cid) is None)
+    case_store.publish(cid, 1)
+    check("publishing shows at once", [r["id"] for r in case_store.published()] == [cid])
+    case_store._published["at"] -= case_store.PUBLISHED_SECONDS + 1
+    n = len(asked)
+    case_store.published()
+    check("and it is read again after a while", len(asked) == n + 1)
+
+    def publish_meanwhile(sql, params=()):
+        rows = query(sql, params)
+        case_store.forget()
+        return rows
+    case_store.forget()
+    case_store._query = publish_meanwhile
+    case_store.published()
+    check("an answer overtaken by a publish is not kept", case_store._published["rows"] is None)
+
+
+def test_media_url_keeps_within_the_hour():
+    real = case_store.time.time
+    try:
+        at = []
+        for t in (7200, 7200 + 3599, 7200 + 3600):
+            case_store.time.time = lambda: t
+            at.append(case_store.media_url("VB-CASE-2026-001", 1, "a.jpg"))
+    finally:
+        case_store.time.time = real
+    check("one URL through the hour, a new one after it", at[0] == at[1] != at[2], at)
+    check("valid for 15 minutes past the hour", "X-Amz-Expires=4500" in at[0], at[0])
 
 
 def test_presign_matches_aws_example():

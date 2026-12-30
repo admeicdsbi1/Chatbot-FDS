@@ -1,7 +1,8 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MessageCircle, Printer, X } from "lucide-react";
-import { carsOf, isVB } from "@/lib/nidaan/rake";
+import { carsOf, isVB, viewerSrc } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import type { CaseDetail, Media } from "@/lib/nidaan/types";
 import { Actions, Analysis, Facts, LocationStrip, Lessons, Narrative, PHASES, RefItem, SelfTest } from "./CaseParts";
@@ -25,6 +26,7 @@ export default function CasePlayer({ d, related, printHref }: {
   const askFrame = useRef<HTMLIFrameElement>(null);
   const step = c.steps[i];
   const last = c.steps.length - 1;
+  const [src] = useState(() => viewerSrc(step.view.coach_type || c.incident.coach_type));   // built once, as the first step needs it
   // what "Ask about this" tells the chatbot: this case, this step, the parts it shows
   const askCtx = {
     case_id: c.case_id, step_id: step.id, coach_type: step.view.coach_type || c.incident.coach_type,
@@ -65,6 +67,11 @@ export default function CasePlayer({ d, related, printHref }: {
     if (askSrc) askFrame.current?.contentWindow?.postMessage({ type: "nidaan:context", context: askCtx }, location.origin);
   }, [i]);
 
+  useEffect(() => {   // the next step's photos, so that they are there when it opens
+    (c.media || []).filter((m) => IMAGE.test(m.file) && d.media[m.id] && c.steps[i + 1]?.evidence?.includes(m.id))
+      .forEach((m) => { new Image().src = d.media[m.id]; });
+  }, [c, d.media, i]);
+
   const refs = c.references.filter((r) => step.evidence?.includes(r.ref_id));
   const media = (c.media || []).filter((m) => step.evidence?.includes(m.id));
 
@@ -78,9 +85,9 @@ export default function CasePlayer({ d, related, printHref }: {
             <MessageCircle size={14} aria-hidden /> {S.chat.ask}
           </button>
           {printHref && (
-            <a href={printHref} className="flex items-center gap-1.5 rounded-lg border border-line/20 px-2.5 py-1.5 text-[0.8rem] text-ink-dim hover:text-accent">
+            <Link href={printHref} className="flex items-center gap-1.5 rounded-lg border border-line/20 px-2.5 py-1.5 text-[0.8rem] text-ink-dim hover:text-accent">
               <Printer size={14} aria-hidden /> {S.player.print}
-            </a>
+            </Link>
           )}
         </div>
       </div>
@@ -108,7 +115,7 @@ export default function CasePlayer({ d, related, printHref }: {
 
         <div className="min-w-0 space-y-3">
           {isVB(c) ? (
-            <iframe ref={frame} src="/viewer/coach.html?ui=min" title="3D coach view"
+            <iframe ref={frame} src={src} title="3D coach view"
               className={`w-full rounded-xl border border-line/15 bg-bg-sunken ${no3d ? "h-32" : "h-[22rem] sm:h-[28rem]"}`} />
           ) : (
             <p className="rounded-xl border border-line/15 bg-bg-sunken px-3 py-2 text-[0.8rem] text-ink-dim" data-no-viewer>{S.player.nbrr}</p>
@@ -175,11 +182,12 @@ export default function CasePlayer({ d, related, printHref }: {
   );
 }
 
+const IMAGE = /\.(jpe?g|png|gif|webp)$/i;
 function MediaItem({ m, url, onOpen }: { m: Media; url?: string; onOpen: (s: Sheet) => void }) {
   const caption = <p className="mt-1 text-[0.75rem] text-ink-dim">{m.id} · {m.caption}</p>;
   if (!url) return <li>{caption}</li>;
-  if (/\.(jpe?g|png|gif|webp)$/i.test(m.file))
-    return <li><a href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={m.caption} className="w-full rounded-lg border border-line/15" /></a>{caption}</li>;
+  if (IMAGE.test(m.file))
+    return <li><a href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={m.caption} decoding="async" className="w-full rounded-lg border border-line/15" /></a>{caption}</li>;
   if (/\.(mp4|webm)$/i.test(m.file))
     return <li><video src={url} controls className="w-full rounded-lg" />{caption}</li>;
   if (/\.pdf$/i.test(m.file))

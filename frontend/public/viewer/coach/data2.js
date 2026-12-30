@@ -47,6 +47,7 @@ const ONLY = {
 
 /* Quantity text that differs by coach type */
 const QTY_BY = {
+  earthing: { MC: '2: axles 2 and 3', NDTC: '2: axles 2 and 3', DTC: '2: axles 2 and 3', TC: '4: one on every axle' }, speed_sensor: { MC: '4: one on every axle', TC: '4: one on every axle', NDTC: '4: one on every axle', DTC: '4, and 2 pulse generators' },
   seats: { DTC: '44 seats', MC: '78 CC / 52 EC', TC: '78 CC / 52 EC (8-car E1)', NDTC: '78 CC / 52 EC' },
   gangway: { DTC: '1 end (rear)' }, end_wall: { DTC: '1 end (rear)' }, coupler: { DTC: '1 semi-permanent (rear)' }, iv_coupler: { DTC: '1 end (rear)' },
   doors: { DTC: '4 passenger + 2 cab doors' }, windows: { MC: '2 × 8 bays + 2 small', TC: '2 × 8 bays + 2 small', NDTC: '2 × 8 bays + 2 small', DTC: '2 × 5 bays + 3 small' }, bogie_frame: { MC: '2 motor-bogie frames', DTC: '2 trailer-bogie frames', TC: '2 trailer-bogie frames', NDTC: '2 trailer-bogie frames' },
@@ -55,6 +56,8 @@ const QTY_BY = {
 
 /* Extra paragraph shown in the Inspector as "On this coach" */
 const ON_COACH = {
+  earthing: { MC: 'Two units, one per bogie, on opposite sides: axle 2 left and axle 3 right, facing the axle 1 end.', NDTC: 'Two units, one per bogie, on opposite sides: axle 2 left and axle 3 right, facing the axle 1 end.', DTC: 'Two units: axle 2 left and axle 3 right, facing the cab. The same side of axles 1 and 4 carries pulse generators instead.', TC: 'The TC carries the transformer, so every axle has a unit: axles 1 and 2 left, axles 3 and 4 right, facing the axle 1 end.' },
+  speed_sensor: { DTC: 'Besides the four wheel-slide sensors, two pulse generators sit on the earthing side: axle 1 left for the speed indicator and recorder, axle 4 right for the TCMS. The sensor covers have room for a second sensor (TPWS or TCAS).', MC: 'Not all on one side: axles 1 and 2 have it on the right, axles 3 and 4 on the left, facing the axle 1 end, because bogie 2 is bogie 1 turned round.' },
   rmpu: { DTC: 'On the DTC the front unit sits just behind the cab, over the pantry and the front door. The cab has a small unit of its own.', TC: 'On the TC the pantograph pocket takes the electrical-panel end, so that unit is moved inwards, next to the pocket. The other one is in the usual place.' },
   ecc: { DTC: 'On the DTC two cabinets stand behind the cab’s rear wall: the control-relay (CRW) cabinet on the left and the train-protection (TPWS/TCAS) cabinet on the right, seen facing the cab. The control panel of the AC units is beside the rear partition.' },
   lavatory: { DTC: 'The DTC has one large toilet for persons with mobility restrictions, at the rear beside the entrance, and a wheelchair space inside the saloon next to it.' },
@@ -232,9 +235,9 @@ const EXTRA = [
   parts: ['Trays and covers', 'Cable clamps', 'Gland plates', 'Earth bond'] },
 
 /* ───────────── LAYER 5 · BOGIES ───────────── */
-{ id: 'earthing', code: 'VB-5.12', layer: 5, qty: '1 per bogie', conf: 'G',
+{ id: 'earthing', code: 'VB-5.12', layer: 5, qty: '1 per bogie; 2 on a TC', conf: 'D',
   name: 'Axle earthing brush',
-  kv: [['Where', 'Axle end'], ['Job', 'Return path for current to the rail']],
+  kv: [['Where', 'Axle end, on the side opposite the speed sensors: on the left of axle 2 and the right of axle 3, facing the axle 1 end; on a TC on all four axles (1 and 2 left, 3 and 4 right)'], ['Called', 'ERCU, earth return current unit'], ['Job', 'Return path for current to the rail'], ['Source', 'V2 manual, Vol II, p. 201 (ICF drawing TS/MC-0-2-001) and pp. 410-416']],
   desc: 'A spring-loaded brush that touches a ring on the axle end. It gives the electric current a path from the coach body to the rail without going through the bearings.',
   how: 'Current that goes through the axle bearing would pit the races. The brush gives a low-resistance path, so the bearings never carry any.',
   parts: ['Carbon brush', 'Brush holder and spring', 'Slip ring', 'Flexible earth cable'] },
@@ -317,9 +320,9 @@ const EXTRA = [
   desc: 'The red cylinders on the saloon wall. They are the first response to a small fire while the fire-detection system and the crew deal with the cause.',
   how: 'Each hangs in a bracket with a pin and a hose. The fire-detection system (smoke detectors) warns the crew first, so the extinguisher is the manual backup.',
   parts: ['Cylinder', 'Bracket', 'Pin and hose', 'Pressure gauge'] },
-{ id: 'speed_sensor', code: 'VB-5.20', layer: 5, qty: '1 per axle (approx.)', conf: 'G',
+{ id: 'speed_sensor', code: 'VB-5.20', layer: 5, qty: '1 per axle', conf: 'D',
   name: 'Axle speed sensors',
-  kv: [['Where', 'At the axle-end, on the side opposite the earthing brush'], ['Use', 'Wheel speed for traction control and anti-skid brake control'], ['Make', 'Not stated in the PDFs']],
+  kv: [['Where', 'Axle end: on the right of bogie 1 (axles 1 and 2) and the left of bogie 2 (axles 3 and 4), facing the axle 1 end'], ['Use', 'Wheel speed for traction control and anti-skid brake control'], ['Source', 'V2 manual, Vol II, p. 201 (ICF drawing TS/MC-0-2-001) and pp. 410-416']],
   desc: 'A small sensor at the end of each axle that counts the teeth of a ring on the axle as it spins. That gives the speed of every wheelset.',
   how: 'Comparing the speed of each axle shows when one is slipping or sliding. The traction control then trims power, or the brake control relieves brake force on that axle, so wheel and rail do not get damaged.',
   parts: ['Sensor head', 'Toothed ring on the axle', 'Cable and connector'] },
@@ -414,9 +417,9 @@ const EXTRA = [
   desc: 'Rubber blocks on the bogie frame that the body touches if it moves too far to the side.',
   how: 'The air springs allow a lot of sideways movement for comfort. If a big disturbance pushes the body further, the rubber blocks stop it gently, so the body never hits the frame.',
   parts: ['Rubber block', 'Steel backing plate', 'Mounting bolts'] },
-{ id: 'height_valve', code: 'VB-5.25', layer: 5, qty: '1 or 2 per bogie', conf: 'G',
+{ id: 'height_valve', code: 'VB-5.25', layer: 5, qty: '2 per bogie', conf: 'D',
   name: 'Air-spring levelling valve',
-  kv: [['Use', 'Keeps the floor at the same height as passenger load changes'], ['Parts', 'Valve body, lever and link rod']],
+  kv: [['Where', 'One beside each air spring'], ['Use', 'Keeps the floor at the same height as passenger load changes'], ['Source', 'V2 manual, Vol II, pp. 410-416'], ['Parts', 'Valve body, lever and link rod']],
   desc: 'The small valve with a lever, linked to the bogie frame, that feeds air into the air springs or lets it out.',
   how: 'When passengers board, the body sinks and the lever moves the valve to let more air in until the body is back at its set height. At the platform this keeps the floor level with the platform.',
   parts: ['Levelling valve', 'Lever and link', 'Air pipe to the spring'] },

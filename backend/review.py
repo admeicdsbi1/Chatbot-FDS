@@ -80,7 +80,7 @@ def delete_object(item, name):
 
 
 def media_url(item, name):
-    return case_store._presign("GET", _url(item, name), case_store.MEDIA_URL_SECONDS)
+    return case_store.view_url(_url(item, name))
 
 
 class Answer(BaseModel):

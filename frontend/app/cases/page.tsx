@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import PageHead from "@/components/nidaan/PageHead";
 import { Rake } from "@/components/nidaan/CaseParts";
-import { listCases, listParts, useSession } from "@/lib/nidaan/api";
+import { listCases, listParts, useKept, useSession } from "@/lib/nidaan/api";
 import { CARS, carsOf, isVB, labelIn, type Cars } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import type { Case, CaseSummary, Part } from "@/lib/nidaan/types";
@@ -25,9 +26,8 @@ const valueOf: Record<Filter, (c: Case) => string[]> = {
 
 export default function LibraryPage() {
   const session = useSession();
-  const [cases, setCases] = useState<CaseSummary[] | null>(null);
-  const [parts, setParts] = useState<Part[]>([]);
-  const [failed, setFailed] = useState(false);
+  const { v: cases, failed } = useKept<CaseSummary[]>("cases", listCases, !!session);
+  const { v: parts } = useKept<Part[]>("parts", listParts, !!session);
   const [q, setQ] = useState("");
   const [pos, setPos] = useState("");
   const [picked, setCars] = useState<Cars>(16);   // the rake strip's length: a position means a coach of that rake
@@ -37,11 +37,18 @@ export default function LibraryPage() {
     if (!session) return;
     const part = new URLSearchParams(location.search).get("part");   // from the viewer's "Related cases"
     if (part) setF((x) => ({ ...x, part }));
-    listCases().then(setCases).catch(() => setFailed(true));
-    listParts().then(setParts).catch(() => {});
   }, [session]);
 
-  const name = useMemo(() => Object.fromEntries(parts.map((p) => [p.part_id, p.name])), [parts]);
+  // the next thing opened is a case, and its slowest part is the 3D view: fetch its files meanwhile (not on a
+  // phone, which does not load it)
+  useEffect(() => {
+    if (!cases || screen.width < 900) return;
+    const made = ["coach.html?ui=min", "lib/three-r128.min.js", "coach/coach.js", "coach/data.js", "coach/data2.js", "viewer-bridge.js"].map((f) =>
+      document.head.appendChild(Object.assign(document.createElement("link"), { rel: "prefetch", href: `/viewer/${f}` })));
+    return () => made.forEach((l) => l.remove());
+  }, [!!cases]);   // eslint-disable-line react-hooks/exhaustive-deps
+
+  const name = useMemo(() => Object.fromEntries((parts || []).map((p) => [p.part_id, p.name])), [parts]);
   const all = cases || [];
   // the rake strip is the Vande Bharat chair car's: Namo Bharat cases are not on it
   const lengths = CARS.filter((n) => all.some(({ case: c }) => isVB(c) && carsOf(c) === n));
@@ -103,7 +110,7 @@ export default function LibraryPage() {
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {shown.map(({ case: c, version }) => (
                 <li key={c.case_id}>
-                  <a href={`/cases/${encodeURIComponent(c.case_id)}`} data-case={c.case_id}
+                  <Link href={`/cases/${encodeURIComponent(c.case_id)}`} data-case={c.case_id}
                     className="block h-full rounded-2xl border border-line/10 bg-bg-card/70 p-4 transition hover:-translate-y-0.5 hover:border-glow/50 hover:shadow-glow">
                     <p className="font-mono text-[0.68rem] text-ink-faint">{c.incident.date} · {c.incident.depot} · {labelIn(c, c.incident.coach_position)} {c.incident.coach_type} · v{version}</p>
                     <h3 className="mt-1 font-display text-[1rem] font-semibold leading-snug text-ink">{c.title}</h3>
@@ -116,7 +123,7 @@ export default function LibraryPage() {
                       <b className="text-accent-red">{S.lib.failed}: </b>
                       {c.parts.filter((p) => p.role === "failed").map((p) => `${p.part_id}${name[p.part_id] ? " " + name[p.part_id] : ""}`).join(", ") || "—"}
                     </p>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

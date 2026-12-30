@@ -22,6 +22,7 @@ import hashlib
 import hmac
 import json
 import os
+import time
 from datetime import datetime, timezone
 from urllib.parse import quote, urlsplit
 
@@ -36,7 +37,10 @@ S3_SECRET_ACCESS_KEY = os.environ.get("NIDAAN_S3_SECRET_ACCESS_KEY", "")
 S3_REGION = os.environ.get("S3_REGION", "auto")
 NIDAAN_BUCKET = os.environ.get("NIDAAN_BUCKET", "nidaan-cases")
 
-MEDIA_URL_SECONDS = 900
+MEDIA_URL_SECONDS = 900       # a link works for at least this long after it is handed out
+MEDIA_URL_STEP = 3600         # links are signed on the hour, so within it the same file keeps one URL and the browser its copy
+PUBLISHED_SECONDS = 600       # how long the published cases are kept in memory (D1 takes 1-2 s to send them)
+COLUMNS = "id, version, status, created_by, published_at, json"   # not `chunks`: the chat vectors are 6 times the size of the cases
 
 
 # ---- D1 ----
@@ -51,6 +55,14 @@ def _query(sql, params=()):
     if not body.get("success"):
         raise RuntimeError(f"D1 query failed: {body.get('errors')}")
     return body["result"][0]["results"]
+
+
+_published = {"rows": None, "at": 0.0, "changes": 0}   # published()'s last answer
+
+
+def forget():
+    """Drop the published cases kept in memory: a version was published, unpublished or deleted."""
+    _published.update(rows=None, changes=_published["changes"] + 1)
 
 
 def add_version(case, created_by):
@@ -71,6 +83,7 @@ def publish(case_id, version, chunks=None):
         "UPDATE cases SET status = 'published', published_at = ?3, chunks = ?4 "
         "WHERE id = ?1 AND version = ?2 RETURNING version",
         (case_id, version, now, chunks))
+    forget()
     return bool(rows)
 
 
@@ -80,6 +93,7 @@ def unpublish(case_id, version):
         "UPDATE cases SET status = 'draft', published_at = NULL, chunks = NULL "
         "WHERE id = ?1 AND version = ?2 RETURNING version",
         (case_id, version))
+    forget()
     return bool(rows)
 
 
@@ -108,24 +122,31 @@ def get(case_id, version=None):
     """One version's row with its case parsed; the latest published one when
     `version` is None. None when absent."""
     if version is None:
-        rows = _query("SELECT * FROM cases WHERE id = ?1 AND status = 'published' "
-                      "ORDER BY version DESC LIMIT 1", (case_id,))
-    else:
-        rows = _query("SELECT * FROM cases WHERE id = ?1 AND version = ?2", (case_id, version))
-    if not rows:
-        return None
-    row = dict(rows[0])
-    row["json"] = json.loads(row["json"])
-    return row
+        return next((r for r in published() if r["id"] == case_id), None)
+    rows = _query(f"SELECT {COLUMNS} FROM cases WHERE id = ?1 AND version = ?2", (case_id, version))
+    return {**rows[0], "json": json.loads(rows[0]["json"])} if rows else None
+
+
+_LATEST = ("FROM cases c JOIN (SELECT id AS pid, MAX(version) AS v FROM cases "
+           "WHERE status = 'published' GROUP BY id) p ON c.id = p.pid AND c.version = p.v")
 
 
 def published():
-    """The latest published version of every case, parsed."""
-    rows = _query(
-        "SELECT c.* FROM cases c JOIN (SELECT id, MAX(version) AS v FROM cases "
-        "WHERE status = 'published' GROUP BY id) p ON c.id = p.id AND c.version = p.v "
-        "ORDER BY c.id")
-    return [{**r, "json": json.loads(r["json"])} for r in rows]
+    """The latest published version of every case, parsed. Kept in memory for PUBLISHED_SECONDS;
+    callers share the rows and must not change them."""
+    if _published["rows"] is not None and time.monotonic() - _published["at"] < PUBLISHED_SECONDS:
+        return _published["rows"]
+    changes = _published["changes"]
+    rows = [{**r, "json": json.loads(r["json"])} for r in _query(f"SELECT {COLUMNS} {_LATEST} ORDER BY id")]
+    if _published["changes"] == changes:   # nothing was published while D1 answered
+        _published.update(rows=rows, at=time.monotonic())
+    return rows
+
+
+def chunks(case_id=None):
+    """{case_id: chat passages (JSON text)} of the latest published versions, of one case or of all."""
+    rows = _query(f"SELECT id, chunks {_LATEST} WHERE ?1 IS NULL OR id = ?1", (case_id,))
+    return {r["id"]: r["chunks"] for r in rows if r["chunks"]}
 
 
 # ---- R2 media ----
@@ -133,8 +154,8 @@ def _sign(key, msg):
     return hmac.new(key, msg.encode(), hashlib.sha256).digest()
 
 
-def _presign(method, url, expires, now=None):
-    """AWS SigV4 query-string presign of `url` (only the host header signed)."""
+def _presign(method, url, expires, now=None, extra=None):
+    """AWS SigV4 query-string presign of `url` (only the host header signed), with any `extra` query parameters."""
     now = now or datetime.now(timezone.utc)
     amz_date, day = now.strftime("%Y%m%dT%H%M%SZ"), now.strftime("%Y%m%d")
     parts = urlsplit(url)
@@ -145,6 +166,7 @@ def _presign(method, url, expires, now=None):
         "X-Amz-Date": amz_date,
         "X-Amz-Expires": str(expires),
         "X-Amz-SignedHeaders": "host",
+        **(extra or {}),
     }
     qs = "&".join(f"{quote(k, safe='')}={quote(v, safe='')}" for k, v in sorted(query.items()))
     canonical = f"{method}\n{parts.path}\n{qs}\nhost:{parts.netloc}\n\nhost\nUNSIGNED-PAYLOAD"
@@ -174,6 +196,14 @@ def delete_media(case_id, version, file):
         r.raise_for_status()
 
 
+def view_url(url):
+    """A short-lived link to read `url`, the same for the whole hour so that browsers can keep the file."""
+    t = time.time()
+    hour = datetime.fromtimestamp(t - t % MEDIA_URL_STEP, timezone.utc)
+    return _presign("GET", url, MEDIA_URL_STEP + MEDIA_URL_SECONDS, now=hour,
+                    extra={"response-cache-control": f"private, max-age={MEDIA_URL_STEP}"})
+
+
 def media_url(case_id, version, file):
     """A short-lived link to one media file of one version."""
-    return _presign("GET", _object_url(case_id, version, file), MEDIA_URL_SECONDS)
+    return view_url(_object_url(case_id, version, file))

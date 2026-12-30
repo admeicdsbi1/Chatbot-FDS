@@ -1,6 +1,8 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, RotateCcw, Shuffle, X } from "lucide-react";
+import { viewerSrc } from "@/lib/nidaan/rake";
 import { S } from "@/lib/nidaan/strings";
 import { entryColumns, pageUrl } from "@/lib/nidaan/cards";
 import { cameraFor, type Troubleshoot } from "@/lib/nidaan/troubleshoot";
@@ -25,6 +27,7 @@ export default function FaultPractice({ data }: { data: Troubleshoot }) {
   const [ready, setReady] = useState(false);
   const [no3d, setNo3d] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
+  const src = useRef("");   // the viewer opens on the first question's coach; later ones reach it by message
   const manual = data.docs[data.trouble_doc];
   const tables = useMemo(() => usable(data), [data]);
 
@@ -60,6 +63,7 @@ export default function FaultPractice({ data }: { data: Troubleshoot }) {
   }, [ready, no3d, s]);
 
   if (seed === null) return null;
+  src.current ||= viewerSrc(s?.g.coach);
   const done = results.length === set.length && set.length > 0;
 
   function next() {
@@ -99,7 +103,7 @@ export default function FaultPractice({ data }: { data: Troubleshoot }) {
             <li key={k} className="flex items-start gap-3 rounded-xl border border-line/15 bg-bg-card px-3 py-2 text-[0.82rem]">
               <span className="w-10 shrink-0 tabular-nums text-ink-faint">{(results[k].c ? 1 : 0) + (results[k].a ? 1 : 0)}/2</span>
               <span className="flex-1 text-ink">{x.g.name}: {x.g.rows[x.i].f}</span>
-              <a href={`/troubleshoot#${x.g.id}/${x.i + 1}`} className="shrink-0 text-accent hover:underline">{S.sim.review}</a>
+              <Link href={`/troubleshoot#${x.g.id}/${x.i + 1}`} className="shrink-0 text-accent hover:underline">{S.sim.review}</Link>
             </li>
           ))}
         </ol>
@@ -185,7 +189,7 @@ export default function FaultPractice({ data }: { data: Troubleshoot }) {
 
       <div className="min-w-0">
         <div className="space-y-2 lg:sticky lg:top-16">
-          <iframe ref={frame} src="/viewer/coach.html?ui=min" title="3D coach view"
+          <iframe ref={frame} src={src.current} title="3D coach view"
             className={`h-[16rem] w-full rounded-xl border border-line/15 bg-bg-sunken sm:h-[22rem] ${no3d ? "hidden" : ""}`} />
           {s.g.part
             ? <p className="text-[0.75rem] text-ink-faint">{S.ts.shownOn}: <span className="text-ink-dim">{s.g.pn}</span> <span className="font-mono">({s.g.part} · {s.g.coach})</span>{s.g.near && <span className="ml-1.5 rounded bg-accent-amber/15 px-1 text-accent-amber">{S.ts.near}</span>}</p>

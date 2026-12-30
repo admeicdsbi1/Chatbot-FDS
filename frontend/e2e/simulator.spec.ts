@@ -110,6 +110,6 @@ test("a wrong pick is marked as not listed for this fault", async ({ page }) => 
 test("the explorer links an equipment's faults to its practice set", async ({ page }) => {
   await page.goto("/troubleshoot#pantograph-schunk/1");
   await page.locator("[data-practise=pantograph-schunk]").click();
-  await expect(page).toHaveURL(/\/simulator\?.*eq=pantograph-schunk/);
+  await expect(page).toHaveURL(/\/simulator\?.*eq=pantograph-schunk/, { timeout: 30_000 });   // the dev server may have to build the page first
   await expect(page.locator("select")).toHaveValue("pantograph-schunk", { timeout: 30_000 });
 });

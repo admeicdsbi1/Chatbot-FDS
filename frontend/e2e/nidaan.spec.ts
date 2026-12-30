@@ -262,3 +262,23 @@ test("a Namo Bharat case: tagged in the library, played without the 3D coach or 
   await expect(page.locator("[data-bogie]")).toHaveCount(0);
   await expect(page.getByText("C4 · MC · Namo Bharat")).toBeVisible();
 });
+
+test("a case seen before opens from this device while the server is slow, and logging out forgets it", async ({ page }) => {
+  await mockApi(page, "staff");
+  await logIn(page, "/cases");
+  await page.waitForURL("**/cases");
+  await expect(page.locator(`[data-case="${ID}"]`)).toBeVisible();
+  await page.unrouteAll();
+  await page.route("http://localhost:8000/api/**", () => { /* no answer yet */ });
+  await page.reload();
+  await expect(page.locator(`[data-case="${ID}"]`)).toBeVisible();
+  await page.locator(`[data-case="${ID}"]`).click();
+  await page.waitForURL(`**/cases/${ID}`);
+  await expect(page.getByRole("heading", { name: SAMPLE.steps[0].title })).toBeVisible();
+
+  const kept = () => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("cma.v1.nidaan.kept.")).length);
+  expect(await kept()).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Log out" }).first().click();
+  await page.waitForURL("**/login");
+  expect(await kept()).toBe(0);
+});

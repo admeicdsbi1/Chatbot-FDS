@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Box, FolderOpen, Library, MessageSquare, Wrench } from "lucide-react";
@@ -63,7 +64,7 @@ export default async function CardPage({ params }: Params) {
       <NidaanHeader session={null} />
       <main className="mx-auto max-w-3xl space-y-7 px-4 py-5" data-card={c.id}>
         <header className="space-y-3">
-          <a href="/parts" className="text-[0.75rem] text-ink-faint hover:text-accent">← {S.cards.back}</a>
+          <Link href="/parts" className="text-[0.75rem] text-ink-faint hover:text-accent">← {S.cards.back}</Link>
           <div>
             <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow">
               {c.id} · {S.cards.on} {c.coaches.join(", ")}
@@ -74,14 +75,14 @@ export default async function CardPage({ params }: Params) {
           <nav aria-label={S.cards.actions} className="flex flex-wrap gap-2">
             <a href={viewerUrl(c)} target="_blank" rel="noopener" className={`${act} bg-accent text-bg-panel hover:opacity-90`}>
               <Box size={15} aria-hidden /> {S.cards.show3d}</a>
-            <a href={askUrl(c)} className={`${act} border border-accent/40 text-accent hover:bg-accent/10`}>
-              <MessageSquare size={15} aria-hidden /> {S.cards.ask}</a>
+            <Link href={askUrl(c)} className={`${act} border border-accent/40 text-accent hover:bg-accent/10`}>
+              <MessageSquare size={15} aria-hidden /> {S.cards.ask}</Link>
             {TROUBLE[c.id] && (
-              <a href={`/troubleshoot#${TROUBLE[c.id]}`} data-trouble-link className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
-                <Wrench size={15} aria-hidden /> {S.ts.nav}</a>
+              <Link href={`/troubleshoot#${TROUBLE[c.id]}`} data-trouble-link className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
+                <Wrench size={15} aria-hidden /> {S.ts.nav}</Link>
             )}
-            <a href={`/cases?part=${encodeURIComponent(c.id)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
-              <FolderOpen size={15} aria-hidden /> {S.cards.cases}</a>
+            <Link href={`/cases?part=${encodeURIComponent(c.id)}`} className={`${act} border border-line/20 text-ink-dim hover:text-accent`}>
+              <FolderOpen size={15} aria-hidden /> {S.cards.cases}</Link>
           </nav>
         </header>
 

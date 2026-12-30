@@ -27,6 +27,7 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
   const [msg, setMsg] = useState<{ text: string; bad?: string[] } | null>(null);
   const [filter, setFilter] = useState<Filter>("open");
   const [area, setArea] = useState<Area | "all">("all");
+  const [how, setHow] = useState<"words" | "photo" | null>(null);
 
   const reload = useCallback(async () => {
     setQueue(await pending().catch(() => []));
@@ -78,9 +79,10 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
   const waitingAnswer = new Set(queue.filter((o) => o.op === "answer").map((o) => o.item));
   const answered = (i: ReviewItem) => !!server[i.id]?.answer || waitingAnswer.has(i.id);
   const done = items.filter(answered).length;
-  const inFilter = items.filter((i) => filter === "all" || (filter === "answered") === answered(i));
+  const inState = items.filter((i) => filter === "all" || (filter === "answered") === answered(i));
+  const inFilter = inState.filter((i) => !how || (how === "words") === !!i.words);
   const shown = inFilter.filter((i) => area === "all" || i.area === area);
-  const groups = ([1, 2, 3, 4] as const).map((p) => ({ p, list: shown.filter((i) => i.priority === p) })).filter((g) => g.list.length);
+  const groups = AREAS.map((p) => ({ p, list: shown.filter((i) => i.area === p) })).filter((g) => g.list.length);
   const ids = new Set(items.map((i) => i.id));
   const closed = Object.entries(server).filter(([id, s]) => !ids.has(id) && s.answer);
   const chip = (on: boolean) => `rounded-full border px-3 py-1 text-[0.78rem] ${on ? "border-accent bg-accent/10 font-semibold text-accent" : "border-line/25 text-ink-dim"}`;
@@ -107,7 +109,13 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
             <button key={f} type="button" onClick={() => setFilter(f)} className={chip(filter === f)} data-filter={f} aria-pressed={filter === f}>
               {S.rev[f]} {f === "open" ? items.length - done : f === "answered" ? done : items.length}</button>
           ))}
-          <div className="-mx-3 flex w-[calc(100%+1.5rem)] gap-1.5 overflow-x-auto px-3 pb-0.5">
+          <div className="flex w-full gap-1.5">
+            {([["words", S.rev.byWords], ["photo", S.rev.byPhoto]] as const).map(([k, t]) => (   // pressed again: both
+              <button key={k} type="button" onClick={() => setHow(how === k ? null : k)} className={chip(how === k)} data-how={k} aria-pressed={how === k}>
+                {t} {inState.filter((i) => (k === "words") === !!i.words).length}</button>
+            ))}
+          </div>
+          <div className="-mx-3 flex w-[calc(100%+1.5rem)] gap-1.5 overflow-x-auto px-3 pb-0.5 sm:flex-wrap sm:overflow-visible">
             {(["all", ...AREAS] as const).map((a) => (
               <button key={a} type="button" onClick={() => setArea(a)} className={`shrink-0 ${chip(area === a)}`} data-area={a} aria-pressed={area === a}>
                 {S.rev.areas[a]} {a === "all" ? inFilter.length : inFilter.filter((i) => i.area === a).length}</button>
@@ -121,9 +129,8 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
         )}
 
         {groups.map(({ p, list }) => (
-          <section key={p} className="space-y-3 pt-2" data-priority={p}>
-            <h2 className="text-[1rem] font-semibold leading-snug text-ink">{p}. {S.rev.priority[p][0]}
-              <span className="block text-[0.78rem] font-normal text-ink-dim">{S.rev.priority[p][1]}</span></h2>
+          <section key={p} className="space-y-3 pt-2" data-group={p}>
+            <h2 className="text-[1rem] font-semibold leading-snug text-ink">{S.rev.areas[p]} <span className="text-[0.78rem] font-normal text-ink-dim">{list.length}</span></h2>
             <ul className="space-y-3">
               {list.map((i) => <li key={i.id}><ItemCard item={i} saved={server[i.id]} queue={queue.filter((o) => o.item === i.id)} put={put} /></li>)}
             </ul>
@@ -132,11 +139,11 @@ export default function SiteReview({ data }: { data: Troubleshoot }) {
         {!groups.length && <p className="text-[0.85rem] text-ink-dim">{S.rev.nothing}</p>}
 
         {closed.length > 0 && (
-          <section className="space-y-1 pt-3">
-            <h2 className="text-[0.85rem] font-semibold text-ink">{S.rev.closedTitle}</h2>
+          <details className="space-y-1 pt-3" data-settled>
+            <summary className="cursor-pointer text-[0.85rem] font-semibold text-ink">{S.rev.closedTitle} ({closed.length})</summary>
             <p className="text-[0.75rem] text-ink-faint">{S.rev.closedNote}</p>
-            <ul className="text-[0.78rem] text-ink-dim">{closed.map(([id, s]) => <li key={id} data-closed={id}>{id} · {s.answer!.place}</li>)}</ul>
-          </section>
+            <ul className="text-[0.78rem] text-ink-dim">{closed.map(([id, s]) => <li key={id} data-closed={id}>{[id, s.answer!.place, s.answer!.note].filter(Boolean).join(" · ")}</li>)}</ul>
+          </details>
         )}
       </main>
     </>
@@ -151,6 +158,7 @@ function ItemCard({ item, saved, queue, put }: {
   const [a, setA] = useState<Answer>(base);
   const [dirty, setDirty] = useState(false);
   const [note, setNote] = useState("");
+  const [open, setOpen] = useState(false);   // the card's inside, its photos included, is made when it is opened
   useEffect(() => { if (!dirty) setA(base); }, [base, dirty]);
   const set = (p: Partial<Answer>) => { setA((x) => ({ ...x, ...p })); setDirty(true); setNote(""); };
   const status = queued ? "pending" : saved?.answer ? "answered" : "open";
@@ -182,17 +190,18 @@ function ItemCard({ item, saved, queue, put }: {
   const label = "block text-[0.72rem] font-semibold uppercase tracking-wide text-ink-faint";
 
   return (
-    <details className="group rounded-xl border border-line/15 bg-bg-card" data-item={item.id} data-status={status}>
+    <details className="group rounded-xl border border-line/15 bg-bg-card" data-item={item.id} data-status={status}
+      onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary className="flex cursor-pointer list-none items-start gap-2 px-3.5 py-3">
         <span className="min-w-0 flex-1">
-          <span className="block text-[0.68rem] font-semibold uppercase tracking-wide text-accent">{S.rev.areas[item.area]} · {S.rev.kinds[item.kind]}</span>
+          <span className="block text-[0.68rem] font-semibold uppercase tracking-wide text-accent">{item.words ? S.rev.byWords : S.rev.byPhoto} · {S.rev.kinds[item.kind]}</span>
           <span className="block text-[0.9rem] font-medium leading-snug text-ink">{item.title}</span>
         </span>
         <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.68rem] font-semibold ${tag}`}>
           {status === "open" ? S.rev.open : status === "answered" ? S.rev.answered : S.rev.pendingTag}</span>
       </summary>
 
-      <div className="space-y-3 border-t border-line/10 px-3.5 pb-4 pt-3">
+      {open && <div className="space-y-3 border-t border-line/10 px-3.5 pb-4 pt-3">
         <p className="text-[0.92rem] font-semibold leading-snug text-ink">{item.ask}</p>
         {(item.quote || item.src) && (
           <p className="text-[0.78rem] leading-snug text-ink-dim">
@@ -211,7 +220,7 @@ function ItemCard({ item, saved, queue, put }: {
         {item.shownBy && <p className="text-[0.82rem] leading-snug text-ink">{S.rev.shownBy(item.shownBy)}</p>}
         {item.note && <p className="text-[0.78rem] text-accent-amber">{item.note}</p>}
 
-        <div className="rounded-lg bg-bg-sunken px-3 py-2 text-[0.8rem]">
+        {(item.guess || !item.words) && <div className="rounded-lg bg-bg-sunken px-3 py-2 text-[0.8rem]">
           {item.guess ? (
             <>
               <p className="text-ink-dim">{S.rev.shows}: <b className="text-ink">{item.guess.pn}</b>{" "}
@@ -229,8 +238,9 @@ function ItemCard({ item, saved, queue, put }: {
               </div>
             </>
           ) : <p className="text-ink-dim">{S.rev.notShown}</p>}
-        </div>
+        </div>}
 
+        {!item.words && <>
         <fieldset>
           <legend className={label}>{S.rev.coaches}</legend>
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -255,13 +265,14 @@ function ItemCard({ item, saved, queue, put }: {
           <span className={label}>{S.rev.plate}</span>
           <input value={a.plate} maxLength={300} onChange={(e) => set({ plate: e.target.value })} className={`${field} mt-1`} data-plate />
         </label>
+        </>}
         <label className="block">
-          <span className={label}>{S.rev.note}</span>
-          <textarea value={a.note} maxLength={3000} rows={2} onChange={(e) => set({ note: e.target.value })} className={`${field} mt-1`} data-note />
+          <span className={label}>{item.words ? S.rev.answer : S.rev.note}</span>
+          <textarea value={a.note} maxLength={3000} rows={item.words ? 3 : 2} onChange={(e) => set({ note: e.target.value })} className={`${field} mt-1`} data-note />
         </label>
 
         <div>
-          <span className={label}>{S.rev.photos}</span>
+          <span className={label}>{item.words ? S.rev.optional : S.rev.photos}</span>
           <div className="mt-1 grid grid-cols-3 gap-2">
             <Shoot kind="wide" icon={<Camera size={18} aria-hidden />} text={S.rev.wide} hint={S.rev.wideHint} accept="image/*" onFiles={add} />
             <Shoot kind="close" icon={<Camera size={18} aria-hidden />} text={S.rev.close} hint={S.rev.closeHint} accept="image/*" onFiles={add} />
@@ -280,7 +291,7 @@ function ItemCard({ item, saved, queue, put }: {
             className="rounded-lg bg-accent px-4 py-2 text-[0.85rem] font-semibold text-white disabled:opacity-40">{S.rev.save}</button>
           {note && <span className="text-[0.78rem] text-ink-dim" role="status" data-note-msg>{note}</span>}
         </div>
-      </div>
+      </div>}
     </details>
   );
 }

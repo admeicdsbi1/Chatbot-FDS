@@ -1,14 +1,16 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, MessageSquare } from "lucide-react";
 import { S } from "@/lib/nidaan/strings";
 
 const H = S.home;
-const go = (q: string) => { location.href = `/ask?ask=${encodeURIComponent(q.trim().slice(0, 500))}&send=1`; };
 
 /** The landing's question box: the question opens the chat at /ask and is sent at once. */
 export default function AskBox() {
   const [q, setQ] = useState("");
+  const router = useRouter();
+  const go = (x: string) => router.push(`/ask?ask=${encodeURIComponent(x.trim().slice(0, 500))}&send=1`);
   return (
     <div className="space-y-2.5">
       <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) go(q); }} data-home-ask

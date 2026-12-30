@@ -6,7 +6,7 @@
 <title>Coach 3D · Nidaan</title>
 <link rel="stylesheet" href="coach/coach.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- NIDAAN: does not hold up the 3D view -->
 <script>
 /* phones and small screens: do not load the 3D viewer at all; show a notice instead.
    NIDAAN: embedded with ui=min, the iframe is narrower than the window, so only the
@@ -24,7 +24,8 @@
   document.write('<style>' + css + '</style>' + html);
 })();
 </script>
-<script>if(!window.__NO3D)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
+<!-- NIDAAN: three.js r128 (the cdnjs file, unchanged) from this site, where it is cached for good; the viewer's own files are asked for at the same time -->
+<script>if(!window.__NO3D)document.write(['coach/data.js','coach/data2.js','coach/coach.js','viewer-bridge.js'].map(function(f){return '<link rel="preload" as="script" href="'+f+'">'}).join('')+'<script src="lib/three-r128.min.js"><\/script>');</script>
 </head>
 <body>
 <div id="app">
@@ -76,7 +77,7 @@
       <div class="chips">
         <label><input type="checkbox" id="tLabels" checked> Callouts</label>
         <label><input type="checkbox" id="tGuides" checked> Guide lines</label>
-        <label><input type="checkbox" id="tSim" checked> Motion</label>
+        <label><input type="checkbox" id="tSim"> Motion</label>
         <label><input type="checkbox" id="tEdges"> Edges</label>
         <label><input type="checkbox" id="tTheme"> Dark</label>
         <label id="lPanto" style="display:none"><input type="checkbox" id="tPanto" checked> Pantograph up</label>

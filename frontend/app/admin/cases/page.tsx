@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Upload } from "lucide-react";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
@@ -85,7 +86,7 @@ export default function AdminCasesPage() {
 
   if (session && !isAdmin)
     return (<><NidaanHeader session={session} />
-      <p className="p-5 text-[0.85rem] text-ink-dim">{S.adm.notAdmin} <a className="text-accent underline" href="/login?next=/admin/cases">{S.login.submit}</a></p></>);
+      <p className="p-5 text-[0.85rem] text-ink-dim">{S.adm.notAdmin} <Link className="text-accent underline" href="/login?next=/admin/cases">{S.login.submit}</Link></p></>);
 
   return (
     <>

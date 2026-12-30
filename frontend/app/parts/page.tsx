@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import PageHead from "@/components/nidaan/PageHead";
@@ -25,7 +26,7 @@ export default function CardsIndex() {
                 const faults = c.faults.reduce((n, t) => n + t.rows.length, 0);
                 return (
                   <li key={c.id}>
-                    <a href={`/parts/${encodeURIComponent(c.id)}`} data-card-link={c.id}
+                    <Link prefetch={false} href={`/parts/${encodeURIComponent(c.id)}`} data-card-link={c.id}
                       className="block h-full rounded-2xl border border-line/10 bg-bg-card/70 p-4 transition hover:-translate-y-0.5 hover:border-glow/50 hover:shadow-glow">
                       <p className="font-mono text-[0.7rem] text-ink-faint">{c.id} · {c.coaches.join(", ")}</p>
                       <h3 className="mt-0.5 font-display text-[1rem] font-semibold text-ink">{c.short}</h3>
@@ -35,7 +36,7 @@ export default function CardsIndex() {
                         {faults > 0 && <span>{S.cards.faultCount(faults)}</span>}
                         {c.safety.length > 0 && <span>{S.cards.instrCount(c.safety.length)}</span>}
                       </p>
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
