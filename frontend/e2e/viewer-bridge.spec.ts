@@ -125,6 +125,32 @@ test("steps through the sample case's views", async ({ page }) => {
   wheels.forEach((t) => expect(Math.abs(t.x + 6.1)).toBeLessThan(0.2));
 });
 
+test("a step names only its own parts, in their colours; without `labels` the full list is back", async ({ page }) => {
+  const frame = await openHarness(page);
+  const send = (m: object) => page.evaluate((x) => (window as any).send(x), { type: "vb:view", coach_type: "MC", camera: "bogie", ...m });
+  const names = () => frame.evaluate(() => {
+    const c = (window as any).__coach.state.callouts;
+    return c ? c().map((x: any) => [x.label, x.tone]) : null;
+  });
+  const parts = { focus_part: "VB-5.8", highlight: [{ part_id: "VB-5.8", tone: "fault" }, { part_id: "VB-5.7", tone: "ok" }] };
+  await send({ ...parts, labels: "step" });
+  await settle(frame);
+  const step = (await names())!;
+  expect(step.map((x: string[]) => x[1])).toEqual(["#DC2626", "#16A34A"]);
+  await send({ ...parts, labels: "focus" });
+  await settle(frame);
+  expect(await names()).toEqual([step[0]]);
+  // a coach's own name for a part: the DTC's PRM toilet is the MC's ordinary one
+  for (const [coach_type, name] of [["DTC", "PRM toilet"], ["MC", "Vacuum-assisted bio-toilet"]]) {
+    await send({ coach_type, camera: "saloon", focus_part: "VB-3.10", labels: "step" });
+    await settle(frame);
+    expect((await names())!.map((x: string[]) => x[0])).toEqual([name]);
+  }
+  await send(parts);
+  await settle(frame);
+  expect(await names()).toBeNull();
+});
+
 test("clicking a part in a case posts vb:partSelected and shows it in the case", async ({ page }) => {
   const frame = await openHarness(page);
   const last = SAMPLE.steps[SAMPLE.steps.length - 1];

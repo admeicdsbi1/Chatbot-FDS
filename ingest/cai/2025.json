@@ -1,0 +1,415 @@
+[
+{
+ "id": "b-2025-01", "doc": "VB_CAI_Wheelchair_Locking_Handle_2025", "no": "B-2025/01", "date": "2025-05-15", "cat": null, "area": "Seats and interior",
+ "title": "Handle with straps to hold a wheelchair",
+ "crux": "Fix a handle with three buckled straps on the DTC side wall, so that a wheelchair can be tied while the train runs.",
+ "why": "The first rakes left the factory without it. The backing pieces for its screws are already in the side wall.",
+ "before": "A place for the wheelchair, but nothing to hold it",
+ "after": "A 1300 mm handle at the wheelchair place, with three adjustable nylon straps",
+ "coaches": ["DTC"], "applies": "DTC coaches of the first 21 rakes, listed on page 3 of the CAI", "when": "Immediately",
+ "view": {"part": "VB-3.2", "coach": "DTC", "cam": "saloon", "near": true},
+ "material": [
+  {"t": "Tube Ø31.8 × 2 × 1300, bent", "q": "1", "p": 4},
+  {"t": "Fixing flat 5 × 50 × 70, SS 304", "q": "2", "p": 4},
+  {"t": "Adjustable nylon strap 1.2 × 25, with buckle", "q": "3", "p": 4},
+  {"t": "Stainless washer plate 2 × 20 × 25 with 4.8 mm pop rivets", "q": "3 plates, 6 rivets", "p": 4},
+  {"t": "M6 × 40 countersunk socket screw", "q": "4", "p": 4}
+ ],
+ "steps": [
+  {"t": "Collect the handles from ICF; the CAI says the material may be collected there.", "p": 1},
+  {"t": "Find the place on the DTC side wall shown in “View from X” of the drawing, and the backing pieces behind it.", "p": 4, "fig": 0},
+  {"t": "Screw the two ends of the handle to the backing pieces with the four M6 × 40 screws.", "p": 4, "fig": 1},
+  {"t": "Check that the straps are stitched so that the buckle cannot come out, and that they adjust.", "p": 4}
+ ],
+ "check": [{"t": "Tie a wheelchair with the straps and pull it: neither the chair nor the handle moves.", "k": "reading"}],
+ "notes": [
+  {"k": "differs", "t": "Neither A nor B is ticked. The stage says immediate, so treat it as A.", "p": 1},
+  {"k": "reading", "t": "The CAI gives a drawing, not a work procedure. The order of the steps is ours.", "p": 4}
+ ],
+ "drawings": ["ICF/SK3-6-4-079"],
+ "related": ["b-2024-15"],
+ "figs": [
+  {"at": [4, 7, 59, 28, 84], "rot": 90, "cap": "Place on the side wall: view from X"},
+  {"at": [4, 50, 47, 77, 84], "rot": 90, "cap": "Handle with its three straps"}
+ ]
+},
+{
+ "id": "a-2025-04", "doc": "VB_CAI_Closing_Of_Louvre_2025", "no": "A-2025/04", "date": "2025-06-18", "cat": "A", "area": "Air conditioning",
+ "title": "Close the top louvres of toilet windows",
+ "crux": "Close the top four louvre rows of each toilet window from inside with a thin stainless sheet.",
+ "why": "To improve the flow of conditioned air and reduce condensation.",
+ "before": "All louvre rows of the toilet window open",
+ "after": "The top four rows closed by a black-painted sheet",
+ "coaches": ["MC", "TC", "NDTC"], "applies": "MC, TC and NDTC coaches of rakes 83, 84, 85 and 86", "when": "Immediately",
+ "view": {"part": "VB-3.10", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Stainless sheet 0.8 × 120 × 555 mm, AISI 304, 2D finish", "q": "1 per window", "p": 3},
+  {"t": "SS pop rivet 4 × 19 mm", "q": "6 per window", "p": 3},
+  {"t": "Structural or metallic adhesive, black paint", "p": 2}
+ ],
+ "steps": [
+  {"t": "Paint the sheet black.", "p": 2},
+  {"t": "Smooth its edges: none may stay sharp.", "p": 3},
+  {"t": "Stick the sheet on the inside of the window over the top four louvre rows, covering every perforated hole.", "p": 3, "fig": 0},
+  {"t": "Fix it with six stainless pop rivets. Use a length that does not come through to the outside.", "p": 3}
+ ],
+ "check": [{"t": "From outside, no rivet stands out. From inside, no air comes through the closed rows.", "k": "reading"}],
+ "related": ["a-2023-08"],
+ "figs": [{"at": [3, 10, 16.5, 41.5, 53], "cap": "ICF sketch: sheet over the top four rows"}]
+},
+{
+ "id": "a-2025-03", "doc": "VB_CAI_Nose_Cone_Sealing_2025", "no": "A-2025/03", "date": "2025-06-21", "cat": "A", "area": "Air conditioning",
+ "title": "Seal the nose cone of the DTC",
+ "crux": "Close every gap behind the nose cone with foam, metal sheets, sealant and tape, so that outside air cannot enter the coach.",
+ "why": "Air leaking in and out through the nose spoils the cooling of the DTC.",
+ "before": "Gaps around the wiper bracket, the marker lights, the side brackets and the lower edge of the nose",
+ "after": "All these gaps closed with foam, sheets, sealant and tape",
+ "coaches": ["DTC"], "applies": "DTC coaches of Vande Bharat", "when": "Immediately",
+ "view": {"part": "VB-2.9", "coach": "DTC", "cam": "cab-nose"},
+ "material": [
+  {"t": "Polyolefin insulation foam, 25 mm thick", "q": "6 per rake", "p": 3},
+  {"t": "Adhesive sealant for the foam", "q": "4 litres", "p": 3},
+  {"t": "3M extreme sealing tape 4411W+, white, 1 mm", "q": "2", "p": 3},
+  {"t": "3M fire barrier foam FIP 1-Step, 380 ml", "q": "8", "p": 3},
+  {"t": "Closing sheets AAJ10033 and AAJ10107", "q": "2 each", "p": 3},
+  {"t": "Closing covers AAJ10101 and AAJ10171", "q": "2 each", "p": 3},
+  {"t": "Angles AAJ10100 and AAJ10106", "q": "2 each", "p": 3},
+  {"t": "Side closing sheet AAJ10172", "q": "4", "p": 3},
+  {"t": "M6 screw, nut, spring washer and plain washer", "q": "40 each", "p": 3},
+  {"t": "ACP sheet, about 120 × 1700 mm", "q": "4", "p": 3},
+  {"t": "3M 94 primer (500 ml) and emery sheet", "q": "2 of primer", "p": 3}
+ ],
+ "tools": ["Battery drill", "Riveting gun", "Foam gun long enough to reach the gap", "Knife", "Brush", "Tool kit"],
+ "safety": [
+  {"t": "OHE down and the rake de-energised.", "p": 3},
+  {"t": "Stoppers on the wheels.", "p": 3},
+  {"t": "Wear PPE.", "p": 3}
+ ],
+ "steps": [
+  {"t": "Take off both halves of the coupler cover: undo the bolts of the side and bottom brackets, then lift each half off its locator pins.", "p": 20, "fig": 0},
+  {"t": "Fill the gap between the top of the wiper bracket and the nose with fire barrier foam, left and right. Close it with sealing tape.", "p": 4, "fig": 1},
+  {"t": "Close the triangular opening at the top of both side brackets with the side closing sheet: rivet, screw or bond it.", "p": 4, "fig": 2},
+  {"t": "Close the gap between the nose and the side bracket at the front with foam and sealant.", "p": 5, "fig": 3},
+  {"t": "Cover the opening below the marker and tail lights, on both sides, with the closing covers. Screw them to the wiper bracket with M6 screws, a washer on every screw.", "p": 5, "fig": 4},
+  {"t": "Cover the gap above that sheet, beside the light, with the angle. Screw or blind-rivet the two together.", "p": 5, "fig": 5},
+  {"t": "Pack slices of foam with adhesive into any gap still left around these sheets.", "p": 6, "fig": 6},
+  {"t": "Seal the whole front below the wiper cover with foam, up to the sheets on both sides and around the mounting brackets.", "p": 6, "fig": 7},
+  {"t": "Close all gaps in the corners between metal and FRP, above all the triangular opening above the end of the closing sheet.", "p": 6, "fig": 8},
+  {"t": "Clean the surface and tape every small gap that is left.", "p": 6, "fig": 9},
+  {"t": "Underneath, on both sides, push foam with adhesive between the nose and the shell. Hold it with an ACP or aluminium sheet riveted below.", "p": 7, "fig": 10},
+  {"t": "Put the coupler covers back: top bracket on the locator pins, bolts loose, align, then tighten.", "p": 17, "fig": 11},
+  {"t": "Cover the opening between the coupler cover and the cattle guard with the closing sheets. Leave 10 mm at the top and close it with rubber beading.", "p": 7, "fig": 12}
+ ],
+ "check": [{"t": "Before the covers go back, look from behind the nose for daylight: none should show.", "k": "reading"}],
+ "notes": [
+  {"k": "reading", "t": "Tape only holds on a prepared surface: emery first, then primer.", "p": 7},
+  {"k": "differs", "t": "Step 9 speaks of the closing sheet “in step 2”. The sheet is fitted in step 5.", "p": 6}
+ ],
+ "drawings": ["329-10-252"],
+ "related": ["a-2023-16", "a-2023-14"],
+ "figs": [
+  {"at": [19, 12, 47.2, 93, 90], "cap": "Coupler cover: top (A), side (B, C) and bottom (D) brackets"},
+  {"at": [4, 40, 22.6, 71, 50], "cap": "Wiper bracket gap, before and after"},
+  {"at": [4, 42.5, 56.5, 67.5, 79.5], "cap": "Triangular opening of the side bracket"},
+  {"at": [5, 45.5, 7, 63.5, 23], "cap": "Gap at the front of the side bracket"},
+  {"at": [5, 39, 28, 71, 60], "cap": "Sheet below the marker lights"},
+  {"at": [5, 43, 62.4, 69, 88], "cap": "Angle beside the light"},
+  {"at": [6, 39.8, 6.2, 69.8, 23.4], "cap": "Gaps around the sheets"},
+  {"at": [6, 39.8, 25, 70.2, 42.5], "cap": "Front below the wiper cover"},
+  {"at": [6, 40, 51.6, 70, 69], "cap": "Corner between metal and FRP"},
+  {"at": [6, 44, 72.6, 68.5, 85.2], "cap": "Last small gaps, taped"},
+  {"at": [7, 42.3, 12, 67, 35], "cap": "Below: nose to shell"},
+  {"at": [17, 20, 24, 95, 63.5], "cap": "Top bracket on its locator pins"},
+  {"at": [7, 41.3, 47.7, 68, 61.6], "cap": "Sheet between coupler cover and cattle guard"}
+ ]
+},
+{
+ "id": "a-2025-06", "doc": "VB_CAI_Wash_Basin_Replacement_2025", "no": "A-2025/06", "date": "2025-07-18", "cat": "A", "area": "Water and toilets",
+ "title": "New wash basin drain, and a cover for the dustbin",
+ "crux": "Replace the wash basin drain pipe with a metal elbow and a clamped rubber hose, and box in the dustbin so that it cannot foul the pipe.",
+ "why": "Complaints and requirements of the user railways.",
+ "before": "Existing drain pipe; dustbin open behind the panel",
+ "after": "Vent casing, hose clip and EPDM hose clamped in two places; FRP enclosure around the dustbin",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All trainset coaches", "when": "Immediately",
+ "view": {"part": "VB-3.10", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Vent casing assembly 32963366 (or 32963367)", "q": "1 per basin", "p": 5},
+  {"t": "Rubber hose, 31.5 bore, 5 ply, EPDM, about 1000 mm", "q": "1", "p": 5},
+  {"t": "Hose clip, size 50, AISI 304", "q": "1", "p": 5},
+  {"t": "Suitable clamps for the hose", "q": "2 or more", "p": 5},
+  {"t": "FRP dustbin enclosure AAB63923", "q": "1", "p": 12}
+ ],
+ "steps": [
+  {"t": "Take off the old drain pipe and fit the vent casing assembly to the basin.", "p": 3, "fig": 0},
+  {"t": "Push the rubber hose on the elbow and tighten the hose clip.", "p": 5, "fig": 1},
+  {"t": "Clamp the hose rigidly in at least two places.", "p": 5, "fig": 0},
+  {"t": "If the coach has no enclosure around the dustbin, rivet the FRP enclosure to the wall panel.", "p": 3, "fig": 2}
+ ],
+ "check": [{"t": "Run water: no leak at the clip, and the dustbin goes in and out without touching the hose.", "k": "reading"}],
+ "notes": [{"k": "reading", "t": "ICF supplies the material. Ask for it before planning the work.", "p": 1}],
+ "drawings": ["329-6-3-365", "AAB63923"],
+ "related": ["a-2024-04"],
+ "figs": [
+  {"at": [3, 16, 25.5, 86, 51.2], "cap": "Elbow, clamped hose and the whole drain"},
+  {"at": [5, 7, 14, 45, 63.5], "cap": "1 vent casing, 2 hose clip, 3 rubber hose"},
+  {"at": [4, 17, 11, 84, 76.5], "cap": "Dustbin without and with the enclosure"}
+ ]
+},
+{
+ "id": "b-2025-07", "doc": "VB_CAI_Hatch_Door_2025", "no": "B-2025/07", "date": "2025-07-25", "cat": "B", "area": "Air conditioning",
+ "title": "Hatch doors in the ceiling below the VCB",
+ "crux": "Cut two openings in the FRP ceiling of the TC and fit hinged hatch doors, so that the VCB can be reached without taking the ceiling down.",
+ "why": "To make the maintenance of the VCB possible and safe.",
+ "before": "Closed ceiling below the VCB",
+ "after": "One lockable hatch near the pantry and one near the end wall, held at 45° by a safety rope when open",
+ "coaches": ["TC"], "applies": "TC coaches that have the VCB but no hatch door", "when": "As and when convenient",
+ "view": {"part": "VB-1.7", "coach": "TC", "cam": "roof"},
+ "material": [
+  {"t": "Hatch door 1, near the pantry, TS/TC-4-4-015", "q": "1", "p": 8},
+  {"t": "Hatch door 2, near the end wall, TS/TC-4-4-014", "q": "1", "p": 7},
+  {"t": "Support brackets for the ceiling panel, L angles and fixing parts, TS/TC-4-4-016 and 018", "p": 1},
+  {"t": "Structural adhesive and sealant", "p": 5}
+ ],
+ "tools": ["Measuring tape", "Spirit level", "Battery drill", "Centre punch and hammer", "Pop rivet gun", "Torque wrench", "Disc cutter", "File", "Sealant gun"],
+ "safety": [
+  {"t": "OHE down and the rake de-energised.", "p": 2},
+  {"t": "Wear PPE.", "p": 2}
+ ],
+ "steps": [
+  {"t": "Mark the two openings on the ceiling panels: 395 × 1120 mm near the pantry and 435 × 1095 mm near the end wall. Check that they lie below the VCB equipment.", "p": 5, "fig": 0},
+  {"t": "Disconnect the wiring, take the panels down at the end wall and the pantry, mark them and store them safely.", "p": 2},
+  {"t": "Cut the openings and smooth the edges, so that the panel does not delaminate.", "p": 3},
+  {"t": "Fix the L angles for the hatch doors to the car body. Do not damage cables or equipment.", "p": 3},
+  {"t": "Bond the support brackets to the back of the panels around the openings, and refit the panels. Fix the brackets to the car body and restore the wiring.", "p": 3},
+  {"t": "Fix the hatch doors to the L angles, in line with the ceiling. Seal around them.", "p": 3, "fig": 1},
+  {"t": "Fix the safety ropes, so that an unlocked door opens to 45° and no further.", "p": 3, "fig": 2}
+ ],
+ "check": [{"t": "Each door opens freely, locks properly and hangs on its rope at 45°.", "p": 3}],
+ "drawings": ["TS/TC-4-4-014 alt a", "TS/TC-4-4-015 alt a", "TS/TC-4-4-016 alt a", "TS/TC-4-4-017", "TS/TC-4-4-018 alt a"],
+ "figs": [
+  {"at": [5, 47, 10, 88.5, 50], "rot": -90, "cap": "The two openings, seen from above: 2 at the end wall, 1 near the pantry"},
+  {"at": [8, 72, 8.8, 98, 50], "rot": -90, "cap": "Hatch door 1, near the pantry"},
+  {"at": [7, 66, 9.5, 95, 53], "rot": -90, "cap": "Hatch door 2, near the end wall"}
+ ]
+},
+{
+ "id": "a-2025-09", "doc": "VB_CAI_Duct_Scoop_2025", "no": "A-2025/09", "date": "2025-07-30", "cat": "A", "area": "Air conditioning",
+ "title": "Air scoops for more cooling near the doors",
+ "crux": "Put 8 scoops in the main AC duct of each coach, 4 more if needed, to push more cold air to the seats near the inter-coach doors.",
+ "why": "Cooling is weaker near the inter-coach doors at both ends.",
+ "before": "Too little air reaches the branch ducts near the doorways",
+ "after": "A scoop at each of these branch ducts turns more air into it",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All coaches of Vande Bharat", "when": "Immediately",
+ "view": {"part": "VB-3.4", "coach": "MC", "cam": "exploded", "also": ["VB-1.1", "VB-3.6"]},
+ "material": [
+  {"t": "Scoop ICF/SK3-4-4-061", "q": "240 per 20-car rake", "p": 3},
+  {"t": "Pop rivets", "q": "800", "p": 3},
+  {"t": "Aluminium tape", "q": "240 m", "p": 3},
+  {"t": "Insulation foam", "q": "40", "p": 3}
+ ],
+ "tools": ["Battery pop rivet gun", "Knife", "Tool kit", "Air velocity meter (step 5)"],
+ "safety": [
+  {"t": "OHE down and the rake de-energised while you work in the ceiling.", "p": 3},
+  {"t": "Wear PPE.", "p": 3}
+ ],
+ "steps": [
+  {"t": "Take down the middle ceiling panels near the doorways at both ends. Disconnect their wiring, mark and store them.", "p": 3, "fig": 0},
+  {"t": "Take off the 8 flexible connectors between the main duct and the branch ducts.", "p": 3, "fig": 1},
+  {"t": "Put one scoop in each of the 8 openings. Trim its length if it does not fit.", "p": 4, "fig": 2},
+  {"t": "Refit the connectors for a trial.", "p": 4},
+  {"t": "Switch on both RMPUs and measure the air velocity at the diffusers near the doors.", "p": 4},
+  {"t": "If the air is good: rivet every scoop with at least 3 rivets, seal the joints, and refit connectors and panels.", "p": 4},
+  {"t": "If it is still weak: add 4 more scoops in the coach the same way, and measure again.", "p": 5},
+  {"t": "Rivet all scoops, refit the panels and restore the wiring.", "p": 5}
+ ],
+ "check": [{"t": "Note the air velocity before and after, so that the gain is on record.", "k": "reading"}],
+ "notes": [{"k": "differs", "t": "The steps ask for at least 3 rivets per scoop; the drawing shows 4 rivets of 5 mm. Use 4 where there is room.", "p": 6}],
+ "drawings": ["ICF/SK3-4-4-067", "ICF/SK3-4-4-061"],
+ "related": ["b-2025-14"],
+ "figs": [
+  {"at": [3, 50.4, 60.4, 69, 75.7], "cap": "Ceiling panel near the doorway"},
+  {"at": [3, 50.8, 77.5, 68.7, 90.4], "cap": "Flexible connectors"},
+  {"at": [4, 49.6, 27.8, 70.2, 51.6], "cap": "A scoop, and scoops riveted in the duct"},
+  {"at": [7, 15, 10, 92, 57], "cap": "The scoop"}
+ ]
+},
+{
+ "id": "b-2025-14", "doc": "VB_CAI_Air_Ducts_2025", "no": "B-2025/14", "date": "2025-10-16", "cat": "B", "area": "Air conditioning",
+ "title": "Wider AC duct with one size from end to end",
+ "crux": "Replace the main AC duct, which changes in size along the coach, with a wider duct of uniform section, and the return air ducts with it.",
+ "why": "To improve the flow of conditioned air and reduce condensation.",
+ "before": "Main duct of changing cross-section, with uneven airflow",
+ "after": "Wider main duct of uniform section in long modules, with fewer joints and new return air ducts",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All coaches of rakes up to No. 80", "when": "As and when convenient",
+ "view": {"part": "VB-3.4", "coach": "MC", "cam": "exploded", "also": ["VB-1.1"]},
+ "material": [
+  {"t": "New supply duct modules and branch ducts to the assembly drawing of the coach type", "p": 2},
+  {"t": "New return air ducts", "p": 2},
+  {"t": "Flexible connectors, clamps, insulation, aluminium tape", "p": 2},
+  {"t": "Silicone-based sealant (Sikaflex), rivets, brackets", "p": 2},
+  {"t": "Joining plates and M8 screws for the removable cross brace", "p": 60}
+ ],
+ "tools": ["Power screwdriver", "Torque wrench", "Pop rivet gun", "Sealant gun", "Spirit or laser level", "Duct lifting equipment", "Vacuum cleaner"],
+ "safety": [
+  {"t": "Isolate the supply to the RMPUs and their controls.", "p": 2},
+  {"t": "Wear safety shoes, gloves, goggles and a dust mask; use ladders with fall protection.", "p": 2},
+  {"t": "Cover the seats, and keep the coach ventilated.", "p": 2}
+ ],
+ "steps": [
+  {"t": "Write down the coach, the RMPU serial numbers and the duct numbers. Photograph the wiring, panels and duct route.", "p": 2},
+  {"t": "Disconnect the wiring in the ceiling. Take off the diffuser profiles, the centre ceiling panels and the flexible connectors.", "p": 2},
+  {"t": "Take out the old main duct, from the RMPU side towards the centre, then the old return air ducts.", "p": 2},
+  {"t": "Clean the mounting area. Replace corroded or damaged supports, hangers and brackets.", "p": 3},
+  {"t": "Cut out one pair of roof cross braces, as drawn, to bring in the long duct. Make them removable with joining plates.", "p": 60, "fig": 0},
+  {"t": "Fit the new return air ducts to the RMPU return plenum. Seal all joints.", "p": 3},
+  {"t": "Lift in the new supply duct and hang it temporarily. Align it on the cross braces and connect the branch ducts without a gap.", "p": 3, "fig": 1},
+  {"t": "Fix it for good with fasteners or rivets. Seal the joints with sealant and aluminium tape, and refit the flexible connectors.", "p": 3, "fig": 2},
+  {"t": "Bolt the cross braces back.", "p": 3},
+  {"t": "Refit the ceiling panels and wiring. No cable may touch the ducts.", "p": 3},
+  {"t": "Switch on both RMPUs. Measure the air velocity at the diffusers and near the doors, and the return air. Compare with the values before.", "p": 3}
+ ],
+ "check": [
+  {"t": "All joints sealed, fasteners as specified, wiring restored.", "p": 3},
+  {"t": "Air velocity measured and recorded for the whole coach.", "p": 3}
+ ],
+ "notes": [
+  {"k": "reading", "t": "Rivet the overlapping baffle plates of the modules together, or the air makes the duct drum.", "p": 25},
+  {"k": "reading", "t": "Cutting a roof cross brace is work on the structure. Plan it for a workshop, with welders qualified for it.", "p": 60}
+ ],
+ "drawings": ["TS/DTC-4-4-100", "TS/MC-4-4-100", "TS/TC-4-4-100", "ICF/SK3-4-4-064"],
+ "related": ["a-2025-09"],
+ "figs": [
+  {"at": [60, 11, 34, 73, 57], "cap": "Removable cross brace below the duct"},
+  {"at": [25, 47, 63, 75, 95], "cap": "New duct assembly for MC and NDTC"},
+  {"at": [28, 47, 12, 88, 50], "cap": "One duct module, 1960 mm long, with its outlets"},
+  {"at": [36, 18, 50, 57, 84], "cap": "Branch duct"}
+ ]
+},
+{
+ "id": "b-2025-15", "doc": "VB_CAI_IC_Door_Periphery_Sealing_2025", "no": "B-2025/15", "date": "2025-10-16", "cat": "B", "area": "Air conditioning",
+ "title": "Bristle seal around the inter-coach door",
+ "crux": "Fix a strip of bristles between the sliding inter-coach door and its pocket, so that hot air cannot come in around the door.",
+ "why": "Hot air enters the saloon through the gap between the door and the pocket partition.",
+ "before": "Open gap between the door and the partition",
+ "after": "Bristles on an aluminium flat close the gap, 1–2 mm clear of the moving door",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All coaches of rakes up to No. 81", "when": "As and when convenient",
+ "view": {"part": "VB-3.6", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Bristles with aluminium flat, EN 45545 HL2", "q": "20 m per coach", "p": 2},
+  {"t": "Adhesive sealant", "q": "1 litre", "p": 2},
+  {"t": "Countersunk self-tapping screw ST 4.8 × 16", "q": "40", "p": 2},
+  {"t": "Emery sheet", "p": 2}
+ ],
+ "tools": ["Drill", "Metal cutter", "Brush", "Tool kit", "Spanners"],
+ "safety": [
+  {"t": "OHE down, and clearance from the electrical team.", "p": 2},
+  {"t": "Wear PPE.", "p": 2}
+ ],
+ "steps": [
+  {"t": "Take off the FRP end ceiling panel with its diffuser and LED strip.", "p": 2, "fig": 0},
+  {"t": "Take off the black-jet panel, from the saloon side only.", "p": 3},
+  {"t": "Clean the aluminium extrusion with emery.", "p": 3, "fig": 1},
+  {"t": "Brush on the adhesive. Leave no drops.", "p": 3},
+  {"t": "Cut the bristle strip to length and stick it on.", "p": 3, "fig": 2},
+  {"t": "When the adhesive has cured, drill through strip and extrusion at the top, middle and bottom, and screw it.", "p": 4, "fig": 3},
+  {"t": "Refit the insulation, partition panels, black-jet panel and ceiling panel.", "p": 4}
+ ],
+ "check": [{"t": "The door slides freely: the bristles stay 1–2 mm away and never touch it.", "p": 4}],
+ "notes": [{"k": "reading", "t": "The drawing also shows a rubber profile (proposal I). Either of the two may be used.", "p": 5}],
+ "drawings": ["TS/MC-4-3-014"],
+ "related": ["a-2023-14"],
+ "figs": [
+  {"at": [2, 42, 66.7, 70.2, 83], "cap": "End ceiling panel above the door"},
+  {"at": [3, 42.3, 41.7, 70.2, 67.3], "cap": "Extrusion to clean"},
+  {"at": [3, 47.8, 78.5, 67.8, 89.4], "cap": "Bristle strip"},
+  {"at": [4, 44, 9.5, 68, 24], "cap": "Screwed at top, middle and bottom"},
+  {"at": [3, 42, 8.5, 70.6, 41.4], "cap": "Before and after"}
+ ]
+},
+{
+ "id": "b-2025-16", "doc": "VB_CAI_Upper_Trim_Panels_2025", "no": "B-2025/16", "date": "2025-10-16", "cat": "B", "area": "Seats and interior",
+ "title": "Aluminium trim panels above the windows",
+ "crux": "Replace the FRP trim panels above the windows with light aluminium ones that come off one by one, so that the roller blinds are easier to service.",
+ "why": "To make the roller blinds easier to maintain.",
+ "before": "FRP upper trim panels",
+ "after": "Light aluminium panels, each fixed on its own with screws at both ends",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All Vande Bharat rakes", "when": "As and when convenient",
+ "view": {"part": "VB-3.14", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Aluminium upper trim panels, in the sizes and numbers for the coach type", "p": 4},
+  {"t": "Screws, and rubber plugs in the panel colour", "p": 2}
+ ],
+ "safety": [{"t": "Wear PPE.", "p": 2}],
+ "steps": [
+  {"t": "Take off the FRP panel without damaging seats, blinds or the panels beside it.", "p": 2},
+  {"t": "Set the new panel with its top flange in the groove of the luggage rack, and align it.", "p": 2, "fig": 0},
+  {"t": "Screw it to the body at both ends and close the screw holes with the rubber plugs.", "p": 2, "fig": 1},
+  {"t": "Do the same for the other panels. Dispose of the old ones.", "p": 2}
+ ],
+ "check": [{"t": "Every roller blind runs freely.", "p": 2}],
+ "notes": [{"k": "differs", "t": "The cover sheet prints TS/DTC-4-2-008 for the second drawing; the drawing itself is TS/MC-4-2-008.", "p": 1}],
+ "drawings": ["TS/MC-4-2-003 alt b", "TS/MC-4-2-008 alt a"],
+ "related": ["b-2025-17"],
+ "figs": [
+  {"at": [5, 10, 8, 42, 37], "cap": "Section: panel below the luggage rack"},
+  {"at": [4, 61.5, 41, 95, 70.5], "cap": "The new panel"}
+ ]
+},
+{
+ "id": "b-2025-17", "doc": "VB_CAI_FRP_Panel_Rectification_2025", "no": "B-2025/17", "date": "2025-10-16", "cat": "B", "area": "Seats and interior",
+ "title": "Repair damaged FRP panels in place",
+ "crux": "Repair blisters, holes, cracks and loose fibres in the interior FRP panels with gel coat putty, and bring back colour and gloss without painting.",
+ "why": "Discoloured and damaged panels spoil the look of the coach.",
+ "before": "Discoloured, cracked or blistered panels",
+ "after": "The same panels, repaired in place, with their colour and gloss back",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All Vande Bharat rakes", "when": "As and when convenient",
+ "view": {"part": "VB-3.6", "coach": "MC", "cam": "saloon", "near": true},
+ "material": [
+  {"t": "Mild detergent or car shampoo; isopropyl alcohol or acetone", "p": 2},
+  {"t": "Gel coat, with MEKP as its catalyst", "q": "100 ml : 1 ml", "p": 3},
+  {"t": "Chalk powder or aerosol powder, to make the putty", "p": 3},
+  {"t": "Chopped glass mat, only for deep damage", "q": "0.4 kg to 1 kg gel coat", "p": 3},
+  {"t": "Fire retardant resin", "p": 2},
+  {"t": "Emery 320, 600 and 800 grit; anti-graffiti coating", "p": 3},
+  {"t": "For faded panels: gel coat restorer, wet sandpaper 1000–2000, polishing compound, UV clear coat", "p": 2}
+ ],
+ "safety": [
+  {"t": "Gloves, goggles and a respirator mask.", "p": 2},
+  {"t": "Good ventilation when using solvents or paint.", "p": 2},
+  {"t": "Handle MEKP as its safety data sheet says.", "p": 2}
+ ],
+ "steps": [
+  {"t": "Wash the panel with mild detergent and water, let it dry fully, and wipe it with isopropyl alcohol or acetone.", "p": 3},
+  {"t": "Mix gel coat with MEKP, 100 ml to 1 ml, and add chalk powder or aerosol powder to make a putty.", "p": 3},
+  {"t": "If the damage is deep, also mix in chopped glass mat: 0.4 kg to 1 kg of gel coat.", "p": 3},
+  {"t": "Put the putty on the dry, clean spot and let it cure.", "p": 3},
+  {"t": "Sand with 600 grit, then 800 grit.", "p": 3},
+  {"t": "Apply the anti-graffiti coating and let it cure.", "p": 3}
+ ],
+ "variants": [
+  {"t": "Blister", "how": "The standard repair above; with glass mat if it is deep.", "p": 3, "fig": 0},
+  {"t": "Crater (hole)", "how": "First roughen the hole with 320 grit emery, then the standard repair.", "p": 4},
+  {"t": "De-lamination", "how": "Sand down with 320 grit. Then the standard repair, with glass mat if deep. If needed, inject fire retardant resin into the gap.", "p": 4, "fig": 1},
+  {"t": "Flaking", "how": "The standard repair.", "p": 4, "fig": 2},
+  {"t": "Visible fibres", "how": "Sand with 320 grit, cover with fire retardant resin, cure, then sand with 320 and 600 grit.", "p": 5, "fig": 3},
+  {"t": "Crack", "how": "Sand with 320 grit until the cracked layer is gone, then the standard repair.", "p": 5, "fig": 4}
+ ],
+ "check": [
+  {"t": "Photos before and after; name, batch and expiry date of every product noted.", "p": 5},
+  {"t": "The QC inspector passes the panel before it goes back in use.", "p": 5}
+ ],
+ "notes": [
+  {"k": "differs", "t": "The CAI covers discoloration and lists its materials, but gives no steps for it. Try the products on a small hidden spot first.", "p": 2},
+  {"k": "reading", "t": "The material must meet EN 45545 HL2 for fire. Check the certificate of gel coat, resin and coating.", "p": 2}
+ ],
+ "drawings": ["TS/DTC-4-2-001", "TS/MC-4-2-001", "TS/TC-4-2-001"],
+ "related": ["b-2025-16"],
+ "figs": [
+  {"at": [3, 17, 4.6, 85.2, 20.6], "cap": "Blister"},
+  {"at": [4, 24.6, 37, 78.8, 50], "cap": "De-lamination"},
+  {"at": [4, 29.6, 68.8, 73.6, 84.6], "cap": "Flaking"},
+  {"at": [5, 32, 9, 71, 25.2], "cap": "Visible fibres"},
+  {"at": [5, 23.3, 45.3, 79.3, 57.4], "cap": "Gel coat crack and laminated crack"}
+ ]
+}
+]

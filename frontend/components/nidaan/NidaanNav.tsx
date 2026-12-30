@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Box, ClipboardList, Cpu, GraduationCap, Home, Library, LogIn, LogOut, Menu, MessageSquare, Monitor, Moon,
-  ChevronDown, MoreHorizontal, ShieldCheck, Sun, Wrench, X,
+  ChevronDown, FilePenLine, MoreHorizontal, ShieldCheck, Sun, Wrench, X,
 } from "lucide-react";
 import { NidaanMark, TricolourRule, Wordmark } from "@/components/brand/Brand";
 import { getSession, logout, type Session } from "@/lib/nidaan/api";
@@ -20,6 +20,7 @@ const ITEMS: Item[] = [
   { href: "/troubleshoot", label: N.troubleshoot, icon: Wrench },
   { href: "/simulator", label: N.practice, icon: GraduationCap },
   { href: "/cases", label: N.cases, icon: ClipboardList },
+  { href: "/cai", label: N.cai, icon: FilePenLine },
   { href: "/parts", label: N.components, icon: Cpu },
   { href: "/viewer/coach.html", label: N.coach3d, icon: Box, external: true },
   { href: "/ask?library=1", label: N.library, icon: Library },

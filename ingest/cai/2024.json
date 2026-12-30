@@ -1,0 +1,245 @@
+[
+{
+ "id": "a-2024-01", "doc": "VB_CAI_Serving_Trolley_Space_2024", "no": "A-2024/01", "date": "2024-01-12", "cat": "B", "area": "Pantry",
+ "title": "Parking space for the serving trolley",
+ "crux": "Rebuild the pantry storage rack so that half of its lower part is free to park the serving trolley.",
+ "why": "IRCTC asked for trolley parking, to serve food better and keep the space near the inter-connecting doors clear.",
+ "before": "Full-width adjustable racks from top to bottom",
+ "after": "Two racks on top; below them a sliding rack on one side, a foldable partition, and room for the trolley on the other side",
+ "coaches": ["MC", "TC", "NDTC"], "applies": "All Vande Bharat coaches except DTC", "when": "As and when convenient, depending on the need",
+ "view": {"part": "VB-3.8", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Square tube 1.5 × 30 × 30 × 1105", "q": "3", "p": 3},
+  {"t": "Rectangular tube 1.5 × 10 × 30 × 315", "q": "2", "p": 3},
+  {"t": "Sliding rack assembly", "q": "2", "p": 3},
+  {"t": "Foldable partition assembly", "q": "1", "p": 3},
+  {"t": "U channel 1.6 × 20 × 20 × 430", "q": "2", "p": 3}
+ ],
+ "tools": ["Pneumatic cutter", "Pneumatic grinder", "TIG welding machine"],
+ "steps": [
+  {"t": "Remove the 3rd and 4th adjustable racks from the top. Fix the 2nd rack by tack welding.", "p": 3},
+  {"t": "Cut the rack extrusions from 1800 mm to 785 mm. Weld the new square tubes below them as support.", "p": 3, "fig": 0},
+  {"t": "Weld the two rectangular tubes to the frame and cover sheet. Cut the bottom tube from 620 mm to 287 mm and grind it smooth.", "p": 3},
+  {"t": "Make the tower-bolt hole in the new cover sheet first, then weld the sheet to the frame.", "p": 4},
+  {"t": "Weld the U channels along the rectangular tubes.", "p": 4},
+  {"t": "Weld the foldable partition to the square tube, and drill the holes for its tower bolts.", "p": 4},
+  {"t": "Lock the partition with the tower bolts and slide in the sliding racks.", "p": 4, "fig": 1}
+ ],
+ "check": [{"t": "The trolley goes in fully and the partition stays locked; no sharp edge is left.", "k": "reading"}],
+ "notes": [{"k": "differs", "t": "The number starts with A, but category B is ticked: do it when convenient.", "p": 1}],
+ "drawings": ["890-6-4-007 alt f", "890-6-4-011 alt b"],
+ "figs": [
+  {"at": [2, 18, 11, 85, 48], "cap": "Frame before (left) and after (right)"},
+  {"at": [2, 11, 48.5, 98, 86], "cap": "Storage before (left) and after (right)"}
+ ]
+},
+{
+ "id": "a-2024-02", "doc": "VB_CAI_Prefilter_2024", "no": "A-2024/02", "date": "2024-03-27", "cat": "A", "area": "Pantry",
+ "title": "Pre-filter for the pantry's hot water boiler",
+ "crux": "Put a 5 micron filter and an isolation cock under the pantry sink, in the water line to the boiler.",
+ "why": "Scale forms in the boiler, and the water from it should be clear.",
+ "before": "Water goes straight to the boiler",
+ "after": "Water passes an isolation cock and a pre-filter first",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All coaches of Vande Bharat", "when": "Immediately",
+ "view": {"part": "VB-3.8", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Pre-filter: 10 inch, 5 micron PP spun, with housing, 3/8 inch, of a reputed make", "q": "1", "p": 3},
+  {"t": "Isolation cock, hose pipe, suitable reducers, Teflon tape", "p": 3}
+ ],
+ "tools": ["Pneumatic drilling machine", "Screwdriver", "Plumbing tools"],
+ "steps": [
+  {"t": "Take off the front cover of the sink module.", "p": 3},
+  {"t": "Join the outlet of the isolation cock to the inlet of the pre-filter with reducers. Use Teflon tape on every joint.", "p": 3},
+  {"t": "Fix this assembly on the two channels below the sink.", "p": 3, "fig": 0},
+  {"t": "Take the pipe off the boiler inlet and connect it to the inlet of the isolation cock.", "p": 3},
+  {"t": "Connect a new hose from the outlet of the pre-filter to the boiler inlet.", "p": 3},
+  {"t": "Put the front cover back.", "p": 3}
+ ],
+ "check": [{"t": "Open the cock and look at every joint before the cover goes on: no leak.", "k": "reading"}],
+ "drawings": ["890-6-4-002 alt e"],
+ "figs": [
+  {"at": [2, 34, 45.5, 66, 89], "cap": "Pre-filter below the sink"},
+  {"at": [2, 20, 10, 80, 44.5], "cap": "Layout before and after"}
+ ]
+},
+{
+ "id": "a-2024-04", "doc": "VB_CAI_Plumbing_Isolating_Cock_2024", "no": "A-2024/04", "date": "2024-04-02", "cat": "A", "area": "Water and toilets",
+ "title": "Isolating cocks in the toilet water lines",
+ "crux": "Add two isolating cocks in the toilet water lines, so that a tap or the flush can be repaired without draining the system.",
+ "why": "To change a tap, the water line must be shut off, and there was no cock for it.",
+ "before": "No way to shut the water at the toilet",
+ "after": "A cock in the 3/4 inch delivery line from the pump, and one in the line to the flush, before its Y-strainer",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All Vande Bharat coaches (FRP modular toilets)", "when": "Immediately",
+ "view": {"part": "VB-3.10", "coach": "MC", "cam": "saloon"},
+ "steps": [
+  {"t": "Fit an isolating cock in the 3/4 inch delivery line, between the water pump and the 3 litre auxiliary tank.", "p": 4, "fig": 0},
+  {"t": "Fit a second cock in the line to the flush (vacuum evacuation system), before the Y-strainer.", "p": 4},
+  {"t": "Put both where a hand can reach them easily.", "p": 4},
+  {"t": "Fix a notice on the FRP wall panel showing where the cocks are.", "p": 4}
+ ],
+ "check": [{"t": "Both cocks are left open whenever the pump is on.", "p": 4}],
+ "notes": [{"k": "reading", "t": "The CAI gives a schematic only, with no part numbers or steps. The steps above follow the schematic and its three notes.", "p": 4}],
+ "drawings": ["ICF/SK3-6-3-308"],
+ "related": ["a-2025-06"],
+ "figs": [{"at": [4, 14, 2, 73, 88], "cap": "The two new cocks are marked with a star"}]
+},
+{
+ "id": "b-2024-05", "doc": "VB_CAI_Polycarbonate_Glass_2024", "no": "B-2024/05", "date": "2024-06-06", "cat": "B", "area": "Safety",
+ "title": "Hinged door for the fire extinguisher",
+ "crux": "Replace the fixed glass in front of the fire extinguisher with a hinged acrylic door.",
+ "why": "The fixed polycarbonate glass breaks each time the extinguisher is taken out for maintenance.",
+ "before": "Fixed polycarbonate glass",
+ "after": "Hinged acrylic door with a knob and a magnetic catch",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All coaches of the first nine Vande Bharat rakes", "when": "Immediately",
+ "view": {"part": "VB-3.26", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Hinged door, acrylic sheet", "q": "2", "p": 5},
+  {"t": "Knob: Sugatsune 100-012-082 or Dorma 9134901", "q": "2", "p": 5},
+  {"t": "Hinge: Sugatsune GHC 34-8 CR-W, Southco N6-4E-446-24 or Dorma 9138072", "q": "4", "p": 5},
+  {"t": "Magnetic catch", "q": "2", "p": 5}
+ ],
+ "tools": ["Pneumatic drilling machine", "Screwdriver"],
+ "steps": [
+  {"t": "Take off the front glass without damaging the FRP panel.", "p": 2},
+  {"t": "Clean the area.", "p": 2},
+  {"t": "Grind the edges of the new door so that none is sharp.", "p": 5},
+  {"t": "Fit the hinges, the door, its knob and the magnetic catch.", "p": 2, "fig": 0}
+ ],
+ "check": [{"t": "The door opens by hand at once and the extinguisher comes out freely.", "k": "reading"}],
+ "notes": [{"k": "differs", "t": "Category B (when convenient) is ticked, but the stage says “immediately”.", "p": 1}],
+ "drawings": ["890-6-4-004 alt b", "890-6-4-025 alt a"],
+ "figs": [
+  {"at": [5, 15, 19, 39, 56], "cap": "Door, hinges, knob and catch"},
+  {"at": [2, 17, 6.5, 83, 38.5], "cap": "Before and after"}
+ ]
+},
+{
+ "id": "b-2024-06", "doc": "VB_CAI_Emergency_Hammer_Acrylic_2024", "no": "B-2024/06", "date": "2024-06-10", "cat": "B", "area": "Safety",
+ "title": "Emergency hammer cover that breaks easily",
+ "crux": "Replace the plastic cover of the emergency hammer with an acrylic sheet cut to break under slight pressure.",
+ "why": "The earlier plastic sheet did not break easily in an emergency.",
+ "before": "Plastic cover sheet",
+ "after": "Acrylic sheet with a cut pattern around its edge",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "Trainset coaches", "when": "During coach maintenance",
+ "view": {"part": "VB-2.2", "coach": "MC", "cam": "saloon", "near": true},
+ "material": [
+  {"t": "Fire-retardant acrylic sheet 1.7 × 169 × 312 mm, pattern cut", "q": "2 per coach", "p": 4},
+  {"t": "Transparent or colourless adhesive (Sikaflex or Henkel)", "p": 4}
+ ],
+ "steps": [
+  {"t": "Remove the two old covers in the coach.", "p": 2},
+  {"t": "Clean the housing without damaging the panel.", "p": 2},
+  {"t": "Paste the new sheet with the colourless adhesive, firm and without a gap.", "p": 4, "fig": 0}
+ ],
+ "check": [{"t": "The hammer sign on the sheet glows in the dark, so that it is found when the lights fail.", "p": 4}],
+ "notes": [{"k": "reading", "t": "The size may differ slightly with the maker of the interior panel. Check it on the coach before ordering.", "p": 2}],
+ "drawings": ["890-4-2-004 (was 890-4-2-002)"],
+ "figs": [{"at": [4, 15, 11, 44, 94], "cap": "Sheet with its cut pattern"}]
+},
+{
+ "id": "b-2024-10", "doc": "VB_CAI_Modified_Door_Assembly_2024", "no": "B-2024/10", "date": "2024-06-26", "cat": "B", "area": "Water and toilets",
+ "title": "Toilet door with a louvre",
+ "crux": "At POH or IOH, replace the existing door with the modified door that has a louvre.",
+ "why": "Complaint and requirement of the user railways; the CAI gives no more detail.",
+ "before": "Existing door",
+ "after": "Modified door assembly with louvre",
+ "coaches": ["MC", "TC", "NDTC"], "applies": "All trainset coaches except DTC", "when": "In POH or IOH",
+ "view": {"part": "VB-3.10", "coach": "MC", "cam": "saloon"},
+ "material": [{"t": "Modified door assembly with louvre to drawing 329-6-3-283 alt b", "p": 1}],
+ "steps": [{"t": "Replace the door with the assembly to drawing 329-6-3-283 alt b.", "p": 1}],
+ "notes": [
+  {"k": "differs", "t": "The drawing is not in the library's copy. Get 329-6-3-283 alt b from ICF before ordering.", "p": 1},
+  {"k": "reading", "t": "The CAI only says “existing door”. We read it as the toilet door, because group 6-3 is ICF's lavatory group.", "p": 1}
+ ],
+ "drawings": ["329-6-3-283 alt b"],
+ "related": ["b-2023-03"],
+ "figs": []
+},
+{
+ "id": "b-2024-11", "doc": "VB_CAI_Driver_Seat_Fixing_2024", "no": "B-2024/11", "date": "2024-07-17", "cat": "B", "area": "Cab and nose",
+ "title": "Driver's seat 100 mm nearer to the desk",
+ "crux": "Bolt a new platform over the old one, so that the driver's seat stands 100 mm nearer to the desk.",
+ "why": "The seat is too far from the desk, which is uncomfortable and makes the controls hard to reach.",
+ "before": "Seat screwed to the existing platform",
+ "after": "Seat on a new platform, 100 mm towards the desk",
+ "coaches": ["DTC"], "applies": "Vande Bharat DTC coaches", "when": "During maintenance",
+ "view": {"part": "VB-3.11", "coach": "DTC", "cam": "exploded"},
+ "material": [
+  {"t": "New platform (channel 5 × 383 × 433 with flat 5 × 40 × 233, SS 409M), supplied by ICF", "q": "1", "p": 3},
+  {"t": "M10 × 50 countersunk socket screw", "q": "4", "p": 3}
+ ],
+ "steps": [
+  {"t": "Take the seat off the platform: four screws.", "p": 3, "fig": 0},
+  {"t": "Place the new platform over the old one and fix it with the four countersunk screws, flush with the top.", "p": 3, "fig": 1},
+  {"t": "Fix the seat on the new platform with the four existing M10 screws.", "p": 3}
+ ],
+ "check": [{"t": "The seat is firm, and its platform is painted to match the floor.", "p": 3}],
+ "drawings": ["ICF/SK3-6-1-144"],
+ "figs": [
+  {"at": [3, 12, 11, 42, 86], "cap": "Seat before (top) and after (bottom)"},
+  {"at": [3, 48, 49, 71, 93], "cap": "New platform and its screws"}
+ ]
+},
+{
+ "id": "b-2024-07", "doc": "VB_CAI_Additional_Lifting_Pad_2024", "no": "B-2024/07", "date": "2024-09-24", "cat": "B", "area": "Underframe",
+ "title": "Wider lifting pads for the synchronised jacks",
+ "crux": "Weld one block on each side of every lifting pad, so that the jacks of a synchronised pit meet the pads.",
+ "why": "The distance between lifting pads varies from coach to coach, so they did not match the jacks when lifting in a synchronised jack pit.",
+ "before": "Four lifting pads per coach at their original width",
+ "after": "Each pad widened by two welded blocks, one on each side",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All trainset coaches (TS-18 and TS)", "when": "Not mandatory; when convenient",
+ "view": {"part": "VB-4.1", "coach": "MC", "cam": "underframe", "near": true},
+ "material": [
+  {"t": "Lifting blocks to ICF/SK3-1-1-313", "q": "2 per pad, 8 per coach", "p": 1},
+  {"t": "Epoxy zinc phosphate primer to RDSO specification 123/2006, at least 60 microns dry", "p": 1}
+ ],
+ "safety": [{"t": "The coach body stands on rigid supports at the lifting pads while you weld. Do not work under it on jacks alone.", "p": 2}],
+ "steps": [
+  {"t": "Lift the body and rest it on rigid supports at the pads, leaving their sides free for welding.", "p": 2},
+  {"t": "Remove the air pipes and electrical cables near the pads.", "p": 2},
+  {"t": "Set the blocks against both sides of each pad and weld them to the welding procedure (WPS).", "p": 2, "fig": 0},
+  {"t": "Put the pipes and cables back.", "p": 2},
+  {"t": "Remove all weld spatter, clean, and paint the pads with the primer.", "p": 2}
+ ],
+ "check": [{"t": "Air pipes and cables are back in place and tested before the coach returns to service.", "k": "reading"}],
+ "notes": [{"k": "differs", "t": "The CAI prints steps 3 and 4 in this order: weld, then refit pipes and cables, then clean and paint. Keep heat and paint away from the refitted cables.", "p": 2}],
+ "drawings": ["ICF/SK3-1-1-313 (blocks)", "ICF/SK3-1-1-314 (welding)"],
+ "figs": [
+  {"at": [6, 39, 51, 64, 79.5], "cap": "Blocks 1 and 2 on both sides of a pad"},
+  {"at": [6, 14, 11, 93, 47], "cap": "Pad places: MC, TC and NDTC, seen from below"},
+  {"at": [5, 11, 8, 93, 47], "cap": "Pad places: DTC, seen from below"}
+ ]
+},
+{
+ "id": "b-2024-15", "doc": "VB_CAI_Sliding_Ramp_Assembly_2024", "no": "B-2024/15", "date": "2024-12-11", "cat": "B", "area": "Doors",
+ "title": "Sliding ramp for wheelchairs",
+ "crux": "Give each DTC a foldable sliding ramp, with fixing bushes in the floor at both doorways.",
+ "why": "To let passengers with restricted mobility board and get down easily.",
+ "before": "No ramp in the coach",
+ "after": "One set of ramps in the DTC, held by pins in floor bushes when in use and strapped down when not",
+ "coaches": ["DTC"], "applies": "DTC coaches of Vande Bharat", "when": "During maintenance (POH or IOH)",
+ "view": {"part": "VB-2.3", "coach": "DTC", "cam": "assembled"},
+ "material": [
+  {"t": "Foldable ramp of aluminium AL6061-T6, for 300 kg, about 6.5 kg, supplied by ICF", "q": "1 set per DTC", "p": 4},
+  {"t": "Locator pin and bush, SS 304", "q": "2 per ramp", "p": 4},
+  {"t": "Weldon or Plexus adhesive, M4 countersunk screws", "p": 2},
+  {"t": "Nylon belts with buckles", "q": "2 sets", "p": 4}
+ ],
+ "steps": [
+  {"t": "Mark the place of the bush assembly at the doorway, from Detail X of the drawing.", "p": 2},
+  {"t": "Drill two holes of 16.5 mm, 20 mm deep, for the bushes and six of 4.2 mm, 38 mm deep, for the M4 screws.", "p": 2},
+  {"t": "Clean the floor, stick the bush assembly with the adhesive and screw it down so that the ramp cannot shake.", "p": 2, "fig": 0},
+  {"t": "Do the same at the other doorway.", "p": 2},
+  {"t": "When not in use, tie the ramps with the two belts at the place shown in the drawing.", "p": 4, "fig": 1}
+ ],
+ "check": [{"t": "Put the ramp in the bushes: it does not move when loaded.", "k": "reading"}],
+ "notes": [{"k": "differs", "t": "The drawing says its dimensions are indicative only.", "p": 4}],
+ "drawings": ["889 TS/DTC-6-4-005 alt a"],
+ "related": ["b-2025-01"],
+ "figs": [
+  {"at": [4, 57, 72, 93, 95], "rot": -90, "cap": "Locator bush for the floor"},
+  {"at": [4, 7, 36, 33, 61], "rot": -90, "cap": "Doorways and the place to store the ramp"},
+  {"at": [4, 58, 14, 94, 47], "rot": -90, "cap": "Ramp in use"}
+ ]
+}
+]

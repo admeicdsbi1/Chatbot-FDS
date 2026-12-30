@@ -1,0 +1,275 @@
+[
+{
+ "id": "b-2023-03", "doc": "VB_CAI_Door_Handle_Set_2023", "no": "B-2023/03", "date": "2023-02-25", "cat": "A", "area": "Water and toilets",
+ "title": "New handle and lock for toilet doors",
+ "crux": "Replace the toilet door handle and latch with a mortise lock and handle, backed by a stainless plate on each face of the door.",
+ "why": "User railways complained about the existing handle and latch indicator arrangement.",
+ "before": "Old handle set and latch indicator on the lavatory door",
+ "after": "Mortise lock and handle of an approved make, bolted through two SS 304 backing plates",
+ "coaches": ["MC", "TC", "NDTC"], "applies": "All trainset coaches except DTC", "when": "Immediately",
+ "view": {"part": "VB-3.10", "coach": "MC", "cam": "saloon"},
+ "material": [
+  {"t": "Lock and handle, Dormakaba: lock article 209A 51200173, handle 51200173", "p": 2},
+  {"t": "or Hettich: lock article 9228149, handle 9228099", "p": 2},
+  {"t": "Backing plate AAB 6-3-720 (144 × 70 × 3) or AAB 6-3-721 (209 × 70 × 3), SS 304", "q": "2 per door", "p": 2},
+  {"t": "M5 × 35 countersunk screw with M5 hexagonal flange nut, SS 304", "q": "4 each per door", "p": 2},
+  {"t": "Henkel PU 8590 sealant with PU 8550 cleaner and PU 8517H primer, or Sika equivalent", "p": 2}
+ ],
+ "steps": [
+  {"t": "Cut a slot in the door edge, exactly the size of the lock body.", "p": 2, "fig": 0},
+  {"t": "Fix the lock body in the slot with countersunk screws. Seal the screws with PU sealant.", "p": 3, "fig": 1},
+  {"t": "Pick the plate that suits the lock body (720 or 721) and set it so its holes line up with the lock holes. Each door needs two plates.", "p": 3, "fig": 2},
+  {"t": "Bond the front plate with sealant and fix it with the M5 × 35 countersunk screws.", "p": 3, "fig": 3},
+  {"t": "Fix the back plate with the M5 flange nuts, again sealing the fasteners.", "p": 4, "fig": 4},
+  {"t": "Push the square rod through the lock body. Keep its length at 100 mm.", "p": 4, "fig": 5},
+  {"t": "Fix both handles with the maker's own fasteners, 45 mm long or as the maker recommends.", "p": 4, "fig": 6},
+  {"t": "Tighten the small screw in the handle, then fit the handle covers.", "p": 5, "fig": 7}
+ ],
+ "check": [{"t": "Nothing is loose, and the handle and latch work smoothly.", "p": 5}],
+ "notes": [{"k": "differs", "t": "The number starts with B, but category A is ticked and the text says “immediately”. Treat it as A.", "p": 1}],
+ "drawings": ["AAB 6-3-720", "AAB 6-3-721"],
+ "figs": [
+  {"at": [2, 63, 42, 90, 59], "rot": 90, "cap": "Slot in the door edge"},
+  {"at": [3, 5, 45, 34, 56], "rot": 90, "cap": "Lock body fixed"},
+  {"at": [3, 34, 43, 62, 59], "rot": 90, "cap": "Plate lined up with the lock holes"},
+  {"at": [3, 64, 44, 91, 57], "rot": 90, "cap": "Front plate screwed on"},
+  {"at": [4, 7, 47, 33, 59], "rot": 90, "cap": "Back plate with flange nuts"},
+  {"at": [4, 34, 43, 64, 59], "rot": 90, "cap": "Square rod in the lock body"},
+  {"at": [4, 65, 42, 92, 59], "rot": 90, "cap": "Handle fixed"},
+  {"at": [5, 10, 38.5, 30, 59.5], "rot": 90, "cap": "Tighten this screw"}
+ ]
+},
+{
+ "id": "b-2023-05", "doc": "VB_CAI_Aux_Compressor_Bracket_2023", "no": "B-2023/05", "date": "2023-04-10", "cat": "B", "area": "Brakes and air",
+ "title": "Room to take off the auxiliary compressor's filter cap",
+ "crux": "Cut one opening of the auxiliary compressor's bracket 30 mm higher, so that the air filter cap can be taken off.",
+ "why": "The bracket sits so close to the air filter cap that the cap cannot be removed for service.",
+ "before": "Opening in the bracket is 240 mm high and its edge blocks the filter cap",
+ "after": "The opening beside the filter cap is extended upwards by 30 mm",
+ "coaches": ["TC"], "applies": "TC coaches, only in the rakes listed in the CAI's Annexure-A", "when": "As and when convenient",
+ "view": {"part": "VB-4.5", "coach": "TC", "cam": "underframe", "near": true},
+ "material": [{"t": "Paint for the cut edge", "p": 1}],
+ "tools": ["Marking tool", "Metal cutting tool", "Grinder"],
+ "safety": [
+  {"t": "Do not cut the bracket with a welding rod or a flame.", "p": 1},
+  {"t": "Cover all electrical cables of the auxiliary supply unit with a metal sheet before cutting.", "p": 1}
+ ],
+ "steps": [
+  {"t": "Protect the cables with a metal sheet cover.", "p": 1},
+  {"t": "Mark the 30 mm strip above the opening that is next to the filter cap.", "p": 3, "fig": 0},
+  {"t": "Cut the strip out with a metal cutting tool.", "p": 1},
+  {"t": "Grind the edge until there are no burrs or sharp corners, then paint it.", "p": 1}
+ ],
+ "check": [{"t": "The filter cap can be unscrewed and taken out without touching the bracket.", "k": "reading"}],
+ "notes": [{"k": "differs", "t": "The CAI applies only to the rakes in “Annexure-A”. That list is not in the library's copy; ask ICF or the depot's file for it.", "p": 1}],
+ "drawings": ["Sketch TS/TC, Modification sketch for aux ASU bracket"],
+ "figs": [
+  {"at": [3, 52, 55, 84, 90], "rot": 90, "cap": "The strip to cut: 30 mm above this opening"},
+  {"at": [4, 13, 0, 87, 100], "cap": "The bracket edge against the filter cap"}
+ ]
+},
+{
+ "id": "a-2023-06", "doc": "VB_CAI_Drain_Hole_2023", "no": "A-2023/06", "date": "2023-06-15", "cat": "A", "area": "Water and toilets",
+ "title": "Drain holes beside the roof AC units",
+ "crux": "Fit four drain pipes through the roof edge, so that heavy rain cannot pool around the AC unit and leak in.",
+ "why": "The flat roof under the AC unit slopes only to the sides. In very heavy rain, water rises to the bottom of the AC unit's bellow joint and leaks into the coach.",
+ "before": "No outlet near the joint of the flat and curved roof",
+ "after": "Four 40 mm pipes per coach carry the water out through the side",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All Vande Bharat coaches", "when": "Immediately",
+ "view": {"part": "VB-1.1", "coach": "MC", "cam": "roof"},
+ "material": [
+  {"t": "Pipe 2 × 40 × 240, SS 304 (wire-braided hose may be used instead)", "q": "4 per coach", "p": 7},
+  {"t": "Methacrylate adhesive: Weld On 45, Crestabond M1-05, Loctite AA H3151, Sikafast 3311 or Plexus MA530", "p": 3}
+ ],
+ "tools": ["Marking template J&T/T-1669/01", "Drilling and grinding machines", "Hole saw cutter, 40 dia", "Pneumatic air connection"],
+ "safety": [
+  {"t": "Switch the OHE off, and all power and control connections of the train.", "p": 4},
+  {"t": "Have an electrical person of the propulsion maker or the depot present, so that no cable is damaged.", "p": 4},
+  {"t": "Wear PPE and keep fire extinguishers at the spot.", "p": 4}
+ ],
+ "steps": [
+  {"t": "Undo one or two clamps of the HT cable to make room for drilling.", "p": 3, "fig": 0},
+  {"t": "Place the template at the joint of the curved roof and the flat roof.", "p": 3, "fig": 1},
+  {"t": "Mark the place: 150 mm from the joint at both ends of MC, TC and NDTC and at the inner end of the DTC; 2100 mm from it at the nose end of the DTC.", "p": 7, "fig": 2},
+  {"t": "Drill a pilot hole on both sides, then open it with the hole saw. Clean away all metal dust.", "p": 4},
+  {"t": "Push the pipe through both holes, its inside level with the top of the flat roof.", "p": 7, "fig": 3},
+  {"t": "Bond the pipe to the body at both holes. Carry the sealant 20 mm inside the pipe, all around.", "p": 4},
+  {"t": "Let it cure for more than 1 hour. Repeat at all four places.", "p": 4},
+  {"t": "Clamp the HT cable and any other cable back in place.", "p": 4}
+ ],
+ "check": [
+  {"t": "Flood the area with a water hose: no leak.", "p": 4},
+  {"t": "All cables are intact; switch the trainset on and confirm.", "p": 4}
+ ],
+ "notes": [{"k": "differs", "t": "The procedure says a 40 mm hole saw, the sketch says 42 mm openings. The pipe is 40 mm outside, so it will need the 42 mm of the sketch.", "p": 7}],
+ "drawings": ["ICF/SK3-1-0-215", "J&T/T-1669/01"],
+ "figs": [
+  {"at": [3, 16.5, 29.2, 81.5, 57.9], "cap": "Undo these HT cable clamps"},
+  {"at": [3, 20.7, 61.7, 82.5, 88], "cap": "Template on the roof joint"},
+  {"at": [7, 15, 10, 75, 36], "cap": "Where the holes go"},
+  {"at": [4, 27.7, 44.3, 69.2, 66.5], "cap": "Pipe in place"},
+  {"at": [2, 15.3, 22.3, 85.2, 50.3], "cap": "Water slopes only to the sides of the AC unit"}
+ ]
+},
+{
+ "id": "a-2023-08", "doc": "VB_CAI_Cab_Door_Louvre_DTC_2023", "no": "A-2023/08", "date": "2023-07-12", "cat": "A", "area": "Cab and nose",
+ "title": "Close the louvre in the cab door window",
+ "crux": "Rivet a 1 mm aluminium sheet over the louvre holes of the cab door window, to keep dust and noise out of the cab.",
+ "why": "Noise and dust come into the driver's cab through the holes of the louvre in the cab door window.",
+ "before": "Perforated louvre open to outside air",
+ "after": "Louvre closed from inside by a riveted and sealed sheet",
+ "coaches": ["DTC"], "applies": "DTC coaches of Vande Bharat", "when": "Immediately",
+ "view": {"part": "VB-2.13", "coach": "DTC", "cam": "assembled"},
+ "material": [
+  {"t": "Aluminium sheet 1 mm thick, about 391 × 71 mm, powder coated or bright anodised to match the window", "p": 2},
+  {"t": "Pop rivets", "p": 2},
+  {"t": "Leak-proof sealant", "p": 2}
+ ],
+ "steps": [
+  {"t": "Cut the closing sheet to the size and shape of the louvre.", "p": 1, "fig": 0},
+  {"t": "Finish it to match the colour of the window.", "p": 2},
+  {"t": "Apply leak-proof sealant and fix the sheet to the louvre with pop rivets, from inside the door.", "p": 2}
+ ],
+ "check": [{"t": "No air comes through the louvre and the sheet does not rattle.", "k": "reading"}],
+ "notes": [{"k": "differs", "t": "The drawing says its dimensions are indicative only. Measure the louvre on the door before cutting.", "p": 2}],
+ "drawings": ["ICF/SK3-1-0-216"],
+ "related": ["a-2025-04"],
+ "figs": [{"at": [2, 16, 8, 98, 97], "rot": 90, "cap": "Closing sheet, its rivets and the window section"}]
+},
+{
+ "id": "b-2023-11", "doc": "VB_CAI_Closing_Of_Holes_2023", "no": "B-2023/11", "date": "2023-09-28", "cat": "B", "area": "Dust sealing",
+ "title": "Close the holes around pipes in the underframe",
+ "crux": "Fill the gaps around toilet and pantry pipes in the underframe with foam, then seal them with putty.",
+ "why": "Dust, cockroaches and rodents come in through the gaps around the plumbing pipes.",
+ "before": "Open gaps around the pipes",
+ "after": "Gap filled with flexible PU foam, covered with two-part putty",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All trainset coaches", "when": "During scheduled maintenance",
+ "view": {"part": "VB-4.1", "coach": "MC", "cam": "underframe", "near": true},
+ "material": [
+  {"t": "Flexible polyurethane foam: Anabond AD Foam 100 or equivalent (Henkel, Sika)", "p": 3},
+  {"t": "Two-pack putty mixed 2 : 1: Anabond Enblock or equivalent", "p": 3}
+ ],
+ "steps": [
+  {"t": "Plug the adaptor into the nozzle of the foam can.", "p": 3, "fig": 0},
+  {"t": "Put the end of the adaptor inside the gap and press the trigger to fill it.", "p": 3, "fig": 1},
+  {"t": "Let the foam cure for 4 to 6 hours, depending on the depth of the hole.", "p": 4, "fig": 2},
+  {"t": "The foam expands as it cures. Trim it level with the surface.", "p": 4, "fig": 3},
+  {"t": "Knead the putty by hand, 2 parts A to 1 part B, until it has one colour.", "p": 4, "fig": 4},
+  {"t": "Press the putty over the foam at once and level it. It sets in 10 minutes.", "p": 5, "fig": 5},
+  {"t": "Leave it alone: it can be handled after 3 to 4 hours and has full strength after 24 hours.", "p": 5, "fig": 6}
+ ],
+ "check": [{"t": "No gap can be seen around any pipe from below.", "k": "reading"}],
+ "notes": [
+  {"k": "differs", "t": "“Immediately” is written as the stage, but category B is ticked, with “during scheduled maintenance”.", "p": 1},
+  {"k": "differs", "t": "Annexure-1 lists 14 holes by size. The drawings show 5 holes on a DTC and 11 on the other coaches. Go by what is on the coach.", "p": 7}
+ ],
+ "drawings": ["ICF/SK3 32963290 (MC, TC, NDTC)", "ICF/SK3 32963291 (DTC)"],
+ "related": ["a-2023-14"],
+ "figs": [
+  {"at": [3, 48, 43.5, 84, 63], "cap": "Adaptor on the foam can"},
+  {"at": [3, 47, 65, 83, 84], "cap": "Filling the gap"},
+  {"at": [4, 47.5, 13.5, 83.5, 31], "cap": "Foam curing"},
+  {"at": [4, 47.5, 32.5, 85.5, 55], "cap": "Trim the foam"},
+  {"at": [4, 53, 57, 81, 79], "cap": "Knead the putty"},
+  {"at": [5, 47.5, 13.5, 82.5, 35], "cap": "Putty over the foam"},
+  {"at": [5, 47.5, 39, 80.5, 60], "cap": "Finished seal"},
+  {"at": [7, 19, 41, 87, 87], "cap": "Where the holes are: MC, TC and NDTC"},
+  {"at": [6, 11, 41, 91, 83], "cap": "Where the holes are: DTC"}
+ ]
+},
+{
+ "id": "a-2023-12", "doc": "VB_CAI_Footrest_Extension_2023", "no": "A-2023/12", "date": "2023-09-30", "cat": "A", "area": "Seats and interior",
+ "title": "Footrest brought nearer in executive class",
+ "crux": "Fit a plate that brings the footrest nearer to the passenger behind, on STER executive seats.",
+ "why": "The passenger in the rear seat cannot reach the footrest.",
+ "before": "Footrest bolted straight to the seat frame",
+ "after": "Footrest bolted to an extension plate that brings it towards the rear seat",
+ "coaches": ["NDTC"], "applies": "Executive coaches with STER seats: 223781 and 223782 (WR), 224575 and 224576 (NR)", "when": "During weekly maintenance",
+ "view": {"part": "VB-3.2", "coach": "NDTC", "cam": "saloon"},
+ "material": [
+  {"t": "Flat 8 × 90 × 190 and cover 2 × 112 × 125, SS 304, powder coated RAL 9006", "q": "1 each per footrest", "p": 5},
+  {"t": "M8 × 30 countersunk socket screw with M8 nyloc nut", "q": "4 each", "p": 5},
+  {"t": "M8 × 30 low-head socket screw (DIN 7984) with B10 spring washer", "q": "4 each", "p": 5},
+  {"t": "Plain washer A9", "q": "8", "p": 5},
+  {"t": "Thread locker (Loctite 278 for the cushion screws)", "p": 4}
+ ],
+ "steps": [
+  {"t": "Unscrew the four M6 × 16 screws and lift off the seat cushion.", "p": 4, "fig": 0},
+  {"t": "Remove the four M8 bolts and take off the footrest.", "p": 3, "fig": 1},
+  {"t": "Bolt the extension plate to the seat frame, and the footrest to the plate, as in Detail X.", "p": 5, "fig": 2},
+  {"t": "Put the cushion back with thread locker on the screw tips. Tighten to 10 N·m.", "p": 4}
+ ],
+ "check": [{"t": "The footrest is firm and the rear passenger can reach it.", "k": "reading"}],
+ "notes": [{"k": "reading", "t": "The drawing gives 104 footrests per rake for the NDTC coaches.", "p": 5}],
+ "drawings": ["ICF/SK3-6-1-142", "STER manual 19-017 MM Rev. 1, 8.3 and 8.11"],
+ "figs": [
+  {"at": [4, 9, 16, 91, 51], "cap": "Seat cushion: four screws"},
+  {"at": [3, 9, 24, 92, 58], "cap": "Footrest: four bolts"},
+  {"at": [5, 56, 17, 70, 30], "cap": "Detail X: the plate between frame and footrest"},
+  {"at": [5, 25, 15, 48, 58], "cap": "Before (top) and after (bottom)"}
+ ]
+},
+{
+ "id": "a-2023-14", "doc": "VB_CAI_Improved_Sealing_2023", "no": "A-2023/14", "date": "2023-11-02", "cat": "A", "area": "Dust sealing",
+ "title": "Four seals against dust and outside air",
+ "crux": "Seal four places where outside air and dust get in: cab panel doors, return air duct, return air grille and pantry louvre.",
+ "why": "Zonal railways reported dust and outside air entering the coaches.",
+ "before": "Gaps at panel doors and around the return air grille; pantry louvre open",
+ "after": "Rubber seals at the doors, duct and grille; louvre closed with a sticker",
+ "coaches": ["DTC", "MC", "TC", "NDTC"], "applies": "All trainset coaches (item 1 only on the DTC)", "when": "Immediately",
+ "view": {"part": "VB-3.4", "coach": "DTC", "cam": "exploded", "also": ["VB-3.9", "VB-3.8"]},
+ "material": [
+  {"t": "1. Rubber profile, 7800 mm long, for the CRW and TCAS panel doors", "q": "3 per DTC", "p": 9},
+  {"t": "2. Rubber packing 10 × 230 × 230 for the return air chamber", "q": "2 per grille", "p": 10},
+  {"t": "3. Rubber profile, and flat rubber 8 × 15, for the grille edge", "p": 5},
+  {"t": "4. 3M sticker 573 × 660 mm for the pantry louvre", "p": 6},
+  {"t": "Adhesive to ICF/MD/Spec-093; Sikaflex for the packing", "p": 2}
+ ],
+ "tools": ["Knife", "Measuring tape", "Cotton waste", "2 inch putty blade"],
+ "steps": [
+  {"t": "Cab panel doors (DTC): push the rubber profile on all around the edges of the CRW and TCAS panel doors and paste it.", "p": 2, "fig": 0},
+  {"t": "Return air duct: clean and dry the joint of duct and chamber, then set the rubber packing in it with Sikaflex.", "p": 4, "fig": 1},
+  {"t": "Return air grille: take the grille out. Push the rubber profile on the chamber and paste the flat rubber on the grille.", "p": 5, "fig": 2},
+  {"t": "Fit the grille back.", "p": 5},
+  {"t": "Pantry louvre: close it fully from outside with the 3M sticker.", "p": 6, "fig": 3}
+ ],
+ "check": [{"t": "The panel doors open and close easily, and shut air-tight.", "p": 2}],
+ "notes": [
+  {"k": "differs", "t": "The text calls the packing rubber MDTS-030. The drawing's item list says MDTS-046.", "p": 10},
+  {"k": "differs", "t": "It says it continues “A-2023/12 dated 06.10.2023”. The A-2023/12 we hold is dated 30.09.2023 and is about footrests, so another sealing CAI may exist.", "p": 1}
+ ],
+ "drawings": ["889-5-6-002", "889-5-6-003", "727-4-4-030", "727-5-4-003"],
+ "related": ["b-2023-11", "b-2025-15"],
+ "figs": [
+  {"at": [2, 18.5, 25.5, 92.5, 52.5], "cap": "CRW and TCAS panel doors in the cab"},
+  {"at": [3, 29, 6.5, 86, 57], "cap": "Packing between duct and return air chamber"},
+  {"at": [4, 15.5, 66, 94, 89], "cap": "Grille after the change: profile and flat rubber"},
+  {"at": [6, 17.5, 4, 61.5, 34], "cap": "Pantry louvre to be closed"}
+ ]
+},
+{
+ "id": "a-2023-16", "doc": "VB_CAI_Wiper_Assembly_2023", "no": "A-2023/16", "date": "2023-11-10", "cat": "A", "area": "Cab and nose",
+ "title": "Stop the wiper rubbing on the nose cone",
+ "crux": "Lift the wiper box with 5 mm spacers, and widen the two cut-outs of the wiper cover from 310 to 380 mm.",
+ "why": "On some DTCs the wiper rubs on its cover or on the FRP nose cone.",
+ "before": "Wiper box straight on its bracket; cover cut-outs 310 mm wide",
+ "after": "Spacers at the top mounting holes; cut-outs 380 mm wide",
+ "coaches": ["DTC"], "applies": "All DTC coaches where the wiper rubs", "when": "Immediately",
+ "view": {"part": "VB-2.11", "coach": "DTC", "cam": "cab-nose"},
+ "material": [{"t": "Spacer 5 × 50 × 50 with a 12 mm hole, SS 409M", "q": "up to 6 per wiper box (3 + 3)", "p": 5}],
+ "tools": ["Pneumatic cutter"],
+ "steps": [
+  {"t": "Remove the wiper.", "p": 2},
+  {"t": "Put the spacers at the top mounting holes, between the wiper box and its bracket.", "p": 5, "fig": 0},
+  {"t": "Measure the two cut-outs of the wiper cover. If they are 310 mm, cut 70 mm more towards the centre on each side.", "p": 2, "fig": 1},
+  {"t": "Refit the wiper and test it.", "p": 2}
+ ],
+ "check": [{"t": "Run the wiper: it clears the cover and the nose cone over its whole sweep.", "k": "reading"}],
+ "drawings": ["ICF/SK3-1-0-213 (spacer)", "ICF/SK3-1-0-225 (wiper cover)"],
+ "figs": [
+  {"at": [5, 24, 17, 57, 59], "cap": "Spacer"},
+  {"at": [4, 15, 17, 82, 58], "cap": "Wiper cover: each cut-out 380 mm"},
+  {"at": [1, 15, 60.5, 93, 92], "cap": "Where it rubs"}
+ ]
+}
+]

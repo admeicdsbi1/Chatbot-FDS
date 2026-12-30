@@ -97,7 +97,7 @@ export default function TroubleshootExplorer({ data }: { data: Troubleshoot }) {
     if (sceneView) { frame.current?.contentWindow?.postMessage(sceneView, location.origin); return; }
     if (!place?.part) return;
     frame.current?.contentWindow?.postMessage({
-      type: "vb:view", coach_type: place.coach, focus_part: place.part,
+      type: "vb:view", labels: "step", coach_type: place.coach, focus_part: place.part,
       camera: cameraFor(place), highlight: [{ part_id: place.part, tone: "fault" }],
     }, location.origin);
   }, [ready, no3d, place, sceneView]);

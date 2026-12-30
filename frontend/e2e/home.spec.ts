@@ -34,7 +34,7 @@ test("every module tile and path step opens its page", async ({ page, request })
   await mockApi(page);
   await page.goto("/");
   const want: Record<string, string> = {
-    ask: "/ask", troubleshoot: "/troubleshoot", practice: "/simulator", cases: "/cases",
+    ask: "/ask", troubleshoot: "/troubleshoot", practice: "/simulator", cases: "/cases", cai: "/cai",
     components: "/parts", coach3d: "/viewer/coach.html", library: "/ask?library=1",
   };
   const tiles = page.locator("[data-module]");

@@ -1495,25 +1495,35 @@ function drawCallouts(w, h) {
   const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   if (!state.labels || state.ga || (state.run && cam.dist > 90)) return;
   const L = [], R = [];
-  PINS[state.type].forEach(([id, label, side]) => {
-    if (state.labels === 'focus' && id !== state.sel) return;   // NIDAAN: a scene labels only its part
+  const put = (id, label, tone) => {   // tmp holds the point in the scene
+    tmp.project(camera); if (tmp.z > 1) return;
+    const it = { id, label, tone, sx: (tmp.x * .5 + .5) * w, sy: (-tmp.y * .5 + .5) * h };
+    (it.sx < w / 2 ? L : R).push(it);
+  };
+  if (state.callouts) state.callouts().forEach(c => { tmp.copy(c.at); put(c.id, c.label, c.tone); });   // NIDAAN: a case step or scene names only its own parts
+  else PINS[state.type].forEach(([id, label, side]) => {
     const pt = parts.find(p => p.id === id && p.g.visible && state.vis[p.layer] && (p.coach === undefined || p.coach === state.pos - 1)); if (!pt) return;
     tmp.copy(pt.center).addScaledVector(pt.vec, state.explode); if (pt.coach !== undefined && consist) tmp.x += consist.position.x; if (pt.bogieRoot) { /* center already includes root offset */ }
-    tmp.project(camera); if (tmp.z > 1) return;
-    const it = { id, label, sx: (tmp.x * .5 + .5) * w, sy: (-tmp.y * .5 + .5) * h };
-    (it.sx < w / 2 ? L : R).push(it);
+    put(id, label);
   });
   if (!state.guides) return;                             // guide lines off: hide the labels too
-  const lay = a => { a.sort((p, q) => p.sy - q.sy); let cur = 24; a.forEach(it => { it.ly = Math.max(cur, Math.min(h - 70, it.sy)); cur = it.ly + 24; }); };
-  lay(L); lay(R); c.font = '600 11px ' + DISP;
+  c.font = '600 11px ' + DISP;
+  const x0 = document.body.classList.contains('noside') ? 14 : 258;   // NIDAAN: no room kept for a panel that is hidden
+  const beside = (it, left) => {   // NIDAAN: in a small view a step's label would sit on its own part: move it above, or below at the top
+    if (!state.callouts) return it.sy;
+    const tw = c.measureText(it.label).width, bx = left ? x0 : w - tw - 30;
+    return it.sx > bx - 10 && it.sx < bx + tw + 24 ? it.sy + (it.sy > 70 ? -38 : 38) : it.sy;
+  };
+  const lay = (a, left) => { a.sort((p, q) => p.sy - q.sy); let cur = 24; a.forEach(it => { it.ly = Math.max(cur, Math.min(h - 70, beside(it, left))); cur = it.ly + 24; }); };
+  lay(L, true); lay(R, false);
   const col = (a, left) => a.forEach(it => {
-    const act = it.id === state.sel || it.id === state.hov, tw = c.measureText(it.label).width, bx = left ? 258 : w - tw - 30, ex = left ? bx + tw + 14 : bx;
-    c.strokeStyle = act ? '#FF6A00' : (state.dark ? 'rgba(150,180,220,.5)' : 'rgba(11,26,46,.4)'); c.lineWidth = act ? 1.6 : .9;
+    const act = !!it.tone || it.id === state.sel || it.id === state.hov, HOT = it.tone || '#FF6A00', tw = c.measureText(it.label).width, bx = left ? x0 : w - tw - 30, ex = left ? bx + tw + 14 : bx;
+    c.strokeStyle = act ? HOT : (state.dark ? 'rgba(150,180,220,.5)' : 'rgba(11,26,46,.4)'); c.lineWidth = act ? 1.6 : .9;
     c.beginPath(); c.moveTo(it.sx, it.sy); c.lineTo(left ? ex + 6 : ex - 6, it.ly); c.lineTo(left ? ex : ex, it.ly); c.stroke();
-    c.fillStyle = act ? '#FF6A00' : '#1A5FBF'; c.beginPath(); c.arc(it.sx, it.sy, act ? 3.6 : 2.6, 0, TAU); c.fill();
-    c.fillStyle = act ? '#FF6A00' : (state.dark ? 'rgba(16,28,48,.92)' : 'rgba(255,255,255,.92)'); c.strokeStyle = act ? '#FF6A00' : (state.dark ? '#2C456E' : '#C8D4E8');
+    c.fillStyle = act ? HOT : '#1A5FBF'; c.beginPath(); c.arc(it.sx, it.sy, act ? 3.6 : 2.6, 0, TAU); c.fill();
+    c.fillStyle = act ? HOT : (state.dark ? 'rgba(16,28,48,.92)' : 'rgba(255,255,255,.92)'); c.strokeStyle = act ? HOT : (state.dark ? '#2C456E' : '#C8D4E8');
     c.beginPath(); c.roundRect ? c.roundRect(bx, it.ly - 10, tw + 14, 20, 3) : c.rect(bx, it.ly - 10, tw + 14, 20); c.fill(); c.stroke();
-    c.fillStyle = act ? '#fff' : (state.dark ? '#E6EEFB' : '#0B1A2E'); c.fillText(it.label, bx + 7, it.ly + 3.6);
+    c.fillStyle = act ? (HOT === '#F59E0B' ? '#0B1A2E' : '#fff') : (state.dark ? '#E6EEFB' : '#0B1A2E'); c.fillText(it.label, bx + 7, it.ly + 3.6);
   });
   col(L, true); col(R, false);
 }
@@ -1793,7 +1803,7 @@ function init() {
   if (FORMATIONS[q.get('cars')]) FORMATION = FORMATIONS[q.get('cars')];
   setCoach(COACH_TYPES[qt] ? qt : 'DTC'); setMode('classic');
   window.__coach = { state, parts, cam, select, deselect, preset, setMode, setCoach, setCars, setScene, setRun, applyLights, scene, renderer,
-    applyMaterials, setExplode, renderLayers, updateCoachUI, setDark, camera, wake };   // NIDAAN: used by viewer-bridge.js
+    applyMaterials, setExplode, renderLayers, updateCoachUI, setDark, camera, wake, PINS };   // NIDAAN: used by viewer-bridge.js
   requestAnimationFrame(frame);
 }
 init();

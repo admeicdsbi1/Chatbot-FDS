@@ -57,7 +57,7 @@ export default function FaultPractice({ data }: { data: Troubleshoot }) {
   useEffect(() => {
     if (!ready || no3d || !s?.g.part) return;
     frame.current?.contentWindow?.postMessage({
-      type: "vb:view", coach_type: s.g.coach, focus_part: s.g.part,
+      type: "vb:view", labels: "step", coach_type: s.g.coach, focus_part: s.g.part,
       camera: cameraFor(s.g), highlight: [{ part_id: s.g.part, tone: "fault" }],
     }, location.origin);
   }, [ready, no3d, s]);

@@ -4,15 +4,16 @@ import { test, expect, type Page } from "@playwright/test";
 const PAGES: [string, string][] = [
   ["/troubleshoot", "Troubleshooting"],
   ["/simulator", "Fault-finding practice"],
+  ["/cai", "CAI explainer"],
   ["/parts", "Component cards"],
   ["/parts/VB-1.7", "Vacuum circuit breaker"],
   ["/login", "Log in to Nidaan"],
 ];
-const MODULES = ["Home", "Ask", "Troubleshoot", "Practice", "Cases", "Components", "3D coach", "Library"];
+const MODULES = ["Home", "Ask", "Troubleshoot", "Practice", "Cases", "CAI", "Components", "3D coach", "Library"];
 
 const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-const asAdmin = (page: Page) => page.addInitScript(() =>
-  localStorage.setItem("cma.v1.nidaan.session", JSON.stringify({ token: "admin.9999999999.x", role: "admin", expires: 9999999999 })));
+const asAdmin = (page: Page) => page.addInitScript(() =>   // on every load, until the tab is marked as staff
+  sessionStorage.getItem("staff") || localStorage.setItem("cma.v1.nidaan.session", JSON.stringify({ token: "admin.9999999999.x", role: "admin", expires: 9999999999 })));
 
 for (const [url, title] of PAGES) {
   test(`${url}: the nav, its title, and nothing wider than the screen`, async ({ page, browser }) => {
@@ -20,6 +21,10 @@ for (const [url, title] of PAGES) {
     await expect(page.locator("[data-nidaan-nav]")).toBeVisible();
     await expect(page.locator("h1")).toHaveText(title);
     expect(await noSideScroll(page), "desktop").toBe(true);
+    await page.setViewportSize({ width: 1024, height: 700 });   // the narrowest screen with the full bar
+    expect(await noSideScroll(page), "small laptop").toBe(true);
+    const bar = page.locator("[data-nidaan-nav] > div").first();
+    expect(await bar.evaluate((e) => e.scrollWidth <= e.clientWidth), "the bar fits").toBe(true);
 
     const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
     const phone = await ctx.newPage();
@@ -63,7 +68,7 @@ test("an admin's links sit in the More menu; staff do not see it", async ({ page
   await page.mouse.click(5, 400);   // a click elsewhere closes it
   await expect(page.getByRole("menu")).toBeHidden();
 
-  await page.evaluate(() => localStorage.removeItem("cma.v1.nidaan.session"));
+  await page.evaluate(() => { sessionStorage.setItem("staff", "1"); localStorage.removeItem("cma.v1.nidaan.session"); });
   await page.reload();
   await expect(page.locator("[data-nidaan-nav]")).toBeVisible();
   await expect(page.getByRole("button", { name: "More" })).toHaveCount(0);

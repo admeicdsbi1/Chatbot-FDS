@@ -49,7 +49,7 @@ export default function CasePlayer({ d, related, printHref }: {
   useEffect(() => {
     if (!ready || no3d) return;
     frame.current?.contentWindow?.postMessage(
-      { type: "vb:view", cars: carsOf(c), ...step.view, context: { case_id: c.case_id, parts: c.parts, related } }, location.origin);
+      { type: "vb:view", cars: carsOf(c), labels: "step", ...step.view, context: { case_id: c.case_id, parts: c.parts, related } }, location.origin);
   }, [ready, no3d, step, c, related]);
 
   useEffect(() => {

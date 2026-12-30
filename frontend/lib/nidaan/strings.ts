@@ -172,6 +172,42 @@ export const S = {
     practise: "Practise this equipment",
   },
 
+  cai: {
+    title: "CAI explainer",
+    intro: "A Coach Alteration Instruction (CAI) is ICF's order to modify coaches already in service. Each one is explained here in plain words: what to do, why, and how, with the page of the CAI beside every line.",
+    count: "CAIs explained", urgent: "to do immediately", areas: "areas",
+    search: "Search modification, number, part",
+    clear: "Clear",
+    category: "Category", coach: "Coach", all: "All",
+    cat: { A: "Immediately", B: "When convenient", none: "Not ticked" } as Record<string, string>,
+    catShort: { A: "A", B: "B", none: "–" } as Record<string, string>,
+    catLong: { A: "Category A: do it immediately", B: "Category B: do it when convenient", none: "Category not ticked in the CAI" } as Record<string, string>,
+    none: "No CAI matches.",
+    back: "All CAIs",
+    pick: "Pick a CAI from the list.",
+    pickNote: "You get its main point first, then the reason, the material, the steps and the final check.",
+    crux: "In one line",
+    why: "The problem", before: "Before", after: "After",
+    appliesTo: "Applies to", when: "When", issued: "Issued",
+    material: "Material", item: "Item", qty: "Quantity", page: "Page", tools: "Tools",
+    safety: "Before you start",
+    steps: "Steps",
+    step: (i: number, n: number) => `Step ${i} of ${n}`,
+    prev: "Previous", next: "Next",
+    noPicture: "The CAI has no picture for this step.",
+    enlarge: "Enlarge the picture", close: "Close",
+    variants: "By kind of damage",
+    check: "Final check",
+    reading: "our advice, not in the CAI",
+    differs: "The CAI is not clear here", ours: "Note from Nidaan",
+    morePictures: "More pictures",
+    drawings: "Drawings", related: "Related CAIs",
+    open: "Open the CAI", print: "Print / PDF", preparing: "Preparing…", ask: "Ask about this CAI",
+    shownOn: "Place on the coach", nearest: "nearest part on the model",
+    source: "Explained from ICF's CAI. The signed CAI and its drawings are the authority; use them for the work.",
+    onPart: "Modifications (CAI) on this part",
+  },
+
   ddu: {
     play: "Play the fault",
     alarm: "Alarm",
@@ -303,7 +339,7 @@ export const S = {
 
   // The one navigation of every page (components/nidaan/NidaanNav.tsx)
   nav: {
-    home: "Home", ask: "Ask", fix: "Fix", troubleshoot: "Troubleshoot", practice: "Practice", cases: "Cases",
+    home: "Home", ask: "Ask", fix: "Fix", troubleshoot: "Troubleshoot", practice: "Practice", cases: "Cases", cai: "CAI",
     components: "Components", coach3d: "3D coach", library: "Library", more: "More", login: "Log in", modules: "Modules",
     main: "Nidaan", close: "Close",
     theme: { dark: "Theme: dark", light: "Theme: light", system: "Theme: follow device" },
@@ -321,7 +357,7 @@ export const S = {
     glimpse: "A Vande Bharat coach in Nidaan's 3D model",
     readout: {
       docs: "documents", passages: "passages", procedures: "driver-display procedures", scenes: "with scenes",
-      tables: "fault tables", faults: "faults to practise", cards: "component cards",
+      tables: "fault tables", faults: "faults to practise", cards: "component cards", cais: "CAIs explained",
     },
     modulesTitle: "Modules",
     modules: {
@@ -329,6 +365,7 @@ export const S = {
       troubleshoot: { t: "Troubleshoot", d: "Pick the fault, see the causes and the driver-display procedure step by step." },
       practice: { t: "Practice", d: "Fault-finding sets from the manuals' own fault tables, scored." },
       cases: { t: "Case studies", d: "Real failures from the depots, walked through on the 3D coach." },
+      cai: { t: "CAI explainer", d: "Each Vande Bharat modification in plain words: why, what changes, and the steps." },
       components: { t: "Component cards", d: "How the main parts work, their schedule items and their faults." },
       coach3d: { t: "3D coach", d: "Every layer of a Vande Bharat coach, from roof to bogie." },
       library: { t: "Reference library", d: "The manuals, circulars and schedules behind every answer." },

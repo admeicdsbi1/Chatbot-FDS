@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Box, ClipboardList, Cpu, GraduationCap, Library, MessageSquare, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowRight, Box, ClipboardList, Cpu, FilePenLine, GraduationCap, Library, MessageSquare, ShieldCheck, Wrench } from "lucide-react";
 import NidaanNav from "@/components/nidaan/NidaanNav";
 import AskBox from "@/components/home/AskBox";
 import HeroGlimpse from "@/components/home/HeroGlimpse";
@@ -20,6 +20,7 @@ export default function Home() {
     { key: "troubleshoot", href: "/troubleshoot", icon: Wrench, ...M.troubleshoot, stat: `${c.tables} ${R.tables} · ${c.procedures} procedures` },
     { key: "practice", href: "/simulator", icon: GraduationCap, ...M.practice, stat: `${c.faults} ${R.faults}` },
     { key: "cases", href: "/cases", icon: ClipboardList, ...M.cases, stat: "Staff login" },
+    { key: "cai", href: "/cai", icon: FilePenLine, ...M.cai, stat: `${c.cais} ${R.cais}` },
     { key: "components", href: "/parts", icon: Cpu, ...M.components, stat: `${c.cards} ${R.cards}` },
     { key: "coach3d", href: "/viewer/coach.html", icon: Box, ...M.coach3d, stat: "DTC · MC · TC · NDTC" },
     { key: "library", href: "/ask?library=1", icon: Library, ...M.library, stat: "PDFs open at the page" },
@@ -56,11 +57,11 @@ export default function Home() {
         {/* modules */}
         <section className="py-8 sm:py-10" aria-labelledby="modules">
           <h2 id="modules" className="mb-4 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.25em] text-glow">{H.modulesTitle}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {modules.map((m, k) => {
               const Icon = m.icon;
               return (
-                <li key={m.key} className={k === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}>
+                <li key={m.key} className={k === 0 ? "lg:row-span-2" : ""}>
                   <Link href={m.href} data-module={m.key} {...(m.href.endsWith(".html") ? { target: "_blank", rel: "noopener", prefetch: false } : {})}
                     className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-bg-card/70 p-4 transition hover:-translate-y-0.5 hover:border-glow/50 hover:shadow-glow">
                     <span aria-hidden className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-glow/5 blur-2xl transition group-hover:bg-glow/15" />

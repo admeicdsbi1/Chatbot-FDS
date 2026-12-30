@@ -6,6 +6,7 @@ import troubleIndex from "@/public/viewer/troubleshoot-index.json";
 import NidaanHeader from "@/components/nidaan/NidaanHeader";
 import ScheduleList from "@/components/nidaan/ScheduleList";
 import { CARDS } from "@/lib/nidaan/cards-data";
+import { CAI } from "@/lib/nidaan/cai-data";
 import { askUrl, entryColumns, pageUrl, viewerUrl, type Doc } from "@/lib/nidaan/cards";
 import { S } from "@/lib/nidaan/strings";
 
@@ -57,6 +58,7 @@ export default async function CardPage({ params }: Params) {
   if (!c) notFound();
   const sched = CARDS.docs[CARDS.schedule_doc];
   const trouble = CARDS.docs[CARDS.trouble_doc];
+  const cais = CAI.items.filter((x) => !x.view.near && x.view.part === c.id);
   const act = "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[0.8rem] font-medium transition";
 
   return (
@@ -170,6 +172,23 @@ export default async function CardPage({ params }: Params) {
                   </li>
                 );
               })}
+            </ul>
+          </section>
+        )}
+
+        {cais.length > 0 && (
+          <section className="space-y-2" id="cai">
+            <h2 className={h2}>{S.cai.onPart}</h2>
+            <ul className="space-y-2">
+              {cais.map((x) => (
+                <li key={x.id}>
+                  <Link href={`/cai#${x.id}`} data-cai-link={x.id}
+                    className="block rounded-xl border border-line/15 bg-bg-card px-3 py-2 transition hover:border-accent/50">
+                    <span className="block text-[0.85rem] font-medium text-ink">{x.title}</span>
+                    <span className="block text-[0.72rem] text-ink-faint">{x.no} · {S.cai.cat[x.cat || "none"]}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
         )}

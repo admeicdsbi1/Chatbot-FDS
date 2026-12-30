@@ -8,7 +8,8 @@
      parent -> viewer  { type: 'vb:view', cars?, ...a case step's `view`, context?, zoom?, pulse? }
                        cars: the rake, 8, 16 or 20 coaches (coach_position counts in it)
                        zoom: fly in to focus_part after the camera preset; pulse: the fault tint breathes;
-                       labels: 'focus' shows only the focus part's callout
+                       labels: which parts are named: 'focus' the focus part only, 'step' also the
+                       highlighted ones; without it, the coach's own list
                        context = { case_id, parts: case.parts[], related?: { [part_id]: n } }
      viewer -> parent  { type: 'vb:ready', no3d? }   { type: 'vb:partSelected', part }
    Highlight tones are tinted clones of the meshes' current materials, applied through the
@@ -133,10 +134,52 @@
     else V.deselect();
     V.applyMaterials();
     pulse = !!v.pulse;
-    if (v.labels === 'focus') S.labels = 'focus'; else if (S.labels === 'focus') S.labels = true;
+    nameParts(v, located);
     clearTimeout(fly.wait); fly.until = 0;
     if (v.zoom && v.focus_part) fly.wait = setTimeout(() => flyTo(v.focus_part, at), 700);   // the preset's wide view first
   }
+
+  /* names: only the parts the step shows, each at its own meshes, in the colour of its tone */
+  // the coach's own short name (a DTC's PRM toilet is another coach's bio-toilet), else the component's
+  const nameOf = id => (V.PINS[V.state.type].find(p => p[0] === id) || [])[1] || COMP_MAP[id].name.replace(/\s*\([^)]*\)/g, '').split(/[:,]| with | and /)[0];
+  const at3 = new THREE.Vector3();
+  function nameParts(v, located) {
+    const S = V.state;
+    if (v.labels !== 'focus' && v.labels !== 'step') { if (S.callouts) { S.callouts = null; S.labels = true; } return; }
+    const tones = Object.fromEntries((v.highlight || []).map(h => [h.part_id, h.tone]));
+    const codes = [...new Set([v.focus_part, ...(v.labels === 'step' ? Object.keys(tones) : [])])].filter(c => c && ID_OF[c]);
+    const items = codes.map(c => ({ id: ID_OF[c], label: nameOf(ID_OF[c]), tone: TONES[tones[c]],
+      meshes: meshesFor(c, located[c] || locationOf(c)), at: new THREE.Vector3() }));
+    S.labels = v.labels;
+    S.callouts = () => {
+      const picked = S.sel && !items.some(i => i.id === S.sel)   // a part the user clicked is named too
+        ? [{ id: S.sel, label: nameOf(S.sel), meshes: meshesFor(CODE_OF[S.sel]), at: new THREE.Vector3() }] : [];
+      return [...items, ...picked].filter(it => {
+        let best = Infinity;   // a part in several places is named at the one nearest to where the camera looks
+        it.meshes.forEach(o => {
+          if (!shown(o)) return;
+          at3.copy(spotOf(o.geometry)).applyMatrix4(o.matrixWorld);
+          const d = at3.distanceToSquared(V.cam.tgt);
+          if (d < best) { best = d; it.at.copy(at3); }
+        });
+        return best < Infinity;
+      });
+    };
+  }
+  /* where a pointer lands: the middle of the mesh, or for a long or joined one (both doors in one mesh) its own point nearest to that */
+  const spots = new WeakMap();
+  function spotOf(g) {
+    if (spots.has(g)) return spots.get(g);
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    const c = g.boundingSphere.center.clone(), pos = g.attributes.position;
+    if (g.boundingSphere.radius > .8 && pos) {
+      const p = new THREE.Vector3(), near = new THREE.Vector3(); let best = Infinity;
+      for (let i = 0; i < pos.count; i++) { p.fromBufferAttribute(pos, i); const d = p.distanceToSquared(c); if (d < best) { best = d; near.copy(p); } }
+      c.copy(near);
+    }
+    spots.set(g, c); return c;
+  }
+  const shown = o => { let x = o; for (; x.parent; x = x.parent) if (!x.visible) return false; return !!x.isScene; };   // and still on the coach
 
   /* zoom: fly in to a part, keeping the preset's direction. The preset's explode moves the meshes for
      a moment, so the target follows their bounds for 1.6 s. */

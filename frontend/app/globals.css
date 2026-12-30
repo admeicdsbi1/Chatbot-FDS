@@ -59,7 +59,7 @@
   --saffron-ink: 180 83 9;   /* saffron as text: amber-700, 5.0:1 on white */
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {   /* paper is always light */
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
@@ -98,6 +98,7 @@
 }
 
 /* Explicit user choice wins over the OS setting, in both directions. */
+@media screen {
 :root[data-theme="dark"] {
   color-scheme: dark;
 
@@ -130,6 +131,7 @@
   --tri-white: 255 255 255;
   --glow: 34 211 238;
   --saffron-ink: 255 153 51;
+}
 }
 
 html,
