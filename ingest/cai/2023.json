@@ -28,6 +28,7 @@
  "check": [{"t": "Nothing is loose, and the handle and latch work smoothly.", "p": 5}],
  "notes": [{"k": "differs", "t": "The number starts with B, but category A is ticked and the text says “immediately”. Treat it as A.", "p": 1}],
  "drawings": ["AAB 6-3-720", "AAB 6-3-721"],
+ "related": ["a-2023-04"],
  "figs": [
   {"at": [2, 63, 42, 90, 59], "rot": 90, "cap": "Slot in the door edge"},
   {"at": [3, 5, 45, 34, 56], "rot": 90, "cap": "Lock body fixed"},
@@ -200,7 +201,8 @@
   {"t": "Put the cushion back with thread locker on the screw tips. Tighten to 10 N·m.", "p": 4}
  ],
  "check": [{"t": "The footrest is firm and the rear passenger can reach it.", "k": "reading"}],
- "notes": [{"k": "reading", "t": "The drawing gives 104 footrests per rake for the NDTC coaches.", "p": 5}],
+ "notes": [{"k": "reading", "t": "The drawing gives 104 footrests per rake for the NDTC coaches.", "p": 5},
+  {"k": "reading", "t": "ICF used the number A-2023/12 twice: the other one, of 06.10.2023, is about sealing.", "p": 1}],
  "drawings": ["ICF/SK3-6-1-142", "STER manual 19-017 MM Rev. 1, 8.3 and 8.11"],
  "figs": [
   {"at": [4, 9, 16, 91, 51], "cap": "Seat cushion: four screws"},
@@ -236,10 +238,10 @@
  "check": [{"t": "The panel doors open and close easily, and shut air-tight.", "p": 2}],
  "notes": [
   {"k": "differs", "t": "The text calls the packing rubber MDTS-030. The drawing's item list says MDTS-046.", "p": 10},
-  {"k": "differs", "t": "It says it continues “A-2023/12 dated 06.10.2023”. The A-2023/12 we hold is dated 30.09.2023 and is about footrests, so another sealing CAI may exist.", "p": 1}
+  {"k": "reading", "t": "It continues A-2023/12 of 06.10.2023, which closes five other places.", "p": 1}
  ],
  "drawings": ["889-5-6-002", "889-5-6-003", "727-4-4-030", "727-5-4-003"],
- "related": ["b-2023-11", "b-2025-15"],
+ "related": ["a-2023-12-sealing", "b-2023-11", "b-2025-15"],
  "figs": [
   {"at": [2, 18.5, 25.5, 92.5, 52.5], "cap": "CRW and TCAS panel doors in the cab"},
   {"at": [3, 29, 6.5, 86, 57], "cap": "Packing between duct and return air chamber"},
@@ -270,6 +272,77 @@
   {"at": [5, 24, 17, 57, 59], "cap": "Spacer"},
   {"at": [4, 15, 17, 82, 58], "cap": "Wiper cover: each cut-out 380 mm"},
   {"at": [1, 15, 60.5, 93, 92], "cap": "Where it rubs"}
+ ]
+},
+{
+ "id": "a-2023-04", "doc": "VB_CAI_Latch_Strengthening_2023", "no": "A-2023/04", "date": "2023-03-08", "cat": "A", "area": "Water and toilets",
+ "title": "Stronger latch for toilet doors",
+ "crux": "Strengthen the latch of every toilet door at once, as listed in Annexure-I. ICF's file does not have that annexure.",
+ "why": "User railways complained about the latch.",
+ "before": "Latch of the lavatory door as first fitted",
+ "after": "Latch strengthened as in Annexure-I",
+ "coaches": ["MC", "TC", "NDTC"],
+ "applies": "All trainset coaches except DTC",
+ "when": "Immediately",
+ "view": {"part": "VB-3.10", "coach": "MC", "cam": "saloon"},
+ "steps": [
+  {"t": "Get Annexure-I from ICF first. The drawing number and the work are only listed there.", "p": 1},
+  {"t": "Strengthen the latch on each lavatory door as Annexure-I says.", "p": 1}
+ ],
+ "notes": [
+  {"k": "differs", "t": "The PDF on ICF's page has two pages: the instruction and the address list. Annexure-I, with the drawing and the work, is missing.", "p": 1},
+  {"k": "reading", "t": "B-2023/03, eleven days older, puts a whole new handle and lock on the same doors. Ask ICF if a door with the new lock still needs this one.", "p": 1}
+ ],
+ "related": ["b-2023-03"],
+ "figs": []
+},
+{
+ "id": "a-2023-12-sealing", "doc": "VB_CAI_Dust_Air_Sealing_2023", "no": "A-2023/12", "date": "2023-10-06", "cat": "A", "area": "Dust sealing",
+ "title": "Five seals against dust and outside air",
+ "crux": "Close five places where outside air and dust get in: toilet windows, inter-coach door partition, wall behind the cab, driver's desk and PRM toilet louvre.",
+ "why": "Zonal railways reported dust and outside air entering the coaches.",
+ "before": "Toilet louvres open, no foam behind the partitions, gaps around the driver's desk",
+ "after": "Louvres closed with sheet or vinyl, foam behind the partitions and in the desk gaps",
+ "coaches": ["DTC", "MC", "TC", "NDTC"],
+ "applies": "Toilet windows: all coaches except DTC. Door partition: all coaches. The other three: DTC only",
+ "when": "Immediately",
+ "view": {"part": "VB-3.6", "coach": "DTC", "cam": "saloon", "also": ["VB-3.10", "VB-3.11"]},
+ "material": [
+  {"t": "1. Stainless sheet 0.8 × 402 × 590 mm for the toilet window", "q": "2 per coach", "p": 2},
+  {"t": "1. SS pop rivet 4 × 19 mm", "q": "8 per window", "p": 2},
+  {"t": "1. Structural adhesive: Henkel, Sika or 3M", "p": 2},
+  {"t": "2 and 3. Polyolefin foam, 25 mm thick", "p": 2},
+  {"t": "4. Polyolefin foam, 25 or 50 mm thick", "p": 4},
+  {"t": "2 to 4. Adhesive to ICF/MD/Spec-093 or other ICF-approved adhesive", "p": 2},
+  {"t": "5. 3M vinyl 660 × 573 mm", "p": 5}
+ ],
+ "tools": ["Pop rivet gun", "2 inch putty blade", "Measuring tape", "Cotton waste", "Knife"],
+ "steps": [
+  {"t": "Toilet windows (not DTC): clean and dry the inside of the window. Spread adhesive on the sheet and place it, leaving the top four louvre rows open.", "p": 2, "fig": 0},
+  {"t": "Rivet the sheet to the louvre.", "p": 2},
+  {"t": "Inter-coach door partition: take off the diffuser, return air grille, roof shoulder panel and black-jet panel.", "p": 3},
+  {"t": "Stick the foam in the space behind the black-jet panel, then refit the panels.", "p": 3, "fig": 1},
+  {"t": "Behind the cab (DTC): stick foam at the top and bottom of the electrical cubicle side.", "p": 4, "fig": 2},
+  {"t": "Driver's desk (DTC): fill the gaps between desk and FRP panels with foam and adhesive, from the top and from the front.", "p": 4, "fig": 3},
+  {"t": "PRM toilet (DTC): cover the louvre completely from outside with the 3M vinyl.", "p": 5, "fig": 4}
+ ],
+ "check": [
+  {"t": "The top four louvre rows of the toilet windows are still open.", "k": "reading"}
+ ],
+ "notes": [
+  {"k": "differs", "t": "Page 1 says “all trainset coaches except DTC”. That is true only for the toilet windows: three of the five items are for the DTC alone.", "p": 1},
+  {"k": "differs", "t": "Item 4 is headed “nose cone”, but its steps and picture are about the gaps around the driver's desk.", "p": 4},
+  {"k": "reading", "t": "ICF used the number A-2023/12 twice: the other one, of 30.09.2023, is about footrests. ICF's page also lists this file as A-2023/10.", "p": 1},
+  {"k": "reading", "t": "On rakes 83 to 86, A-2025/04 later closes the top four louvre rows as well.", "p": 2}
+ ],
+ "drawings": ["329-5-4-042", "890-9-0-006", "889-9-0-006"],
+ "related": ["a-2023-14", "a-2025-04", "a-2025-03"],
+ "figs": [
+  {"at": [2, 64.5, 12.5, 88.5, 28.5], "cap": "Sheet on the toilet window, top four rows open"},
+  {"at": [3, 22, 8, 86, 28], "cap": "Before and after: foam over the black-jet panel"},
+  {"at": [3, 17, 76.6, 83, 97], "cap": "Foam at 1 (top) and 2 (bottom) behind the cab"},
+  {"at": [4, 25, 59, 76, 84], "cap": "Gaps around the driver's desk"},
+  {"at": [5, 28, 32.5, 72, 66], "cap": "PRM toilet louvre: cover item 1 fully"}
  ]
 }
 ]

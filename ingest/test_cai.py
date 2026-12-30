@@ -28,7 +28,9 @@ def test_number_and_date_agree_with_the_library(src):
     for e in items:
         assert e["no"] in docs[e["doc"]]["n"] or e["no"] in docs[e["doc"]]["t"], e["id"]
         assert e["date"][:4] == e["no"][2:6] == docs[e["doc"]]["dt"][:4], e["id"]
-        assert e["id"] == e["no"].lower().replace("/", "-")
+        # ICF has used one number twice (A-2023/12); the second one's id goes on with a word of its own
+        plain = e["no"].lower().replace("/", "-")
+        assert e["id"] == plain or (e["id"].startswith(plain + "-") and plain in {x["id"] for x in items}), e["id"]
 
 
 @pytest.mark.parametrize("change, says", [

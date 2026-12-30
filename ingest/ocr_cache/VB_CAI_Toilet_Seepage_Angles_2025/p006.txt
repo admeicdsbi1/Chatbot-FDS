@@ -1,0 +1,8 @@
+Supports for floor and seats, drawing 890-10-003 (TS/MC), sheet 2 of 2. Alteration k: items 28 to 32 added, item 25 (2 angles AAH10909) deleted.
+| Item | Description | Qty | Ref. drawing |
+|---|---|---|---|
+| 28 | Angle | 1 | AAJ10265 |
+| 29 | Angle | 1 | AAJ10264 |
+| 30 | Angle | 1 | AAJ10266 |
+| 31 | Angle | 1 | AAJ10267 |
+| 32 | Angle | 1 | AAJ10258 |

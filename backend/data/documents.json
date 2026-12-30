@@ -1744,6 +1744,78 @@
   "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A-issue%20with%20wiper%20assembly%202023-16.pdf"
  },
  {
+  "doc_id": "VB_CAI_Latch_Strengthening_2023",
+  "title": "ICF Coach Alteration Instruction A-2023/04: Latch strengthening arrangement work in all train set lavatory doors",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2023/04",
+  "issue_date": "2023-03-08",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2023/04",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 2,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A-2023-04%20latch%20strengthening%20lavatory%20doors.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Dust_Air_Sealing_2023",
+  "title": "ICF Coach Alteration Instruction A-2023/12: Improved sealing of Vande Bharat Coaches to reduce dust entry and outside Air entry (06.10.2023)",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI A-2023/12",
+  "issue_date": "2023-10-06",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI A-2023/12",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 6,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20A-2023-12%20improved%20sealing%2006.10.2023.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Toilet_Seepage_Angles_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/08: Provision of additional angles to prevent seepage of water from toilet area to passenger saloon area",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/08",
+  "issue_date": "2025-07-30",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/08",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 15,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-2025-08%20additional%20angles%20toilet%20seepage.pdf"
+ },
+ {
+  "doc_id": "VB_CAI_Signage_Aluminium_2025",
+  "title": "ICF Coach Alteration Instruction B-2025/11: Signage notices (Braille and non-Braille) changed from ABS plastic to anodised aluminium",
+  "doc_type": "coach_alteration_instruction",
+  "letter_no": "CAI B-2025/11",
+  "issue_date": "2025-09-12",
+  "revision": "",
+  "source": "ICF/QMS/MDM/File/F015, CAI B-2025/11",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "interior fittings",
+  "oem": "",
+  "status": "",
+  "page_count": 10,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/CAI%20B-2025-11%20signage%20anodised%20aluminium.pdf"
+ },
+ {
   "doc_id": "VB_CAI_Closing_Of_Holes_2023",
   "title": "ICF Coach Alteration Instruction B-2023/11: Closing of holes around plumbing pipeline in Underframe for modular toilet and pantry equipments",
   "doc_type": "coach_alteration_instruction",

@@ -54,7 +54,7 @@
   {"t": "Fix it with six stainless pop rivets. Use a length that does not come through to the outside.", "p": 3}
  ],
  "check": [{"t": "From outside, no rivet stands out. From inside, no air comes through the closed rows.", "k": "reading"}],
- "related": ["a-2023-08"],
+ "related": ["a-2023-08", "a-2023-12-sealing"],
  "figs": [{"at": [3, 10, 16.5, 41.5, 53], "cap": "ICF sketch: sheet over the top four rows"}]
 },
 {
@@ -410,6 +410,84 @@
   {"at": [4, 29.6, 68.8, 73.6, 84.6], "cap": "Flaking"},
   {"at": [5, 32, 9, 71, 25.2], "cap": "Visible fibres"},
   {"at": [5, 23.3, 45.3, 79.3, 57.4], "cap": "Gel coat crack and laminated crack"}
+ ]
+},
+{
+ "id": "b-2025-08", "doc": "VB_CAI_Toilet_Seepage_Angles_2025", "no": "B-2025/08", "date": "2025-07-30", "cat": "B", "area": "Water and toilets",
+ "title": "Angles in the floor to keep toilet water out of the saloon",
+ "crux": "Weld extra angles across the floor at the toilet end, so that water from the toilets cannot run into the saloon.",
+ "why": "Water seeps from the toilet area into the passenger saloon.",
+ "before": "Gaps between the floor channels, and between the channels and the side walls",
+ "after": "Angles welded in the gaps, one line from side wall to side wall",
+ "coaches": ["DTC", "MC", "TC", "NDTC"],
+ "applies": "Vande Bharat, all types",
+ "when": "As and when convenient",
+ "view": {"part": "VB-3.1", "coach": "TC", "cam": "saloon", "near": true, "also": ["VB-3.10"]},
+ "material": [
+  {"t": "MC: angles AAJ10258, AAJ10264, AAJ10265, AAJ10266 and AAJ10267", "q": "1 each", "p": 6},
+  {"t": "TC and NDTC: angles AAJ10258, AAJ10260 and AAJ10261", "q": "1 each", "p": 8},
+  {"t": "DTC: angles AAJ10258, AAJ10260 and AAJ10261", "q": "1 each", "p": 4},
+  {"t": "Executive coach (893): angles AAJ10258, AAJ10260 and AAJ10261", "q": "1 each", "p": 10},
+  {"t": "Stainless steel electrode to RDSO/SPEC CK-201, Table 3", "p": 3}
+ ],
+ "steps": [
+  {"t": "TC and NDTC: weld the 350 mm angle between the two floor channels, and a 150 mm angle between each channel and the side wall.", "p": 7, "fig": 0},
+  {"t": "DTC and executive coach: the same three angles, in the same line.", "p": 13, "fig": 1},
+  {"t": "MC: weld five angles, items 28 to 32, along the two side spaces between the toilets and the seats, and across the gangway.", "p": 5, "fig": 2},
+  {"t": "Leave out what the drawings delete: on the MC two angles AAH10909, on the TC and executive coaches two channels AAH10908.", "p": 6},
+  {"t": "Use a 2 mm fillet weld, as marked on the drawing of that coach.", "p": 5},
+  {"t": "Grind off the spatter and round every sharp corner. Pickle and passivate the welds.", "p": 3}
+ ],
+ "check": [
+  {"t": "Water poured at the toilet side of the angles does not reach the saloon side.", "k": "reading"}
+ ],
+ "notes": [
+  {"k": "differs", "t": "The CAI has no work steps, and the drawings of the angles themselves (AAJ102xx) are not enclosed. Get them from ICF for the sizes.", "p": 1},
+  {"k": "differs", "t": "The TC drawing marks a broken weld, 50 mm at a time. The other drawings mark a plain weld. Only a full weld can hold water back, so ask ICF.", "p": 7},
+  {"k": "reading", "t": "The angles sit on the steel floor under the floorboards. Plan the work for when the floor is open.", "p": 3}
+ ],
+ "drawings": ["889-10-003 m (DTC)", "890-10-003 k (MC)", "891-10-003 j (TC, NDTC)", "893-10-002 k (executive)", "947-10-002 c (DTC2)", "948-10-002 g"],
+ "related": ["a-2025-06"],
+ "figs": [
+  {"at": [7, 57.5, 60, 93.3, 71.1], "cap": "TC, across the coach: angles 30, 28 and 29, with the channels 20 and 21 between them"},
+  {"at": [13, 52, 20.5, 66.5, 74], "cap": "DTC2: angles 35, 36 and 37 in one line beside the toilet"},
+  {"at": [5, 69, 20.5, 87.5, 45.5], "cap": "MC: angles 28 to 32 at the toilet end"}
+ ]
+},
+{
+ "id": "b-2025-11", "doc": "VB_CAI_Signage_Aluminium_2025", "no": "B-2025/11", "date": "2025-09-12", "cat": "B", "area": "Seats and interior",
+ "title": "Signs in aluminium instead of plastic",
+ "crux": "When signs are replaced, fit 1 mm anodised aluminium ones in place of ABS plastic, with and without Braille.",
+ "why": "ICF wants signs of better quality that last longer than the plastic ones.",
+ "before": "Signs of ABS plastic (ICF/MD/SPEC/317)",
+ "after": "Signs of anodised aluminium (MMDTS 22001), fixed with aluminium pop rivets",
+ "coaches": ["DTC", "MC", "TC", "NDTC"],
+ "applies": "Vande Bharat chair cars",
+ "when": "During maintenance (POH/IOH)",
+ "view": {"part": "VB-3.2", "coach": "MC", "cam": "saloon", "near": true},
+ "material": [
+  {"t": "Notices and pictures, drawing ICF/SK3-6-4-067 alt m", "q": "see p. 10", "p": 7},
+  {"t": "Seat number plates, drawing ICF/SK3-6-4-063 alt e", "q": "see p. 10", "p": 3},
+  {"t": "Seat capacity plates 1 × 80 × 150 mm, drawing TRAIN18/MC/EC/AC-6-4-003 alt d", "q": "2 per coach", "p": 8},
+  {"t": "Aluminium pop rivets (item 29)", "p": 10},
+  {"t": "Emergency door notices: letters in 3M luminous film 6900, which glow in the dark", "p": 7}
+ ],
+ "steps": [
+  {"t": "Take the number of each sign for your type of coach from the list on the layout drawing.", "p": 10},
+  {"t": "Have the maker submit one sample for approval before the full lot is made.", "p": 7},
+  {"t": "Fix each sign at its place on the layout drawing, with aluminium pop rivets.", "p": 10, "fig": 0},
+  {"t": "Set Braille signs 900 to 1500 mm above the floor, best at 1050 mm.", "p": 10, "fig": 1},
+  {"t": "Set safety notices at 1600 to 1700 mm, and the low ones at 1000 to 1100 mm.", "p": 10, "fig": 2}
+ ],
+ "notes": [
+  {"k": "reading", "t": "Not in aluminium: the bio-vacuum toilet notice, “Ladies only” and the yellow reflective stickers on the floor.", "p": 7},
+  {"k": "differs", "t": "The change note says notices 1 to 32 are now aluminium, but the list still gives MDTS-156 for number 5, the bio-vacuum toilet notice.", "p": 7}
+ ],
+ "drawings": ["TS/MC-6-4-001 alt l", "ICF/SK3-6-4-067", "ICF/SK3-6-4-063", "TRAIN18/MC/EC/AC-6-4-003"],
+ "figs": [
+  {"at": [9, 14.5, 10, 46.5, 30.6], "cap": "Where each sign goes: DTC and MC"},
+  {"at": [5, 12.5, 44, 42.8, 65.6], "cap": "Signs with Braille"},
+  {"at": [5, 55.4, 9.5, 89, 42], "cap": "Safety notices"}
  ]
 }
 ]

@@ -1,0 +1,607 @@
+[
+ {
+  "dept": "Mechanical",
+  "no": "B-2023 03 Dated: 25/02/2023",
+  "title": "Door handle set & Latch indicators arrangement replacement work in all lavatory doors",
+  "file": "CAI B-2023-03_sa13ilma.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "411f3c8ffc07cd54213e1ddf618de5242d46aad1c1bf4a172758c61ca4e6bd18",
+  "status": "other copy",
+  "skip": "same pages as our copy, which also has the two plate drawings",
+  "doc": "VB_CAI_Door_Handle_Set_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023 04",
+  "title": "Latch strengthening arrangement work in all train set lavatory doors",
+  "file": "CAI A-2023-04_zmunhxiw.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "edebe3fae463e42e3ce3d1dd488b100b6c60c49a1ba5b6da16ec2ad8f543ab12",
+  "status": "held",
+  "doc": "VB_CAI_Latch_Strengthening_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2023 05",
+  "title": "Modification of Aux. Compressor Mounting Bracket for Rakes as per Annexure-A only",
+  "file": "CAI B 2023-05_0n3ksil0.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "7cb8cac5f310c04519b93898828683736d943dc3d50f56bcf97d3e1e7e40defc",
+  "status": "held",
+  "doc": "VB_CAI_Aux_Compressor_Bracket_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023 06",
+  "title": "CAI for Drain hole provision in side wall of Vandhe Bharath Coaches",
+  "file": "CAI A-2023-06_lmjj0ilp.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "199061b92b1fafb4570b8c2bce492b501211482baa5394e701483603f80d792f",
+  "status": "held",
+  "doc": "VB_CAI_Drain_Hole_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023/12",
+  "title": "Modification sketch for Extension of footrest",
+  "file": "CAI A-2023-12_tmmygxrp.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "3a881d7d6dd3a6b7aef5432f4f28bd14b422139bd90ed8e14ccc735b303db861",
+  "status": "held",
+  "doc": "VB_CAI_Footrest_Extension_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023/08",
+  "title": "Closing of louvre of cab door in DTC of Vande Bharat, to prevent entry of outside air.",
+  "file": "CAI A-2023-08_3qd86ump.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "7294221b9a7e3041c680f570f7ae6b940b70db0299c0dfeda79ec1ad4d030aed",
+  "status": "held",
+  "doc": "VB_CAI_Cab_Door_Louvre_DTC_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023/10",
+  "title": "Improved sealing of Vande Bharat Coaches to reduce dust entry and outside Air entry",
+  "file": "CAI A-2023-12_p8ocg9l5.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "b10e62a7cc8e2c52ff58be1b700139a509a5953143287b4040faaaa25aff2874",
+  "status": "held",
+  "doc": "VB_CAI_Dust_Air_Sealing_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2023/11",
+  "title": "Closing of holes around plumbing pipeline in Underframe for modular toilet and pantry equipments.",
+  "file": "CAI B 2023-11_ke6hk2u8.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "cf943031e34140e4563af531866fe2414ac0d7521b4b3bfd4fb397b364a8b69f",
+  "status": "held",
+  "doc": "VB_CAI_Closing_Of_Holes_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023/14",
+  "title": "Improved sealing of Vande Bharat Coaches to reduce dust entry and outside air entry",
+  "file": "CAI A-2023-14_48h5wlpf.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "9fccc615cb4bee328e4b0716a873bd37509ef83951d1ba7b57ba6a9ef9ad3410",
+  "status": "held",
+  "doc": "VB_CAI_Improved_Sealing_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023/16",
+  "title": "To avoid issues with Wiper assembly on Vandhe Bharath Trainsets",
+  "file": "CAI A-2023-16_frswghtj.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "4fa7ee2c2a303c9be08adcc5c9d75d26413d7f3d7c80aeae9b1e44e9b5d4155f",
+  "status": "held",
+  "doc": "VB_CAI_Wiper_Assembly_2023"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2024/01",
+  "title": "Provision of space for parking of Serving Trolley Arrangement",
+  "file": "CAI for pantry storage area_zulbmtgz.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "7e5374ff9db2dd4b139c9c10a7d094c2f09dd4bfc452a060ee3128633a67003c",
+  "status": "held",
+  "doc": "VB_CAI_Serving_Trolley_Space_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2023 12",
+  "title": "Improved sealing of Vande Bharat Coaches to reduce dust entry and outside Air entry",
+  "file": "CAI A-2023-12_i3hdes0q.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "b10e62a7cc8e2c52ff58be1b700139a509a5953143287b4040faaaa25aff2874",
+  "status": "same as",
+  "of": "A-2023/10"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2024 02",
+  "title": "Inclusion of pre filter in Vande Bharat Pantry",
+  "file": "CAI A-2024-02_0jknvop3.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "c953907163930504d3d8cbb912c5575c4dba97afca48e87774b3537e6cd09609",
+  "status": "held",
+  "doc": "VB_CAI_Prefilter_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2024 04",
+  "title": "Provision of isolation cock in plumbing lines of FRP modular toilet.",
+  "file": "CAI A-2024-04_iu8hkovb.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "49baa88557c16283ea87d6cc702d22908c40aa7425b2d02b5ecdce051fef5931",
+  "status": "held",
+  "doc": "VB_CAI_Plumbing_Isolating_Cock_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2024 05",
+  "title": "Change of fixed polycarbonate glass to Hinged glass door for fire extinguisher",
+  "file": "CAI B-2024-05_xjlj3n48.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "0db27d5e963cb56be074857ea1060a740af928ddaa7b9b5660704ad9d91b10fa",
+  "status": "held",
+  "doc": "VB_CAI_Polycarbonate_Glass_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2024 06",
+  "title": "Installation of Acrylic cover sheet for Emergency Hammer arrgt. in Trainset coaches",
+  "file": "CAI B-2024-06_kyiy1n6m.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "0201ca4189a4d29ebb3c452d731b36f6433034556cc1362a0025f2b9c9c5acbd",
+  "status": "held",
+  "doc": "VB_CAI_Emergency_Hammer_Acrylic_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2024 10",
+  "title": "Replacement of existing door with modified door assembly with louver in Trainset coaches",
+  "file": "CAI B-2024-10_52hmw9vm.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "5ddb243b6c8413787cbf1794a1bff85e53127e376c38aafd06831d9aaf45d0e8",
+  "status": "held",
+  "doc": "VB_CAI_Modified_Door_Assembly_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2024-11",
+  "title": "Modified fixing arrangement of Driver seat (For Retro fitment)",
+  "file": "CAI B-2024-11_bti7hzfk.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "a358cffa998d2c7ae4bb820a90fb48c0d9647a90096095de47868aff8a05abed",
+  "status": "held",
+  "doc": "VB_CAI_Driver_Seat_Fixing_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "CAI B-2024-15",
+  "title": "Sliding Ramp Assembly for Wheel Chair",
+  "file": "CAI B-2024-15_l5c4oa7s.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "88fd14de1726d8531f2d0c7a6128c2c918559bf9e4efddd826af5c68533b31d9",
+  "status": "held",
+  "doc": "VB_CAI_Sliding_Ramp_Assembly_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/01 Dated : 07.07.2023",
+  "title": "Operating procedure/Instruction for ADCR in Vande Bharat Train Set rakes. REF:MD/D/Train Set/RB Contract/186G Dt.07.07.2023",
+  "file": "1 .VB_SMI_E_01_07.07.2023_7yhup8tp.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "b230a8dde5f430e67e222572e7fcc86f0a805d573f91933752d1c9d0f1584066",
+  "status": "held",
+  "doc": "VB_SMI_ADCR_Operating_2023"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/02 Dated : 12.03.2024",
+  "title": "Special drive to check VCB trip train line (BU level) for VB trainset. REF:MD/D/Train Set/RB Contract/186G Dt.12.03.2024",
+  "file": "2.VB_SMI_E_02_12.03.2024_0q1rk9o4.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "f8dbcd686b0587bce5698473c10dedd4c0e414d9a270ffa62457deb4e5b1da65",
+  "status": "held",
+  "doc": "VB_SMI_VCB_Check_Drive_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/03 Dated: 13.06.2024",
+  "title": "Incidence of failure of Power Connectors in Vande Bharat Trains. REF:PCMEs/PCEEs All Zonal Railways & RCF, ICF, MCF Dt.13.06.2024",
+  "file": "3.VB_SMI_E_03_13.06.2024_li9qjmc6.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "626099c8a7116389751f7bc1d0ac743072d5b0ece6a7758557692b6d0f1a9555",
+  "status": "held",
+  "doc": "VB_SMI_Power_Connector_Failure_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/04 Dated : 07.09.2024",
+  "title": "Instruction procedure to avoid deep discharge of battery system in Vande Bharat Trainset coaches. REF:MD/D/TrainSet/RBContract/186G Dt.07.09.2024",
+  "file": "4.VB_SMI_E_04_07.09.2024_lo9mv4x1.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "88f3557142a440ad7e338f96f08587b02f158765b159671bd0ee30a0bb2fbafb",
+  "status": "held",
+  "doc": "VB_SMI_Battery_Deep_Discharge_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/05 Dated :29.10.2024",
+  "title": "Modification in Shielding Connections of HT Cable for Train Set. REF:MD/D/Trainset/RB Contract/186G Dt.29.10.2024",
+  "file": "5.VB_SMI_E_05_29.10.2024_jrovq01d.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "c87f4a2072c0085bdf0a0c7591315a74983bc6a7f1e2c4270d45bfcbc5350a7f",
+  "status": "held",
+  "doc": "VB_SMI_Shielding_Connections_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/06 Dated :06.11.2024",
+  "title": "Instruction procedure to isolate VCB in Vande Bharat Trainset. REF:MD/D/Train Set/RB Contract/186G Dated :06.11.2024",
+  "file": "6.VB_SMI_E_06_06.11.2024_kzmg39xi.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "94c44a6de347b48988668d7b0e5431ca23b470c303ac5c8ec3c4fe05ea53266e",
+  "status": "held",
+  "doc": "VB_SMI_VCB_Isolation_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/07 Dated :14.11.2024",
+  "title": "Winter preparedness drive for Vande bharat trains. REF:MD/D/Train Set/168/RB Contract/186G Dated :14.11.2024",
+  "file": "7.VB_SMI_E_07_14.11.2024_cih3eoyf.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "43eee2f4abd8005b9c26ef47ceaa8a9160588cac0be6b336579785f3c62745d4",
+  "status": "held",
+  "doc": "VB_SMI_Winter_Preparedness_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/08 Dated :20.11.2024",
+  "title": "Implementation of CPA for VFD modification in RMPUs of VB Trainsets at User railways. REF:MD/D/Train Set/RB Contract/186G Dated :20.11.2024",
+  "file": "8.VB_SMI_E_08_20.11.2024_oti7bjpf.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "6fee61128c4c524883575285f180a3386ba08ba6df4222b1f1f54e7531b4c339",
+  "status": "held",
+  "doc": "VB_SMI_CPA_RMPU_2024"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/09 Dated:25.01.2025",
+  "title": "Instruction procedure to be followed during Coupling and De-coupling of IV coupler for VB Trainset Project. REF:MD/D/TrainSet/168/RB Contract/186G Dated:25.01.2025",
+  "file": "9.VB_SMI_E_09_25.01.2025_hktc4qfg.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "cdec45b96f40ca1660ab0137ffbc3bb659208a2b5cc9fe39c17c0b90b4d2d8c2",
+  "status": "new"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/10 Dated:28.01.2025",
+  "title": "Failure of Vande Bharat Express due to Master Controller Malfunctioning / Maintenance Instructions. REF:MD/D/TrainSet/168/RBContract/186G Dated:28.01.2025",
+  "file": "10.VB_SMI_E_10_28.01.2025_0nl5yrou.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "789ff14efb15d558aeec2b33c4c73bdec4c2a0ac9f8846e26a39c7f2bd3c6562",
+  "status": "held",
+  "doc": "VB_Master_Controller_SB_Failure_ICF9"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/11 Dated:08.02.2025",
+  "title": "Instructions to be followed for inspection of Oil in Transformer of Vande Bharat TS rakes. REF:MD/D/TrainSet/168/RBContract/186G. Dated:08.02.2025",
+  "file": "11.VB_SMI_E_11_08.02.2025_sq6u7ej5.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "de4aa8179bf470dca08d87ce068170c31fa6e75e104e4ad3d085d8e64aa787bb",
+  "status": "new"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/12 Dated:08.02.2025",
+  "title": "Operating procedure -instruction for dimming of light in VB Trainset rakes. REF:MD/D/TrainSet/RB Contract/186G. Dated:08.02.2025",
+  "file": "12.VB_SMI_E_12_08.02.2025_zl2tqwcx.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "2e4bca432256f1fa5282a7a29b8b2185a813a91b9ea799ff6b92c23d92fe78a5",
+  "status": "held",
+  "doc": "VB_SMI_Light_Dimming_2025"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/13 Dated:11.03.2025",
+  "title": "Isolation procedure for Traction prohibition in Trainset. REF:MD/D/TrainSet/168/RBContract/186G. Dated:11.03.2025",
+  "file": "13.VB_SMI_E_13_11.03.2025_q96nna90.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "d35ab233cc41c75ac10c4088e071729dc3cc783f5a15fcea569e4ca4427dc6dd",
+  "status": "held",
+  "doc": "VB_SMI_Traction_Prohibition_Isolation_2025"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/14 Dated:22.03.2025",
+  "title": "Implementation of CPA in Vande Bharat Train set rakes regarding removal of VCD foot operated switch in Driver desk. REF:MD/D/TrainSet/168/RBContract/186G. Dated:22.03.2025",
+  "file": "14.VB_SMI_E_14_22.03.2025_bur82bly.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "04ee42fe843944adfdded353306aa6a99fdce83f8bc115b4d96c858aef01cab6",
+  "status": "held",
+  "doc": "VB_CPA_VCD_Foot_Switch_Removal"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/15 Dated:26.03.2025",
+  "title": "Instruction on SUMMER PREPARDNESS DRIVE FOR FOR VANDE BHARAT TRAIN SETS RAKES. REF:MD/D/TrainSet/168/RBContract/186G. Dated:26.03.2025",
+  "file": "15.VB_SMI_E_15_26.03.2025_5o2co3u1.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "afbb585341dcfb2f8c729b80a6b4b180f2eb11e553e8f006ed02e66109ae087c",
+  "status": "held",
+  "doc": "VB_SMI_Summer_Preparedness_2025"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/16 Dated:19.04.2025",
+  "title": "Instruction for implementation procedure of direct light switch control in VB TS rakes. REF:MD/D/TrainSet/168/RBContract/186G. Dated:19.04.2025",
+  "file": "16.VB_SMI_E_16_19.04.2025_5gixoqlr.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "f1fc93b06123893317c9bce9c9ee27ff99bb2ecb5f52713735ab47807635d694",
+  "status": "new"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/17 Dated:29.04.2025",
+  "title": "One cycle check of Inspection of jumper cable provided in VB TS rakes. REF MD/D/TrainSet/168/RBContract/186G. Dated:29.04.2025",
+  "file": "17.VB_SMI_E_17_29.04.2025_mwcs9ml5.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "cbbd935949c124a3af9ce281e6bcc5e6b1449cb97cc446927dda3df89eeddde0",
+  "status": "held",
+  "doc": "VB_SMI_Jumper_Cable_Inspection_2025"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/18",
+  "title": "En-route trouble shooting procedure in VB TS Rake",
+  "file": "18.VB_SMI_E_18_v6j7jbne.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "d0a92e42a2f86f182ec0d945d6b171b37530863e657302289cac244c3e59cad6",
+  "status": "held",
+  "doc": "VB_SMI_Enroute_Troubleshooting_18"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/19 Dated:02.07.2025",
+  "title": "Instruction procedure to use digital torque wrench for IV Coupler for VB Trainset project. REF:VB/SMI/E/19 Dated:02.07.2025",
+  "file": "19.VB_SMI_E_19_02.07.2025_72h8t79k.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "659abd65ecdc47f37de1ad41edb52571adc9f9998a5a740967cece28049c9b61",
+  "status": "held",
+  "doc": "VB_SMI_Digital_TW_IV_Coupler_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "CAI B-2024-07 Dt: 24-09-2024",
+  "title": "Additional lifting pad blocks (2 Nos for each lifting pad) to be welded adjacent to the existing lifting pad in underframe.",
+  "file": "CAI B-2024-07_vi6muiqa.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "aacdf595f6b63f90d4b4136feb95251d7a1d261d87ed107e26254e76707f2f2c",
+  "status": "held",
+  "doc": "VB_CAI_Additional_Lifting_Pad_2024"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2025 01 Dt: 15.05.2025",
+  "title": "Wheel Chair Locking Handle in DTC Coaches of first 21 Rakes.",
+  "file": "CAI B-2025-01_acfugrss.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "5bf3e7a9e62e0f581db36aba33e6d40987195cec557739961fdfbd172183a322",
+  "status": "held",
+  "doc": "VB_CAI_Wheelchair_Locking_Handle_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2025 03 Dt: 21.06.2025",
+  "title": "Nose Cone Sealing Work in DTC of Vande Bharat.",
+  "file": "CAI A-2025-03_z4qakqja.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "169f827b772098dae6df5516b1b78fde3d010bdb16e30204e58dfb9c74783258",
+  "status": "held",
+  "doc": "VB_CAI_Nose_Cone_Sealing_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2025 04 Dt 18.06.2025",
+  "title": "Modification Closing Louvres in Lavatory Window.",
+  "file": "CAI A-2025-04_zrqf3mkr.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "fb7fc1ee27a890f2d28e8339d86f911b84c290e6654568dd6407c50d6a0a59d4",
+  "status": "held",
+  "doc": "VB_CAI_Closing_Of_Louvre_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2025 06 Dt: 18.07.2025",
+  "title": "Replacement of existing wash basin drain pie with modified wash basin drain pipe in Trainset coaches. Provision of Panel around the dust bin to avoid infringement.",
+  "file": "CAI A-2025-06_ovgz6fa4.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "ac7fda57909085992b3eb1421dc2c99d694f06e1ba84f827b6da9f2612261bc9",
+  "status": "held",
+  "doc": "VB_CAI_Wash_Basin_Replacement_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2025 07 Dt:25.07.2025",
+  "title": "Cut-way to be made on FRP ceiling panels and a hatch door to be installed in trainset TC coaches where VCB equipment is available but a hatch door is not provided.",
+  "file": "CAI B-2025-07_6r80y8iz.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "41939829355e528f1187888c99ad5eb5a0f928801a5285819f3757863a5689d7",
+  "status": "held",
+  "doc": "VB_CAI_Hatch_Door_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "CAI-B-2025-08 Dt;30.07.2025",
+  "title": "Provision of additional angles to prevent seepage of water from toilet area to passenger saloon area in Vande Bharat.",
+  "file": "CAI-B-2025-08_07v1mivi.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "0e06ea82793bceb6a08ea09012cd29fffc64d74a34f4db9cdadb225823ab6bbc",
+  "status": "held",
+  "doc": "VB_CAI_Toilet_Seepage_Angles_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "CAI-A-2025-09 Dt: 30.07.2025",
+  "title": "Provision of scoop inside main air duct of Vande Bharat coaches to ensure uniform distribution of. conditioned air in passen_ger saloon area.",
+  "file": "CAI-A-2025-09_85uney8v.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "20c94cd08626825ef2642fa6a7a94ea77b1f9cb884bd866aff01e009d2c14e0d",
+  "status": "held",
+  "doc": "VB_CAI_Duct_Scoop_2025"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/20 DATED 26.08.2025",
+  "title": "Implementation of Modified software logic in VB TS coaches fitted with Interlaced RMPU",
+  "file": "20.VB_SMI_E_20_26.08.2025_otmmqfh4.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "3555c73a94b3463ecf98a881f95f923aad6a4ae8e18c03580b4bb0576c1258e8",
+  "status": "new"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/21 Dated:19.09.2025",
+  "title": "Recommendation for use of Kluber oil Type GE 4 75W-90 for Gear boxes in VB Train sets",
+  "file": "21.VB_SMI_E_21_19.09.2025_qz4xqb41.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "8411ea231b5c9af7230ec2fa9567e4c7e41f8b371a89293bf31fef947ddd857c",
+  "status": "new"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/22 Dated:04.12.2025",
+  "title": "Dissolve Gas Analysis (DGA) limits for Synthetic Ester Oils used in Traction Transformer of M/s.JSTi in Vande Bharat Trainset",
+  "file": "22.VB_SMI_E_22_04.12.2025_xe50p1fo.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "7ee5d18a33f23a00fa60ed0855356a44df3797117270929ffe7f7c6cc188992b",
+  "status": "new"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2025 11 Dated 12.09.2025",
+  "title": "Signage Notice (Braille & Non Braille) Material Changed from ABS Plastic (ICF/MD/SPEC/317) To Anodized Aluminium (MMDTS 22001) For Enhanced Durability",
+  "file": "CAI B-2025-11_7un20xin.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "9ce6fe466738fc5d605acf5fd699a5ab6c867e0bad82b5a263290a5baa40139e",
+  "status": "held",
+  "doc": "VB_CAI_Signage_Aluminium_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2025 14 dated 16.10.2025",
+  "title": "Replacement of existing air duct with modified uniform cross sectional wider AC duct assemb for TS coaches",
+  "file": "CAI B-2025-14_a4qkupeg.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "8e0315fd43bd4619763a9d6da71524588a5b18348cde6c73d27bbac14f43e6b1",
+  "status": "held",
+  "doc": "VB_CAI_Air_Ducts_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2025 15 dated 16.10.2025",
+  "title": "Sealing arrangement between lC Door and sliding door pocket partition (Bristles)",
+  "file": "CAI B-2025-15_m9w5evcn.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "3a92636d4c08dd346a144fddcdc3a900f13539903438dcdbc9dd7d231e16118f",
+  "status": "held",
+  "doc": "VB_CAI_IC_Door_Periphery_Sealing_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2025 16 dated 16.10.2025",
+  "title": "Replacement of upper trim panels in VB coaches",
+  "file": "CAI B-2025-16_orcu9cg7.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "91b2efd9d7b39a88cb8e702aa0c5a1fcdddfbff84c20ec7631b15e6a2f4ebf3e",
+  "status": "held",
+  "doc": "VB_CAI_Upper_Trim_Panels_2025"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "B-2025-17 dated 16.10.2025",
+  "title": "FRP panel rectification in VB Coaches",
+  "file": "CAI B-2025-17_aqo4qumk.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "d78e0fe98ae3d27e4e4dc568e0912045e13c8060175452d44da83aae8b0dd8fe",
+  "status": "held",
+  "doc": "VB_CAI_FRP_Panel_Rectification_2025"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/23 Dated 24.12.2025",
+  "title": "Special Maintenance Instruction to avoid Water ingress in Traction motor & Maintenance of Traction motor",
+  "file": "23.VB_SMI_E_23_24.12.2025.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "f4f9d85ac17d808db8c0292793afbced078cb00d6683d145d4368ffe3a157fed",
+  "status": "new"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/24 Dated 02.04.2026",
+  "title": "Permissible limits of Metal particles in Gear case oil of traction motor in Vande Bharat TS rakes",
+  "file": "2026.04.02_ICF lt to CESE_All railways_Permissible limits of Metal particles in Gear case oil of traction motor.._bymsxduy.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "92a75ee95b994a87e53551862a5f28d71292153518ff84dd641aa502e34ba41d",
+  "status": "new"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/25 Dated 01.07.2026",
+  "title": "Improvised Isolation procedure with Pictorial illustrations for Troubleshooting Traction Prohibition due to parking brake stuck in VB TS (Applicable to Faiveley & KBI Brake systen)",
+  "file": "VB_SMI_E_25 Dated 01.07.2026_sd5y88oc.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "25fe7d9cd3baa89745d43cf2b854d4737b4ff5dd56e0a16359dc1c7d817a77f2",
+  "status": "new"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "A-2026 05",
+  "title": "Ring height increased to avoid entry of rainwater inside compartment in ICF made non-AC LHB coaches",
+  "file": null,
+  "first_seen": "2026-12-30",
+  "status": "no file",
+  "skip": "LHB coaches; only Vande Bharat for now (2026-12-30)"
+ },
+ {
+  "dept": "Electrical",
+  "no": "VB/SMI/E/26 Dated 03.09.2026",
+  "title": "Procedure for Trouble Shooting ELD faults in Vande Bharat Rakes",
+  "file": "26.VB_SMI_E_26_03.09.2026_qgucgocl.pdf",
+  "first_seen": "2026-12-30",
+  "sha256": "efdc427adbff766f6324a821c3e3d88875978a65cbdc911c1e54d21f12ffcc37",
+  "status": "held",
+  "doc": "VB_SMI_ELD_Troubleshooting_2026"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "MD/D/Bogie/41 Dt: 01.12.2025",
+  "title": "Assembly procedure for CP pin of coaches with bolster less bogies",
+  "file": "CP pin assy procedure for Kol Metro, EMU_US, VB ver-2 - lr to shops, QA - 41 dt 01-12-2025 - with all procedures_tpl828tl.pdf",
+  "first_seen": "2026-12-30",
+  "status": "no link"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "ICF/MD/SPEC-437",
+  "title": "PROTOCOL FOR TOWING VANDE BHARAT RAKE WITH A LOCOMOTIVE IN EMERGENCY CONDITIONS",
+  "file": "ICF MD SPEC 437 Rev 0_awgt015h.pdf",
+  "first_seen": "2026-12-30",
+  "status": "no link"
+ },
+ {
+  "dept": "Mechanical",
+  "no": "ICF/MD/SPEC-360",
+  "title": "AIR SPRINGS FOR 160 KMPH TRAINSETS & EMU BOGIES",
+  "file": "Spec no RDSO_CG_S_23002 Rev 01_6exacg81.pdf",
+  "first_seen": "2026-12-30",
+  "status": "no link"
+ }
+]

@@ -1,0 +1,6 @@
+Supports for floor and seats, drawing 889-10-003 (TS/DTC), sheet 2 of 2. Alteration m: items 38 to 40 added.
+| Item | Description | Qty | Ref. drawing |
+|---|---|---|---|
+| 38 | Angle | 1 | AAJ10258 |
+| 39 | Angle | 1 | AAJ10260 |
+| 40 | Angle | 1 | AAJ10261 |

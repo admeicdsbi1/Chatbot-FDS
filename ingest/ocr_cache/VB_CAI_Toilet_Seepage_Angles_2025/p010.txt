@@ -1,0 +1,6 @@
+Supports for floor and seats, drawing 893-10-002 (TS/NDTC/EC), sheet 2 of 2. Alteration k: items 30 to 32 added, item 27 (2 channels AAH10908) deleted.
+| Item | Description | Qty | Ref. drawing |
+|---|---|---|---|
+| 30 | Angle | 1 | AAJ10258 |
+| 31 | Angle | 1 | AAJ10260 |
+| 32 | Angle | 1 | AAJ10261 |

@@ -1,0 +1,11 @@
+INTEGRAL COACH FACTORY, CHENNAI-600 038. No. ICF/QMS/MDM/File/F015. Date: 30.07.2025
+# Coach Alteration Instruction B-2025/08
+1. CAI No.: B 2025-08
+2. Group: 1-0
+3. Description: Provision of additional angles to prevent seepage of water from toilet area to passenger saloon area in Vande Bharat
+4. Drawing No.: 889-10-003 'm', 890-10-003 'k', 891-10-003 'j', 893-10-002 'k', 947-10-002 'c', 948-10-002 'g'
+5. Modification: Additional angles to be welded in the locations as shown in the drawing
+6. Reason for Modification: To prevent water seepage from Lavatory to Passenger Saloon area
+7. Coaches concerned: Vande Bharat all types
+8. Implementation stage: As and when convenient for user Railways
+9. Category of CAI: B (ticked). Modifications shall be implemented by user Rlys as and when convenient

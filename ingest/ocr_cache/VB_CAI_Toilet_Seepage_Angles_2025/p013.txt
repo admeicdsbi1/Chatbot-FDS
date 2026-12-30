@@ -1,0 +1,6 @@
+Supports for floor and seats, drawing 947-10-002 (TS/DTC2), sheet 3 of 3. Detail Z: angle item 35, 350 mm, between the two 1200 mm channels; angles items 36 and 37 between the channels and the side walls. Alteration c: items 35 to 37 added.
+| Item | Description | Qty | Ref. drawing |
+|---|---|---|---|
+| 35 | Angle | 1 | AAJ10258 |
+| 36 | Angle | 1 | AAJ10260 |
+| 37 | Angle | 1 | AAJ10261 |

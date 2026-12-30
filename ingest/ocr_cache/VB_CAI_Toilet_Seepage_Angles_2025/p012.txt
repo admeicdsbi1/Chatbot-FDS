@@ -1,0 +1,1 @@
+Supports for floor and seats, drawing 947-10-002 (TS/DTC2), sheet 2 of 3. Sections and details of floor supports.

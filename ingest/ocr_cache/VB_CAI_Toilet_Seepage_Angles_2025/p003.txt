@@ -1,0 +1,10 @@
+Supports for floor and seats, drawing 889-10-003 (TS/DTC), sheet 1 of 2.
+Section K-K: angle item 39, 150 mm, between the side wall and the channel item 24.
+Notes:
+1. Stainless steel electrode of same composition as per Table-3 of RDSO/SPEC. CK-201 shall be used for welding.
+2. For weld testing preferences refer Drg. No. ICF/STD-9-0-998.
+3. For weld procedure specification refer Drg. No. ICF/STD-9-0-999.
+4. All welded joints spatters shall be ground and all sharp corners shall be rounded off.
+5. All welded joints shall be pickled and passivated before surface treatment.
+6. All sharp corners shall be rounded off.
+7. All the items to be supplied without primer.

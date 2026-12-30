@@ -1,0 +1,1 @@
+Supports for floor and seats, drawing 948-10-002, sheet 1 of 2. Added angles items 28, 29 and 30 at the toilet end (NPP end).

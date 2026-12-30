@@ -1,0 +1,1 @@
+Supports for floor and seats, drawing 947-10-002 (TS/DTC2), sheet 1 of 3. Added angles items 35, 36 and 37 beside the toilet frame, fillet weld a2.

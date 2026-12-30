@@ -1,0 +1,1 @@
+Supports for floor and seats, drawing 890-10-003 (TS/MC), sheet 1 of 2. Plan at the toilet end (NPP end): added angles items 28, 29, 30, 31 and 32, fillet weld a2. Section P-P: angle item 31.

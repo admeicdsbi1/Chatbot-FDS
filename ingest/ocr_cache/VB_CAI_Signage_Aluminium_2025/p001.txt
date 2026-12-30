@@ -1,0 +1,11 @@
+INTEGRAL COACH FACTORY, CHENNAI-600 038. No. ICF/QMS/MDM/File/F015. Date: 12.09.2025
+# Coach Alteration Instruction B-2025/11
+1. CAI No.: B-2025/11
+2. Group: 6-4
+3. Description: Signage Notice (Braille & Non Braille) Material Changed from ABS Plastic (ICF/MD/SPEC/317) To Anodized Aluminium (MMDTS 22001) For Enhanced Durability.
+4. Drawing No.: (890) TS/MC-6-4-001, alt-'l'
+5. Modification: As per Drg no. TS/MC-6-4-001, alt-'l'
+6. Reason for Modification: To improve Quality and Durability.
+7. Coaches concerned: Vande Bharat Chair Cars
+8. Implementation stage: During Maintenance
+9. Category of CAI: B (ticked). Modifications shall be implemented by user Rlys as and when convenient (POH/IOH)

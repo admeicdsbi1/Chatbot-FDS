@@ -1,0 +1,13 @@
+INTEGRAL COACH FACTORY, CHENNAI-600 038. No. ICF/QMS/MDM/File/F015. Date: 08-03-2023
+# Coach Alteration Instruction A-2023/04
+1. CAI No.: A-2023/04
+2. Group: 6-3
+3. Description: Latch strengthening arrangement work in all train set lavatory doors
+4. Drawing No.: Mentioned in Annexure-I
+5. Modification: listed in Annexure-I
+6. Reason for Modification: Due to User railways complaints / Requirement.
+7. Coaches concerned: All Train Set Coaches Except DTC.
+8. Implementation stage: Modification shall be implemented immediately
+9. Category of CAI: A (ticked). Modifications shall be implemented immediately by user Rlys.
+Instruction to be followed during replacement of Latch strengthening arrangement work as per Annexure-I.
+Copy to: Annexure-2 enclosed.
