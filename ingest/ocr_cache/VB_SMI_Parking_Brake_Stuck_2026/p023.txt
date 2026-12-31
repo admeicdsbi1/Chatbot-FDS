@@ -1,2 +1,5 @@
-# Parking brake stuck, Section C.2: mechanical isolation procedure for Knorr Bremse brake system
-1. Isolate the parking brake of the affected coach by operating the "PB RELEASE" cock provided inside the B01 panel of the middle skid in the underframe area to "isolated" position.
+# Parking brake stuck, Section C.2, KNORR-BREMSE rake: mechanical isolation procedure
+Mechanical isolation procedure for Knorr Bremse brake system, complete (PDF pages 23 to 26):
+1. KNORR-BREMSE: isolate the parking brake of the affected coach by operating the "PB RELEASE" cock provided inside the B01 panel of the middle skid in the underframe area to "isolated" position. On the Knorr B01 panel the normal position of the cock is handle VERTICAL and the isolated position is handle HORIZONTAL (the opposite of Faiveley).
+2. KNORR-BREMSE: thereafter, mechanically release the respective coach's parking brake in all the 4 axles (4 locations): pull the red release handle at the caliper unit downwards.
+Then follow the electrical isolation (Section D) and the software over-ride (Section E).

@@ -1367,7 +1367,7 @@ REGISTRY = [
         "doc_id": "VB_SMI_Parking_Brake_Stuck_2026",
         "path": os.path.join("Vande Bharat", "SMI VB-SMI-E-25 parking brake stuck 01.07.2026.pdf"),
         "doc_type": "special_maintenance_instruction",
-        "title": "VB/SMI/E/25: Isolation Procedure for Traction Prohibition due to Parking Brake Stuck in Vande Bharat Trainset (Faiveley and Knorr-Bremse)",
+        "title": "VB/SMI/E/25: Parking Brake Stuck in Vande Bharat (Faiveley and Knorr-Bremse): Isolation Procedure for Traction Prohibition",
         "source": "ICF VB/SMI/E/25, 01.07.2026",
         "system": "VB",
         "default_oem": None,

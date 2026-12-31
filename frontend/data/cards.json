@@ -146,7 +146,7 @@
    "dt": "2025-09-19"
   },
   "VB_SMI_Parking_Brake_Stuck_2026": {
-   "t": "VB/SMI/E/25: Isolation Procedure for Traction Prohibition due to Parking Brake Stuck in Vande Bharat Trainset (Faiveley and Knorr-Bremse)",
+   "t": "VB/SMI/E/25: Parking Brake Stuck in Vande Bharat (Faiveley and Knorr-Bremse): Isolation Procedure for Traction Prohibition",
    "u": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-25%20parking%20brake%20stuck%2001.07.2026.pdf",
    "n": "VB/SMI/E/25",
    "dt": "2026-07-01"
@@ -8886,7 +8886,7 @@
    ],
    "library": {
     "documents": 7,
-    "passages": 27
+    "passages": 29
    }
   },
   "VB-5.8": {
