@@ -1,0 +1,8 @@
+# CPA-MAE675UV2-101: material and tools
+|S. No.|Code|Description|Qty/Asm.|Remarks|
+|---|---|---|---|---|
+|1|A-A675UV2-205640|Support angle, cyclonic filter - OB duct - TM|1|Same for all ducts|
+|2|200401610|Fevibond rubber adhesive 90 ml|1||
+|3|62030000003|Sealing tape 226-3010, CR adhesive|0.6 m||
+|4|523173080001|Do not spray water - warning sticker|1|Stick to all cyclonic filter areas|
+Tool: spanner for M6 bolt.

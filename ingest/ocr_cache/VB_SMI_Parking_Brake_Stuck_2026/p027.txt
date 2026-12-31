@@ -1,0 +1,3 @@
+# Parking brake stuck, Section D: electrical isolation procedure
+To electrically isolate the parking brake, change the position of the Parking Brake Isolation Switch ("PB ISO") provided on the CRW (Cab Rear Wall) panel of the occupied cab from "NORMAL" to "ISO".
+Note: Once the PB ISO switch is changed to ISO mode, all staff pertaining to train operation should monitor the DDU for any further PB stuck.

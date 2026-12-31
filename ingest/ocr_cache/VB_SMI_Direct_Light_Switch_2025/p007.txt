@@ -1,0 +1,3 @@
+# CAI for DLL & IDLL circuit: NDTC coaches (continued)
+Steps 5 to 9 are the same as for MC coaches.
+10. For DLL switch connection: ECC TB 70-X01 terminal no. 6 to DLL switch, 1.5 sqmm cable (cable no. 062001.718), and ECC TB 70-X02 terminal no. 4 to DLL switch, 1.5 sqmm cable (cable no. 101051.700).

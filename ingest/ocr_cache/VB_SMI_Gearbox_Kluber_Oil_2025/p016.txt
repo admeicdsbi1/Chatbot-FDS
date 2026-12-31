@@ -1,0 +1,2 @@
+# Field test procedure
+Goal: lower total cost of ownership and CO2 footprint by a longer oil change interval (250,000 km to 1,200,000 km). Two trains, two gearboxes in each. Reference sample of fresh oil and after the first oil exchange, then samples at 300,000, 600,000 and 800,000 km.

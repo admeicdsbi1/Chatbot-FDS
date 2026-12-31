@@ -1,0 +1,2 @@
+# Resistance to ageing, total acid number (oil maker's chart)
+Oxidation test 312 h, 95 deg C: TAN increase of Klubersynth +0.02, competitor A +0.42, competitor B +1.52 mg KOH/g. Comment: a high total acid number is caused by oxidation and leads to corrosion and damage of internal parts of the gear case.

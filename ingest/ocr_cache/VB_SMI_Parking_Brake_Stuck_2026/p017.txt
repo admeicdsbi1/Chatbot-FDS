@@ -1,0 +1,1 @@
+6. After identifying the affected coach(es), inspect the "PARKING BRAKE" MCB in the ECC/CRW panel of the respective coach and verify that it is in the healthy (ON) condition. (MCB label in the photo: PARKING BRAKE =072-F01.)

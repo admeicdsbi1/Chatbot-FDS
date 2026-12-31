@@ -1,0 +1,8 @@
+INTEGRAL COACH FACTORY, CHENNAI. No. MD/D/TrainSet/168/RBContract/186G. VB/SMI/E/11, Dt: 08.02.2025. To: PCMEs of all Zonal Railways
+# VB/SMI/E/11: Instructions to be followed for inspection of Oil in Transformer of Vande Bharat TS rakes
+Ref: M/s Medha lt. no. MAE675UV2:ICF:0495:2025 dt. 03.02.2025
+M/s Medha has submitted the revised maintenance manual for the Traction Transformer of M/s JSTI make for the VB trainset project. Based on it, the instruction to be followed for inspection of oil in the transformer is detailed below.
+# Cooling system concept of Transformer of VB rakes
+The transformer assembly is cooled by one cooler fed with oil by an oil pump. The cooler is equipped with two motor fans, sucking air through the radiator and blowing air on the bottom side of the carbody. The cooling assembly can be isolated by two isolating valves DN80. This makes it possible to change the cooler by limiting the draining of oil to the volume of these parts.
+Motor pump set: the immersion type pump which ensures the flow of the oil starts as soon as the railcar is powered up. Oil pump flow is greater than 35 m3/h into the coolers. The oil pump is supplied with 415 V three-phase 50 Hz, directly connected to the train inside the terminal box.
+Valves: drawing with valves 01 to 05 marked on the transformer.

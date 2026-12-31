@@ -1,0 +1,1 @@
+Note: in the second/further instances the "At Least One Parking Brake Applied in Rake - Traction Prohibited" message will NOT be displayed, and the "Min. 1 PB Applied" lamp on the driver's desk panel will NOT be glowing. Electrical isolation need not be repeated as it is already isolated in the first case.

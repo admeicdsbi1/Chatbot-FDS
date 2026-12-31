@@ -1,0 +1,2 @@
+7. If the "PARKING BRAKE" MCB of the identified coach is found in the tripped (OFF) condition, restore the MCB to the ON position and thereafter operate the "PB RELEASE SW" on the CRW panel of the occupied cab. If traction is enabled (Vmax: 160) then proceed for normal operation.
+If traction is still not permitted or if unable to reset the PB MCB, then follow the mechanical isolation procedure at Section C as per the brake system (FTIL/KB), followed by the electrical isolation procedure at Section D and the software override procedure at Section E.

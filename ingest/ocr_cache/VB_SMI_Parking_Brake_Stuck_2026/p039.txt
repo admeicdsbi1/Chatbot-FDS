@@ -1,0 +1,2 @@
+Bogie Isolation Cock in Knorr Bremse make brake system: normal state vertical, isolated state horizontal.
+Each parking brake is to be checked whether it is applied. Troubleshoot the PB stuck issue in the defective coach from Step 6 of Section B onwards. Follow the mechanical isolation procedure as in Section C and the electrical isolation procedure as in Section D.

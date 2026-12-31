@@ -1,0 +1,1 @@
+3. Vmax: 160 will be displayed and the parking brake legend will be updated in the BU status screen. Normal train operation can be resumed. PB status on the DDU will continue to display in red. Make necessary entry in the fault data log book for further rectification at depot.

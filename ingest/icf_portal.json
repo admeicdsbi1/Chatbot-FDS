@@ -277,7 +277,8 @@
   "file": "9.VB_SMI_E_09_25.01.2025_hktc4qfg.pdf",
   "first_seen": "2026-12-30",
   "sha256": "cdec45b96f40ca1660ab0137ffbc3bb659208a2b5cc9fe39c17c0b90b4d2d8c2",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_IV_Coupler_Coupling_2025"
  },
  {
   "dept": "Electrical",
@@ -296,7 +297,8 @@
   "file": "11.VB_SMI_E_11_08.02.2025_sq6u7ej5.pdf",
   "first_seen": "2026-12-30",
   "sha256": "de4aa8179bf470dca08d87ce068170c31fa6e75e104e4ad3d085d8e64aa787bb",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Transformer_Oil_Inspection_2025"
  },
  {
   "dept": "Electrical",
@@ -345,7 +347,8 @@
   "file": "16.VB_SMI_E_16_19.04.2025_5gixoqlr.pdf",
   "first_seen": "2026-12-30",
   "sha256": "f1fc93b06123893317c9bce9c9ee27ff99bb2ecb5f52713735ab47807635d694",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Direct_Light_Switch_2025"
  },
  {
   "dept": "Electrical",
@@ -464,7 +467,8 @@
   "file": "20.VB_SMI_E_20_26.08.2025_otmmqfh4.pdf",
   "first_seen": "2026-12-30",
   "sha256": "3555c73a94b3463ecf98a881f95f923aad6a4ae8e18c03580b4bb0576c1258e8",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Interlaced_RMPU_Logic_2025"
  },
  {
   "dept": "Electrical",
@@ -473,7 +477,8 @@
   "file": "21.VB_SMI_E_21_19.09.2025_qz4xqb41.pdf",
   "first_seen": "2026-12-30",
   "sha256": "8411ea231b5c9af7230ec2fa9567e4c7e41f8b371a89293bf31fef947ddd857c",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Gearbox_Kluber_Oil_2025"
  },
  {
   "dept": "Electrical",
@@ -482,7 +487,8 @@
   "file": "22.VB_SMI_E_22_04.12.2025_xe50p1fo.pdf",
   "first_seen": "2026-12-30",
   "sha256": "7ee5d18a33f23a00fa60ed0855356a44df3797117270929ffe7f7c6cc188992b",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Transformer_DGA_Limits_2025"
  },
  {
   "dept": "Mechanical",
@@ -541,7 +547,8 @@
   "file": "23.VB_SMI_E_23_24.12.2025.pdf",
   "first_seen": "2026-12-30",
   "sha256": "f4f9d85ac17d808db8c0292793afbced078cb00d6683d145d4368ffe3a157fed",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Traction_Motor_Water_Ingress_2025"
  },
  {
   "dept": "Electrical",
@@ -550,7 +557,8 @@
   "file": "2026.04.02_ICF lt to CESE_All railways_Permissible limits of Metal particles in Gear case oil of traction motor.._bymsxduy.pdf",
   "first_seen": "2026-12-30",
   "sha256": "92a75ee95b994a87e53551862a5f28d71292153518ff84dd641aa502e34ba41d",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Gear_Oil_Metal_Limits_2026"
  },
  {
   "dept": "Electrical",
@@ -559,7 +567,8 @@
   "file": "VB_SMI_E_25 Dated 01.07.2026_sd5y88oc.pdf",
   "first_seen": "2026-12-30",
   "sha256": "25fe7d9cd3baa89745d43cf2b854d4737b4ff5dd56e0a16359dc1c7d817a77f2",
-  "status": "new"
+  "status": "held",
+  "doc": "VB_SMI_Parking_Brake_Stuck_2026"
  },
  {
   "dept": "Mechanical",

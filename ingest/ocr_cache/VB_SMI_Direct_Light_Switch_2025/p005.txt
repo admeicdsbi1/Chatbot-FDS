@@ -1,0 +1,22 @@
+# CAI for DLL & IDLL circuit: DTC coaches (CRW panel)
+1. In CRW panel 70-X14 TB (110V DC BD) terminal no. 3, cable no. 101011.702 for DLL2 +VE to be removed.
+2. In CRW panel 70-X14 TB (110V DC BD) terminal no. 7, cable no. 101013.702 for DLL2 -VE to be removed.
+3. In CRW panel 70-X15 TB (110V DC BN) terminal no. 3, cable no. 101037.701 for IDLL2 +VE to be removed.
+4. In CRW panel 70-X15 TB (110V DC BN) terminal no. 7, cable no. 101039.701 for IDLL2 -VE to be removed.
+5. The removed DLL2 cable from 70-X14 TB terminal no. 3 to be connected in 70-X15 TB terminal no. 3; now the cable number for DLL2 is 101037.701.
+6. The removed DLL2 cable from 70-X14 TB terminal no. 7 to be connected in 70-X15 TB terminal no. 7; now the cable number for DLL2 is 101039.701.
+7. The removed IDLL2 cable from 70-X15 TB terminal no. 3 to be connected in 70-X14 TB terminal no. 3; now the cable number for IDLL2 is 101011.702.
+8. The removed IDLL2 cable from 70-X15 TB terminal no. 7 to be connected in 70-X14 TB terminal no. 7; now the cable number for IDLL2 is 101013.702.
+9. DWL4 light connected in DLL12 L+, L- to be removed and connected in IDLL12 EL+, EL-.
+10. DLL switch to be provided for dimming the lights during night time. For location of DLL switch drg. no. 889-7-2-003 Alt-b and harness for DLL switch drg. no. 329-7-0-055 Alt-a to be followed.
+11. For DLL switch: CRW TB 70-X06 terminal no. 98 to DLL switch, 1.5 sqmm cable (cable no. 061001.718), and CRW TB 70-X19 terminal no. 4 to DLL switch, 1.5 sqmm cable (cable no. 101051.700).
+# CAI for DLL & IDLL circuit: MC coaches (ECC panel)
+1. In ECC panel 70-X16 TB (110V DC BD) terminal no. 3, cable no. 101011.702 for DLL2 +VE to be removed.
+2. In ECC panel 70-X16 TB (110V DC BD) terminal no. 7, cable no. 101013.702 for DLL2 -VE to be removed.
+3. In ECC panel 70-X06 TB (110V DC BN) terminal no. 4, cable no. 101037.701 for IDLL2 +VE to be removed.
+4. In ECC panel 70-X06 TB (110V DC BN) terminal no. 8, cable no. 101039.701 for IDLL2 -VE to be removed.
+5. The removed DLL2 cable "from 70-x14 tb" terminal no. 3 to be connected in "70-x15 tb" terminal no. 4; now the cable number for DLL2 is 101037.701.
+6. The removed DLL2 cable "from 70-x14 tb" terminal no. 7 to be connected in "70-x15 tb" terminal no. 8; now the cable number for DLL2 is 101039.701.
+7. The removed IDLL2 cable "from 70-x15 tb" terminal no. 4 to be connected in "70-x14 tb" terminal no. 3; now the cable number for IDLL2 is 101011.702.
+8. The removed IDLL2 cable "from 70-x15 tb" terminal no. 8 to be connected in "70-x14 tb" terminal no. 7; now the cable number for IDLL2 is 101013.702.
+(Transcriber's note: for MC, TC and NDTC the letter names the terminal blocks 70-X16 and 70-X06 in steps 1-4 but 70-x14 and 70-x15 in steps 5-8. Confirm the block with ICF before wiring.)

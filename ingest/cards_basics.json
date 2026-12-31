@@ -73,7 +73,11 @@
    "cite": [{"s": "hb", "p": [20, 64]}, {"s": "wp", "a": "Gear", "u": "https://en.wikipedia.org/wiki/Gear"}],
    "schedule": [{"g": "^Traction Gearbox$", "pages": [4, 6]}, {"g": "^Traction Gearbox \\(MC\\)"}],
    "troubleshooting": ["GEAR DRIVE"],
-   "safety": []
+   "safety": [
+    {"d": "VB_TSA_Gearbox_Manual_2025", "find": "Driving on flooded track sections is not permitted", "x": "Maker's manual: no running on flooded track; a flooded drive needs the maker's inspection before service"},
+    {"d": "VB_SMI_Gearbox_Kluber_Oil_2025", "x": "Gear oil: only Klüber GE 4 75W-90 (2025)"},
+    {"d": "VB_SMI_Gear_Oil_Metal_Limits_2026", "x": "Limits of metal and water in the gear oil (2026)"}
+   ]
   },
   "VB-4.14": {
    "short": "Auxiliary converter",
@@ -148,6 +152,7 @@
    "safety": [
     {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "EP stuck brake will be detected", "x": "En route: brake detected stuck"},
     {"d": "VB_SMI_Enroute_Troubleshooting_18", "find": "Parking brake Applied", "x": "En route: parking brake detected applied"},
+    {"d": "VB_SMI_Parking_Brake_Stuck_2026", "x": "Parking brake stuck: isolate and release by hand, Faiveley and Knorr-Bremse (2026)"},
     {"d": "VB_Caliper_AirSpring_Height_Clarification_2024", "x": "Measuring the brake caliper mounting surface (clarification)"}
    ]
   },

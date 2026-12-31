@@ -1,0 +1,9 @@
+# Transformer oil valves and oil level monitoring
+Two DN32 valves are arranged at the top (4) and at the opposite side of the tank (5), allowing the oil to be filtered through a treatment device. The valves are used for oil sampling, as well as for filling/draining the transformer. Three isolating valves DN80 (1, 2, 3) isolate the cooling circuit.
+Oil level monitoring: the oil level indicator is a graduated glass on the oil expansion tank. Based on oil expansion, the level of the oil expansion tank is directly related to oil temperature. To check the good quantity of oil in the transformer, compare the temperature from the oil level indicator with the oil temperature (or ambient temperature if the transformer has been resting for a long time): it should be the same. Make sure that the transformer is horizontal and the oil level indicator is at eye level when reading the oil temperature.
+# I. Oil level checking of transformer
+1. Transformer should be perfectly horizontal to get correct value.
+2. Use a laser thermometer on the tank to get temperature of oil.
+3. Compare oil level with oil temperature (or ambient temperature if not available and transformer at rest).
+4. If the temperature differs by more than 10 deg C, look for leaks, visually check the transformer appearance such as weld accessories and connections.
+Note: If leakage is found, follow the fault finding instructions and diagnostic methods at "II".

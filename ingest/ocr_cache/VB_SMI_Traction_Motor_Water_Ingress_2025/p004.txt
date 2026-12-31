@@ -1,0 +1,14 @@
+# IM-420 Rev 4.2, 27.15 Cleaning of Air filter of Traction motor Duct
+The air filter needs to be cleaned with air jet pressure of 1-2 kg/cm2 in the reverse air flow direction. Once cleaned with air, the same has to be repeated with surf water, plain water and again with air. The air filter should be used only after it is completely dry; any moisture left in the filter will attract dust and the filter may choke quickly.
+27.16 Maintenance schedule: the filter should be cleaned once in every 45 days. Replace the filter after 1.5 years of usage.
+# IM-420 Rev 4.2, 27.17 Cleaning of Cyclonic Filter
+With every external cleaning of the train or every 6 months:
+|Inspection type|Necessary action|
+|---|---|
+|Visual inspection of the mounting hardware, check for any missing screws|Replace the missing mounting hardware if any|
+|Visual inspection to assure the unobstructed access and exit of the air|If necessary, remove foreign objects which might obstruct the air flow (e.g. leaves, plastic bags, pollen)|
+|No deposits should be in the lower drain holes|Remove deposits using an adequate and soft brush. If required, use pressurized air and wet cloth to clean|
+|If dust is accumulated on cyclonic filter and it is sticky|Use isopropanol 50-70% and clean the filter with a cloth|
+|Damages, e.g. caused by stone impact|Retouch/renew paint, replace the filter|
+Do: if dust is accumulated on the cyclonic filter and it is sticky, use isopropanol 50-70% and clean the filter with a cloth.
+Don't: do not spray the water jet directly onto the cyclonic filter. During daily rake washing from the outside, ensure the filter does not get wet (do not use a water spray on the filter).

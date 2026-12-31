@@ -1,0 +1,11 @@
+B. Jet washing of cyclonic filters: intense jet wash is being done for cyclonic filter cleaning at user railways. Cyclonic filters are designed to hold the rainwater and shower wash of the train, not direct jet washes. SD 860 for maintenance of the cyclonic filter clearly states cleaning by use of isopropyl alcohol 50-70% and a cloth.
+# II. Corrective action plan against water in traction motors
+A. By Railways, the following PRECAUTIONS shall be followed by all railways:
+1. Take proper care by sealing of motor inlets while transportation and storage of bogies.
+2. Use the transportation locks for transit of bogie with traction motor.
+3. Avoid jet wash completely and use only isopropyl alcohol 50-70% and cloth to clean the cyclonic filter.
+4. The updated maintenance manual for the cleaning procedure of the air filter of the traction motor duct is enclosed (IM-420 Rev 4.2 pg. 1456-1457) for reference and follow up.
+B. By Medha, at user railways in all VB TS rakes:
+1. Warning sticker on coaches as per B-A675UV2-231747 against washing of cyclonic filters using jet wash.
+2. Increase the flange inside the base of the cyclonic filter to provide additional margin for stopping water entry, as per CPA-MAE675UV2-101.
+All Railways maintaining Vande Bharat rakes shall follow the above precautions and shall permit M/s Medha to carry out the CPA and provision of warning stickers.

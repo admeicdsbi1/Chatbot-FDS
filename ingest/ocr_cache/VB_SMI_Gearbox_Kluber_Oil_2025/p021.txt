@@ -1,0 +1,2 @@
+# Klubersynth GE 4 75W90 compared with other 75W90 oils: shear stability (oil maker's chart)
+VKA shear stability test, 60 deg C, DIN 51350-6. After 20 hours the viscosity of Klubersynth stays near 100%, that of competitor oils A and B falls to about 90-92%. Comment: low shear stability results in higher wear of gear teeth and may damage the bearings of the gear case.

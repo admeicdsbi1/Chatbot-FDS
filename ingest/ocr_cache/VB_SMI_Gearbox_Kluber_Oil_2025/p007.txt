@@ -1,0 +1,21 @@
+# Technical comparison: Servo Syngear 75 W 90 LL and Klubersynth GE 4 75 W 90
+|Parameter|IOCL Servo Syngear 75W-90 LL|Klubersynth GE 4 75 W 90|Remark in the document|
+|---|---|---|---|
+|Kinematic viscosity at 100 deg C, cSt|15.9|18|Higher viscosity at elevated temperature indicates better film stability|
+|Kinematic viscosity at 40 deg C, cSt|98.82|130|Higher viscosity at ambient temperature indicates better film stability|
+|Viscosity index|172|150 or more|Comparable|
+|Flash point, deg C|206|210 or more|Higher flash point indicates better safety|
+|Pour point, deg C|-51|-42 or less|Both satisfy SAE 75W90|
+|TAN, mg KOH/g|2.7|2.35|Higher TAN indicates higher chances of corrosion|
+|Foaming|0/0, 20/0, 0/0|15% or less|Comparable|
+|Service temperature, deg C|-40 to 150|-40 to 150|Both satisfy 75W90|
+|FZG failure load stage|12 pass|14 or more|Higher load stage indicates better load carrying ability|
+|Micro pitting load stage|GFT > 10|10 or more|Higher protection against micro pitting|
+|Rolling bearing test, wear of cage|68.5 mg|200 mg or less|Within limit|
+|Rolling bearing test, wear of rolling elements|6.0 mg|30 mg or less|Within limit|
+|Weld load|450 kg|3000 N or more|Both satisfy the specification|
+|NBR seal, volume change|2%|1.13%|The lower the change, the higher the seal life|
+|NBR seal, Shore A hardness change|5%|1.50%||
+|NBR seal, tensile strength change|1% (Indian Oil's own sheet says -14%)|-9.65%||
+|NBR seal, elongation rupture change|-62%|-35.70%||
+|FPM seal, 130 deg C|0%, 2%, 3%, -45%|To be tested||

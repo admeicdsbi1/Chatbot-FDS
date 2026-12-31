@@ -133,6 +133,24 @@
    "n": "VB/SMI/E/18",
    "dt": ""
   },
+  "VB_SMI_Gear_Oil_Metal_Limits_2026": {
+   "t": "VB/SMI/E/24: Permissible Limits of Metal Particles in Gear Case Oil of the Traction Motor in Vande Bharat Trainset Rakes",
+   "u": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-24%20gear%20case%20oil%20metal%20limits%2002.04.2026.pdf",
+   "n": "VB/SMI/E/24",
+   "dt": "2026-04-02"
+  },
+  "VB_SMI_Gearbox_Kluber_Oil_2025": {
+   "t": "VB/SMI/E/21: Use of Kluber Oil Type GE 4 75W-90 for Gear Boxes in Vande Bharat Trainsets",
+   "u": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-21%20gearbox%20Kluber%20oil%2019.09.2025.pdf",
+   "n": "VB/SMI/E/21",
+   "dt": "2025-09-19"
+  },
+  "VB_SMI_Parking_Brake_Stuck_2026": {
+   "t": "VB/SMI/E/25: Isolation Procedure for Traction Prohibition due to Parking Brake Stuck in Vande Bharat Trainset (Faiveley and Knorr-Bremse)",
+   "u": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-25%20parking%20brake%20stuck%2001.07.2026.pdf",
+   "n": "VB/SMI/E/25",
+   "dt": "2026-07-01"
+  },
   "VB_SMI_Summer_Preparedness_2025": {
    "t": "VB/SMI/E/15: Instruction on Summer Preparedness for Vande Bharat Trainset",
    "u": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Instruction%20on%20summer%20preparedness.pdf",
@@ -156,6 +174,12 @@
    "u": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/VCB%20isolation%20VB_SMI_E_06_06.11.2024.pdf",
    "n": "VB/SMI/E/06",
    "dt": "2024-11-06"
+  },
+  "VB_TSA_Gearbox_Manual_2025": {
+   "t": "TSA: Operating Manual Traction Gearbox GKD 1-52-372C, Vande Bharat (TSA025067, Edition G)",
+   "u": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/TSA%20traction%20gearbox%20manual%20TSA025067-G%20%28March%202025%29.pdf",
+   "n": "TSA025067-G",
+   "dt": "2025-03"
   },
   "VB_Thermal_Imaging_Guidelines_2024": {
    "t": "Railway Board: Guidelines for Thermal Imaging of Vande Bharat Coaches",
@@ -3152,8 +3176,8 @@
     }
    ],
    "library": {
-    "documents": 10,
-    "passages": 75
+    "documents": 13,
+    "passages": 478
    }
   },
   "VB-4.3": {
@@ -4851,8 +4875,8 @@
     }
    ],
    "library": {
-    "documents": 16,
-    "passages": 118
+    "documents": 20,
+    "passages": 371
    }
   },
   "VB-5.4": {
@@ -5171,10 +5195,26 @@
      ]
     }
    ],
-   "safety": [],
+   "safety": [
+    {
+     "d": "VB_TSA_Gearbox_Manual_2025",
+     "p": 49,
+     "x": "Maker's manual: no running on flooded track; a flooded drive needs the maker's inspection before service"
+    },
+    {
+     "d": "VB_SMI_Gearbox_Kluber_Oil_2025",
+     "p": 1,
+     "x": "Gear oil: only Klüber GE 4 75W-90 (2025)"
+    },
+    {
+     "d": "VB_SMI_Gear_Oil_Metal_Limits_2026",
+     "p": 1,
+     "x": "Limits of metal and water in the gear oil (2026)"
+    }
+   ],
    "library": {
-    "documents": 11,
-    "passages": 53
+    "documents": 14,
+    "passages": 306
    }
   },
   "VB-4.14": {
@@ -7844,8 +7884,8 @@
     }
    ],
    "library": {
-    "documents": 21,
-    "passages": 155
+    "documents": 22,
+    "passages": 157
    }
   },
   "VB-4.10": {
@@ -8834,14 +8874,19 @@
      "x": "En route: parking brake detected applied"
     },
     {
+     "d": "VB_SMI_Parking_Brake_Stuck_2026",
+     "p": 1,
+     "x": "Parking brake stuck: isolate and release by hand, Faiveley and Knorr-Bremse (2026)"
+    },
+    {
      "d": "VB_Caliper_AirSpring_Height_Clarification_2024",
      "p": 1,
      "x": "Measuring the brake caliper mounting surface (clarification)"
     }
    ],
    "library": {
-    "documents": 6,
-    "passages": 25
+    "documents": 7,
+    "passages": 27
    }
   },
   "VB-5.8": {

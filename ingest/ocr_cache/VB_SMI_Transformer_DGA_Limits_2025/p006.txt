@@ -1,0 +1,12 @@
+# DGA of synthetic ester transformer oil: Table 2, monitoring frequency and action, example with ethylene (C2H4)
+|Scenario|Ethylene (C2H4), ppm|Periodic monitoring frequency|Action required|
+|---|---|---|---|
+|Case 1|Measured value < 325|-|No action|
+|Case 2|3359 > measured value > 325|3 months|Needs periodic monitoring|
+|Case 3 (over previous reading)|3359 > measured value > 325, linear increase over previous measured value|3 months|Needs periodic monitoring|
+|Case 3 (over previous reading)|3359 > measured value > 325, significant or sudden increase over previous measured value|1 month|Internal inspection of core coil is envisaged for ethylene and acetylene. For other gases, action to be decided by OEM and user jointly.|
+|Case 4 (over previous reading)|Measured value > 3359, linear increase over previous measured value|1 month|Internal inspection of core coil assembly is envisaged for ethylene and acetylene and (or) suggested by OEM.|
+|Case 4 (over previous reading)|Measured value > 3359, significant or sudden increase over previous measured value|1 month|Internal inspection of core coil assembly is envisaged.|
+|Not applicable over previous reading|Cumulative H2+CH4+C2H4+C2H6+C2H2 > 7147 ppm|-|Pre failure condition of the transformer; to be reported to OEM for detailed analysis and further actions.|
+Similarly, for other gases the above criteria need to be considered in association with Table 1.
+Note: If the BDV and other significant values are beyond the limits in the O&M manual of the OEM, then immediate action is required irrespective of the DGA values.

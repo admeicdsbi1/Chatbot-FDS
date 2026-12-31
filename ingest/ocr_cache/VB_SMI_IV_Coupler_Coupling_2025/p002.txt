@@ -1,0 +1,8 @@
+# Annexure-A: Key notes for IV coupler de-coupling and coupling
+Fig. 1: IV couplers mounting arrangement in end-wall: hood with two M6 hood fixing points (top and bottom), nylon washer, captive hood fastening, module receptacle; M6 screw 4 Nm.
+1. While connecting or disconnecting the jumper cable assembly, make sure that the mounting screws (M6) are uniformly removed/tightened from the socket (i.e. both top and bottom fixing screws shall be tightened gradually together). It should not happen that one screw is fully tightened while the other one is kept loose.
+2. While plugging or unplugging the jumper cable assembly (hood and socket) apply even force on the HOOD.
+3. Use proper tools for mating and de-mating of IV couplers.
+4. During the recommended periodic maintenance schedule and after every decoupling and coupling, check the condition of the nylon washer, the M6 screw on the hood side and the gasket/rubber O-ring at the base panel side. If any damage/abnormality is observed, replace the nylon washer/M6 screw/gaskets/rubber O-rings immediately to avoid slackness and subsequent electrical failure.
+5. Tightness of the screws to 4 Nm torque shall be ensured.
+6. Once IV coupler assemblies are disconnected from the coach, secure the jumper cable assemblies by using cable ties to avoid any damage to the cables. It shall also be ensured that water does not enter the socket and hood, by using dummy covers / polythene covers or any other suitable method.

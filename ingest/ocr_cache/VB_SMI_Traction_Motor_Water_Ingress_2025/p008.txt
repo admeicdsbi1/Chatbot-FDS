@@ -1,0 +1,2 @@
+# CPA-MAE675UV2-101: fixing procedure of the cyclonic filter support angle
+Unscrew the support angle mounting hardware. Stick the gasket to the sidewall duct. Replace the support angle for the cyclonic filter with the updated revision (same for all TM ducts). Stick the gasket to the support angle.

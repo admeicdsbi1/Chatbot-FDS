@@ -1,0 +1,2 @@
+In RDM mode the DDU display MIGHT NOT WORK. In that case the PB stuck has to be identified by physically checking all the parking brakes in the rake, for which holding brakes are to be released by isolating the Bogie Isolation Cock (BIC) of the respective coach.
+Bogie Isolation Cock in Faiveley make brake system: normal state horizontal, isolated state vertical.

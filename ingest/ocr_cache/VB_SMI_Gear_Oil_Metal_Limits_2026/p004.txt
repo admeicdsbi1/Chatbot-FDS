@@ -1,0 +1,23 @@
+# Gear case oil limits: typical wear elements (indicators for wear), ppm
+|Element|Symbol|Limit (ppm)|
+|---|---|---|
+|Iron|Fe|< 490|
+|Chromium|Cr|< 15|
+|Nickel|Ni|< 17|
+|Molybdenum|Mo|< 14|
+|Copper (a)|Cu|< 100|
+|Zinc (a)|Zn|< 100|
+# Gear case oil limits: typical contamination elements, ppm
+|Element|Symbol|Limit (ppm)|
+|---|---|---|
+|Aluminium (e)|Al|< 60|
+|Magnesium (e)|Mg|< 25|
+|Calcium|Ca|< 25|
+|Silicon (f)|Si|< 60|
+|Lead|Pb|< 5|
+|Tin|Sn|< 9|
+|Natrium (sodium)|Na|< 25|
+# Gear case oil condition: viscosity, water, acid number, purity, additives
+Dynamic viscosity at 40 deg C and at 100 deg C: change within +/-20% of a fresh oil sample. Water content < 0.3% (normal operating conditions; under test conditions the limit can be increased to approx. 1%). Total acid number (TAN) < 2 mg KOH/g, compared with a fresh oil sample. Recommended minimum purity class to ISO 4406: 22/19/16.
+Additive elements, change against a fresh oil sample: sulphur +10%/-30%; phosphorous, lead, boron, calcium, zinc, tin, silicon, magnesium and molybdenum +/-10%.
+Footnotes: (a) Only a wear element in gearboxes with roller bearings with brass cage; zinc will appear only in combination with copper, otherwise a pollution element or an ingredient of assembly consumables. (e) Not a typical wear element in a traction gearbox. (f) Silicon is a foreign particle, but can also be used as an additive against foaming.

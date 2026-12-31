@@ -1,0 +1,4 @@
+2. Identify the defective coach. The PB pictogram in the defective coach(es) will be BLACK/RED.
+3. Troubleshoot the PB stuck issue in the defective coach from Step 5 of Section B onwards.
+4. Follow the mechanical isolation procedure as in Section C.
+5. Follow the software over-ride procedure as in Section E.

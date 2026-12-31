@@ -1,0 +1,2 @@
+# Field test: cost savings (SBB)
+Bogie maintenance interval 2.4 million km, one oil change during the bogie period. The oil maker calculates 1,670 litres of oil and 186 hours of labour saved per year, 37,185 CHF per year, 77% of the total cost.

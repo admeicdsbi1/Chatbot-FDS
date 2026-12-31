@@ -123,6 +123,8 @@ def library():
         path = os.path.join(DOCUMENTS_ROOT, os.path.normpath(e["path"]))
         if os.path.exists(path):
             sha.setdefault(P._sha256(path), e["doc_id"])
+        if e.get("cut_from_sha256"):       # we hold ICF's file split into parts
+            sha.setdefault(e["cut_from_sha256"], e["doc_id"])
         n = number(e.get("letter_no") or "")
         if n:
             no.setdefault(n, []).append(e["doc_id"])

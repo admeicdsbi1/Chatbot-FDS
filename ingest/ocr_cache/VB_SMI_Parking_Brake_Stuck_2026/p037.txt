@@ -1,0 +1,2 @@
+# Parking brake stuck, Section G: isolation in Rescue Drive Mode (RDM)
+1. In RDM mode, the Vmax indication on the DDU is not considered reliable and shall not be used for operational purposes. If the parking brake fails to release and the "Min. 1 PB Applied" lamp on the driver's desk panel is glowing, it indicates a parking brake malfunction.

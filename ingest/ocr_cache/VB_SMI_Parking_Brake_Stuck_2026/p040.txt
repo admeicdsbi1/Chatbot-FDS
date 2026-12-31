@@ -1,0 +1,1 @@
+In case the DDU is still functioning during RDM mode: in addition to the above, the DDU displays the message "PB Release Failed" and the parking brake pictogram is shown in RED for the affected Basic Unit where the parking brake remains applied.

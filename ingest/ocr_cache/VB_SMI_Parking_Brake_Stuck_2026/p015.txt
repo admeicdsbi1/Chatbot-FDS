@@ -1,0 +1,1 @@
+5. If "PB Applied" is displayed instead of Vmax: 160 in the right bottom corner of the DDU, click the defective BU (unit no) to open the BU level screen.

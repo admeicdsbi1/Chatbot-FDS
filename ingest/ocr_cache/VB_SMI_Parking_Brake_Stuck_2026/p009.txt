@@ -1,0 +1,2 @@
+# Parking brake stuck, Section B: detection
+1. Even after pressing the "PB RELEASE SW", if "PB Applied" is displayed instead of Vmax: 160 in the right bottom corner of the DDU, with the message "At Least One Parking Brake Applied in Rake - Traction Prohibited", and the "Min. 1 PB Applied" lamp on the driver's desk panel is glowing, it indicates a parking brake malfunction.

@@ -1,0 +1,11 @@
+INTEGRAL COACH FACTORY, CHENNAI. No. MD/D/TrainSet/168/RBContract/186G. VB/SMI/E/16, Dt: 19.04.2025. To: PCMEs of all Zonal Railways
+# VB/SMI/E/16: Instructions for implementation procedure of Direct light switch control in VB TS rakes
+Ref: (i) EDME inspection note no. 2024/EDME/Chg/inspection notes/2 dt. 06.02.2024 (ii) ICF letter to PCME/E.Rly MD/D/Trainset/RB contract/186G dt. 08.02.2025 (iii) ER lt. no. EL/HWH/90/VB dt. 28.03.2025 (iv) NWR lt. no. NWR/HQ/Mech./D&R/Train Set(iii) dt. 03.02.2025
+ICF was advised to explore the feasibility of dimming of lights in the cabin as per requirement/at night. ICF implemented the same in Rake no. 75 on trial basis, running between Howrah and Bhagalpur, and the operating instruction was issued vide reference (ii). Eastern Railway has submitted that the arrangement to dim the coach lights for better passenger comfort during early hours/late hours of the day is working satisfactorily. ICF is hereby issuing the requirements for implementation of direct light switch control for dimming of lights in the cabin, enclosed as Annexure-A.
+|S.N|Drawing no|Description|Action required|Annexure page|
+|---|---|---|---|---|
+|1|ICF/SK3-7-2-081 alt. a|Switch assembly required for control of direct light in TS|Procure the switch assembly as per ICF drawing|1|
+|2|ICF/SK3-7-2-083 alt. nil|Mounting arrangement of switch assembly for DTC, MC, TC and NDTC|Make necessary mounting arrangement as per ICF drawing|2|
+|3|CAI for DLL & IDLL circuit|Wiring modification to be carried out in each coach variant (DTC, MC, TC & NDTC)|Carry out necessary wiring modification in each coach|3-5|
+|4|Operating Instructions|Operating instructions for dimming of lights in passenger compartment|To be carried out by zonal railways during operation of rakes after the above modifications (Sl. 1 to 3)|6-8|
+Further, NWR has made a design modification for dimming of saloon lights in AII-CDG-AII Vande Bharat express (20977/78) Rake 76 and requested approval for it.

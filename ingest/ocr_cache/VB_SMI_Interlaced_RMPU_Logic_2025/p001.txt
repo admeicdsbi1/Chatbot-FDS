@@ -1,0 +1,6 @@
+INTEGRAL COACH FACTORY, CHENNAI, Office of the CEE/QA. No. Elec/W/19/TRAINSET/03/RMPU. VB/SMI/E/20, Dt. 26.08.2025. To: CESE/NR
+# VB/SMI/E/20: Implementation of Modified software logic in VB TS coaches fitted with Interlaced RMPU
+Ref 1: Dy.CEE/DII letter MD/D/Trainset/168/RBContract/186G dt. 25.08.25. Ref 2: Medha letter MAE675UV2:ICF:3339:2025 dt. 11.08.2025. Ref 3: ICF letter MD/D/Trainset/168/RBContract/186G dt. 22.08.25.
+M/s Medha has submitted the revised improved RMPU logic (version 01.05.08) for VB TS coaches provided with Interlaced RMPU. Same is implemented in BU1 & BU6 of Rake 82 (MS-NCJ) of Southern Railway. Based on the improved RMPU performance with the revised logic, M/s Medha had been advised to implement the same in all VB coaches provided with interlaced RMPU.
+Hence it is advised to permit M/s Medha to implement the revised software logic in VB coaches fitted with Interlaced RMPUs available in Zonal Railways and inform the updated status of implementation and performance feedback to this office. The matter may be treated as MOST URGENT.
+Encl: VFD logic (version 01.05.08) for Interlaced RMPU.

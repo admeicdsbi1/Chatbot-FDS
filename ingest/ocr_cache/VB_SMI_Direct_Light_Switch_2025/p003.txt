@@ -1,0 +1,3 @@
+# Drawing ICF/SK3-7-2-081: Switch assembly complete for direct light in trainset
+Rotary switch marked AUTO / MANUAL ON, "DIRECT LIGHT", in a stainless steel hood (90 x 70 mm plate, 109 mm deep). Name plate: "PLEASE KEEP SWITCH IN AUTO MODE WHENEVER NOT REQUIRED".
+Item 1 rotary switch: Siemens 3SU1062-2DF10-0AA0 or equivalent. Item 2 switch holder: Siemens 3SU1550-0AA10-0AA0 or equivalent. Item 3 contact block: Siemens 3SU1400-1AA10-3BA0 or equivalent. Items 4 hood and 5 switch plate: AISI 304. Items 7-10: CSK head screw M5 x 40, hex nut, plain washer and spring washer M5, 4 each, stainless steel. Rubber grommet to be provided to avoid sharp edges.

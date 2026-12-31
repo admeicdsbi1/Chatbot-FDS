@@ -1,0 +1,1 @@
+2. After confirming that traction has been prohibited due to parking brake stuck, verify that the Main Reservoir (MR) pressure indicated on the DDU is greater than 7.5 bar; if not, troubleshoot for MR pressure drop.

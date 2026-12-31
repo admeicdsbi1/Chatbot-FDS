@@ -1,0 +1,3 @@
+# Parking brake stuck, Section F: second PB stuck in a rake with a parking brake already isolated
+If a PB stuck case was detected and attended by the above isolation and override procedure, these steps are to be followed for detection and isolation of a subsequent parking brake stuck.
+1. In the second/further instances of PB stuck, "PB Applied" is displayed instead of Vmax: 160 in the right bottom corner of the DDU, with the fault message "PB Release Failed"; it indicates a subsequent parking brake malfunction. Identify the defective Basic Unit from the basic unit indicator in the subsequent fault message in the DDU.

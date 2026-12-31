@@ -1,0 +1,11 @@
+3 to 7. DGA values of the ester oil were found beyond the permissible limits for mineral oil. There is no standard guideline for safe limits of DGA for synthetic ester oil from IEC/EN; IEEE C 57.155-2014 is only a guideline.
+# DGA limits for synthetic ester transformer oil: Table 1, gas concentration in ppm
+8. The procedure for fault diagnosis as stipulated in SMI 138 (RDSO/ELRS/SMI/138, condition monitoring of traction transformers by DGA) holds good for ester oil also. Test results may be compared with the values below, based on IEEE C 57.155-2014, Table A.6:
+|Gas|Typical (ppm)|Safe range with 95% probability (ppm)|
+|---|---|---|
+|H2 (hydrogen)|100|85-1335|
+|CH4 (methane)|179|139-1686|
+|C2H6 (ethane)|592|424-674|
+|C2H4 (ethylene)|325|220-3359|
+|C2H2 (acetylene)|51|36-93|
+|CO (carbon monoxide)|1736|1555-2393|

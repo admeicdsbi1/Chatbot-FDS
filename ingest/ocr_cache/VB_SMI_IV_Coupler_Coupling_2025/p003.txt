@@ -1,0 +1,11 @@
+# Annexure-A: Hardware tools for IV coupler and critical spare part list as suggested by HARTING
+3 in 1 multi-purpose ball-head ratchet: can be used like a conventional ratchet, as a screwdriver or as a T-handle; 72 teeth, small arc swing of 5 degrees, can be rotated by 270 degrees in the joint.
+Critical spare list:
+|HARTING Part No|Part Description|
+|---|---|
+|09 40 000 9913|Han 16 HPR O-ring sealing|
+|09 40 000 9914|Han 24 HPR O-ring sealing|
+|09 40 000 9932|Locking screw 6-24 HPR|
+|09 14 000 9953|M3 Screw|
+|09 14 000 9909|Guiding Pin|
+|09 14 000 9908|Guiding Bush|

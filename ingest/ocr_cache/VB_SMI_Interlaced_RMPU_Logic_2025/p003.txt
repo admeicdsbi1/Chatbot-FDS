@@ -1,0 +1,19 @@
+# Annexure A: Modified VFD logic for interlaced RMPU (version 01.05.08)
+RAS = return air sensor temperature, SP = set point, SAS = supply air sensor temperature, VFD = variable frequency drive compressor.
+1. Cooling Logic
+a) At power ON, if RAS > (SP+0.5) then both compressors will run.
+b) While temperature is rising, if RAS > (SP+0.5) then the VFD compressor will cut in.
+c) The VFD compressor will change its frequency based on temperature rise and fall, between 30 Hz and 60 Hz as per cooling requirement. VFD will try to maintain the temperature in the range of (SP-0.5) to (SP+0.5). Hence there will be power saving.
+d) If RAS > (SP+1.5) then the fixed compressor will cut in.
+e) While temperature is falling, if RAS < (SP+0.5) then the fixed compressor will cut off. During this period, VFD shall vary its frequency to meet the set point.
+f) If RAS <= (SP-0.5) then the VFD compressor will cut off.
+2. Dehumidification Logic
+a) If RAS > (SP+1.5) and humidity is > 65% then both compressors will be ON. During this period, VFD shall vary its frequency to meet the set point. If during run humidity falls below 55% or SP<RAS<SP+0.5, and minimum 1 min of compressor run is met, then it will come out of this mode.
+b) If SP<RAS<SP+1.5 and humidity is > 65% then one compressor will be ON with fixed frequency with heater. Heater will be ON for maximum 9 min. If during run humidity falls below 55% or 9 min time is expired or RAS>SP+1.5, then the heater shall become off and the system shall enter into cooling mode similar to (a).
+c) If during this control RAS<SP then also humidity control shall continue with heater, with minimum off of heater for 2 minutes. During this period VFD will run with 35 Hz till RAS>SP+0.5.
+d) If RAS < Heat set point, only ventilation will run.
+e) If during humidity control VFD is faulty, then humidity control will be done as per steps (a) and (b) in the range of SP<RAS<SP+1.5.
+3. During power ON at 1st time both compressors will run and they will run until RAS falls below (SP-0.5).
+4. If one compressor starts, minimum ON time is 1 minute. Also when it is OFF, minimum off time is 1 min.
+5. Once heater is off, minimum off time is 2 min. While in ON condition it can become OFF any time, with maximum run time of 9 min.
+6. Even if SAS < 7, VFD will cut off compressor, and the other compressor will start.

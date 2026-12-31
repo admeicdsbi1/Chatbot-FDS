@@ -1,0 +1,2 @@
+# Parking brake stuck, Section C.1: mechanical isolation procedure for Faiveley brake system
+1. Isolate the parking brake of the affected coach by operating the "PB RELEASE" cock provided inside the Brake Panel (middle skid) in the underframe area to "isolated" position.

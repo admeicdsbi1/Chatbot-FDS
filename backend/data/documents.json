@@ -1618,6 +1618,204 @@
   "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/19.VB_SMI_E_use%20of%20digital%20tw%20for%20IV%20coupler%2019_02.07.2025.pdf"
  },
  {
+  "doc_id": "VB_SMI_IV_Coupler_Coupling_2025",
+  "title": "VB/SMI/E/09: Instruction Procedure for Coupling and De-coupling of the Inter-Vehicle (IV) Coupler, M/s Harting make, in Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/09",
+  "issue_date": "2025-01-25",
+  "revision": "",
+  "source": "ICF VB/SMI/E/09, 25.01.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 5,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-09%20IV%20coupler%20coupling%2025.01.2025.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Transformer_Oil_Inspection_2025",
+  "title": "VB/SMI/E/11: Inspection of Oil in the Transformer of Vande Bharat Trainset Rakes",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/11",
+  "issue_date": "2025-02-08",
+  "revision": "",
+  "source": "ICF VB/SMI/E/11, 08.02.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-11%20transformer%20oil%20inspection%2008.02.2025%20%28without%20maker%20manual%29.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Direct_Light_Switch_2025",
+  "title": "VB/SMI/E/16: Direct Light Switch Control for Dimming of Lights in Vande Bharat Trainset Rakes",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/16",
+  "issue_date": "2025-04-19",
+  "revision": "",
+  "source": "ICF VB/SMI/E/16, 19.04.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 10,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-16%20direct%20light%20switch%2019.04.2025.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Interlaced_RMPU_Logic_2025",
+  "title": "VB/SMI/E/20: Modified Software Logic for Vande Bharat Coaches fitted with Interlaced RMPU",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/20",
+  "issue_date": "2025-08-26",
+  "revision": "",
+  "source": "ICF VB/SMI/E/20, 26.08.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "HVAC",
+  "oem": "",
+  "status": "",
+  "page_count": 3,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-20%20interlaced%20RMPU%20logic%2026.08.2025.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Gearbox_Kluber_Oil_2025",
+  "title": "VB/SMI/E/21: Use of Kluber Oil Type GE 4 75W-90 for Gear Boxes in Vande Bharat Trainsets",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/21",
+  "issue_date": "2025-09-19",
+  "revision": "",
+  "source": "ICF VB/SMI/E/21, 19.09.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 38,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-21%20gearbox%20Kluber%20oil%2019.09.2025.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Transformer_DGA_Limits_2025",
+  "title": "VB/SMI/E/22: Dissolved Gas Analysis (DGA) Limits for Synthetic Ester Oil in the Traction Transformer of Vande Bharat Trainset",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/22",
+  "issue_date": "2025-12-04",
+  "revision": "",
+  "source": "ICF VB/SMI/E/22, 04.12.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 7,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-22%20transformer%20oil%20DGA%20limits%2004.12.2025.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Traction_Motor_Water_Ingress_2025",
+  "title": "VB/SMI/E/23: Special Maintenance Instruction to Avoid Water Ingress in the Traction Motor, and Maintenance of the Traction Motor (Vande Bharat)",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/23",
+  "issue_date": "2025-12-24",
+  "revision": "",
+  "source": "ICF VB/SMI/E/23, 24.12.2025",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 12,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-23%20traction%20motor%20water%20ingress%2024.12.2025.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Gear_Oil_Metal_Limits_2026",
+  "title": "VB/SMI/E/24: Permissible Limits of Metal Particles in Gear Case Oil of the Traction Motor in Vande Bharat Trainset Rakes",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/24",
+  "issue_date": "2026-04-02",
+  "revision": "",
+  "source": "ICF VB/SMI/E/24, 02.04.2026",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 4,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-24%20gear%20case%20oil%20metal%20limits%2002.04.2026.pdf"
+ },
+ {
+  "doc_id": "VB_SMI_Parking_Brake_Stuck_2026",
+  "title": "VB/SMI/E/25: Isolation Procedure for Traction Prohibition due to Parking Brake Stuck in Vande Bharat Trainset (Faiveley and Knorr-Bremse)",
+  "doc_type": "special_maintenance_instruction",
+  "letter_no": "VB/SMI/E/25",
+  "issue_date": "2026-07-01",
+  "revision": "",
+  "source": "ICF VB/SMI/E/25, 01.07.2026",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "brakes",
+  "oem": "",
+  "status": "",
+  "page_count": 43,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/SMI%20VB-SMI-E-25%20parking%20brake%20stuck%2001.07.2026.pdf"
+ },
+ {
+  "doc_id": "VB_JST_Transformer_Manual_2025",
+  "title": "JST Transformateurs: Installation and Maintenance Manual, Main Transformer for Train Sets TFOTEL001 (1075617 Rev B)",
+  "doc_type": "oem_manual",
+  "letter_no": "1075617-B",
+  "issue_date": "2025-01-30",
+  "revision": "B",
+  "source": "JST Transformateurs 1075617-B, 30.01.2025, enclosure to ICF VB/SMI/E/11",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 238,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/JST%20main%20transformer%20manual%201075617-B%20%2830.01.2025%29.pdf"
+ },
+ {
+  "doc_id": "VB_TSA_Gearbox_Manual_2025",
+  "title": "TSA: Operating Manual Traction Gearbox GKD 1-52-372C, Vande Bharat (TSA025067, Edition G)",
+  "doc_type": "oem_manual",
+  "letter_no": "TSA025067-G",
+  "issue_date": "2025-03",
+  "revision": "G",
+  "source": "Traktionssysteme Austria TSA025067-G, March 2025, enclosure to ICF VB/SMI/E/21",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "electrical",
+  "oem": "",
+  "status": "",
+  "page_count": 148,
+  "page_range": null,
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/TSA%20traction%20gearbox%20manual%20TSA025067-G%20%28March%202025%29.pdf"
+ },
+ {
   "doc_id": "VB_CPA_VCD_Foot_Switch_Removal",
   "title": "Implementation of CPA in Vande Bharat Trainset Rakes — Removal of VCD Foot Operated Switch",
   "doc_type": "instruction_letter",

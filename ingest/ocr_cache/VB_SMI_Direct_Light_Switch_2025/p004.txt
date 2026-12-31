@@ -1,0 +1,2 @@
+# Drawing ICF/SK3-7-2-083: Mounting arrangement of switch assembly for direct light in train set
+View A (TS/MC, MC2, NDTC/EC, NDTC/EC2 coaches): above the electrical panel, 200 mm from its end. View B (TS/DTC, DTC2): in the CCMS room at the cab, above the panel. View C (TS/TC, TC/EC): above the electrical panel. Cut-out to be taken at the interior panel (55 x 72 mm, mounting holes 70 x 50 mm). The switch box assembly is to be fixed rigidly. The name plate is to be riveted at site.

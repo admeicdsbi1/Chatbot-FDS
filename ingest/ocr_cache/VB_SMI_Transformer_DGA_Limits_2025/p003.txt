@@ -1,0 +1,3 @@
+# RDSO letter EL/3.2.1/3 dt. 29.04.2021: DGA of synthetic ester oil being used as cooling medium in WAG9HH locomotive
+1. IR is following SMI-138 issued by RDSO for monitoring the performance of transformers with mineral insulating oil as cooling medium.
+2. M/s Siemens had delivered the traction transformer with synthetic ester oil for WAG9HH 7 MW locomotive no. 90002, homed at ELS-TATA shed.

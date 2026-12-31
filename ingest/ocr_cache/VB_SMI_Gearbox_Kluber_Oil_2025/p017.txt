@@ -1,0 +1,8 @@
+# Field test: laboratory analysis of Klubersynth GE 4 75W90
+|Value|Fresh oil, 8,000 km|300,000 km|600,000 km|800,000 km|950,000 km|Result|
+|---|---|---|---|---|---|---|
+|Viscosity, mm2/s|131.21|141.1|143.4|141.4|143.9|Still OK|
+|Acid number, mg KOH/g|1.4|2.9|3.4|3.4|3.4|Close to limit, stable|
+|Iron, ppm|<10|22|38|54|54|OK|
+|Sulphur, ppm|15139|9418|8805|8076|8219|OK|
+|Phosphorus, ppm|1116|1096|1282|1166|1223|OK|

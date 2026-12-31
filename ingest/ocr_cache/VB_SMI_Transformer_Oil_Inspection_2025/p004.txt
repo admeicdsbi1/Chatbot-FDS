@@ -1,0 +1,11 @@
+# III. Procedure for draining and filling of transformer oil
+|S.L|Maintenance Activity|Item required|Activity Time|Reference document|
+|---|---|---|---|---|
+|1|Complete draining and filling|Oil|4 hours|GM1 of maintenance manual of JST transformers 1075617-B|
+|2|Partial draining and filling|Oil|2 hours|GM2 of maintenance manual of JST transformers 1075617-B|
+# IV. Sampling of transformer oil and acceptance criteria
+Oil sampling: activity time 0.5 hours; reference PM11 of maintenance manual of JST transformers 1075617-B.
+# V. Type of the transformer oil to be maintained at the depot
+a) Oil type: Synthetic ester oil to JST part number 1069836R000 shall be maintained in sufficient quantity for the entire fleet of rakes available in the depots.
+b) Technical specification of oil: enclosed with the instruction.
+Zonal Railways are advised to take necessary action on the above lines. Encl: Maintenance manual of M/s JSTI transformer, document no. 1075617-B.

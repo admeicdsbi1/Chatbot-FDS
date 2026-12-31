@@ -1,0 +1,7 @@
+INTEGRAL COACH FACTORY, CHENNAI. No. MD/D/TrainSet/168/RBContract/186G. VB/SMI/E/09, Dt: 25.01.2025. To: PCMEs of all Zonal Railways
+# VB/SMI/E/09: Instruction procedure to be followed during Coupling and De-coupling for M/s Harting make IV coupler
+Ref: Medha letter no. MAE675UV2:ICF:6696:2024 dt. 20.12.2024
+A case of Traction prohibition was recently reported due to IV coupler (F1 coupler) slackness on 04/12/24 in train no. 233002 (KGQ-TVC) Vande Bharat (rake no. 42).
+In this regard, an instruction procedure to be followed during coupling and de-coupling of IV coupler for VB trainset rakes is issued as Annexure-A.
+A video demonstrating tightening of the fixing screws of the IV coupler using the flexible extension (special tool) is on YouTube: https://youtu.be/e-49xVgdKBQ. However, torque wrenches have to be used, either with the flexible extension or separately, to ensure the desired torque of 4 N-m is applied to the screws.
+It is requested to circulate the instructions to all depots and sensitize the staff maintaining IV couplers in VB rakes.

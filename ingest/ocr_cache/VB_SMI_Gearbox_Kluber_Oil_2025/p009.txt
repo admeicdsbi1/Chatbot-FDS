@@ -1,0 +1,16 @@
+# Fresh oil test: Kluber 75 W 90 (Petro Labs for Medha Traction, sample 18886, 05.10.2024, report 08.10.2024)
+Lubricant condition Normal, wear metals condition Normal.
+|Test|Result|Limit of the laboratory|
+|---|---|---|
+|Viscosity at 40 deg C, cSt|133.09|117-143|
+|Viscosity at 100 deg C, cSt|18.5|16.2-19.8|
+|Viscosity index|156|>150|
+|Total acid number, mg KOH/g|0.228|<1|
+|Moisture content, ppm|1454|<3000|
+|Iron, ppm|2|<200|
+|Chromium, ppm|<1|<25|
+|Aluminium, ppm|<1|<16|
+|Copper, ppm|<1|<75|
+|Silicon, ppm|2|<40|
+|Sodium, ppm|3|<50|
+|Calcium / magnesium / boron / zinc / phosphorus, ppm|6 / 1 / 184 / 1 / 705||

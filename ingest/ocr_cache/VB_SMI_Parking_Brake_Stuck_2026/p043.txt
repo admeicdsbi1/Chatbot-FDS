@@ -1,0 +1,1 @@
+5. After following the above steps, Vmax will still be 0. Traction is to be checked by applying traction through the Master Controller. Note: the "Min. 1 PB Applied" lamp on the driver's desk panel will NOT be glowing since the "PB ISO" switch in the CRW panel is already in isolation position.

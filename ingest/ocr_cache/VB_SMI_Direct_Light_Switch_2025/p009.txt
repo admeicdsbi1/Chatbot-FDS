@@ -1,0 +1,3 @@
+# Instructions for dimming of lights in passenger compartment: operation of DL & IDL from driver's desk
+1. If dimming of light is required during early hours/late hours of the day, 50% can be selected from the driver desk by the train manager in the rear CAB so that only indirect lights will be ON in passenger compartments ("LIGHTS ON" switch, 50% / 100%).
+2. If more light is required, the train manager can switch ON both direct lights and indirect lights by selecting 100% lights from the driver desk.

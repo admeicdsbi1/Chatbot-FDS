@@ -1,0 +1,15 @@
+# Used oil test: Rake 17A, BU6 MC1 TM2, Kluber 75 W 90 (Petro Labs for Medha Traction, sample 19015, 27.10.2024, report 15.11.2024)
+Result: NORMAL oil condition; continue the maintenance as per the regular schedule.
+|Test|Result|Limit of the laboratory|
+|---|---|---|
+|Viscosity at 40 deg C, cSt|129.89|117-143|
+|Viscosity at 100 deg C, cSt|19.56|16.2-19.8|
+|Viscosity index|172|>150|
+|Total acid number, mg KOH/g|0.241|<1|
+|Moisture content, ppm|1179.35|<3000|
+|Iron Fe, ppm|36|<200|
+|Chromium Cr, ppm|<1|<25|
+|Aluminium Al, ppm|<1|<16|
+|Copper Cu, ppm|12|<75|
+|Silicon Si, ppm|10|<40|
+|Particle count, NAS 1638 class|10|<10|

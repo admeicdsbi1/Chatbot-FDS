@@ -1,0 +1,6 @@
+# Servo Syngear 75W-90 LL: interaction with elastomers (seal materials)
+|Test material|Volume change|Shore A hardness change|Tensile strength change|Elongation rupture change|
+|---|---|---|---|---|
+|NBR, 168 h at 100 deg C|-2%|5%|-14%|-62%|
+|FPM, 168 h at 130 deg C|0%|2%|3%|-45%|
+FPM and FKM seals are both fluoroelastomers: FPM is the abbreviation of DIN/ISO, FKM the short form of ASTM. As both have the same chemistry, the test was done on FPM.

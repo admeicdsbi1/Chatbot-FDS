@@ -1,0 +1,1 @@
+4. If all parking brakes are released and Vmax: 160 is displayed in the right bottom corner of the DDU, proceed with normal operation; otherwise continue troubleshooting as follows.

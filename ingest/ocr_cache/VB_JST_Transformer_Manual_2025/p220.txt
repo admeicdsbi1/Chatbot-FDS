@@ -1,0 +1,11 @@
+# ENVIROTEMP 360 transformer oil: physical and chemical properties
+|Property|Value|
+|---|---|
+|Appearance|Liquid|
+|Pour point|-45 deg C or less|
+|Flash point (closed cup)|above 250 deg C|
+|Density|0.96 g/ml at 20 deg C|
+|Solubility|Not miscible in water|
+|Kinematic viscosity|35 mm2/s or less at 40 deg C; 7 mm2/s at 100 deg C|
+|Explosive properties|Non-explosive|
+Stable under normal conditions. Avoid excessive heat above the flash point, strong oxidizing agents and strong acids.

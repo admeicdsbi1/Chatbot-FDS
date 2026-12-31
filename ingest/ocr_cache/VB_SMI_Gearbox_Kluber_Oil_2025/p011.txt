@@ -1,0 +1,12 @@
+# Fresh oil test: Servo Syngear 75W90 LL (Chem-Tech Laboratories for Medha Traction, report R220800039.001, 04.08.2022)
+The sample was received in a water bottle.
+|Test|Result|
+|---|---|
+|Kinematic viscosity at 40 deg C, cSt|84.7|
+|Kinematic viscosity at 100 deg C, cSt|15.25|
+|Viscosity index|191|
+|Total acid number, mg KOH/g|0.89|
+|Water content, mg/kg|381.3|
+|Boron, mg/kg|10|
+|Phosphorus, mg/kg|603|
+|Iron, copper, chromium, silicon, sodium and other metals|below 1|

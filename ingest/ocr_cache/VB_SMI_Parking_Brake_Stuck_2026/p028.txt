@@ -1,0 +1,3 @@
+# Parking brake stuck, Section E: software over-ride procedure on the DDU
+1. Over-ride the isolated parking brake of the affected coach through the Parking Brake (PB) Override settings available on the DDU.
+a) To navigate to the PB Override, select the "PB applied" at the bottom right corner in the main screen of the DDU.

@@ -1,0 +1,8 @@
+# CAI for DLL & IDLL circuit: MC coaches (continued)
+9. GLL6 light connected in DLL16 L+, L- to be removed and connected in IDLL16 EL+, EL-.
+10. For DLL switch connection: ECC TB 70-X01 terminal no. 156 to DLL switch, 1.5 sqmm cable (cable no. 062001.718), and ECC TB 70-X02 terminal no. 4 to DLL switch, 1.5 sqmm cable (cable no. 101051.700).
+# CAI for DLL & IDLL circuit: TC coaches (ECC panel)
+Steps 1 to 9 are the same as for MC coaches (terminal blocks, terminals and cable numbers identical).
+10. For DLL switch connection: ECC TB 70-X01 terminal no. 38 to DLL switch, 1.5 sqmm cable (cable no. 062001.718), and ECC TB 70-X02 terminal no. 4 to DLL switch, 1.5 sqmm cable (cable no. 101051.700).
+# CAI for DLL & IDLL circuit: NDTC coaches (ECC panel)
+Steps 1 to 4 are the same as for MC coaches.

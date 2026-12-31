@@ -1,0 +1,20 @@
+# Klubersynth GE 4 75 W 90: product data
+|Property|Value|
+|---|---|
+|Article number|012117|
+|SAE viscosity grade|75 W 90|
+|Density at 20 deg C|approx. 0.86 g/cm3|
+|Kinematic viscosity at 40 deg C|approx. 130 mm2/s|
+|Kinematic viscosity at 100 deg C|approx. 18 mm2/s|
+|Viscosity index|150 or more|
+|Flash point (Cleveland open cup)|210 deg C or more|
+|Anticorrosive properties on steel|no rust|
+|Foam test, Flender, increase in volume|15% or less|
+|Four-ball EP tester, welding load|3000 N or more|
+|FZG scuffing load stage|14 or more|
+|API scuffing load capacity|API GL 5|
+|FZG micropitting failure load stage|10 or more|
+|Pour point|-42 deg C or less|
+|FAG FE8 bearing test, wear of rolling element|30 mg or less|
+|Service temperature|-40 to 150 deg C|
+|Minimum shelf life, dry, frost-free, unopened container|approx. 36 months|

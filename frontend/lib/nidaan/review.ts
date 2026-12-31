@@ -53,9 +53,6 @@ const TEXT: Written[] = [
     known: "ICF's towing procedure Rev-01 puts the disconnector beside the battery box, on DTCs and NDTCs. The box asked about is K in the question picture ask_4_boxes.jpg." },
   { id: "text:mc-earthing-switch", kind: "text", title: "MC: DC link earthing switch box", part: "VB-4.1", pn: "Underframe with centre sill", coach: "MC",
     ask: "Is the DC link earthing switch box of an MC at the electrical cabinet end or at the other end, and on which side?" },
-  { id: "text:faiveley-panels", kind: "text", title: "Faiveley rake: where are the brake cocks?", part: "VB-4.5", pn: "End pneumatic panels and middle pneumatic panel", coach: "TC",
-    ask: "On a rake with Faiveley brakes, where are the EP, MR, parking brake and air spring cocks, and what is written on their panel?",
-    known: "The Knorr rake is settled (24 Dec 2026): B02 has the EP cocks, B01 the MR, parking brake and air spring cocks, the LB box one bogie's air spring cock. The scenes describe that rake only." },
   { id: "text:axle-ends", kind: "text", title: "MC: earthing units and speed sensors on the axle ends", part: "VB-5.12", pn: "Axle earthing brush", coach: "MC",
     ask: "Does a real MC agree with ICF's drawing: only two earthing units, on axle 2 and axle 3, on opposite sides of the coach?",
     known: "ICF drawing TS/MC-0-2-001 (V2 manual, Volume II, p. 201), facing the axle 1 end: speed sensors on the right of axles 1 and 2 and on the left of axles 3 and 4; earthing units on the left of axle 2 and on the right of axle 3. A TC has an earthing unit on all four axles. The 3D model now follows this." },
@@ -89,8 +86,8 @@ const TEXT: Written[] = [
 /** Places and labels that only a photo can settle. */
 const PHOTO: Written[] = [
   { id: "model:pb-manual-release", kind: "model", title: "Parking brake: manual release handles", part: "VB-5.7", pn: "Compact brake caliper units", coach: "TC",
-    ask: "Where on each axle is the parking brake released by hand, and from which side is it reached?",
-    known: "ICF's procedure of 22 Jun 2026 releases it at 4 axles (4 places) of the coach; the towing procedure Rev-01 has a handle to pull on each axle.",
+    ask: "Which of the two calipers on each axle has the parking brake and its release handle, and from which side is it reached?",
+    known: "ICF's SMI/E/25 of 1 Jul 2026: 4 places, one on each axle. Knorr: pull the red handles downwards. Faiveley: pull the ring towards you. It does not say which side of the axle.",
     note: "The 3D model does not draw the handles.",
     shots: ["Wide: one bogie from the side, with the handle or cable in view", "Close-up: the handle and its cable", "Wide: the same bogie from the other side, to show whether it can be reached from there"] },
   { id: "model:aux-compressor", kind: "model", title: "Auxiliary compressor (raises the pantograph)", part: "VB-1.6", pn: "Pantograph (25 kV current collector)", coach: "TC",
@@ -104,7 +101,7 @@ const PHOTO: Written[] = [
   { id: "photo:electrical-cabinet", kind: "photo", title: "Saloon electrical cabinet", part: "VB-3.9", pn: "Electrical control cabinet (GA: electrical panel)", coach: "TC",
     ask: "Photograph the saloon electrical cabinet open, square-on so every MCB number and label can be read, on one coach of each type if they differ.",
     known: "Each coach has its own emergency brake loop MCB in its panel (24 Dec 2026).",
-    note: "The MCBs the scenes name (EBL, EOL, parking brake) are here; the SMI does not give their numbers. The labels cannot be read in the video sent earlier.",
+    note: "The MCBs the scenes name (EBL, EOL, parking brake) are here. SMI/E/25 gives the parking brake one: =072-F01. The others have no number yet. The labels cannot be read in the video sent earlier.",
     shots: ["Wide: the coach end with the cabinet in view", "Close-up: the MCB rows square-on, every number and label readable, on one DTC, one MC and one TC", "Close-up: the list inside the cabinet door, if there is one"] },
   { id: "photo:front-coupler", kind: "photo", title: "Front coupler and hoses behind the nose cone", part: "VB-2.14", pn: "Front coupler (behind the nose cone)", coach: "DTC",
     ask: "Photograph the front coupler with its BP and MR hoses and angle cocks, only if the nose cover is already off.",
@@ -120,7 +117,7 @@ const PHOTO: Written[] = [
 /** The list, place by place, the most needed first in each. What is settled is taken off it (the answer stays on
  *  the server); a new item from the data that is not here comes last, under "Inside". */
 export const PLAN: Record<Area, string[]> = {
-  under: ["text:mc-brake-panel", "text:faiveley-panels", "text:battery-switch", "text:tc-brake-skid", "text:mc-big-tank",
+  under: ["text:mc-brake-panel", "text:battery-switch", "text:tc-brake-skid", "text:mc-big-tank",
     "text:mc-earthing-switch", "ddu:mr-pressure-low:6", "model:aux-compressor", "ts:monoblock-water-pump-cec"],
   bogie: ["text:axle-ends", "model:pb-manual-release", "text:air-spring-test-point", "text:axle-temp-strips"],
   inside: ["ddu:emergency-off-loop-triggered:1", "photo:electrical-cabinet", "model:saloon-door", "text:saloon-safety", "ts:pail-light-ensave"],

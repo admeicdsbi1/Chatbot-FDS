@@ -1,0 +1,4 @@
+INTEGRAL COACH FACTORY, CHENNAI. No. MD/D/TrainSet/168/RBContract/186G. VB/SMI/E/25, Dt: 01.07.2026. To: PCMEs of all Zonal Railways
+# VB/SMI/E/25: Improvised Isolation Procedure with Pictorial Illustrations for Troubleshooting Traction Prohibition due to Parking Brake Stuck in Vande Bharat Trainsets (Faiveley and Knorr-Bremse Brake Systems)
+Ref: (1) ICF lt. MD/D/Trainset/168/RB Contract/186G dt. 22.06.2026 (2) ICF VB/SMI/E/25 dated 22.06.2026. This letter supersedes the earlier letter/SMI issued by ICF vide ref (1) and (2).
+The procedure covers both Faiveley and Knorr-Bremse brake systems. Sections: A normal status of parking brake in cab occupied condition; B parking brake stuck detection; C mechanical isolation (C.1 Faiveley, C.2 Knorr Bremse); D electrical isolation; E software over-ride; F parking brake stuck detection in the rake with parking brake already isolated; G parking brake isolation in Rescue Drive Mode (RDM).

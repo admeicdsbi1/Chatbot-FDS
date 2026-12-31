@@ -1,0 +1,22 @@
+Enclosure to Medha's letter: Indian Oil Corporation Limited, Research & Development Centre, 25.08.2015, for Traktionssysteme Austria (TSA)
+# Technical data of Servo Syngear 75W-90 LL (Indian Oil)
+|Parameter|Value|Method|
+|---|---|---|
+|API grade|GL5 / MT1||
+|SAE viscosity grade|75W-90LL||
+|Specific gravity at 15 deg C|0.8683|DIN 51757 / ASTM D 1298|
+|Kinematic viscosity at 100 deg C, cSt|15.90|DIN 51562 / ASTM D 445|
+|Kinematic viscosity at 40 deg C, cSt|98.82|DIN 51562 / ASTM D 445|
+|Viscosity index|172|DIN ISO 2909 / ASTM D 2270|
+|Flash point COC, deg C|206|DIN ISO 2592 / ASTM D 92|
+|Pour point, deg C|-51|DIN ISO 3016 / ASTM D 97|
+|TAN, mg KOH/g|2.7|ASTM D 664|
+|Steel corrosion|Pass, no rust|DIN 51355-B|
+|Copper corrosion|2B|DIN 51759-1|
+|Foaming, sequence I, II, III|0/0, 20/0, 0/0|DIN 51566 / ASTM D 892|
+|Service temperature, deg C|-40 to 150||
+|Load carrying capacity, FZG failure load stage|12 pass|DIN 51354, A10/16.6R/90|
+|Micro pitting test, failure load stage 9 or more|GFT > 10, pass|C/8.3/90, FVA No. 54/1-IV|
+|FAG FE8 rolling bearing test|cage wear mk50 68.5 mg, wear of rolling elements Mw50 6.0 mg|DIN 51819-3|
+|4 ball EP tester, weld load|450 kg|IP 239|
+|API scuffing load capacity (GL5)|12 pass|FZG A10/16.6R/120|

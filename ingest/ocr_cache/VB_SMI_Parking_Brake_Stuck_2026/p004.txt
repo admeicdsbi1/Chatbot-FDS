@@ -1,0 +1,2 @@
+# Parking brake (PB) stuck, Section A: normal status of parking brake in cab occupied condition
+DDU parking brake pictogram colours: BLUE = parking brake is in released state (healthy). RED = parking brake release failed. PINK = parking brake is in applied state. BLACK (yellow symbol) = parking brake supervision overridden from DDU / PB application/release air supply cock isolated.

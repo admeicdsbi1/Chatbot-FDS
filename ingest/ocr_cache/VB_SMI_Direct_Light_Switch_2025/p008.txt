@@ -1,0 +1,8 @@
+# ICF letter dt. 08.02.2025 to PCME/E.Rly: Operating procedure for dimming of light in Vande Bharat Train Set rakes
+Facility to dim the coach lights during early hours/late hours of the day is introduced in Rake-75 on trial basis (Howrah-Bhagalpur), which involves the following modifications:
+1. Direct lighting (DL) and indirect lighting (IDL) in the compartment are segregated such that both DL circuits are connected in the BN lights circuit and both IDL circuits are connected to the BD lights circuit.
+2. All IDL in the compartment and all doorway lights and gangway lights will be ON when 50% light is selected, and all (DL+IDL) compartment lights will be ON when 100% light is selected in the driver desk.
+3. Dimming of light in the passenger compartment (IDL only) can be done by selecting 50% light mode from the driver desk.
+4. A local switch is provided in each coach to switch ON DL locally within the coach in case of need during 50% light mode operated by the driver.
+To ensure sufficient light for pantry staff to serve food during 50% light mode, DL can be switched ON in any of the coaches by the local control switch for DL provided near the ECC panel in each coach and behind the CRW panel in DTC.
+Zonal Railway can decide the operational requirement of DL & IDL as per passenger feedback and issue necessary guidelines to the train manager for dimming of lights for the required period (early/late hours of the day) during the run.

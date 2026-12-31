@@ -1,0 +1,3 @@
+# Medha drawing B-A675UV2-231747 Rev 00 (27.10.2025): cyclonic filter, warning sticker positioning
+Sticker "Do not spray water - warning sticker", SAP code 523173080001, drawing A-EERAL-231730: 4 per coach, one at each cyclonic filter. The side views of both sides of the motor coach show two cyclonic filters on each side wall, one near each coach end, above the bogies.
+Position (Detail B): on the side wall next to the filter, on the side towards the middle of the coach, 50 +/-5 mm from the edge of the filter and 10 +/-5 mm below the level of its upper edge. Sticker size 100 x 100 mm.

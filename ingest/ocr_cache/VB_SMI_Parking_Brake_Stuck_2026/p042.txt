@@ -1,0 +1,2 @@
+3. After confirming that traction has been prohibited due to parking brake stuck, verify that the MR pressure indicated on the MR/BP pressure gauge in the driver desk is greater than 7.5 bar; if not, troubleshoot for MR pressure drop.
+4. Troubleshoot the PB stuck issue in the defective coach from Step 3 of Section B onwards. Follow the mechanical isolation procedure as in Section C and the electrical isolation procedure as in Section D.

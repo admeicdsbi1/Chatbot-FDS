@@ -1,0 +1,1 @@
+2. After over-riding, a confirmation pop-up will be displayed on the DDU ("Please confirm that parking brake was manually released and parking brake stuck supervision Override shall be activated"). Confirm the operation by selecting "CONFIRM" on the "Parking Brake Override Status" screen.

@@ -1,0 +1,5 @@
+ICF letter MD/D/Train set/RB Contract/186G dt. 20.09.2022 to Sr. DME, Train Set Depot, Shakurbasti
+# Oil grade to be used in Train 18 Vande Bharat Express gear drives (ICF, 20.09.2022)
+Ref: Sr. DME/SSB letter No. 25.2.T-18/3 dated 24.08.2022
+M/s Medha has clarified that low viscosity has been found in Servo Syngear 75W 90LL (IOCL make) in new and used condition and hence M/s TSA had suggested to use Kluber oil. There is no difference in grade between both the oils. The kinematic viscosity of Kluber oil is more than that of Servo Syngear oil.
+In view of the above, the proposal of M/s Medha may be considered subject to availability of the TM gear case oil in India and owning the warranty obligations for using this oil.

@@ -1,0 +1,1 @@
+3. After releasing the parking brake, verify that the parking brake pictogram on the DDU changes to BLUE. The "Min. 1 PB Applied" lamp on the driver's desk panel will not glow. Traction will be enabled, confirmed by Vmax: 160 in the bottom right corner of the DDU.
