@@ -316,3 +316,116 @@ def guard_counts(answer, facts, context):
         return answer, []
     pieces.append(body[cursor:])
     return "".join(pieces) + tail, stripped
+
+
+# ---- precautions and hand actions the papers do not give --------------------
+# A backup model fills gaps with plausible workshop routine: gloves, lock-out,
+# a hot-work permit, "touch the bearing housing". None of it carries a number,
+# so guard_answer lets it through. Three tests against the passages the model was
+# given:
+#   _ROUTINE  general precautions. Not in the passages -> the sentence goes.
+#   _HAND     physical actions. Not in the passages -> the sentence stays, marked:
+#             it may be the paper's step in other words, and a procedure with a
+#             silently missing step is worse than one with a marked step.
+#   _support  the share of a sentence's words that occur in the passages. On ten
+#             safety questions (2026-12-31) sentences taken from the papers had
+#             0.8 or more and invented ones 0.6 or less. Below MIN_SUPPORT a
+#             sentence is marked; a precaution goes only below DROP_SUPPORT, so
+#             that the paper's own warning in other words is not lost.
+MIN_SUPPORT = 0.6
+DROP_SUPPORT = 0.5
+ACTION_MARK = "[not worded like this in the paper: check the page before doing it]"
+NO_CAUTION = "The paper gives no separate caution. Follow your depot's safety rules."
+
+# (what the answer says, what a passage must contain to support it)
+_ROUTINE = [(re.compile(a, re.I), re.compile(b or a, re.I)) for a, b in (
+    (r"\bppe\b|protective (?:equipment|gear|clothing)|personal protective|safety gear", None),
+    (r"\bglov(?:e|es|ed)\b", None),
+    (r"goggles|safety glasses|eye[- ]?(?:gear|protection|wear)|face shield", None),
+    (r"\bhelmets?\b|hard hats?|safety shoes|safety boots", None),
+    (r"\bharness(?:es)?\b|fall protection", r"safety (?:harness|belt)|full[- ]body harness|fall protection"),
+    (r"lock[- ]?out|tag[- ]?out|\bloto\b", r"lock[- ]?out|tag[- ]?out|\bloto\b|padlock|lockable"),
+    (r"hot[- ]work permit|permit[- ]to[- ]work|work permit", r"permit"),
+    (r"fire[- ]?extinguishers?", None),
+)]
+_HAND = [re.compile(p, re.I) for p in (
+    r"\btouch(?:ing)?\b", r"\bhammer(?:ing)?\b", r"\bpry(?:ing)?\b", r"\bshak(?:e|ing)\b",
+    r"\bwedges?\b|\bchock(?:s|ing)?\b", r"\bjack(?:s|ing)?\s+up\b|\bjacking\b", r"\bbleed(?:ing)?\b",
+    r"\bcut(?:ting)?\b", r"\bweld(?:ing)?\b", r"\bgrind(?:ing)?\b", r"\bclimb(?:ing)?\b",
+    r"\bbypass(?:ing)?\b", r"\bshort(?:ing)?[- ]circuit(?:ing)?\b", r"\bjumper(?:ing)?\s+(?:wire|across)\b",
+    r"\b(?:anti-?|counter-?)?clockwise\b", r"\buntil it clicks?\b|\bclicks? into\b",
+    r"rescue loco(?:motive)?",
+)]
+_BULLET = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+")
+_BARE = re.compile(r"[\s*_\-\u2022\d.):|]*")
+_NEGATED = re.compile(r"\b(?:do(?:es)? not|not given|no mention|never)\b", re.I)
+# sentences about the papers themselves, which no paper contains
+_ABOUT = re.compile(r"\b(?:papers?|context|documents?|supervisor|not (?:fully )?covered|not included|gives? no)\b", re.I)
+_COMMON = set("""this that with from then than when where which while your must have been will into onto each every
+also only other such these those there their they them what does done make made take taken should would could before
+after during between until under over more most very both same next step steps note action direct answer following
+follow ensure using used based above below without within""".split())
+_SAFETY_HEAD = re.compile(r"(\*\*\s*safety caution\s*:?\s*\*\*\s*:?)(.*)\Z", re.I | re.S)
+
+
+def _words(text):
+    """The words that carry meaning, cut to five letters so that tightened = tighten."""
+    return [w[:5] for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in _COMMON]
+
+
+def _support(sentence, known):
+    """Share of the sentence's words found in the passages; None when too short to judge."""
+    w = _words(sentence)
+    return sum(x in known for x in w) / len(w) if len(w) >= 4 else None
+
+
+def guard_actions(answer, context):
+    """Drop general precautions, and mark hand actions, that no passage contains.
+
+    Returns (answer, found) like the other guards. Works on sentences inside a
+    line, so a step keeps its other sentences; tables are only marked."""
+    if not answer or not context:
+        return answer, []
+    split = _REF_SPLIT.search(answer)
+    body_end = split.start() if split else len(answer)
+    body, tail = answer[:body_end], answer[body_end:]
+    ctx = context.replace("\u2011", "-")
+    known = set(_words(ctx))
+    whole = _support(body, known)
+    english = whole is not None and whole >= 0.5     # Hinglish shares few words with the papers
+    found, lines, safety = [], [], False
+    for line in body.split("\n"):
+        if re.match(r"\s*(?:#+\s*)?\*\*", line) and not _BULLET.match(line):
+            safety = bool(re.match(r"\W*safety", line, re.I))
+        kept, table = [], line.lstrip().startswith("|")
+        for sent in ([line] if table else re.split(r"(?<=[.!?;])\s+(?=[A-Z*])", line)):
+            plain = sent.replace("\u2011", "-")
+            routine = [a for a, b in _ROUTINE if a.search(plain) and not b.search(ctx)]
+            # "The papers do not mention gloves" is an honest sentence, not an invention
+            if routine and not table and not _NEGATED.search(plain):
+                found.append(("precaution", _BULLET.sub("", sent).strip()))
+                continue
+            hand = [p for p in _HAND if p.search(plain) and not p.search(ctx)]
+            sup = _support(plain, known) if english and not _ABOUT.search(plain) \
+                and not re.search(r":\W*$", plain) else None
+            weak = sup is not None and sup < MIN_SUPPORT
+            if weak and safety and not table and sup < DROP_SUPPORT:
+                found.append(("precaution", _BULLET.sub("", sent).strip()))
+                continue
+            if weak or (hand and not _NEGATED.search(plain)):
+                found.append(("action", hand[0].search(plain).group(0) if hand else _BULLET.sub("", sent).strip()))
+                sent = (sent.rstrip() + " " + ACTION_MARK) if not table else \
+                    re.sub(r"\s*\|\s*$", " " + ACTION_MARK + " |", sent)
+            kept.append(sent)
+        text = " ".join(kept)
+        # a list item left with only its number or a heading goes with its sentence
+        if kept != [line] and _BARE.fullmatch(text) and line.strip():
+            continue
+        lines.append(text)
+    if not found:
+        return answer, []
+    body = "\n".join(lines)
+    m = _SAFETY_HEAD.search(body)
+    if m and _BARE.fullmatch(m.group(2)):
+        body = body[:m.end(1)] + "\n" + NO_CAUTION + "\n\n"
+    return body + tail, found

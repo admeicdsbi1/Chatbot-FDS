@@ -313,6 +313,40 @@ def test_only_the_offending_sentence_is_replaced():
           and "no procedure" not in clean)
 
 
+# --- precautions and hand actions the papers do not give ----------------------
+PB = ("[Source 1: VB/SMI/E/25 | p.23] 1. KNORR-BREMSE: isolate the parking brake of the affected coach by operating the "
+      "PB RELEASE cock provided inside the B01 panel of the middle skid in the underframe area to isolated position. "
+      "2. Thereafter, mechanically release the parking brake in all the 4 axles: pull the red release handle at the "
+      "caliper unit downwards. Then follow the electrical isolation and the software over-ride.")
+STEPS = ("**Direct Answer:** Isolate the parking brake at the B01 panel, then pull the red release handle.\n\n"
+         "**Step-by-step Action:**\n1. Operate the PB RELEASE cock inside the B01 panel to the isolated position. (VB/SMI/E/25, p. 23)\n"
+         "2. Pull the red release handle at the caliper unit downwards on all 4 axles. (VB/SMI/E/25, p. 23)\n")
+
+
+def test_actions():
+    g = verify.guard_actions
+    own = STEPS + "\n**Safety Caution:**\n" + verify.NO_CAUTION + "\n\n**Reference:** VB/SMI/E/25"
+    check("the paper's own steps are untouched", g(own, PB) == (own, []))
+    a, f = g(STEPS + "\n**Safety Caution:**\n- Wear protective gloves.\n- Follow lock\u2011out/tag\u2011out (LOTO).\n\n**Reference:** p. 23", PB)
+    check("invented precautions go, and the section says so",
+          "gloves" not in a and "LOTO" not in a and verify.NO_CAUTION in a and a.endswith("**Reference:** p. 23") and len(f) == 2)
+    a, f = g("**Safety Caution:** Wear insulated gloves.", PB + " Wear insulated gloves.")
+    check("a precaution the paper gives stays", "gloves" in a and not f)
+    a, f = g(STEPS + "3. Touch the bearing housing to feel for heat.\n", PB)
+    check("an invented hand action is marked, not dropped", "Touch the bearing housing" in a and verify.ACTION_MARK in a and len(f) == 1)
+    a, f = g(STEPS + "3. Arrange another engine from the nearest shed and tell the station master.\n", PB)
+    check("a step in words no paper has is marked", a.count(verify.ACTION_MARK) == 1)
+    a, f = g("**Safety Caution:**\n- Wear gloves. Pull the red release handle downwards.", PB)
+    check("only the invented sentence of a line goes", "gloves" not in a and "Pull the red release handle downwards." in a)
+    a, f = g("| 1 | Touch the housing |", PB)
+    check("a table row keeps its shape", a.startswith("| 1 | Touch the housing") and a.endswith("|") and verify.ACTION_MARK in a)
+    s = "The papers here do not give the isolation steps before this work. Get them from your supervisor first."
+    check("a sentence about what is missing stays", g(STEPS + s, PB) == (STEPS + s, []))
+    h = "Parking brake ko pehle isolate karein, phir laal handle neeche kheenchein aur baaki chaar jagah par dohraayein."
+    check("Hinglish is not judged by its words", g(h, PB) == (h, []))
+    check("no answer, no context", g("", PB) == ("", []) and g("x", "") == ("x", []))
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

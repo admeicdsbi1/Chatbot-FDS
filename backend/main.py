@@ -381,6 +381,10 @@ def chat(req: ChatRequest, authorization: str | None = Header(None)):
     # the 8-chunk value-lookup budget. Inert when `enumerating` is True.
     answer, bad_claims = verify.guard_exhaustive(answer, enumerating, guard_ctx)
     suppressed += bad_claims
+    # Precautions and hand actions that none of the passages contain. Checked against
+    # everything the model was given, and kept out of values_suppressed, which counts
+    # withheld values; the log says what was found.
+    answer, invented = verify.guard_actions(answer, ctx)
     sources = rag.build_sources(excerpts)
     # Part chips (Vande Bharat only: the parts are the VB viewer's) and, for a
     # logged-in user, published cases on the same parts or system.
@@ -400,6 +404,7 @@ def chat(req: ChatRequest, authorization: str | None = Header(None)):
               response_length=len(answer),
               values_suppressed=len(suppressed),
               suppressed=[t for _, t in suppressed] or None,
+              invented=[t[:120] for _, t in invented] or None,
               **_retrieval_trace(rquery, question, excerpts, trace, provider))
     return {
         "answer": answer,
