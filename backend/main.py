@@ -385,6 +385,8 @@ def chat(req: ChatRequest, authorization: str | None = Header(None)):
     # everything the model was given, and kept out of values_suppressed, which counts
     # withheld values; the log says what was found.
     answer, invented = verify.guard_actions(answer, ctx) if provider != "none" else (answer, [])
+    if provider != "none":
+        answer = verify.hv_note(question, answer)
     sources = rag.build_sources(excerpts)
     # Part chips (Vande Bharat only: the parts are the VB viewer's) and, for a
     # logged-in user, published cases on the same parts or system.

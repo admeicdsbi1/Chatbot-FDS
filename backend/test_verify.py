@@ -347,6 +347,19 @@ def test_actions():
     check("no answer, no context", g("", PB) == ("", []) and g("x", "") == ("x", []))
 
 
+def test_hv_note():
+    n, note = verify.hv_note, verify.HV_NOTE
+    a = "**Direct Answer:** x\n\n**Safety Caution:** y\n\n**Reference:** z"
+    b = n("How do I earth the OHE side before working on the VCB?", a)
+    check("high-voltage work gets the power block note, first under the safety heading",
+          b == "**Direct Answer:** x\n\n**Safety Caution:**\n" + note + "\n\ny\n\n**Reference:** z")
+    check("the note is not given twice", n("Work on the roof", b) == b)
+    c = n("Pantograph damaged, what to do before going on the roof?", "**Direct Answer:** x\n\n**Reference:** z")
+    check("without a safety heading it goes before the reference", c.index(note) < c.index("**Reference:**"))
+    check("a plain value question has no note", n("Acetylene limit in transformer DGA?", a) == a)
+    check("other work has no note", n("How to replace the brake pad?", a) == a)
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

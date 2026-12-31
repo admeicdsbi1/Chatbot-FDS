@@ -429,3 +429,28 @@ def guard_actions(answer, context):
     if m and _BARE.fullmatch(m.group(2)):
         body = body[:m.end(1)] + "\n" + NO_CAUTION + "\n\n"
     return body + tail, found
+
+
+# ---- work on the roof or on high voltage -----------------------------------
+# Rule 10 asks the model to say that the isolation before such work is not in the
+# passages; the backup model left it out on "How do I earth the OHE side" and said
+# the earthing switch "isolates the OHE side". The app says it itself.
+HV_NOTE = ("**This answer does not replace the power block.** Before any work on the roof or on high-voltage parts, "
+           "the OHE power block, isolation and earthing must be in place. Get them confirmed by your supervisor first.")
+_HV = re.compile(r"\bohe\b|\broof\b|\bvcb\b|pantograph|transformer|earthing switch|high[- ]voltage|\b25\s?kv\b|catenary"
+                 r"|surge arrest|line (?:and )?traction converter", re.I)
+_WORK = re.compile(r"\b(?:work|earth|go|going|climb|repair|replace|remove|fit|clean|open|inspect|examine|check|attend|touch"
+                   r"|isolate|change|drain|fill|tighten|disconnect|connect|damaged|broken|entangled|how (?:do|to)|procedure|kaise)", re.I)
+
+
+def hv_note(question, answer):
+    """The answer with HV_NOTE under its safety heading, for work on the roof or high voltage."""
+    if not answer or HV_NOTE in answer or not (_HV.search(question) and _WORK.search(question)):
+        return answer
+    m = re.search(r"\*\*\s*safety caution\s*:?\s*\*\*\s*:?", answer, re.I)
+    if m:
+        return answer[:m.end()].rstrip() + "\n" + HV_NOTE + "\n\n" + answer[m.end():].lstrip()
+    ref = _REF_SPLIT.search(answer)
+    at = ref.start() if ref else len(answer)
+    return answer[:at].rstrip() + "\n\n**Safety Caution:**\n" + HV_NOTE + "\n\n" + answer[at:].lstrip()
+
