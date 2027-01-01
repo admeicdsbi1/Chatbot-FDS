@@ -1912,6 +1912,24 @@ REGISTRY = [
         "supersedes": ["VB_Manual_V2_Vol2_Ch5_Bogie@p205"],
     },
     {
+        # Medha IM-430 Rev 0: one entry per trainset fault, with fault code, checks,
+        # schematic and location. pp. 1-14 are covers, contents and group lists.
+        "doc_id": "VB_Troubleshooting_Manual_Vol1_2023",
+        "path": os.path.join("Vande Bharat", "Portal", "manuals", "2023-07-31_Troubleshooting_Manual_for_Vande_Bharat_Trains_Vol_1.pdf"),
+        "doc_type": "maintenance_manual",
+        "title": "IRCAMTECH Troubleshooting Manual for Vande Bharat Trains, Vol-1 (propulsion, TCMS, HVAC and PIS faults; Medha IM-430 Rev 0)",
+        "source": "IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0, July 2023",
+        "system": "VB",
+        "default_oem": None,
+        "coach_type": ["Vande Bharat"],
+        "subsystem": "",
+        "issue_date": "2023-07-31",
+        "revision": "1.0",
+        "letter_no": "IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0",
+        "page_range": (15, 651),
+        "layout": "fault_list",             # read by fault_manual.py
+    },
+    {
         "doc_id": "VB_Troubleshooting_Manual_Vol2_2023",
         "path": os.path.join("Vande Bharat", "Portal", "manuals", "2023-08-01_Troubleshooting_Manual_for_Vande_Bharat_Trains_Vol_2.pdf"),
         "doc_type": "maintenance_manual",

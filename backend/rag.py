@@ -180,7 +180,52 @@ def init_kb():
             keyword_index.setdefault(w, set()).add(i)
         for w in set(re.findall(r'\b[a-zA-Z]{3,}\b', c.get("text", "").lower())):
             keyword_index.setdefault(w, set()).add(i)
+        for m in _FAULT_CODES.finditer(c.get("text", "")):
+            for n in re.findall(r"\d+", m.group(1)):
+                fault_code_index.setdefault(n, set()).add(i)
     print(f"KB loaded: {len(chunks)} chunks, {len(keyword_index)} terms")
+
+
+# A TCMS fault code is a bare number, which the word index never sees and an
+# embedding cannot tell from its neighbours (1061 / 1062). The manuals print it
+# as "Fault Code: 1061 , 5157", so those numbers get an index of their own.
+_FAULT_CODES = re.compile(r"\bfault\s*codes?\s*[:\-]?\s*(\d{1,5}(?:\s*,\s*\d{1,5})*)", re.I)
+# In a question: a number right after "code", or a 3-5 digit number in a question
+# that speaks of a fault. Shorter ones are counts and coach numbers.
+_ASKED_CODE = re.compile(r"\bcodes?\s*(?:no\.?|number)?\s*[:\-]?\s*(\d{1,5})\b(?![.\d])", re.I)
+_ASKED_FAULT = re.compile(r"\b(?:codes?|faults?|errors?|tcms)\b", re.I)
+# not a decimal, and not a reading: "fault at 750 V" asks about a voltage
+_BARE_NUMBER = re.compile(
+    r"(?<![\d.,/\-])\b(\d{3,5})\b(?!\s*(?:v|vac|vdc|volts?|a|amps?|ma|mm|cm|m|km|kmph|kg|nm|bar|hz|kw|kva|rpm|ohms?|hrs?|hours?)\b)(?![.\d/%°])",
+    re.I)
+fault_code_index = {}   # "1061" -> {chunk index}
+
+
+def asked_fault_codes(query):
+    """The fault codes in a question that some manual in the library lists."""
+    found = _ASKED_CODE.findall(query)
+    if _ASKED_FAULT.search(query):
+        # 2023 on its own is a year; "code 2023" was caught above
+        found += [n for n in _BARE_NUMBER.findall(query) if not re.fullmatch(r"(?:19|20)\d\d", n)]
+    return [n for n in dict.fromkeys(found) if n in fault_code_index]
+
+
+def _fault_code_first(query, res, query_coach, query_oem, query_system):
+    """Put the passage that lists an asked fault code ahead of everything else.
+
+    Makers number their codes separately, so a WSP or fire-panel question keeps
+    its normal order unless it names the coach the passage is for."""
+    hit = []
+    for n in asked_fault_codes(query):
+        for idx in sorted(fault_code_index[n]):
+            ch = chunks[idx]
+            named = query_coach is not None and query_coach in (ch.get("coach_type") or [])
+            unclaimed = query_coach is None and not query_oem and not query_system
+            if (named or unclaimed) and not any(ch is c for _, c in hit):
+                hit.append((res[0][0] if res else 1.0, ch))
+    if not hit:
+        return res
+    return hit + [(s, c) for s, c in res if not any(c is h for _, h in hit)]
 
 
 _QV_MEMO = {}   # text -> vector; successes only, so a failed call is retried next time
@@ -648,7 +693,7 @@ def retrieve(query, k=TOP_K_FINAL, trace=None):
             for idx in keyword_index.get(t, set()):
                 hits[idx] += 1
         results = []
-        for idx, h in hits.most_common(k * 2):
+        for idx, h in sorted(hits.items(), key=lambda x: (-x[1], x[0]))[:k * 2]:
             score = h / max(len(qterms), 1)
             ch = chunks[idx]
             tags = set(ch.get("tags", []))
@@ -668,6 +713,7 @@ def retrieve(query, k=TOP_K_FINAL, trace=None):
             score *= _supersession_factor(ch)
             results.append((score, ch))
         results.sort(key=lambda x: -x[0])
+        results = _fault_code_first(query, results, query_coach, query_oem, query_system)
         return _with_amendments(_diversify(results, k), results, k, trace)
 
     # Semantic search: cosine == dot product (both sides normalized).
@@ -685,7 +731,11 @@ def retrieve(query, k=TOP_K_FINAL, trace=None):
     for t in qterms:
         for idx in keyword_index.get(t, set()):
             hits[idx] += 1
-    for idx, h in hits.most_common(TOP_K_SEMANTIC * 2):
+    # Many passages tie at the cut-off. most_common breaks ties by insertion order,
+    # which comes from sets of strings and so changed at every restart: the same
+    # question could find a page one day and miss it the next. Closest meaning wins.
+    ranked = sorted(hits.items(), key=lambda x: (-x[1], -float(sims[x[0]]), x[0]))
+    for idx, h in ranked[:TOP_K_SEMANTIC * 2]:
         kw = h / max(len(qterms), 1)
         if idx not in cands:
             cands[idx] = {"s": 0.0, "k": kw}
@@ -730,6 +780,7 @@ def retrieve(query, k=TOP_K_FINAL, trace=None):
         if trace is not None:
             trace["rerank_fired"] = True
             trace["t_rerank"] = int((time.monotonic() - t0) * 1000)
+    res = _fault_code_first(query, res, query_coach, query_oem, query_system)
     return _with_amendments(_diversify(res, k), res, k, trace)
 
 

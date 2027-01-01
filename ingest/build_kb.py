@@ -22,6 +22,7 @@ import sys
 from collections import Counter
 
 from doc_registry import REGISTRY, pdf_path, full, download_url
+import fault_manual
 from parse_pdf import extract
 from chunker import chunk_document
 from tagger import tag_chunk
@@ -92,7 +93,8 @@ def main():
         if not os.path.exists(path):
             print(f"!! MISSING PDF: {path}")
             continue
-        sections, page_stats = extract(path, entry)
+        read = fault_manual.extract if entry.get("layout") == "fault_list" else extract
+        sections, page_stats = read(path, entry)
         printed = {s["page"]: s["printed"] for s in page_stats if s.get("printed")}
         chunks = chunk_document(sections, entry, tag_chunk, printed)
         all_chunks.extend(chunks)

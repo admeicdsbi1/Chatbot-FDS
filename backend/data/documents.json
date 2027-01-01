@@ -2482,6 +2482,27 @@
   "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2024-10-09_Clarification_on_measurement_of_brake_caliper_mounting_surface_and_air.pdf"
  },
  {
+  "doc_id": "VB_Troubleshooting_Manual_Vol1_2023",
+  "title": "IRCAMTECH Troubleshooting Manual for Vande Bharat Trains, Vol-1 (propulsion, TCMS, HVAC and PIS faults; Medha IM-430 Rev 0)",
+  "doc_type": "maintenance_manual",
+  "letter_no": "IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0",
+  "issue_date": "2023-07-31",
+  "revision": "1.0",
+  "source": "IRCAMTECH/GWL/2023-24/Trainset/TSM/1.0, July 2023",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 653,
+  "page_range": [
+   15,
+   651
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2023-07-31_Troubleshooting_Manual_for_Vande_Bharat_Trains_Vol_1.pdf"
+ },
+ {
   "doc_id": "VB_Troubleshooting_Manual_Vol2_2023",
   "title": "IRCAMTECH Troubleshooting Manual for Vande Bharat Trains, Vol-2 (chair car, Medha propulsion)",
   "doc_type": "maintenance_manual",
