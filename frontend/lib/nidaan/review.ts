@@ -103,7 +103,7 @@ const PHOTO: Written[] = [
     known: "Each coach has its own emergency brake loop MCB in its panel (24 Dec 2026).",
     note: "The MCBs the scenes name (EBL, EOL, parking brake) are here. SMI/E/25 gives the parking brake one: =072-F01. The others have no number yet. The labels cannot be read in the video sent earlier.",
     shots: ["Wide: the coach end with the cabinet in view", "Close-up: the MCB rows square-on, every number and label readable, on one DTC, one MC and one TC", "Close-up: the list inside the cabinet door, if there is one"] },
-  { id: "photo:front-coupler", kind: "photo", title: "Front coupler and hoses behind the nose cone", part: "VB-2.14", pn: "Front coupler (behind the nose cone)", coach: "DTC",
+  { id: "photo:front-coupler", kind: "photo", title: "Front coupler and hoses behind the nose cone", part: "VB-2.14", pn: "Front coupler (CBC): head, shank and hoses", coach: "DTC",
     ask: "Photograph the front coupler with its BP and MR hoses and angle cocks, only if the nose cover is already off.",
     note: "For the towing case.",
     shots: ["Wide: the open nose from the front", "Close-up: the hoses and angle cocks with their plates"] },

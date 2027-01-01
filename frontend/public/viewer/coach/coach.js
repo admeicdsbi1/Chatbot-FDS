@@ -135,7 +135,7 @@ function bake(g) {
     if (list.length < 2) return;
     const geos = list.map(o => { const q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); q.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); return q; });
     const all = new THREE.BufferGeometry();
-    [['position', 3], ['normal', 3], ['uv', 2]].forEach(([n, size]) => { const out = new Float32Array(geos.reduce((t, q) => t + q.attributes.position.count * size, 0)); let at = 0; geos.forEach(q => { out.set(q.attributes[n].array, at); at += q.attributes.position.count * size; }); all.setAttribute(n, new THREE.BufferAttribute(out, size)); });
+    [['position', 3], ['normal', 3], ['uv', 2]].forEach(([n, size]) => { const out = new Float32Array(geos.reduce((t, q) => t + q.attributes.position.count * size, 0)); let at = 0; geos.forEach(q => { if (q.attributes[n]) out.set(q.attributes[n].array, at); at += q.attributes.position.count * size; }); all.setAttribute(n, new THREE.BufferAttribute(out, size)); });
     const m = addMesh(g, all, list[0].material, 0, 0, 0, null, { noShadow: !list[0].castShadow }); if (list[0].userData.face) m.userData.face = list[0].userData.face;
     list.forEach(o => { gone.add(o); o.parent.remove(o); o.geometry.dispose(); }); geos.forEach(q => q.dispose());
   });
@@ -365,10 +365,10 @@ function buildBogie(root, o) {
 }
 
 /* ───────────────────────── nose geometry (DTC) ───────────────────────── */
-// NIDAAN 2026-12-22: shortened from 3.9 m and re-profiled. The old long, low, flat hood ending in a tall flat face read
-// as a bullet train; the Vande Bharat front is a big raked windscreen set well forward, then a short rounded chin.
-const NOSE = { x0: 8.3, L: 3.2 };                         // straight tube ends at x0; tip at x0 + L (short, blunt nose as in the photographs)
+// NIDAAN 2027-01-01: outline of ICF sheet TS/DTC-9-0-001 (V2 manual Vol II, p. 28); shape and front fittings from RNCC Patna's version of this viewer
+const NOSE = { x0: 8.3, L: 3.56 };                        // straight tube ends at x0; front face at x0 + L = 11.86 m
 const TIP = NOSE.x0 + NOSE.L;
+const noseT = x => (x - NOSE.x0) / NOSE.L;                // position along the nose for a point x metres from the coach centre
 const sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
 function pchip(xs, ys, flat0) {                            // monotone cubic through key points
   const n = xs.length, d = [], m = [];
@@ -377,17 +377,22 @@ function pchip(xs, ys, flat0) {                            // monotone cubic thr
   for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);
   return x => { let i = 0; while (i < n - 2 && x > xs[i + 1]) i++; const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1]; };
 }
-const fYT = pchip([0, .08, .22, .40, .60, .75, .88, 1], [4.06, 4.0, 3.75, 3.15, 2.45, 2.15, 1.85, 1.5], true);   // roof dome, raked windscreen, rounded chin rolling down to a low tip
-const fYB = pchip([0, .3, .7, 1], [1.0, 1.0, .80, .55], true);                                              // belly rising to the cattle-guard
-const fHW = pchip([0, .35, .65, .85, 1], [1.62, 1.57, 1.42, 1.12, .82], true);                              // plan: wide, then rounding in
-const fBL = pchip([0, .14, .36, .60, .76, .90, 1], [-.64, -.1, .85, .85, .55, .05, -.30], true);            // upper edge of the blue cheek swoosh (y_rel)
+/* side view of the ICF sheet, as (x, height) points: flat low roof, raised cab dome, straight slope, upright front face */
+const fromX = (xs, ys) => pchip(xs.map(noseT), ys, true);
+const fYT = fromX([8.3, 9.05, 9.2, 9.67, 9.89, 10.07, 10.61, 11.23, 11.86], [3.76, 3.80, 4.12, 4.18, 4.14, 4.02, 3.53, 2.94, 2.36]);
+const fYB = fromX([8.3, 10.37, 10.66, 11.0, 11.86], [1.0, 1.0, .68, .61, .60]);                             // skirt below the floor at the front
+const fHW = fromX([8.3, 9.2, 10.5, 11.4, 11.86], [1.62, 1.60, 1.52, 1.40, 1.26]);                            // plan view: blunt, wide front
+const fBX = fromX([8.3, 9.5, 10.2, 11.0, 11.86], [1.5, 1.95, 2.1, 2.0, 1.7]);                               // upper edge of the blue cheek swoosh, below the side window
+const fBL = t => (fBX(t) - (fYT(t) + fYB(t)) / 2) / ((fYT(t) - fYB(t)) / 2);
 function nsec(t) {
   const yt = fYT(t), yb = fYB(t);
-  return { x: NOSE.x0 + NOSE.L * t, hw: fHW(t), yc: (yt + yb) / 2, hh: (yt - yb) / 2, n: 6.5 - 3.8 * Math.pow(t, 1.3), yb, yt };
+  return { x: NOSE.x0 + NOSE.L * t, hw: fHW(t), yc: (yt + yb) / 2, hh: (yt - yb) / 2, n: 6.5 - 2.0 * t, yb, yt };
 }
 const nP = (t, th) => { const s = nsec(t), e = 2 / s.n; return [s.x, s.yc + s.hh * sp(Math.sin(th), e), s.hw * sp(Math.cos(th), e)]; };
 const nSide = (t, r, sg) => { const s = nsec(t); return [s.x, s.yc + s.hh * r, sg * s.hw * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(r), s.n)), 1 / s.n)]; };
 const nTop = (t, zr) => { const s = nsec(t); return [s.x, s.yc + s.hh * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(zr), s.n)), 1 / s.n), s.hw * zr]; };
+const SNOUT = .52;                                        // how far the rounded coupler cover reaches ahead of the front face (from photographs)
+const faceX = (y, z) => { const f = nsec(1), rr = Math.min(1, Math.pow(Math.pow(Math.abs(z) / f.hw, f.n) + Math.pow(Math.abs(y - f.yc) / f.hh, f.n), 1 / f.n)); return f.x + SNOUT * Math.pow(Math.max(0, 1 - Math.pow(rr, 2.5)), .6); };
 function loft(f, nt, np, t0, t1, p0, p1, scale) {
   const pos = [], idx = [];
   for (let i = 0; i <= nt; i++) for (let j = 0; j <= np; j++) {
@@ -454,7 +459,6 @@ function buildCoach(type) {
   g = newPart('roof_skin', [0, 5.0, 0]);                       // NIDAAN: high between the AC units, low under them
   add(g, exX(roofShape(), h0, h1 - h0), M.roof); [h0, h1 - .05].forEach(x => add(g, exX(roofCap(), x, .05), M.roof));
   [[FL, h0], [h1, XF]].forEach(([a, b]) => add(g, exX(roofShape(LOW), a, b - a), M.roof));
-  if (isD) add(g, exX(roofCap(), XF - .05, .05), M.roof);
   SIDES.forEach(s => add(g, new THREE.BoxGeometry(XF + 11.2, .03, .035), M.steel, (XF - 11.4) / 2, 3.625, s * 1.375));
   g = newPart('antenna', [0, 6.6, 0]); const an = isT ? 4 : 0;
   add(g, new THREE.CylinderGeometry(.03, .13, .1, 4), dk(0xE5E8EB, .3, .4), an - 6.2, 4.11, 0, [0, Math.PI / 4, 0]);     // GPS / Wi-Fi fin
@@ -479,7 +483,7 @@ function buildCoach(type) {
     for (let i = 0; i < 6; i++) add(g, new THREE.BoxGeometry(.02, .05, 1.5), std(0x4B535B, .5, .5), xi + (i - 2.5) * .13, 4.0, 0, null, { noShadow: true });
     bake(g);
   });
-  if (isD) { g = newPart('rmpu', [0, 6.4, 0]); add(g, rbox(.86, .28, 1.4, .08, .02), std(0xC9CED4, .5, .45), 7.72, 3.9, 0); for (let i = 0; i < 6; i++) add(g, new THREE.BoxGeometry(.05, .02, 1.1), std(0x4B535B, .5, .5), 7.45 + i * .1, 4.045, 0, null, { noShadow: true }); bake(g); }   // the cab's own AC unit
+  if (isD) { g = newPart('rmpu', [0, 6.4, 0]); add(g, rbox(1.16, .34, 1.3, .04, .02), std(0xC9CED4, .5, .45), 8.24, 3.91, 0); for (let i = 0; i < 8; i++) add(g, new THREE.BoxGeometry(.03, .1, 1.32), std(0x4B535B, .5, .5), 7.73 + i * .06, 4.04, 0, null, { noShadow: true }); bake(g); }   // the cab's own AC unit
   g = parts.find(p => p.id === 'roof_inlet').g;                // emergency-brake (alarm) indication lamp: on the side wall above a small window
   SIDES.forEach(s => { const x = isD ? 5.93 : -9.0; add(g, new THREE.CylinderGeometry(.13, .13, .04, 20), std(0x8D959E, .5, .5), x, 3.24, s * 1.63, [Math.PI / 2, 0, 0], { noShadow: true }); const l = add(g, new THREE.SphereGeometry(.1, 16, 8), new THREE.MeshBasicMaterial({ color: C(0xFF3B30) }), x, 3.24, s * 1.65, null, { noShadow: true }); l.scale.z = .5; });
   g = newPart('roof_cable', [0, 5.5, 0]);
@@ -605,77 +609,247 @@ function buildCoach(type) {
 
   /* ── L2 cab nose (DTC): short blunt FRP nose, wide wrap-around windscreen, blue cheek swoosh (after the photographs) ── */
   if (isD) {
-    const front = nsec(1), fz = t => 0.84 - 0.04 * Math.min(1, Math.max(0, (t - .36) / .24));
+    const front = nsec(1);
+    /* Outlines below were measured from front photographs: each is a width at a height, laid on to the nose surface from the front */
+    const lin = pts => y => { if (y <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (y <= pts[i][0]) { const a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; };
+    const wAt = (x, y) => { const q = nsec(noseT(x)), r = Math.abs(y - q.yc) / q.hh; return r >= 1 ? 0 : q.hw * Math.pow(1 - Math.pow(r, q.n), 1 / q.n); };                 // half width of the nose at (x, height)
+    const xAt = (y, z) => { const az = Math.max(.003, Math.abs(z)); if (Math.abs(y - front.yc) < front.hh && wAt(front.x, y) >= az) return faceX(y, z); let lo = 9.67, hi = front.x; if (wAt(lo, y) < az) return lo; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (wAt(m, y) >= az) lo = m; else hi = m; } return lo; };
+    const grid = (gr, ny, nz, at, mat) => { const pos = [], idx = []; for (let i = 0; i <= ny; i++) for (let j = 0; j <= nz; j++) { const p = at(i / ny, j / nz); pos.push(p[0], p[1], p[2]); }
+      for (let i = 0; i < ny; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + nz + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); return add(gr, geo, mat, 0, 0, 0, null, { noShadow: true }); };
+    const patch = (gr, y0, y1, zl, zr, mat, lift) => grid(gr, 10, 20, (u, v) => { const y = y0 + (y1 - y0) * u, z = zl(y) + (zr(y) - zl(y)) * v; return [xAt(y, z) + lift, y + lift * .6, z]; }, mat);
+    const rounded = (w, y0, y1, r) => y => { const d = Math.min(y - y0, y1 - y); return w(y) - (d < r ? r - Math.sqrt(Math.max(0, r * r - (r - d) * (r - d))) : 0); };
+    /* white centre of the front; everything outboard of it and ahead of the sweep line is blue */
+    const Zin = lin([[.6, .9], [1.3, .92], [1.8, .96], [2.15, 1.14], [2.7, 1.19], [3.4, 1.18], [3.9, .96], [4.2, .8]]);
+    const Xs = lin([[.6, 10.35], [1.0, 10.2], [1.7, 10.6], [2.4, 10.7], [3.3, 9.95], [3.9, 9.5], [4.2, 9.2]]);
+    const skirtX = y => { let lo = 10.3, hi = front.x; if (y > 1.02) return lo - 2; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (fYB(noseT(m)) + .012 > y) lo = m; else hi = m; } return hi; };   // where the skirt reaches down to this height
     g = newPart('nose', [0, 3.4, 0]);
-    add(g, loft(nP, 48, 120, 0, 1, -Math.PI / 2, Math.PI * 1.5), NM.white);
-    add(g, noseCap(1, 48), NM.white);
-    SIDES.forEach(sg => add(g, loft((t, p) => nSide(t, -1 + (fBL(t) + 1) * p, sg), 70, 60, 0, 1, 0, 1, 1.009), NM.blue));
-    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * .003 + 0), 12, 2, .62, 1, 0, 1, 1.012), NM.dark);                      // split line between the two nose-cone pieces
-    add(g, new THREE.BoxGeometry(.012, front.hh * 2 * .98, .008), dk(0x2A3038, .3, .6), front.x + .004, front.yc, 0);
-    [-.58, .58].forEach(zr => {                                                                                      // shoulder panel joints, as in the line drawing
-      add(g, loft((t, p) => nTop(t, zr + (p - .5) * .01), 40, 2, .63, 1, 0, 1, 1.010), NM.dark);
-      add(g, new THREE.BoxGeometry(.01, front.hh * 2 * .9, .007), dk(0x2A3038, .3, .6), front.x + .003, front.yc, zr * front.hw);
-    });
-    g = newPart('windscreen', [0, 4.6, 0]);
-    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * (fz(t) + .07)), 24, 30, .22, .63, 0, 1, 1.004), NM.dark);                // black surround, including the LED-board band above the glass
-    add(g, loft((t, p) => nTop(t, (p * 2 - 1) * fz(t)), 24, 30, .36, .60, 0, 1, 1.008), M.screen);
-    const wlo = t => .14 + .36 * Math.pow(Math.min(1, t / .34), 1.6), whi = t => .74 - .14 * Math.pow(Math.min(1, t / .34), 2);       // angular side window: tall at the door, narrowing forward
-    SIDES.forEach(sg => { add(g, loft((t, p) => nSide(t, wlo(t) - .05 + (whi(t) - wlo(t) + .1) * p, sg), 24, 10, .012, .345, 0, 1, 1.012), NM.dark); add(g, loft((t, p) => nSide(t, wlo(t) + (whi(t) - wlo(t)) * p, sg), 24, 10, .03, .33, 0, 1, 1.016), M.screen); });
-    const fw = (t, p) => nTop(t, (p * 2 - 1) * fz(t));
-    const gFl = newPart('flasher', [0, 1.2, 0]);                                                                                       // amber top lamp in the roof dome
-    const fl = orient(add(gFl, new THREE.CircleGeometry(.11, 24), lampMat(0xFFB000, 0x4A3B16), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (p * 2 - 1) * .8), .075, .5, .02, 0); fl.scale.x = 1.7;
-    flashRefs.push(glowAt(gFl, fl.position.x, fl.position.y + .1, fl.position.z, 1.0, 0xFFB000, 0, .9, false, []));
-    g = newPart('wipers', [0, 5.0, 0]);
-    [-1, 1].forEach(sg => { orient(add(g, new THREE.BoxGeometry(.9, .022, .016), dk(0x15181C, .5, .5)), fw, .46, .5 + sg * .17, .03, .62 * sg); orient(add(g, new THREE.CylinderGeometry(.022, .022, .05, 8), dk(0x15181C, .5, .5), 0, 0, 0, [Math.PI / 2, 0, 0]), fw, .58, .5 + sg * .24, .03, 0); });
-    g = newPart('headlight', [1.6, 3.0, 0]);
+    add(g, loft(nP, 48, 104, 0, 1, -Math.PI / 2, Math.PI * 1.5), NM.white);
+    { const sh = new THREE.Shape(); sh.moveTo(1.55, 3.5); for (let i = 0; i <= 40; i++) { const q = nTop(0, .96 - 1.92 * i / 40); sh.lineTo(q[2], q[1]); } sh.lineTo(-1.55, 3.5); add(g, exX(sh, NOSE.x0, .02), NM.white); }      // closes the small step to the coach roof
     SIDES.forEach(sg => {
-      const f = (t, r) => nSide(t, r, sg);
-      const hh = orient(add(g, new THREE.BoxGeometry(.5, .17, .05), dk(0x12161B, .4, .5)), f, .82, -.10, .012, sg * .75);
-      orient(add(g, new THREE.CircleGeometry(.1, 24), dk(0x05070A, .5, .4), 0, 0, 0, null, { noShadow: true }), f, .82, -.10, .03, sg * .75).translateX(-.15);
-      orient(add(g, new THREE.CircleGeometry(.078, 24), M.led, 0, 0, 0, null, { noShadow: true }), f, .82, -.10, .045, sg * .75).translateX(-.15);
-      orient(add(g, new THREE.CircleGeometry(.05, 20), M.led, 0, 0, 0, null, { noShadow: true }), f, .82, -.10, .045, sg * .75).translateX(.15);
-      const hp = hh.position.clone(), sl = new THREE.SpotLight(0xFFF1D6, 0, 85, .36, .6, 1.2), tg = new THREE.Object3D();
-      sl.position.set(hp.x + .1, hp.y, hp.z); tg.position.set(hp.x + 30, -.1, hp.z * .55); g.add(sl); g.add(tg); sl.target = tg; lights.push({ l: sl, base: 6, day: .15, head: true });
-      headBeam(g, hp, sg); glowAt(g, hp.x + .14, hp.y, hp.z, 1.15, 0xFFF3D0, .1, .95, true);
+      const tin = y => { const z = Zin(y); if (wAt(front.x, y) >= z) return front.x; let lo = Xs(y), hi = front.x; if (wAt(lo, y) < z) return lo; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (wAt(m, y) >= z) lo = m; else hi = m; } return lo; };
+      const lift = (x, y, z) => { const q = nsec(noseT(x)), r = (y - q.yc) / q.hh, gy = Math.sign(r) * Math.pow(Math.abs(r), q.n - 1) / q.hh, gz = Math.pow(z / q.hw, q.n - 1) / q.hw, k = .008 * Math.min(1, (front.x - x) / .04 + .05) / Math.hypot(gy, gz); return [x, y + gy * k, sg * (z + gz * k)]; };
+      grid(g, 76, 20, (u, v) => { const y = .66 + 3.52 * u, a = Math.max(Xs(y), skirtX(y)), b = Math.max(a, tin(y)), x = a + (b - a) * (sg > 0 ? 1 - v : v); return lift(x, y, wAt(x, y)); }, NM.blue);       // blue along the side of the nose
+      grid(g, 30, 10, (u, v) => { const at = x => { const q = nsec(noseT(x)), z = .9 + (q.hw * .97 - .9) * (sg > 0 ? v : 1 - v); return [x, q.yc - q.hh * Math.pow(1 - Math.pow(z / q.hw, q.n), 1 / q.n), z]; }; let p = at(10.36 + (front.x - 10.36) * u); for (let k = 0; k < 4; k++) if (Xs(p[1]) > p[0]) p = at(Xs(p[1])); return lift(...p); }, NM.blue);       // and under the skirt
     });
-    g = newPart('marker_lamps', [1.0, 3.2, 0]);                                         // white at the leading end, red at the trailing end
-    [-.72, .72].forEach(zr => {
-      const mk = new THREE.MeshBasicMaterial({ color: C(0xFFFFFF) }); markerRefs.mats.push(mk); const surf = (t, p) => nTop(t, p);
-      orient(add(g, new THREE.CircleGeometry(.075, 18), dk(0x0E1114, .4, .5), 0, 0, 0, null, { noShadow: true }), surf, .28, zr, .012, 0);
-      const lm = orient(add(g, new THREE.CircleGeometry(.05, 18), mk, 0, 0, 0, null, { noShadow: true }), surf, .28, zr, .02, 0);
+
+    /* front glasses to drawings TRAIN18/DTC/AC-1-0-173 (look-out) and -174 (head code): edges curve, so each sheet is built from its own lower and upper edge lines */
+    const sheet = (gr, yb, yt, hw, mat, lift) => grid(gr, 20, 28, (i, j) => { const u = j * 2 - 1, a = yb(u), y = a + (yt(u) - a) * i, z = u * hw(y); return [xAt(y, z) + lift, y + lift * .6, z]; }, mat);
+    const sag = (ends, drop) => u => ends - drop * (1 - u * u);
+    const onFace = (mesh, y, z, lift) => { const e = .012, n = new V3(1, -(xAt(y + e, z) - xAt(y - e, z)) / (2 * e), -(xAt(y, z + e) - xAt(y, z - e)) / (2 * e)).normalize();
+      mesh.position.set(xAt(y, z), y, z).addScaledVector(n, lift); mesh.quaternion.setFromUnitVectors(new V3(0, 0, 1), n); return mesh; };
+    g = newPart('windscreen', [0, 4.6, 0]);
+    sheet(g, sag(2.45, .045), sag(3.36, .07), lin([[2.4, .875], [3.36, 1.176]]), NM.dark, .012);                                  // 2,351 wide at the top, 1,765 at the bottom, 909 high
+    sheet(g, sag(2.53, .04), sag(3.27, .06), lin([[2.49, .825], [3.27, 1.05]]), M.screen, .021);                                  // clear area inside the black-coated border
+    const gHc = newPart('windscreen', [0, 5.4, 0]), hcB = sag(3.375, .07), hcT = sag(3.55, .025);
+    sheet(gHc, hcB, hcT, lin([[3.3, 1.19], [3.45, 1.204], [3.55, 1.17]]), NM.dark, .012);                                        // head-code glass, 2,408 wide, black coated
+    patch(gHc, 3.515, 3.735, y => -lin([[3.515, .42], [3.57, .33], [3.66, .27], [3.735, .19]])(y), lin([[3.515, .42], [3.57, .33], [3.66, .27], [3.735, .19]]), NM.dark, .012);   // raised centre for the twin-beam head light
+    /* cab side glass (-175/-176): 1,448 long and 810 high, front edge running parallel to the roof slope; points are (mm from the rear corner, mm below the top) */
+    const SX = 9.82, SY = 3.27, sidePts = l => l.map(([a, b]) => [SX + a / 1000, SY - b / 1000]);
+    const WPTS = sidePts([[0, 72], [533, 0], [1448, 810], [1000, 778], [700, 745], [420, 706], [290, 645], [200, 560], [130, 440], [60, 245]]);
+    const CPTS = sidePts([[65, 111], [514, 56], [1165, 697], [950, 694], [650, 678], [500, 660], [338, 596], [188, 451], [120, 280]]);
+    const span = (pts, x) => { const ys = []; pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length]; if (a[0] !== b[0] && (x - a[0]) * (x - b[0]) <= 0) ys.push(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); }); return ys.length ? [Math.min(...ys), Math.max(...ys)] : [2.2, 2.2]; };
+    const sideAt = (x, y, sg) => { const q = nsec(noseT(x)); return nSide(noseT(x), Math.max(-.98, Math.min(.98, (y - q.yc) / q.hh)), sg); };
+    const pane = (pts, mat, lift, sg) => { const x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])); add(g, loft((t, p) => { const x = NOSE.x0 + NOSE.L * t, r = span(pts, Math.max(x0 + 1e-4, Math.min(x1 - 1e-4, x))); return sideAt(x, r[0] + (r[1] - r[0]) * p, sg); }, 48, 6, noseT(x0), noseT(x1), 0, 1, lift), mat); };
+    SIDES.forEach(sg => { pane(WPTS, NM.dark, 1.012, sg); pane(CPTS, M.screen, 1.02, sg); });
+    const gFl = newPart('flasher', [0, 1.2, 0]), flY = hcB(.69) + .094;                                                               // amber flasher: the 250 mm window in the head-code glass
+    onFace(add(gFl, new THREE.CircleGeometry(.11, 28), lampMat(0xFFB000, 0x4A3B16), 0, 0, 0, null, { noShadow: true }), flY, .825, .026);
+    flashRefs.push(glowAt(gFl, xAt(flY, .825) + .1, flY + .03, .825, 1.0, 0xFFB000, 0, .9, false, []));
+    g = newPart('wipers', [0, 5.0, 0]);
+    { const black = dk(0x15181C, .5, .5), bar = (p, r) => add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(([y, z, l]) => new V3(xAt(y, z) + l, y + l * .6, z))), 12, r, 6, false), black, 0, 0, 0);   // parked upright at the sides (photographs)
+      SIDES.forEach(s => { bar([[2.44, s * .5, .03], [2.7, s * .58, .07], [2.96, s * .66, .05]], .012); bar([[2.44, s * .56, .03], [2.7, s * .635, .07], [2.93, s * .7, .05]], .008); bar([[2.6, s * .72, .035], [2.9, s * .69, .035], [3.2, s * .64, .035]], .014); onFace(add(g, new THREE.CylinderGeometry(.03, .03, .05, 12), black), 2.44, s * .53, .03); }); }
+    g = newPart('headlight', [1.6, 3.0, 0]);                                              // twin LED pod at the top centre of the dome (GA front view)
+    [-1, 1].forEach(sg => {
+      onFace(add(g, new THREE.CircleGeometry(.078, 24), dk(0x05070A, .5, .4), 0, 0, 0, null, { noShadow: true }), 3.615, sg * .095, .022);
+      const lens = onFace(add(g, new THREE.CircleGeometry(.062, 24), M.led, 0, 0, 0, null, { noShadow: true }), 3.615, sg * .095, .03);
+      const hp = lens.position.clone(), sl = new THREE.SpotLight(0xFFF1D6, 0, 85, .36, .6, 1.2), tg = new THREE.Object3D();
+      sl.position.set(hp.x + .1, hp.y, hp.z); tg.position.set(hp.x + 30, -.1, hp.z * 3); g.add(sl); g.add(tg); sl.target = tg; lights.push({ l: sl, base: 6, day: .15, head: true });
+      headBeam(g, hp, sg); glowAt(g, hp.x + .14, hp.y, hp.z, .9, 0xFFF3D0, .1, .95, true);
+    });
+    g = newPart('marker_lamps', [1.0, 3.2, 0]);                                         // side pods: white marker above (red when trailing), red tail lamp below
+    SIDES.forEach(sg => {
+      const mk = new THREE.MeshBasicMaterial({ color: C(0xFFFFFF) }); markerRefs.mats.push(mk); const f = (t, r) => nSide(t, r, sg);
+      const Y0 = 1.91, inner = y => .95 + (y - Y0) * .2, wide = lin([[1.91, .119], [2.1, .162], [2.32, .185], [2.4, .17], [2.47, .11], [2.6, .004]]), outer = y => inner(y) + wide(y);
+      const blk = new THREE.MeshStandardMaterial({ color: C(0x0B0D11), metalness: .5, roughness: .25, side: THREE.DoubleSide });
+      { const tmp = new THREE.Object3D(); grid(g, 40, 14, (i, j) => { const y = Y0 + (2.6 - Y0) * i, z = sg * (inner(y) + (outer(y) - inner(y)) * (sg > 0 ? j : 1 - j)); return onFace(tmp, y, z, .026).position.toArray(); }, blk); }   // lifted along the surface normal: the cheek turns away sharply here
+      const lamp = (h, mat) => { const y = Y0 + h, z = sg * (inner(y) + .09), m = onFace(add(g, new THREE.CircleGeometry(.07, 28), mat, 0, 0, 0, null, { noShadow: true }), y, z, .04); m.scale.y = 1.12; return m; };
+      const lm = lamp(.35, mk); lamp(.14, new THREE.MeshBasicMaterial({ color: C(0x8E1B14) }));
       markerRefs.glows.push(glowAt(g, lm.position.x + .07, lm.position.y, lm.position.z, .5, 0xFFFFFF, 0, .8));
     });
-    const nlg = mkDecal(560, 120, (c, w, h) => { c.textBaseline = 'middle'; c.fillStyle = '#FFFFFF'; c.font = `700 ${h * .55}px ${HI}`; c.fillText('वन्दे भारत', 10, h * .4); const tw = c.measureText('वन्दे भारत').width; c.lineWidth = h * .06; c.lineCap = 'round'; c.strokeStyle = '#FFFFFF'; c.beginPath(); c.moveTo(8, h * .8); c.quadraticCurveTo(tw * .6, h * 1.02, tw + 10, h * .5); c.stroke(); c.font = `700 ${h * .2}px Inter, Arial, sans-serif`; try { c.letterSpacing = (h * .05) + 'px'; } catch (e) { } c.fillText('EXPRESS', tw * .38, h * .86); });
-    SIDES.forEach(sg => orient(add(parts.find(q => q.id === 'nose').g, new THREE.PlaneGeometry(1.3, .28), decalMat(nlg), 0, 0, 0, null, { noShadow: true }), (t, r) => nSide(t, r, sg), .3, -.38, .016, -Math.PI / 2));
+    const camG = parts.find(q => q.id === 'nose').g, camY = hcB(-.68) + .085;                  // forward CCTV camera: the 110 mm window in the head-code glass
+    onFace(add(camG, new THREE.CircleGeometry(.055, 24), dk(0x0E1114, .4, .5), 0, 0, 0, null, { noShadow: true }), camY, -.815, .026);
+    onFace(add(camG, new THREE.CircleGeometry(.032, 16), dk(0x2B4A6B, .7, .2), 0, 0, 0, null, { noShadow: true }), camY, -.815, .032);
+    const sideFit = (x, y, sg) => { const q = nsec(noseT(x)); return [(t, r) => nSide(t, r, sg), noseT(x), (y - q.yc) / q.hh]; };
+    SIDES.forEach(sg => {
+      const nose = parts.find(q => q.id === 'nose').g, place = (mesh, x, y, off) => { const [f, t, r] = sideFit(x, y, sg); return orient(mesh, f, t, r, off, 0); };
+      place(add(nose, rbox(.3, .24, .14, .05), dk(0x14181D, .4, .45)), 9.44, 3.53, .05);                                  // rear side camera (GA)
+      place(add(nose, new THREE.CircleGeometry(.06, 18), dk(0x2B4A6B, .7, .2), 0, 0, 0, null, { noShadow: true }), 9.44, 3.53, .125);
+      place(add(nose, rbox(.22, .12, .1, .05), dk(0x2A3038, .5, .5)), 8.77, 3.35, .04);                                   // signal exchange light (GA)
+      place(add(nose, new THREE.CircleGeometry(.04, 14), lampMat(0x34D27A, 0x1B3A2A), 0, 0, 0, null, { noShadow: true }), 8.77, 3.35, .095);
+    });
+    const nlg = mkDecal(560, 120, (c, w, h) => { c.textBaseline = 'middle'; c.fillStyle = '#14285F'; c.font = `700 ${h * .55}px ${HI}`; c.fillText('वन्दे भारत', 10, h * .4); const tw = c.measureText('वन्दे भारत').width; c.lineWidth = h * .06; c.lineCap = 'round'; c.strokeStyle = '#14285F'; c.beginPath(); c.moveTo(8, h * .8); c.quadraticCurveTo(tw * .6, h * 1.02, tw + 10, h * .5); c.stroke(); c.font = `700 ${h * .2}px Inter, Arial, sans-serif`; try { c.letterSpacing = (h * .05) + 'px'; } catch (e) { } c.fillText('EXPRESS', tw * .38, h * .86); });
+    SIDES.forEach(sg => orient(add(parts.find(q => q.id === 'nose').g, new THREE.PlaneGeometry(1.3, .28), decalMat(nlg), 0, 0, 0, null, { noShadow: true }), (t, r) => nSide(t, r, sg), .36, -.42, .016, -Math.PI / 2));
     g = newPart('cab_door', [0, 3.4, 1.4]); const cdB = newPart('cab_door', [0, 3.4, -1.4]);
     [[g, 1], [cdB, -1]].forEach(([gr, s]) => {
-      add(gr, new THREE.BoxGeometry(1.0, 2.04, .04), std(0x1C2530, .6, .5), 7.3, 2.34, s * 1.6);
-      add(gr, new THREE.BoxGeometry(.94, 1.98, .05), M.door, 7.3, 2.34, s * 1.625);
-      add(gr, new THREE.BoxGeometry(.5, .5, .055), M.glass, 7.15, 2.95, s * 1.63, null, { noShadow: true });
-      add(gr, new THREE.BoxGeometry(.04, .2, .06), M.steel, 7.72, 2.3, s * 1.64); add(gr, new THREE.CylinderGeometry(.018, .018, 1.1, 8), M.steel, 7.9, 1.95, s * 1.68);
-      add(gr, new THREE.BoxGeometry(.8, .05, .22), std(0x6C757F, .7, .45), 7.3, 1.3, s * 1.7);
-      add(gr, new THREE.CylinderGeometry(.016, .016, 1.1, 8), M.steel, 6.85, 2.0, s * 1.68);
-      [.98, 1.14].forEach(y => add(gr, new THREE.BoxGeometry(.5, .025, .18), M.steel, 7.3, y, s * 1.73));
+      add(gr, new THREE.BoxGeometry(.66, 1.96, .04), std(0x1C2530, .6, .5), 8.25, 2.29, s * 1.612);
+      add(gr, new THREE.BoxGeometry(.6, 1.9, .05), M.door, 8.25, 2.29, s * 1.625);
+      add(gr, new THREE.BoxGeometry(.45, .94, .055), M.glass, 8.25, 2.53, s * 1.63, null, { noShadow: true });
+      add(gr, new THREE.BoxGeometry(.04, .2, .06), M.steel, 8.45, 2.0, s * 1.64);
+      [7.86, 8.64].forEach(x => add(gr, new THREE.CylinderGeometry(.016, .016, 1.1, 8), M.steel, x, 1.95, s * 1.66));
+      add(gr, new THREE.BoxGeometry(.55, .05, .22), std(0x6C757F, .7, .45), 8.25, 1.3, s * 1.7);
+      [.98, 1.14].forEach(y => add(gr, new THREE.BoxGeometry(.42, .025, .18), M.steel, 8.25, y, s * 1.73));
     });
-    g = newPart('front_coupler', [2.6, -0.9, 0]);                                    // sits inside the nose cone
-    add(g, new THREE.CylinderGeometry(.09, .09, 1.4, 18), std(0x6E7680, .8, .35), TIP - 1.2, .96, 0, [0, 0, Math.PI / 2]);
-    add(g, rbox(.5, .36, .46, .05), dk(0x3B4048, .7, .4), TIP - .48, .96, 0);                                                         // coupler head body
-    add(g, new THREE.CylinderGeometry(.075, .17, .3, 22), dk(0x2A3038, .7, .4), TIP - .22, .96, 0, [0, 0, -Math.PI / 2]);              // centring cone, tip forward
-    [[.12, 0xC4302B], [-.12, 0xE9C84A]].forEach(([dy, col]) => add(g, new THREE.CylinderGeometry(.028, .028, .08, 10), std(col, .4, .5), TIP - .3, .96 + dy, .2, [0, 0, Math.PI / 2]));
-    add(g, new THREE.BoxGeometry(.12, .1, .2), dk(0x20252B, .5, .5), TIP - .32, .78, 0);                                              // electrical contact head
-    add(g, new THREE.CircleGeometry(.23, 30), NM.dark, TIP + .003, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });                 // opening in the nose
-    add(g, new THREE.CircleGeometry(.15, 30), dk(0x59626C, .7, .4), TIP + .006, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });
-    add(g, new THREE.CircleGeometry(.055, 20), dk(0x15181C, .5, .5), TIP + .008, .96, 0, [0, Math.PI / 2, 0], { noShadow: true });
-    g = newPart('deflector', [1.4, -1.4, 0]);                                         // white cattle-guard apron with blue cheeks, as in the photographs
-    add(g, new THREE.BoxGeometry(1.4, .2, 1.8), NM.white, TIP - .25, .43, 0, [0, 0, -.2]);
-    SIDES.forEach(s => add(g, new THREE.BoxGeometry(1.4, .26, .08), NM.blue, TIP - .3, .5, s * .88, [0, s * .12, -.2]));
+    /* front end after photographs of the 2.0 set: a gently rounded end face with blue cheeks, and on it the big white two-piece cone that hides the coupler */
+    const noseG = newPart('nose_cone', [3.0, 3.4, 0]), shellG = parts.find(p => p.id === 'nose').g;
+    const mesh = (gr, pos, idx, mat) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); add(gr, geo, mat, 0, 0, 0); };
+    const half = y => wAt(front.x, y);
+    const CTOP = z => 2.04 - .1 * Math.pow(Math.min(1, Math.abs(z)), 2);                                                      // upper edge of the cone: a little higher in the middle
+    const coneW = y => Math.min(Zin(y), half(y));
+    const surf = (y, z, lift = 0) => new V3(faceX(y, z) + lift, y, z);
+    /* one surface, cut by colour: white cone in the middle (removable), white panel above it, navy cheeks either side, so nothing stands proud and there is no rim */
+    const skin = (gr, ya, yb, zl, zr, mat) => { const nr = 44, na = 24, pos = [], idx = [];
+      for (let i = 0; i <= nr; i++) for (let j = 0; j <= na; j++) { const k = (1 - Math.cos(i / nr * Math.PI)) / 2, v = (1 - Math.cos(j / na * Math.PI)) / 2;
+        const top = yb(zl(2.0) + (zr(2.0) - zl(2.0)) * v), y = ya + (top - ya) * k, z = zl(y) + (zr(y) - zl(y)) * v, p = surf(y, z); pos.push(p.x, p.y, p.z); }
+      for (let i = 0; i < nr; i++) for (let j = 0; j < na; j++) { const a = i * (na + 1) + j, b = a + na + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+      mesh(gr, pos, idx, mat); };
+    const yLo = front.yb + .002, yHi = front.yt - .002;
+    skin(noseG, yLo, CTOP, y => -coneW(y), coneW, NM.white);                                                                  // the cone
+    { const nr = 16, na = 28, pos = [], idx = [];                                                                             // white above the cone
+      for (let i = 0; i <= nr; i++) for (let j = 0; j <= na; j++) { const v = j / na * 2 - 1, y0 = CTOP(v * .95), y = y0 + (yHi - y0) * Math.sin(i / nr * Math.PI / 2), p = surf(y, v * coneW(y)); pos.push(p.x, p.y, p.z); }
+      for (let i = 0; i < nr; i++) for (let j = 0; j < na; j++) { const a = i * (na + 1) + j, b = a + na + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+      mesh(shellG, pos, idx, NM.white); }
+    skin(shellG, yLo, () => yHi, coneW, half, NM.blue); skin(shellG, yLo, () => yHi, y => -half(y), y => -coneW(y), NM.blue);   // navy cheeks
+    const seam = (gr, pts, r = .006) => add(gr, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0), pts.length, r, 5, false), dk(0x3A424C, .4, .5), 0, 0, 0);
+    const yseq = (a, b, n = 60) => Array.from({ length: n + 1 }, (_, k) => a + (b - a) * (1 - Math.cos(k / n * Math.PI)) / 2);
+    seam(noseG, yseq(yLo, CTOP(0)).map(y => surf(y, 0, .003)));                                                               // the split between the two halves
+    seam(noseG, Array.from({ length: 41 }, (_, k) => { const v = k / 20 - 1, y = CTOP(v * .95); return surf(y, v * coneW(y), .003); }), .008);
+    [-1, 1].forEach(sg => seam(noseG, yseq(yLo, CTOP(.95)).map(y => surf(y, sg * coneW(y), .002))));
+    { const CBK = dk(0x23272D, .6, .5), bx = front.x - .3, grey = std(0x8C8A82, .35, .65), dark = dk(0x14171C, .3, .8);                                   // behind the cover (photographs in CAI A-2025/03): end plate with two round holes, cross beam, foil-covered panel, cover brackets
+      add(shellG, new THREE.BoxGeometry(.02, .86, 2.36), grey, bx, 1.17, 0); add(shellG, new THREE.BoxGeometry(.03, .5, .84), dark, bx, 1.09, 0);
+      add(shellG, rbox(.14, .2, 2.4, .012), grey, bx + .05, 1.62, 0); add(shellG, rbox(.1, .36, 2.3, .03), std(0xC9CDD2, .8, .3), bx + .12, 1.9, 0);
+      [-.74, .74].forEach(z => { add(shellG, new THREE.CylinderGeometry(.13, .13, .03, 32), dark, bx, 1.24, z, [0, 0, Math.PI / 2]); add(shellG, new THREE.TorusGeometry(.13, .012, 8, 32), grey, bx + .012, 1.24, z, [0, Math.PI / 2, 0]); });
+      [-.9, -.32, .32, .9].forEach(z => { add(shellG, rbox(.14, .1, .012, .004), CBK, bx + .22, 1.8, z - .05); add(shellG, rbox(.14, .1, .012, .004), CBK, bx + .22, 1.8, z + .05); add(shellG, rbox(.14, .012, .11, .004), CBK, bx + .22, 1.85, z); }); }
+    { const nu = 4, nv = 12, pos = [], uv = [], idx = [];                                                                     // name panel, bent to follow the snout
+      for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const y = 2.1 + .21 * i / nu, z = .4 - .8 * j / nv; pos.push(faceX(y, z) + .014, y, z); uv.push(j / nv, i / nu); }
+      for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+      add(shellG, geo, decalMat(mkDecal(512, 132, (c, w, h) => { c.fillStyle = '#F4F6F8'; c.fillRect(0, 0, w, h); c.strokeStyle = '#9AA4AF'; c.lineWidth = 6; c.strokeRect(3, 3, w - 6, h - 6); c.fillStyle = '#14285F'; c.font = '600 66px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('वन्दे भारत', w / 2, h / 2 + 4); })), 0, 0, 0, null, { noShadow: true }); }
+
+    /* Tight-lock centre buffer coupler, AAR type H. Head and knuckle are traced from the top-view outline in the VB maintenance manual; centre line 1,105 mm above rail (GA) */
+    const HC = 1.105, K = .0008, tip = 12.12;
+    const wx = px => tip - (620 - px) * K, wz = py => (py - 450) * K;                                                        // drawing pixels to metres: x along the coach, z across
+    const plan = pts => { const sh = new THREE.Shape(); pts.forEach(([px, py], i) => { i ? sh.lineTo(wx(px), -wz(py)) : sh.moveTo(wx(px), -wz(py)); }); sh.closePath(); return sh; };
+    const cast = (gr, shape, h, mat, y, bev = .016) => { const geo = new THREE.ExtrudeGeometry(shape, { depth: h - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * .7, bevelSegments: 3, curveSegments: 8 }); geo.rotateX(-Math.PI / 2); return add(gr, geo, mat, 0, y - h / 2 + bev, 0); };
+    const CB = { body: std(0x585E66, .72, .46), knuckle: std(0x737A83, .75, .4), dark: std(0x1E2228, .6, .55), bright: std(0xB7BEC6, .85, .3), rubber: std(0x17191D, .05, .85), pad: std(0x3A3F47, .1, .8) };
+    const slab = (pts, holes = []) => { const sh = new THREE.Shape(); pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath(); holes.forEach(([x, y, w, h]) => { const p = new THREE.Path(), r = Math.min(w, h) / 2; p.absarc(x - w / 2 + r, y, r, Math.PI / 2, Math.PI * 1.5, false); p.absarc(x + w / 2 - r, y, r, -Math.PI / 2, Math.PI / 2, false); p.closePath(); sh.holes.push(p); }); return sh; };
+    const flat = (gr, sh, h, mat, y) => cast(gr, sh, h, mat, y, .006);                                              // plate lying level, shape given as (x, -z)
+    const upright = (gr, sh, t, mat, z) => { const geo = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: true, bevelThickness: .005, bevelSize: .004, bevelSegments: 2 }); return add(gr, geo, mat, 0, 0, z - t / 2); };   // plate standing along the coach, shape given as (x, y)
+    const fcG = g = newPart('front_coupler', [2.0, -1.3, 0]);                        // head and shank
+    // outline traced from the plan view of the open coupler (manual 5.2.4): curved gathering wing and guard-arm point on one side, U-slot horn beside the knuckle on the other
+    const HEAD = [[118, 285], [135, 252], [165, 213], [200, 175], [250, 130], [300, 100], [350, 80], [390, 72], [430, 69], [455, 70], [520, 92], [590, 113], [615, 126], [618, 145], [600, 159], [570, 171], [535, 195], [470, 240], [420, 271], [370, 305], [352, 330], [352, 480], [365, 510], [395, 535], [424, 546], [434, 575], [420, 610], [428, 660], [400, 705], [398, 768], [430, 780], [465, 790], [490, 818], [492, 884], [300, 886], [255, 880], [210, 790], [185, 742], [170, 702], [140, 660], [95, 612], [50, 585], [30, 570], [38, 362], [75, 342], [100, 300]];
+    cast(g, plan(HEAD), .2, CB.body, HC, .018);
+    cast(g, plan([[55, 395], [70, 365], [110, 342], [310, 340], [345, 325], [352, 330], [352, 500], [390, 540], [340, 562], [110, 565], [70, 545], [55, 510]]), .28, CB.body, HC, .024);   // the hollow box that carries the lock
+    cast(g, plan([[455, 76], [520, 94], [525, 185], [465, 182], [455, 170]]), .23, CB.body, HC, .012);                        // block behind the guard-arm point
+    cast(g, plan([[466, 92], [512, 104], [516, 148], [468, 144]]), .012, CB.dark, HC + .12, .004);                            // its pocket
+    cast(g, plan([[250, 800], [462, 800], [492, 826], [492, 884], [255, 880]]), .25, CB.body, HC, .016);                       // U-slot horn
+    cast(g, plan([[305, 820], [455, 822], [468, 838], [455, 854], [308, 852]]), .012, CB.dark, HC + .128, .004);
+    cast(g, plan([[352, 332], [430, 332], [470, 480], [505, 535], [430, 548], [368, 508], [352, 478]]), .05, CB.dark, HC - .09, .008);   // sloped floor of the throat, where the other knuckle sits
+    const rib = (pts, y = HC + .102, r = .011) => add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([px, py]) => new V3(wx(px), y, wz(py))), false, 'catmullrom', .15), pts.length * 5, r, 5, false), CB.body, 0, 0, 0);
+    rib([[125, 290], [170, 228], [240, 156], [330, 105], [420, 86]]); rib([[142, 298], [195, 222], [265, 162], [350, 122], [425, 108]], HC + .1, .008);
+    rib([[428, 80], [428, 215], [408, 250], [365, 282], [335, 310], [318, 345]]); rib([[458, 85], [455, 190], [440, 228], [375, 290], [354, 326]], HC + .1, .008);
+    rib([[340, 342], [120, 342], [80, 362], [68, 400], [68, 505], [85, 545], [125, 562], [345, 562]], HC + .14, .01);
+    rib([[318, 570], [320, 625], [348, 655], [395, 680], [405, 705]]); rib([[395, 690], [285, 718], [250, 745], [245, 775]]); rib([[215, 778], [392, 750], [398, 768]], HC + .1, .008);
+    [.141, -.141].forEach(dy => { cast(g, plan([[398, 558], [450, 540], [505, 548], [535, 578], [542, 615], [528, 652], [495, 676], [440, 690], [405, 672], [392, 615]]), .03, CB.body, HC + dy, .006); });   // the two ears that carry the knuckle pin
+    // shank: tapered bar swelling into the eye that turns on the draft-gear pin
+    flat(g, slab([[11.7, .12], [11.45, .085], [11.0, .095], [10.9, .14], [10.82, .165], [10.68, .165], [10.62, .12], [10.62, -.12], [10.68, -.165], [10.82, -.165], [10.9, -.14], [11.0, -.095], [11.45, -.085], [11.7, -.12]]), .15, CB.body, HC);
+    flat(g, slab([[11.66, .05], [11.0, .045], [11.0, -.045], [11.66, -.05]]), .018, CB.body, HC + .082);
+    add(g, new THREE.TorusGeometry(.082, .024, 14, 36), CB.dark, 10.75, HC + .078, 0, [Math.PI / 2, 0, 0]);
+    add(g, new THREE.CylinderGeometry(.052, .052, .02, 28), CB.bright, 10.75, HC + .08, 0);
+    add(g, new THREE.CylinderGeometry(.022, .022, .012, 20), CB.dark, 11.12, HC, .095, [Math.PI / 2, 0, 0]);      // hole in the side of the shank
+    add(g, rbox(.11, .008, .06, .003), CB.bright, wx(255), HC + .144, wz(385));                                     // maker's plate on top of the head box
+    [[wz(392), .1, .09], [wz(440), .1, -.085], [wz(490), .08, -.085]].forEach(([z, h, dy]) => add(g, rbox(.008, h, .075, .003), CB.dark, wx(352) + .006, HC + dy, z));   // openings in the face of the throat
+    g = newPart('cbc_knuckle', [2.7, -.6, .5]);
+    // the knuckle, traced from the closed view: a hooked nose with its eye, turning on the pin; drawn closed, coupler.js swings it open
+    const KN = [[472, 455], [487, 438], [512, 429], [542, 435], [565, 453], [587, 487], [590, 520], [589, 595], [572, 626], [537, 653], [497, 664], [457, 655], [434, 633], [429, 605], [437, 576], [459, 556], [473, 540], [487, 520], [485, 500], [468, 480]];
+    const kx = wx(478), kz = wz(605), kg = new THREE.Group(); kg.userData.id = 'cbc_knuckle'; kg.position.set(kx, 0, kz); g.add(kg);
+    const eye = (sh, px, py, r) => { const h = new THREE.Path(); h.absarc(wx(px), -wz(py), r, 0, TAU, true); sh.holes.push(h); return sh; };
+    const onPin = m => { m.position.x = -kx; m.position.z = -kz; };
+    onPin(cast(kg, eye(plan(KN), 522, 476, .017), .25, CB.knuckle, HC, .016));
+    onPin(cast(kg, eye(plan([[478, 452], [500, 437], [535, 437], [560, 455], [570, 485], [545, 505], [500, 500], [480, 480]]), 522, 476, .02), .018, CB.bright, HC + .132, .004));   // machined boss round the eye
+    onPin(cast(kg, plan([[505, 540], [545, 520], [572, 530], [578, 600], [565, 618], [556, 560], [512, 556]]), .018, CB.knuckle, HC + .132, .005));       // stiffening web
+    [.119, -.119].forEach(dy => add(kg, new THREE.CylinderGeometry(.046, .046, .018, 28), CB.knuckle, 0, HC + dy, 0));
+    [-1, 1].forEach(d => onPin(cast(kg, eye(plan(KN), 522, 476, .017), .022, CB.knuckle, HC + d * .133, .004)));
+    add(kg, rbox(.016, .12, .06, .006), CB.knuckle, wx(590) - kx + .006, HC, wz(560) - kz);                       // raised pad on the pulling face
+    add(g, new THREE.TorusGeometry(.062, .013, 8, 18, Math.PI * .9), CB.bright, kx - .02, HC - .172, kz - .01, [Math.PI / 2, 0, .4]);      // knuckle thrower
+    add(g, new THREE.CylinderGeometry(.022, .022, .37, 16), CB.bright, kx, HC, kz); add(g, new THREE.CylinderGeometry(.033, .033, .03, 24), CB.bright, kx, HC + .19, kz); add(g, new THREE.CylinderGeometry(.025, .025, .022, 6), CB.bright, kx, HC - .19, kz);      // knuckle pin
+    g = newPart('cbc_lock', [2.2, -.1, -.5]);
+    add(g, rbox(.07, .11, .085, .012), CB.bright, wx(392), HC - .055, wz(515)); add(g, new THREE.CylinderGeometry(.022, .022, .11, 16), CB.bright, wx(400), HC + .035, wz(505), [0, 0, Math.PI / 2]);
+    g = newPart('cbc_lift', [2.0, 1.0, -.2]);                                        // manual uncoupling device (5.2.1-IV): operating rod in two hanging brackets, sliding rod hooked to the rotary lock lifter, guiding piece and handle
+    const rod = (pts, r) => add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new V3(p[0], p[1], p[2])), false, 'catmullrom', .08), pts.length * 7, r, 8, false), CB.bright, 0, 0, 0);
+    const oy = HC - .24, ox = 11.74;
+    rod([[ox, oy, .06], [ox, oy, -.82], [ox, oy - .05, -.87], [ox, oy - .3, -.9]], .019);   // coupler.js turns it about the rod's own axis
+    rod([[ox + .045, oy - .04, -.02], [ox + .045, oy - .04, -.62]], .012);      // pushed up by the handle's crank
+    rod([[11.93, HC - .15, .05], [11.93, HC - .175, .02], [11.9, HC - .19, 0], [11.83, HC - .2, -.2], [ox + .045, oy - .04, -.55]], .012);
+    [-.04, -.7].forEach(z => { add(g, rbox(.11, .014, .11, .004), CB.body, ox - .02, HC - .12, z); add(g, rbox(.035, .12, .03, .006), CB.body, ox - .03, HC - .18, z); add(g, new THREE.CylinderGeometry(.034, .034, .05, 18), CB.body, ox, oy, z, [Math.PI / 2, 0, 0]); });
+    add(g, rbox(.04, .09, .03, .006), CB.body, ox + .02, oy, -.66); add(g, new THREE.CylinderGeometry(.018, .018, .1, 12), CB.body, ox + .01, oy - .07, -.66);
+    add(g, rbox(.05, .05, .07, .01), CB.dark, 11.94, HC - .15, .05);
+    g = newPart('cbc_support', [1.6, -1.6, 0]); [-1, 1].forEach(d => add(g, rbox(.15, .012, .235, .003), CB.bright, 11.5, HC - .082, d * .123));
+    g = newPart('cbc_silent', [-1.0, .7, 0]); add(g, new THREE.CylinderGeometry(.078, .078, .16, 28), CB.rubber, 10.75, HC, 0); add(g, new THREE.CylinderGeometry(.046, .046, .166, 24), CB.bright, 10.75, HC, 0);
+    add(g, new THREE.CylinderGeometry(.033, .033, .31, 16), CB.bright, 10.75, HC, 0);
+                                         // supporting device (5.2.1-III): beam with wear plate on four compression springs, in a bolted frame
+    const sx = 11.5, by = HC - .125;
+    add(g, rbox(.14, .07, .6, .008), CB.body, sx, by, 0);
+    [-.235, .235].forEach(z => { add(g, new THREE.TorusGeometry(.033, .007, 8, 24), CB.body, sx, by + .048, z, [Math.PI / 2, 0, 0]); add(g, new THREE.CylinderGeometry(.028, .028, .006, 20), CB.dark, sx, by + .037, z); });
+    [-1, 1].forEach(d => { add(g, rbox(.14, .05, .025, .004), CB.body, sx, by - .055, d * .285);
+      upright(g, slab([[sx + .085, HC - .08], [sx + .098, HC - .08], [sx + .098, HC - .42], [sx + .085, HC - .42]]), .085, CB.body, d * .345);      // front flange of the end bracket
+      add(g, rbox(.2, .34, .012, .004), CB.body, sx - .01, HC - .25, d * .31);
+      [HC - .15, HC - .31].forEach(y => { add(g, new THREE.CylinderGeometry(.026, .026, .02, 6), CB.bright, sx + .112, y, d * .35, [0, 0, Math.PI / 2]); add(g, new THREE.CylinderGeometry(.031, .031, .007, 18), CB.bright, sx + .1, y, d * .35, [0, 0, Math.PI / 2]); }); });
+    add(g, rbox(.17, .018, .63, .005), CB.body, sx, HC - .385, 0); add(g, rbox(.014, .2, .63, .004), CB.body, sx - .09, HC - .29, 0);
+    const coil = new THREE.CatmullRomCurve3(Array.from({ length: 145 }, (_, k) => new V3(.056 * Math.cos(k / 24 * TAU), k / 144 * .205, .056 * Math.sin(k / 24 * TAU))));
+    [-.215, -.072, .072, .215].forEach(z => add(g, new THREE.TubeGeometry(coil, 100, .0095, 5, false), CB.bright, sx, HC - .372, z));
+    g = newPart('cbc_draft', [-1.4, -.9, 0]);                                        // balanced draft gear (5.2.1-II): forked yoke round the shank eye, slotted housing, ringed elastomer pads both sides of the stopper, follower plate
+    [-1, 1].forEach(d => {
+      flat(g, slab([[10.9, .08], [10.86, .14], [10.7, .16], [10.62, .2], [10.3, .2], [10.22, .13], [10.22, -.13], [10.3, -.2], [10.62, -.2], [10.7, -.16], [10.86, -.14], [10.9, -.08]], [[10.5, .065, .15, .08], [10.5, -.065, .15, .08]]), .045, CB.body, HC + d * .122);
+      upright(g, slab([[10.56, HC - .165], [10.56, HC + .165], [10.12, HC + .165], [10.1, HC + .2], [9.98, HC + .2], [9.98, HC - .2], [10.1, HC - .2], [10.12, HC - .165]], [[10.34, HC, .3, .12]]), .03, CB.knuckle, d * .215);
+      flat(g, slab([[10.12, .23], [9.98, .23], [9.98, -.23], [10.12, -.23], [10.12, -.14], [10.075, -.1], [10.075, .1], [10.12, .14]]), .03, CB.knuckle, HC + d * .183); });
+    flat(g, slab([[10.88, .12], [10.66, .125], [10.66, -.125], [10.88, -.12]]), .016, CB.bright, HC + .156);
+    [[10.845, .085], [10.845, -.085], [10.7, .085], [10.7, -.085]].forEach(([x, z]) => add(g, new THREE.CylinderGeometry(.016, .016, .008, 16), CB.dark, x, HC + .166, z));
+    add(g, rbox(.07, .008, .1, .003), CB.bright, 10.05, HC + .204, .02);
+    add(g, rbox(.17, .03, .17, .012), CB.body, 10.75, HC - .094, 0); add(g, new THREE.TorusGeometry(.05, .012, 10, 28), CB.bright, 10.75, HC - .077, 0, [Math.PI / 2, 0, 0]);
+    const ring = (x) => { add(g, new THREE.TorusGeometry(.102, .036, 8, 22), CB.rubber, x, HC, 0, [0, Math.PI / 2, 0]); add(g, new THREE.CylinderGeometry(.128, .128, .012, 36), CB.bright, x + .036, HC, 0, [0, 0, Math.PI / 2]); };
+    [10.16, 10.235, 10.31, 10.385, 10.46].forEach(ring); [9.87, 9.945].forEach(ring);
+    add(g, new THREE.CylinderGeometry(.05, .05, .84, 20), CB.bright, 10.12, HC, 0, [0, 0, Math.PI / 2]);          // central bolt
+    add(g, rbox(.07, .38, .42, .012), CB.bright, 9.795, HC, 0);
+    add(g, new THREE.CylinderGeometry(.07, .07, .11, 24), CB.bright, 9.69, HC, 0, [0, 0, Math.PI / 2]); [-1, 1].forEach(d => add(g, rbox(.07, .06, .012, .003), CB.bright, 9.68, HC, d * .069));
+    // mounting plates below the gear: support plate with guide rails, base plate and locking plate
+    const mp = HC - .232;
+    flat(g, slab([[10.5, .34], [10.05, .34], [10.05, -.34], [10.5, -.34]]), .022, CB.dark, mp);
+    flat(g, slab([[10.46, .1], [10.1, .1], [10.1, -.1], [10.46, -.1]]), .014, CB.body, mp - .02);
+    [-.17, .17].forEach(z => add(g, rbox(.45, .022, .045, .004), CB.body, 10.275, mp + .022, z));
+    [-.3, .3].forEach(z => [10.12, 10.275, 10.43].forEach(x => add(g, new THREE.CylinderGeometry(.018, .018, .018, 6), CB.bright, x, mp - .018, z)));
+    g = fcG;                                                                          // the air hoses beside it
+    [.52, .66, -.52, -.66].forEach(z => { const dz = z > 0 ? 1 : -1;
+      add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3((front.x - .22), .86, z), new V3((front.x - .22) + .16, .74, z + dz * .02), new V3((front.x - .22) + .2, .58, z + dz * .05), new V3((front.x - .22) + .12, .5, z + dz * .06)]), 24, .026, 10, false), CB.rubber, 0, 0, 0);
+      add(g, new THREE.CylinderGeometry(.042, .042, .08, 14), CB.bright, (front.x - .22) + .11, .49, z + dz * .062, [0, 0, 1.1]); add(g, rbox(.06, .09, .09, .012), CB.body, (front.x - .22) + .02, .87, z); });
+    g = newPart('deflector', [1.4, -1.4, 0]);                                         // cattle guard across the whole front: white centre, blue ends (photographs)
+    const fx = z => 12.1 - .42 * Math.pow(Math.abs(z) / 1.42, 2.4);
+    [[-1.42, -.92, NM.blue], [-.92, .92, NM.white], [.92, 1.42, NM.blue]].forEach(([a, b, mat]) => { const bar = new THREE.Shape();
+      for (let i = 0; i <= 16; i++) { const z = a + (b - a) * i / 16; i ? bar.lineTo(fx(z), -z) : bar.moveTo(fx(z), -z); }
+      for (let i = 16; i >= 0; i--) { const z = a + (b - a) * i / 16; bar.lineTo(fx(z) - .26, -z); }
+      const geo = new THREE.ExtrudeGeometry(bar, { depth: .3, bevelEnabled: true, bevelThickness: .025, bevelSize: .02, bevelSegments: 2 }); geo.rotateX(-Math.PI / 2); add(g, geo, mat, 0, .34, 0); });
+    const plough = new THREE.Shape(); plough.moveTo(11.56, .34); plough.lineTo(11.32, .2); plough.lineTo(10.9, .2); plough.lineTo(11.08, .34); plough.closePath();
+    add(g, new THREE.ExtrudeGeometry(plough, { depth: 2.3, bevelEnabled: false }), NM.white, 0, 0, -1.15);
+    SIDES.forEach(s => add(g, new THREE.ExtrudeGeometry(plough, { depth: .09, bevelEnabled: false }), NM.blue, .004, 0, s * 1.15 - .045));
     g = newPart('horn', [0, 6.0, 0]);
-    [-.14, .14].forEach(z => add(g, new THREE.CylinderGeometry(.08, .03, .4, 14), std(0xB9BEC4, .8, .35), 8.4, 4.1, z, [0, 0, Math.PI / 2 - .2]));
+    [-.14, .14].forEach(z => add(g, new THREE.CylinderGeometry(.08, .03, .4, 14), std(0xB9BEC4, .8, .35), 8.9, 3.86, z * 5.4, [0, 0, Math.PI / 2 - .2]));
     const lF = newPart('led_board', [1.0, 4.0, 0]);
-    orient(add(lF, new THREE.PlaneGeometry(1.7, .2), new THREE.MeshBasicMaterial({ map: ledD.tex }), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (1 - p * 2) * .8), .28, .5, .012, 0);
-    const rd = mkDecal(128, 128, (c, w, h) => { c.fillStyle = '#E8590C'; c.beginPath(); c.arc(w / 2, h / 2, w * .48, 0, TAU); c.fill(); c.fillStyle = '#FFC21A'; c.beginPath(); c.arc(w / 2, h / 2, w * .34, 0, TAU); c.fill(); c.strokeStyle = '#1B2A4A'; c.lineWidth = 5; c.beginPath(); c.arc(w / 2, h / 2, w * .2, 0, TAU); c.stroke(); for (let k = 0; k < 8; k++) { c.beginPath(); c.moveTo(w / 2, h / 2); c.lineTo(w / 2 + Math.cos(k * Math.PI / 4) * w * .2, h / 2 + Math.sin(k * Math.PI / 4) * w * .2); c.stroke(); } });
-    orient(add(g = parts.find(p => p.id === 'nose').g, new THREE.CircleGeometry(.14, 28), decalMat(rd), 0, 0, 0, null, { noShadow: true }), (t, p) => nTop(t, (p * 2 - 1) * .8), .70, .5, .016, 0);
+    { const nu = 2, nv = 20, pos = [], uv = [], idx = [];
+      for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const z = .5 - 1.0 * j / nv, y = hcB(z / 1.2) + .028 + .13 * i / nu; pos.push(xAt(y, z) + .026, y + .015, z); uv.push(j / nv, i / nu); }
+      for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+      add(lF, geo, new THREE.MeshBasicMaterial({ map: ledD.tex, side: THREE.DoubleSide }), 0, 0, 0, null, { noShadow: true }); }
   }
+  if (isD) parts.forEach(p => { if (['nose', 'windscreen', 'nose_cone', 'wipers', 'deflector', 'cab_door'].includes(p.id) || COUPLER.has(p.id)) bake(p.g); });
 
   /* ── L3 interior ── */
   const fx1 = isD ? 6.8 : 11.4;
@@ -1088,11 +1262,16 @@ function stepScenery() {
 
 /* ───────────────────────── materials per mode / selection ───────────────────────── */
 const derived = new Map();
+// NIDAAN: the nose cone comes off with its switch, or when a coupler part is picked; then the cab front also turns see-through
+const COUPLER = new Set(['front_coupler', 'cbc_knuckle', 'cbc_lock', 'cbc_lift', 'cbc_support', 'cbc_silent', 'cbc_draft']);
+const GHOST = new Set(['nose', 'windscreen', 'wipers', 'underframe', 'cover_sheet', 'floor', 'cab_desk', 'deflector', 'marker_lamps', 'headlight', 'flasher']);
+const coneOff = () => !state.run && (state.noCone || COUPLER.has(state.sel));
 function variant(base, kind) {
   const k = base.uuid + kind; if (derived.has(k)) return derived.get(k);
   let m;
-  if (kind === 'hi' || kind === 'hv') { m = base.clone(); if (m.emissive) { m.emissive = base.color ? base.color.clone() : C(0xFFFFFF); m.emissiveIntensity = kind === 'hi' ? 0.55 : 0.3; } }   // glow in the part's own hue, so blue stays blue (an orange glow turned the blue swoosh pink)
+  if (kind === 'hi' || kind === 'hv') { m = base.clone(); if (m.emissive) { if (m.map) m.emissiveMap = m.map; m.emissive = base.color ? base.color.clone() : C(0xFFFFFF); m.emissiveIntensity = kind === 'hi' ? 0.55 : 0.3; } }   // glow in the part's own hue, so blue stays blue (an orange glow turned the blue swoosh pink)
   else if (kind === 'xr') { m = base.clone(); m.transparent = true; m.opacity = base.userData.isGlass ? 0.1 : 0.14; m.depthWrite = false; }
+  else if (kind === 'gh') { m = base.clone(); m.transparent = true; m.opacity = .045; m.depthWrite = false; }
   else if (kind === 'bp') { m = new THREE.MeshStandardMaterial({ color: C(state.dark ? 0x17325E : 0xEAF0FA), roughness: .9, metalness: 0, transparent: !!base.transparent, opacity: base.transparent ? .35 : 1, side: base.side }); }
   derived.set(k, m); return m;
 }
@@ -1100,6 +1279,7 @@ function matFor(mesh) {
   let m = mesh.userData.m0; const id = mesh.userData.comp, layer = (COMP_MAP[id] || { layer: 2 }).layer;
   if (state.mode === 'blueprint') m = variant(m, 'bp');
   else if (state.mode === 'xray' && (layer <= 2 || id === 'floor' || id === 'underframe' || id === 'cover_sheet')) m = variant(m, 'xr');
+  if (GHOST.has(id) && !state.run && COUPLER.has(state.sel)) m = variant(m, 'gh');
   if (id === state.sel) m = variant(m, 'hi'); else if (id === state.hov) m = variant(m, 'hv');
   if (window.__vbTint) m = window.__vbTint(mesh, m);   // NIDAAN: case highlight tones (viewer-bridge.js)
   return m;
@@ -1142,8 +1322,8 @@ function makeLOD(T) {                                              // a few boxe
   [1, -1].forEach(s => bx(L - 3, .9, .02, M.rubber, cx, 2.5, s * 1.615));
   bx(22, .45, 2.6, M.dark, 0, 1.0, 0); [-7.45, 7.45].forEach(x => bx(3.4, .8, 2.3, M.dark, x, .48, 0));
   if (isD) {
-    if (!lodNose) lodNose = { w: loft(nP, 28, 60, 0, 1, -Math.PI / 2, Math.PI * 1.5), b: [1, -1].map(sg => loft((t, p) => nSide(t, -1 + (fBL(t) + 1) * p, sg), 30, 30, 0, 1, 0, 1, 1.009)) };
-    g.add(new THREE.Mesh(lodNose.w, NM.white)); lodNose.b.forEach(b => g.add(new THREE.Mesh(b, NM.blue)));
+    if (!lodNose) lodNose = { w: loft(nP, 28, 60, 0, 1, -Math.PI / 2, Math.PI * 1.5), c: noseCap(1, 40), b: [1, -1].map(sg => loft((t, p) => nSide(t, -1 + (fBL(t) + 1) * p, sg), 30, 30, 0, 1, 0, 1, 1.009)) };
+    g.add(new THREE.Mesh(lodNose.w, NM.white)); g.add(new THREE.Mesh(lodNose.c, NM.white)); lodNose.b.forEach(b => g.add(new THREE.Mesh(b, NM.blue)));
   }
   return g;
 }
@@ -1439,39 +1619,39 @@ function drawGA() {
   // side elevation outline
   const AT = PLACE[T], [h0, h1] = AT.high;                   // NIDAAN: same places as the 3D coach
   c.beginPath(); c.moveTo(X(-11.55), yy(1.0)); [[-11.55, isT ? 3.7 : 3.8], ...(isT ? [[POCKET, 3.7], [POCKET, 3.8]] : []), [h0, 3.8], [h0, 4.06], [h1, 4.06], [h1, 3.8], [XF, 3.8]].forEach(([x, y]) => c.lineTo(X(x), yy(y)));
-  if (isD) { for (let i = 0; i <= 30; i++) { const q = nsec(i / 30); c.lineTo(X(q.x), yy(q.yt)); } for (let i = 30; i >= 0; i--) { const q = nsec(i / 30); c.lineTo(X(q.x), yy(q.yb)); } c.lineTo(X(XF), yy(1.0)); }
+  if (isD) { for (let i = 0; i <= 30; i++) { const q = nsec(i / 30); c.lineTo(X(q.x), yy(q.yt)); } { const q = nsec(1); for (let i = 1; i < 24; i++) { const y = q.yt + (q.yb - q.yt) * i / 24; c.lineTo(X(faceX(y, 0)), yy(y)); } } for (let i = 30; i >= 0; i--) { const q = nsec(i / 30); c.lineTo(X(q.x), yy(q.yb)); } c.lineTo(X(XF), yy(1.0)); }
   else { c.lineTo(X(11.55), yy(1.0)); }
   c.lineTo(X(-11.55), yy(1.0)); c.stroke();
   if (!isD) { c.strokeRect(X(11.55), yy(3.9), .45 * s, 2.5 * s); }
   c.strokeRect(X(-11.55 - .45), yy(3.9), .45 * s, 2.5 * s);
-  if (isD) { c.strokeStyle = ink; c.beginPath(); c.moveTo(X(NOSE.x0 + .3 * NOSE.L), yy(4.1)); c.lineTo(X(NOSE.x0 + .48 * NOSE.L), yy(fYT(.48))); c.stroke(); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.fillText('Windscreen', X(NOSE.x0 + .1 * NOSE.L), yy(4.2)); c.fillText('Coupler cover', X(NOSE.x0 + .8 * NOSE.L), rail + 14); c.restore(); }
+  if (isD) { c.strokeStyle = ink; [[[9.82, 3.2], [10.35, 3.27], [11.27, 2.46], [10.24, 2.56], [9.82, 3.2]], [[11.86, 2.04], [11.86, .62]]].forEach(l => { c.beginPath(); l.forEach(([x, y], i) => i ? c.lineTo(X(x), yy(y)) : c.moveTo(X(x), yy(y))); c.stroke(); }); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.fillText('Windscreen', X(9.6), yy(4.5)); c.fillText('Coupler cover', X(11.3), rail + 14); c.restore(); }
   if (isT) { c.strokeStyle = dim; c.beginPath(); c.moveTo(X(-8.9), yy(4.2)); c.lineTo(X(-7.65), yy(4.7)); c.lineTo(X(-9.0), yy(5.15)); c.moveTo(X(-9.6), yy(5.15)); c.lineTo(X(-8.4), yy(5.15)); c.stroke(); c.strokeStyle = ink; c.beginPath(); c.arc(X(-10.7), yy(4.2), .22 * s, 0, TAU); c.stroke(); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.textAlign = 'center'; c.fillText('VCB', X(-10.8), yy(4.65)); c.textAlign = 'left'; c.fillText('Pantograph', X(-7.4), yy(4.75)); c.restore(); }
-  c.strokeStyle = ink; AT.ac.concat(isD ? [[7.3, 8.15]] : []).forEach(([a, b]) => c.strokeRect(X(Math.min(a, b)), yy(4.08), Math.abs(b - a) * s, .26 * s));
+  c.strokeStyle = ink; AT.ac.concat(isD ? [[7.66, 8.82]] : []).forEach(([a, b]) => c.strokeRect(X(Math.min(a, b)), yy(4.08), Math.abs(b - a) * s, .26 * s));
   c.save(); c.font = '600 9.5px Inter, sans-serif'; c.fillStyle = dim; c.textAlign = 'center'; AT.ac.forEach(([a, b]) => c.fillText('AC unit', X((a + b) / 2), yy(4.2))); c.restore();
   for (let i = 0; i < AT.bays; i++) c.strokeRect(X(-7.61 + i * 1.96), yy(2.95), 1.5 * s, .9 * s);
   AT.small.forEach(x => c.strokeRect(X(x - .3), yy(2.95), .6 * s, .9 * s));
   AT.door.forEach(x => { c.strokeRect(X(x - .5), yy(3.34), 1.01 * s, 2.02 * s); c.strokeRect(X(x - .19), yy(3.0), .38 * s, .76 * s); });
-  if (isD) c.strokeRect(X(6.8), yy(3.34), 1.0 * s, 2.0 * s);
+  if (isD) c.strokeRect(X(7.95), yy(3.24), .6 * s, 1.9 * s);
   [-7.45, 7.45].forEach(bx => { c.strokeRect(X(bx - 1.75), yy(.98), 3.5 * s, .36 * s);[-1.35, 1.35].forEach(a => { c.beginPath(); c.arc(X(bx + a), rail - .476 * s, .476 * s, 0, TAU); c.stroke(); }); });
   const box = (x, wd, lbl, y) => { c.strokeRect(X(x - wd / 2), yy(.95), wd * s, .55 * s); c.save(); c.font = '600 9.5px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = dim; c.fillText(lbl, X(x), rail + 30 + (y || 0)); c.restore(); };
   EQ_GA[T].forEach(e => box(e[0], e[1], e[2], e[3]));
   c.strokeStyle = dim; c.fillStyle = dim; c.lineWidth = 1; c.font = '600 10px JetBrains Mono, monospace'; c.textAlign = 'center';
   const dm = (xa, xb, y, t) => { c.beginPath(); c.moveTo(X(xa), y); c.lineTo(X(xb), y); c.stroke(); c.fillText(t, X((xa + xb) / 2), y - 4); };
-  dm(-11.55 - .45, isD ? NOSE.x0 + NOSE.L : 12, rail + 80, isD ? 'about ' + String(Math.round((NOSE.x0 + NOSE.L + 12) * 10) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' mm over nose (model approximation)' : '24,000 mm over gangway shrouds'); dm(-11.55, isD ? 11.55 : 11.55, rail + 98, '23,100 mm body (standard coach)'); dm(-7.45, 7.45, rail + 116, '14,900 mm bogie centres');
+  dm(-12, 12, rail + 80, isD ? '24,000 mm over couplers' : '24,000 mm over gangway shrouds'); if (isD) dm(TIP - 23.328, TIP, rail + 98, '23,328 mm to the front face'); else dm(-11.55, 11.55, rail + 98, '23,100 mm body (standard coach)'); dm(-7.45, 7.45, rail + 116, '14,900 mm bogie centres');
   const along = (x, y, lines) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); c.textAlign = 'center'; lines.forEach((t, i) => c.fillText(t, 0, i * 12)); c.restore(); };   // NIDAAN: vertical, beside the dimension
-  along(X(isD ? NOSE.x0 + NOSE.L : 12) + (isD ? 26 : 16), (yy(0) + yy(4.1)) / 2, isT ? ['4,128 mm (roof)', 'pantograph pocket lower'] : ['4,128 mm (roof)']); c.textAlign = 'left';
+  along(X(isD ? 12.6 : 12) + 16, (yy(0) + yy(4.1)) / 2, isT ? ['4,128 mm (roof)', 'pantograph pocket lower'] : ['4,128 mm (roof)']); c.textAlign = 'left';
   c.strokeStyle = ink; c.fillStyle = ink; c.lineWidth = 1.6;
   // plan view
   const py = h * .74, ph = 3.24 * s * .62, sy = ph / 3.24, zc = py + ph / 2;
   c.beginPath(); c.moveTo(X(-11.55), py); c.lineTo(X(XF), py);
-  if (isD) { for (let i = 1; i <= 24; i++) { const q = nsec(i / 24); c.lineTo(X(q.x), zc - q.hw * sy); } for (let i = 24; i >= 0; i--) { const q = nsec(i / 24); c.lineTo(X(q.x), zc + q.hw * sy); } } else c.lineTo(X(XF), py + ph);
+  if (isD) { for (let i = 1; i <= 24; i++) { const q = nsec(i / 24); c.lineTo(X(q.x), zc - q.hw * sy); } for (let i = 1; i < 24; i++) { const q = nsec(1), z = q.hw * (i / 12 - 1); c.lineTo(X(faceX(q.yc, z)), zc + z * sy); } for (let i = 24; i >= 0; i--) { const q = nsec(i / 24); c.lineTo(X(q.x), zc + q.hw * sy); } } else c.lineTo(X(XF), py + ph);
   c.lineTo(X(-11.55), py + ph); c.closePath(); c.stroke();
   // NIDAAN: seen from above, with the side drawn in the elevation (+z) at the bottom
   const rm = (a, b, z0, z1, t) => { c.strokeRect(X(a), zc + z0 * sy, (b - a) * s, (z1 - z0) * sy); if (t) c.fillText(t, X((a + b) / 2), zc + (z0 + z1) / 2 * sy + 3, (b - a) * s - 4); };
   c.font = '600 9px JetBrains Mono, monospace'; c.textAlign = 'center';
   AT.wall.forEach(x => rm(x - .08, x + .08, -1.62, 1.62));
   c.lineWidth = 3; AT.door.forEach(x => [-1.62, 1.62].forEach(z => { c.beginPath(); c.moveTo(X(x - .5), zc + z * sy); c.lineTo(X(x + .5), zc + z * sy); c.stroke(); })); c.lineWidth = 1.2;
-  if (isD) { rm(4.62, 5.9, .47, 1.55, 'PANTRY'); rm(5.92, 6.76, .47, 1.55, 'TCAS'); rm(5.92, 6.76, -1.55, -.47, 'CRW'); rm(-10.02, -7.9, -1.55, -.05, 'PRM TOILET'); c.beginPath(); c.moveTo(X(6.8), py); c.lineTo(X(6.8), py + ph); c.stroke(); c.fillText('CAB', X(9.0), zc + 3); c.strokeRect(X(9.8), zc - .8 * sy, .9 * s, 1.6 * sy); }
+  if (isD) { rm(4.62, 5.9, .47, 1.55, 'PANTRY'); rm(5.92, 6.76, .47, 1.55, 'TCAS'); rm(5.92, 6.76, -1.55, -.47, 'CRW'); rm(-10.02, -7.9, -1.55, -.05, 'PRM TOILET'); c.beginPath(); c.moveTo(X(6.8), py); c.lineTo(X(6.8), py + ph); c.stroke(); c.fillText('CAB', X(8.6), zc + 3); c.beginPath(); [[10.62, -1.05], [11.6, -.82], [11.6, .82], [10.62, 1.05]].forEach(([x, z], i) => i ? c.lineTo(X(x), zc + z * sy) : c.moveTo(X(x), zc + z * sy)); c.closePath(); c.stroke(); }
   else { rm(-10.02, -7.76, -1.55, -.5, 'PANTRY'); rm(-10.02, -8.42, .7, 1.55, 'EL. PANEL'); rm(-8.42, -7.76, .7, 1.55); rm(8.32, 10.02, -1.55, -.55, 'TOILET'); rm(8.32, 10.02, .55, 1.55, 'TOILET'); }
   c.textAlign = 'left';
   const sq = (x, z) => c.strokeRect(X(x - .25), zc + (z - .22) * sy, .5 * s, .44 * sy), Z3 = [1.24, .79, .34], line = (x, n) => Z3.slice(0, n).concat([-.62, -1.07]).forEach(z => sq(x, z));
@@ -1483,7 +1663,7 @@ function drawGA() {
 
 /* ───────────────────────── callout pins ───────────────────────── */
 const PINS = {
-  DTC: [['nose', 'Streamlined cab nose', 'r'], ['lavatory', 'PRM toilet', 'l'], ['windscreen', 'Cab windscreen', 'r'], ['headlight', 'LED headlight', 'r'], ['front_coupler', 'Front coupler + cover', 'r'], ['rmpu', 'Roof-mounted AC units (2)', 'r'], ['doors', 'Plug door', 'l'], ['gangway', 'Sealed gangway', 'l'], ['seats', 'Seating, 44', 'l'], ['cab_desk', 'Driver desk + displays', 'r'], ['compressor', 'Oil-free compressor', 'l'], ['ep_panel', 'Brake skid and end panels', 'l'], ['battery', 'Battery box', 'l'], ['charger', 'Battery charger', 'r'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l']],
+  DTC: [['nose', 'Streamlined cab nose', 'r'], ['lavatory', 'PRM toilet', 'l'], ['windscreen', 'Cab windscreen', 'r'], ['headlight', 'LED headlight', 'r'], ['nose_cone', 'Nose cone (coupler cover)', 'r'], ['rmpu', 'Roof-mounted AC units (2)', 'r'], ['doors', 'Plug door', 'l'], ['gangway', 'Sealed gangway', 'l'], ['seats', 'Seating, 44', 'l'], ['cab_desk', 'Driver desk + displays', 'r'], ['compressor', 'Oil-free compressor', 'l'], ['ep_panel', 'Brake skid and end panels', 'l'], ['battery', 'Battery box', 'l'], ['charger', 'Battery charger', 'r'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l']],
   MC: [['rmpu', 'Roof-mounted AC units (2)', 'r'], ['windows', 'Continuous flush windows', 'l'], ['doors', 'Plug doors + sliding step', 'r'], ['gangway', 'Sealed gangway + fairing', 'r'], ['seats', 'Seating', 'l'], ['ceiling', 'Ceiling duct + diffuser', 'l'], ['ltc', 'Line & traction converters', 'l'], ['bcr', 'Brake chopper resistor', 'r'], ['water_tank', 'Fresh-water tank 1,100 L', 'r'], ['motor', 'Frame-suspended motors', 'l'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l'], ['coupler', 'Semi-permanent coupler', 'r']],
   TC: [['pantograph', 'Pantograph', 'r'], ['vcb', 'Vacuum circuit breaker', 'r'], ['surge_arrester', 'Surge arrester', 'l'], ['low_roof', 'Low-roof pocket + sleek duct', 'l'], ['rmpu', 'Roof-mounted AC units (2)', 'r'], ['windows', 'Continuous flush windows', 'l'], ['doors', 'Plug doors', 'r'], ['seats', 'Seating', 'l'], ['transformer', 'Main transformer', 'l'], ['acu', 'Auxiliary converter', 'r'], ['reservoir', 'Air reservoirs', 'r'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l']],
   NDTC: [['rmpu', 'Roof-mounted AC units (2)', 'r'], ['windows', 'Continuous flush windows', 'l'], ['doors', 'Plug doors', 'r'], ['gangway', 'Sealed gangway', 'r'], ['seats', 'Seating', 'l'], ['ceiling', 'Ceiling duct + diffuser', 'l'], ['cc415', '415 V changeover contactor', 'l'], ['compressor', 'Oil-free compressor', 'l'], ['battery', 'Battery box', 'r'], ['water_tank', 'Fresh-water tank', 'r'], ['livery', 'Coach ID + brand plates', 'l'], ['airspring', 'Secondary air springs', 'r'], ['wheelset', 'Wheelsets + discs', 'l'], ['coupler', 'Semi-permanent coupler', 'r']]
@@ -1661,7 +1841,7 @@ function frame(ts) {
     camera.aspect = w / h; camera.updateProjectionMatrix();
     stepCam(cam, k); placeCam(camera, cam);
     const e = state.explode;
-    parts.forEach(p => { p.g.visible = !!state.vis[p.layer] && !p.hide && !(state.cut && (p.id === 'ceiling' || p.id === 'safety_roof')); p.g.position.set(p.vec.x * e, p.vec.y * e, p.vec.z * e); });
+    parts.forEach(p => { p.g.visible = !!state.vis[p.layer] && !p.hide && !(state.cut && (p.id === 'ceiling' || p.id === 'safety_roof')) && !(p.id === 'nose_cone' && coneOff()); p.g.position.set(p.vec.x * e, p.vec.y * e, p.vec.z * e); });
     trackGroup.position.y = -2.75 * e; trackGroup.visible = state.vis[5] && cam.pitch > -.1;
     if (pan) { const tk = state.panto ? 1 : 0; if (Math.abs(pan.k - tk) > .002) pan.set(pan.k + (tk - pan.k) * (1 - Math.exp(-3.5 * dt))); }
     if (oheRoot) oheRoot.visible = state.explode < .12 || state.run;
@@ -1748,7 +1928,7 @@ function updateCoachUI() {
   const T = state.type, CT = COACH_TYPES[T], vis = (id, on) => { const e = $(id); if (e) e.style.display = on ? '' : 'none'; };
   document.querySelectorAll('#coachSel button').forEach(b => b.classList.toggle('on', b.dataset.type === T));
   $('coachBlurb').innerHTML = `<b>${esc(CT.name)}</b> · ${esc(CT.qty)}`;
-  vis('lLead', T === 'DTC'); vis('variants', T === 'MC' || T === 'NDTC'); vis('varh', T === 'MC' || T === 'NDTC'); vis('lPanto', T === 'TC');
+  vis('lLead', T === 'DTC'); vis('lCone', T === 'DTC'); vis('variants', T === 'MC' || T === 'NDTC'); vis('varh', T === 'MC' || T === 'NDTC'); vis('lPanto', T === 'TC');
   document.querySelectorAll('#variants button').forEach(b => b.classList.toggle('on', b.dataset.var === state.variant));
   document.querySelector('[data-cam="nose"]').style.display = T === 'DTC' ? '' : 'none';
   vis('openGear', T === 'MC'); $('openBogie').querySelector('b').textContent = T === 'MC' ? 'Motor bogie lab' : 'Trailer bogie lab';
@@ -1776,6 +1956,7 @@ function init() {
   document.querySelectorAll('#scene button').forEach(b => b.onclick = () => setScene(b.dataset.sc === 'night'));
   $('tGuides').onchange = e => state.guides = e.target.checked;
   $('tLights').onchange = e => { state.lights = e.target.checked; applyLights(); };
+  $('tCone').onchange = e => { state.noCone = e.target.checked; wake(); };
   $('tLead').onchange = e => { state.lead = e.target.checked; applyLights(); };
   $('btnRun').onclick = () => setRun(!state.run);
   $('runSpeed').oninput = e => { state.speed = +e.target.value; $('spv').textContent = state.speed + ' km/h'; $('spdv').textContent = state.speed; };

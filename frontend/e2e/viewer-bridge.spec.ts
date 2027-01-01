@@ -210,6 +210,28 @@ test("axle ends as in ICF drawing TS/MC-0-2-001 (V2 manual, Vol II, p. 201)", as
   expect(await ends("DTC")).toEqual({ earthing: ["2L", "3R"], sensors: ["1L", ...SENSORS, "4R"].sort(), valves: [2, 2] });   // 1L and 4R: pulse generators
 });
 
+test("cab front to ICF sheet TS/DTC-9-0-001 (V2 manual, Vol II, p. 28), with a nose cone that comes off", async ({ page }) => {
+  await page.goto("/viewer/coach.html?coach=DTC&ui=min");
+  await page.waitForFunction(() => (window as any).__vb, null, { timeout: 60_000 });
+  const size = await page.evaluate(() => {
+    const V = (window as any).__coach, T = (window as any).THREE;
+    V.setExplode(0); V.state.explode = 0; V.parts.forEach((p: any) => p.g.position.set(0, 0, 0)); V.scene.updateMatrixWorld(true);
+    const box = (id: string) => V.parts.filter((p: any) => p.id === id).reduce((b: any, p: any) => b.union(new T.Box3().setFromObject(p.g)), new T.Box3());
+    return { roof: box("nose").max.y, door: box("cab_door").getCenter(new T.Vector3()).x, cone: box("nose_cone").max.x, head: box("front_coupler").max.x };
+  });
+  expect(size.roof).toBeCloseTo(4.18, 1);
+  expect(size.door).toBeCloseTo(8.25, 1);
+  expect(size.cone).toBeGreaterThan(size.head);      // the coupler fits behind its cover
+  const cone = () => page.evaluate(() => (window as any).__coach.parts.find((p: any) => p.id === "nose_cone").g.visible);
+  await expect.poll(cone).toBe(true);
+  await page.evaluate(() => (window as any).__coach.select("cbc_lock", false));
+  await expect.poll(cone).toBe(false);               // a coupler part is picked
+  await page.evaluate(() => (window as any).__coach.deselect());
+  await expect.poll(cone).toBe(true);
+  await page.evaluate(() => document.getElementById("tCone")!.click());
+  await expect.poll(cone).toBe(false);
+});
+
 test("a still view is not drawn over and over, and a change is drawn at once", async ({ page }) => {
   await page.goto("/viewer/coach.html?coach=TC&ui=min");
   await page.waitForFunction(() => (window as any).__vb, null, { timeout: 60_000 });

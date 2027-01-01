@@ -18,7 +18,7 @@ const OUT = path.join(ROOT, "public", "hero");
 // the picture is), a camera nudge for the framing, and the parts to call out:
 // [viewer id, code, label, where in the picture to prefer it (0..1)], so the labels spread out.
 const VIEWS = [
-  { id: "coach", title: "Driving trailer coach", q: "coach=DTC&cam=assembled", cam: { tYaw: 0.72, tPitch: 0.14, tDist: 30 },
+  { id: "coach", title: "Driving trailer coach", q: "coach=DTC&cam=assembled", cam: { tYaw: 0.72, tPitch: 0.14, tDist: 32 },
     parts: [["nose", "VB-2.9", "Cab nose", [0.9, 0.6]], ["doors", "VB-2.3", "Plug doors", [0.72, 0.55]], ["rmpu", "VB-1.1", "Roof AC unit", [0.55, 0.38]]] },
   { id: "layers", title: "Every layer, opened up", q: "coach=DTC&cam=iso", cam: { tYaw: -0.62, tPitch: 0.3, tDist: 44 },
     parts: [["cab_desk", "VB-3.11", "Driver desk", [0.65, 0.45]], ["seats", "VB-3.2", "Saloon", [0.45, 0.5]], ["underframe", "VB-4.1", "Underframe", [0.3, 0.66]]] },

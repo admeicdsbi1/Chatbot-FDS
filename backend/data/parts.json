@@ -850,7 +850,7 @@
   "coach_types": [
    "DTC"
   ],
-  "summary": "The rounded front of the train. The nose cone is a fibre-reinforced plastic cover: smooth enough to cut drag and tunnel noise at 160 km/h, and sacrificial, so if the train hits cattle the cover takes the damage and is replaced instead of the structure behind it.",
+  "summary": "The whole front of the driving coach: a raised cab roof, a straight slope that carries the windscreen, and an upright front face. The lower middle of that face is a separate cover in two halves, which comes off to reach the coupler.",
   "synonyms_en": [
    "nosecone",
    "nose cone"
@@ -859,12 +859,12 @@
  },
  {
   "part_id": "VB-2.10",
-  "name": "Cab windscreen and side cab windows",
+  "name": "Look-out glass, head-code glass and side cab windows",
   "layer": 2,
   "coach_types": [
    "DTC"
   ],
-  "summary": "The big dark wrap-around window in front of the driver, plus a small window each side so the driver sees the signals and the platform.",
+  "summary": "The big sloping glass in front of the driver, a narrow black strip above it for the train number display, and a slanted window on each side.",
   "synonyms_en": [
    "windscreen",
    "wind screen",
@@ -880,7 +880,7 @@
   "coach_types": [
    "DTC"
   ],
-  "summary": "Two arms that clean the cab windscreen. The depot reports show that wipers appear in the warranty complaint list, so they are a maintained item.",
+  "summary": "Two arms that clean the look-out glass. The depot reports show wipers in the warranty complaint list, so they are a maintained item.",
   "synonyms_en": [
    "wiper",
    "windscreen wiper",
@@ -892,12 +892,12 @@
  },
  {
   "part_id": "VB-2.12",
-  "name": "LED headlight and marker lights",
+  "name": "LED headlight (twin beam)",
   "layer": 2,
   "coach_types": [
    "DTC"
   ],
-  "summary": "The white lamps at the front light the track ahead and the small red and white marker lights show the train's end to other drivers and station staff.",
+  "summary": "Two LED lamps side by side at the top of the cab. They light the track ahead.",
   "synonyms_en": [
    "headlight",
    "head light",
@@ -912,7 +912,7 @@
   "coach_types": [
    "DTC"
   ],
-  "summary": "The driver and crew enter the cab from the platform through a door on each side behind the nose, so they do not walk through the passenger saloon.",
+  "summary": "The driver and crew enter the cab from the platform through a narrow door on each side, so they do not walk through the passenger saloon.",
   "synonyms_en": [
    "cab door"
   ],
@@ -920,12 +920,12 @@
  },
  {
   "part_id": "VB-2.14",
-  "name": "Front coupler (behind the nose cone)",
+  "name": "Front coupler (CBC): head, shank and hoses",
   "layer": 2,
   "coach_types": [
    "DTC"
   ],
-  "summary": "Hidden behind the nose cone is a coupler for rescue, so another train or locomotive can pull the set if it fails on the line. The nose cone itself is the cover that keeps it clean and streamlined at speed.",
+  "summary": "The coupler behind the nose cone. It is used when a locomotive or another trainset has to pull this one. Turn on \"Nose cone off\" to see it.",
   "synonyms_en": [
    "coupler cover"
   ],
@@ -938,7 +938,7 @@
   "coach_types": [
    "DTC"
   ],
-  "summary": "The sloped white apron across the very front, low down, with blue cheeks. If an animal or object is on the track it is pushed aside rather than running under the bogie.",
+  "summary": "The wide plate across the very front, low down. If an animal or object is on the track it is pushed aside instead of running under the bogie.",
   "synonyms_en": [
    "cattle guard",
    "obstacle deflector"
@@ -1209,12 +1209,12 @@
  },
  {
   "part_id": "VB-2.20",
-  "name": "Marker and tail lamps",
+  "name": "Marker and tail lights",
   "layer": 2,
   "coach_types": [
    "DTC"
   ],
-  "summary": "Two small lamps on the front of the cab. Facing forward they show white so that people and signal staff can see the train is coming; at the rear of the train the same position shows red.",
+  "summary": "Two lamps on each side of the cab front. They show other drivers and station staff which end of the train they are looking at.",
   "synonyms_en": [
    "tail lamp",
    "tail light"
@@ -1223,12 +1223,12 @@
  },
  {
   "part_id": "VB-2.21",
-  "name": "Roof flasher lamp (top lamp)",
+  "name": "Flasher light",
   "layer": 2,
   "coach_types": [
    "DTC"
   ],
-  "summary": "A single amber lamp set into the top of the nose. It flashes to warn people near the line.",
+  "summary": "A single amber lamp behind the black glass above the windscreen. It flashes to warn trains on the next track and people near the line.",
   "synonyms_en": [
    "flasher",
    "flasher light"
@@ -1686,6 +1686,83 @@
    "jumper boot",
    "jumper head"
   ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.32",
+  "name": "Nose cone coupler cover",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The rounded plastic cover at the bottom middle of the front. It hides the coupler and comes off in two halves.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.33",
+  "name": "Front coupler: knuckle and pin",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The hooked jaw at the front of the coupler. It turns on an upright pin.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.34",
+  "name": "Front coupler: lock",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "A steel block inside the coupler head. It drops behind the closed knuckle and stops it from opening.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.35",
+  "name": "Front coupler: uncoupling device (operating rod)",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The rod and handle at the side of the coupler. It lifts the lock so that the couplers can part.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.36",
+  "name": "Front coupler: supporting device",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "A sprung cradle under the shank. It carries the weight of the coupler and keeps it level.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.37",
+  "name": "Front coupler: draft gear",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "The rubber cushion between the coupler and the underframe.",
+  "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.38",
+  "name": "Front coupler: spherolastic bearing (silent block)",
+  "layer": 2,
+  "coach_types": [
+   "DTC"
+  ],
+  "summary": "A rubber and steel joint where the shank is pinned to the draft gear.",
+  "synonyms_en": [],
   "synonyms_hi": []
  },
  {
