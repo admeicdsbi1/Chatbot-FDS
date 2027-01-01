@@ -21,7 +21,7 @@ Two rules it deliberately does NOT break:
   * `letter_no` / `issue_date` are cross-checked between the FILENAME and the page-1
     text, and any disagreement is reported rather than silently resolved. On a
     scanned cover page the text layer is the scanner's own OCR, which is exactly
-    where these fields get mangled ("Date: 1614.2025" for 16.04.2025), so the two
+    where these fields get mangled ("Date: 1614.2025" for 16.10.2025), so the two
     sources disagreeing is the signal that the page needs OCR before it is trusted.
 """
 import load_env  # noqa: F401  — must precede doc_registry (reads PDF_BUCKET_BASE at import)
@@ -243,6 +243,8 @@ def scaffold(path, rel_path):
         warn.append(f"date: filename={fn_date} vs page={tx_date}")
     if not (fn_date or tx_date):
         warn.append("no date found")
+    elif not tx_date and len(fn_date) == 4:
+        warn.append(f"date: only the year {fn_date} of the file name — read the full date off page 1")
     if fn_letter and tx_letter and fn_letter.lower().replace(" ", "") not in \
             tx_letter.lower().replace(" ", ""):
         warn.append(f"letter_no: filename={fn_letter!r} vs page={tx_letter!r}")

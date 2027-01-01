@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, ChevronRight, FileText, GraduationCap, IdCard, MessageSquare, Search, X } from "lucide-react";
 import { viewerSrc } from "@/lib/nidaan/rake";
+import { railDate } from "@/lib/dates";
 import { S } from "@/lib/nidaan/strings";
 import DriverScene from "./DriverScene";
 import { entryColumns, pageUrl, type Doc, type Fault } from "@/lib/nidaan/cards";
@@ -312,7 +313,7 @@ function Detail({ sel, manual, smi, onView, presenting, onPresent }: {
           </li>
         ))}
       </ol>
-      <p className="text-[0.7rem] text-ink-faint">{manual?.t}{manual?.n ? ` · ${manual.n}` : ""}{manual?.dt ? ` · ${manual.dt}` : ""}</p>
+      <p className="text-[0.7rem] text-ink-faint">{manual?.t}{manual?.n ? ` · ${manual.n}` : ""}{manual?.dt ? ` · ${railDate(manual.dt)}` : ""}</p>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, FileText, Loader2, Search, X } from "lucide-react";
 import { fetchDocuments } from "@/lib/api";
 import type { DocumentInfo } from "@/lib/types";
+import { railDate } from "@/lib/dates";
 
 /**
  * The reference shelf.
@@ -12,14 +13,6 @@ import type { DocumentInfo } from "@/lib/types";
  * happened to retrieve it. A depot technician often knows exactly which letter
  * they want — this is the direct route to all 97 of them.
  */
-
-function fmtDate(iso: string): string {
-  if (!iso) return "";
-  const p = iso.split("-");
-  if (p.length === 3) return `${p[2]}.${p[1]}.${p[0]}`;
-  if (p.length === 2) return `${p[1]}.${p[0]}`;
-  return iso;
-}
 
 type Filter = { key: string; label: string };
 
@@ -200,7 +193,7 @@ export default function ReferenceLibrary({ onClose }: { onClose: () => void }) {
                           ))}
                         {d.oem && <span>{d.oem}</span>}
                         {d.letter_no && <span>{d.letter_no}</span>}
-                        {d.issue_date && <span>dt. {fmtDate(d.issue_date)}</span>}
+                        {d.issue_date && <span>dt. {railDate(d.issue_date)}</span>}
                         <span>{d.pages || d.chunks} pp.</span>
                       </p>
                     </div>

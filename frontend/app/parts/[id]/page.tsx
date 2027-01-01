@@ -9,6 +9,7 @@ import { CARDS } from "@/lib/nidaan/cards-data";
 import { CAI } from "@/lib/nidaan/cai-data";
 import { askUrl, entryColumns, pageUrl, viewerUrl, type Doc } from "@/lib/nidaan/cards";
 import { S } from "@/lib/nidaan/strings";
+import { railDate } from "@/lib/dates";
 
 // where the troubleshooting explorer opens for a part (ingest/build_troubleshoot.py)
 const TROUBLE = troubleIndex as Record<string, string>;
@@ -48,7 +49,7 @@ function Steps({ label, steps }: { label: string; steps: string[] }) {
 }
 
 function docLabel(d: Doc) {
-  return [d.t, d.n, d.dt].filter(Boolean).join(" · ");
+  return [d.t, d.n, railDate(d.dt)].filter(Boolean).join(" · ");
 }
 
 const h2 = "font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-glow";

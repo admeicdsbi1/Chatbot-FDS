@@ -27,7 +27,7 @@ def test_number_and_date_agree_with_the_library(src):
     items, docs, _ = src
     for e in items:
         assert e["no"] in docs[e["doc"]]["n"] or e["no"] in docs[e["doc"]]["t"], e["id"]
-        assert e["date"][:4] == e["no"][2:6] == docs[e["doc"]]["dt"][:4], e["id"]
+        assert e["date"] == docs[e["doc"]]["dt"] and e["date"][:4] == e["no"][2:6], e["id"]
         # ICF has used one number twice (A-2023/12); the second one's id goes on with a word of its own
         plain = e["no"].lower().replace("/", "-")
         assert e["id"] == plain or (e["id"].startswith(plain + "-") and plain in {x["id"] for x in items}), e["id"]
@@ -37,6 +37,7 @@ def test_number_and_date_agree_with_the_library(src):
     (lambda e: e.update(crux=""), "missing"),
     (lambda e: e.update(doc="VB_CAI_None"), "not in the library"),
     (lambda e: e.update(cat="C"), "category"),
+    (lambda e: e.update(date="2023-01-01"), "but the library"),
     (lambda e: e["view"].update(part="VB-9.9"), "is not a part"),
     (lambda e: e["view"].update(coach="DTC"), "does not cover"),
     (lambda e: e["steps"][0].update(p=99), "page 99"),

@@ -114,7 +114,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["common"],
         "subsystem": "fire detection",
-        "issue_date": "",
+        "issue_date": "2024-09-05",
         "revision": "",
         "letter_no": "RDSO MC/ACF/Fire Detection/AC",
     },
@@ -244,7 +244,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["common"],
         "subsystem": "fire detection",
-        "issue_date": "",
+        "issue_date": "2024-09-18",
         "revision": "",
         "letter_no": "MC/ACF/Fire Detection/AC",
     },
@@ -277,7 +277,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["common"],
         "subsystem": "fire detection",
-        "issue_date": "",
+        "issue_date": "2024-08-12",
         "revision": "",
         "letter_no": "MC/ACF/Fire Detection/AC",
     },
@@ -960,7 +960,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": "",
-        "issue_date": "",
+        "issue_date": "2025-04-15",
         "letter_no": "VB/SMI/E/18",
     },
     {
@@ -1422,8 +1422,8 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": "electrical",
-        "issue_date": "",
-        "letter_no": "",
+        "issue_date": "2025-03-22",
+        "letter_no": "VB/SMI/E/14",
     },
     {
         "doc_id": "VB_Master_Controller_SB_Failure_ICF9",
@@ -1436,8 +1436,8 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": "electrical",
-        "issue_date": "",
-        "letter_no": "",
+        "issue_date": "2025-01-28",
+        "letter_no": "VB/SMI/E/10",
     },
 
     # ================================================================
@@ -1458,7 +1458,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2023',
+        "issue_date": '2023-06-15',
         "letter_no": "CAI A-2023/06",
     },
     {
@@ -1471,7 +1471,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2023',
+        "issue_date": '2023-09-30',
         "letter_no": "CAI A-2023/12",
     },
     {
@@ -1484,7 +1484,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2023',
+        "issue_date": '2023-11-02',
         "letter_no": "CAI A-2023/14",
     },
     {
@@ -1497,7 +1497,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'doors',
-        "issue_date": '2023',
+        "issue_date": '2023-07-12',
         "letter_no": "CAI A-2023/08",
     },
     {
@@ -1510,7 +1510,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'electrical',
-        "issue_date": '2023',
+        "issue_date": '2023-11-10',
         "letter_no": "CAI A-2023/16",
     },
     {
@@ -1578,7 +1578,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2023',
+        "issue_date": '2023-09-28',
         "letter_no": "CAI B-2023/11",
     },
     {
@@ -1591,7 +1591,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'doors',
-        "issue_date": '2023',
+        "issue_date": '2023-02-25',
         "letter_no": "CAI B-2023/03",
     },
     {
@@ -1631,7 +1631,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'HVAC',
-        "issue_date": '2024',
+        "issue_date": '2024-03-27',
         "letter_no": "CAI A-2024/02",
     },
     {
@@ -1644,7 +1644,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2024',
+        "issue_date": '2024-04-02',
         "letter_no": "CAI A-2024/04",
     },
     {
@@ -1657,7 +1657,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2024',
+        "issue_date": '2024-06-06',
         "letter_no": "CAI B-2024/05",
     },
     {
@@ -1670,7 +1670,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2024',
+        "issue_date": '2024-06-10',
         "letter_no": "CAI B-2024/06",
     },
     {
@@ -1683,7 +1683,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": '',
-        "issue_date": '2024',
+        "issue_date": '2024-09-24',
         "letter_no": "CAI B-2024/07",
     },
     {
@@ -1696,7 +1696,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'doors',
-        "issue_date": '2024',
+        "issue_date": '2024-06-26',
         "letter_no": "CAI B-2024/10",
     },
     {
@@ -1709,7 +1709,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2024',
+        "issue_date": '2024-07-17',
         "letter_no": "CAI B-2024/11",
     },
     {
@@ -1722,7 +1722,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'doors',
-        "issue_date": '2024',
+        "issue_date": '2024-12-11',
         "letter_no": "CAI B-2024/15",
     },
     {
@@ -1735,7 +1735,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2025',
+        "issue_date": '2025-05-15',
         "letter_no": "CAI B-2025/01",
     },
     {
@@ -1748,7 +1748,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2025',
+        "issue_date": '2025-06-21',
         "letter_no": "CAI A-2025/03",
     },
     {
@@ -1761,7 +1761,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'HVAC',
-        "issue_date": '2025',
+        "issue_date": '2025-06-18',
         "letter_no": "CAI A-2025/04",
     },
     {
@@ -1774,7 +1774,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2025',
+        "issue_date": '2025-07-18',
         "letter_no": "CAI A-2025/06",
     },
     {
@@ -1787,7 +1787,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'doors',
-        "issue_date": '2025',
+        "issue_date": '2025-07-25',
         "letter_no": "CAI B-2025/07",
     },
     {
@@ -1800,7 +1800,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'HVAC',
-        "issue_date": '2025',
+        "issue_date": '2025-07-30',
         "letter_no": "CAI A-2025/09",
     },
     {
@@ -1839,7 +1839,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2025-04-16',
+        "issue_date": '2025-10-16',
         "letter_no": "CAI B-2025/16",
     },
     {
@@ -1852,7 +1852,7 @@ REGISTRY = [
         "default_oem": None,
         "coach_type": ["Vande Bharat"],
         "subsystem": 'interior fittings',
-        "issue_date": '2025',
+        "issue_date": '2025-10-16',
         "letter_no": "CAI B-2025/17",
     },
     # --- WR Vande Bharat Portal, wave 1a (2026-11-19) -------------------------

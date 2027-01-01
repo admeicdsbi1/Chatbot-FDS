@@ -104,6 +104,9 @@ def check(items, docs, parts, pages=page_count):
             datetime.date.fromisoformat(e["date"])
         except ValueError:
             bad(f"date {e['date']!r}")
+        listed = docs.get(e["doc"], {}).get("dt")
+        if listed is not None and listed != e["date"]:
+            bad(f"dated {e['date']}, but the library (doc_registry.py) says {listed!r}: read page 1 and correct the wrong one")
         v = e["view"]
         if set(e["coaches"]) - {"DTC", "MC", "TC", "NDTC"}:
             bad(f"coaches {e['coaches']}")

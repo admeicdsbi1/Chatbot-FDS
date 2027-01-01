@@ -1017,7 +1017,7 @@ def extract(path, entry):
 
         # Once such a page HAS been OCR'd, drop its native text entirely rather
         # than appending the OCR to it: keeping both would leave "Date: 1614.2025"
-        # in the same chunk as the correct "16.04.2025", and two conflicting dates
+        # in the same chunk as the correct "16.10.2025", and two conflicting dates
         # in one chunk is worse than either alone. Headings go with it — a heading
         # read off a scanner layer is itself suspect, and section titles feed a
         # 1.15-1.6x retrieval multiplier in rag.py.
