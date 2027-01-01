@@ -1,0 +1,32 @@
+Table-1: Changes for provision of Trolley
+
+Sl No 01: ICF Drawing No - 890-6-4-011, Alt -b
+1. Item – 1 to Item – 4 & Item – 7 to Item – 9, No change.
+2. Item – 6, Adjustable Rack & Shelf fittings, length to be reduced to 785mm. Since length is reduced, item-10 (New Item) to be used as support for proper securing the shelf.
+3. Item – 11 (new) to be provided as specified in the drawing.
+4. Item – 12, Length shall be reduced from 620 to 287.
+Items required:
+1. Square tube 1.5x30x30x1105-3nos (item-10)
+2. Rectangular tube 1.5x10x30x315-2nos (item-11)
+Steps to be followed:
+1. Remove the 3rd & 4th adjustable racks from the top (890-6-4-007, alt 'f'- item 3).
+2. Make 2nd adjustable rack as fixed by tack welding.
+3. Cut the all extrusions length wise of adjustable rack assy. from 1800mm to 785mm (890-6-4-011, Alt –b – item 6).
+4. Weld item 10 with item 2 and cover sheet (890-6-4-007, alt 'f'- item 12)
+5. Weld the 2 nos of item 11(890-6-4-011, Alt –b) with item 9 and cover sheet (890-6-4-007, alt 'f'- item 12).
+6. Cut the rectangular tube (890-6-4-011, Alt –b – item 12) from 620mm to 287mm. Grind the tube to avoid sharp edges.
+
+Sl No 02: ICF Drawing No - 890-6-4-007, Alt – f.
+1. Item – 1, Frame work to drawing no 890-6-4-011, Alt -b to be corrected first as given above
+2. Item – 3, Adjustable rack, quantity to be reduced from 4 to 2. Out of 2 Racks one rack is fixed. Another one rack can be moveable.
+3. Item – 4 & Item – 5, No change.
+4. Item – 7 to Item – 14, No change.
+5. Item – 15 to Item-28 (new) to be provided additionally as given in 890-6-4-007, Alt – f.
+Tools required:
+1. Pneumatic cutter
+2. Pneumatic grinder
+3. TIG welding machine
+Items required:
+1. Sub assembly sliding rack – 2nos (item -15 (COL-II))
+2. Sub assembly Foldable partition - 1no (item 16 (COL-III))
+3. U Channel 1.6x20x20x430-2nos (item 22)

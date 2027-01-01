@@ -693,6 +693,22 @@ def page_span(entry, n_pages):
     return max(first, 1), min(last, n_pages)
 
 
+def kept_pages(entry, n_pages):
+    """1-based PDF pages to read: the whole span, or only those in entry["pages"]
+    (numbers and (first, last) pairs) when the rest is contents, drawing frames,
+    revision tables, or wording another registered manual already carries."""
+    first, last = page_span(entry, n_pages)
+    if not entry.get("pages"):
+        return list(range(first, last + 1))
+    want = set()
+    for p in entry["pages"]:
+        want.update(range(p[0], p[1] + 1) if isinstance(p, tuple) else [p])
+    outside = sorted(p for p in want if not first <= p <= last)
+    if outside:
+        raise SystemExit(f"{entry['doc_id']}: pages {outside} lie outside page_range {(first, last)}")
+    return sorted(want)
+
+
 def _in_any_rect(bbox, rects):
     cx = (bbox[0] + bbox[2]) / 2
     cy = (bbox[1] + bbox[3]) / 2
@@ -943,6 +959,8 @@ def extract(path, entry):
         pages_line_texts.append(texts)
     body_size = all_sizes.most_common(1)[0][0] if all_sizes else 10
     repeated = _collect_repeated_lines(pages_line_texts, n_pages)
+    # running lines are judged over the whole document, so this comes after
+    pnos = [p - 1 for p in kept_pages(entry, len(doc))]
 
     # ---- pass 2: tables + ordered blocks + heading events
     sections = []

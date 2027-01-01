@@ -60,10 +60,15 @@ def _title_block(sec):
     return [{"type": "text", "text": f"{label}:", "page": page}]
 
 
-def merge_tiny_sections(sections):
+def merge_tiny_sections(sections, gaps=False):
+    """`gaps`: the document is read in part (registry "pages"), so a tiny section is
+    never handed to a host that stands on the far side of pages left out."""
     merged = []
     pending = []  # blocks from tiny sections awaiting a host
     for sec in sections:
+        if gaps and pending and merged and sec["page_start"] > pending[-1]["page"] + 1:
+            merged[-1]["blocks"].extend(pending)
+            pending = []
         chars = sum(len(b["text"]) for b in sec["blocks"])
         if chars < MIN_SECTION_CHARS:
             pending.extend(_title_block(sec) + sec["blocks"])
@@ -81,12 +86,21 @@ def merge_tiny_sections(sections):
     return merged
 
 
-def _pack_text(blocks):
-    """Pack text blocks into (text, page) pieces with sentence overlap."""
+def _pack_text(blocks, gaps=False):
+    """Pack text blocks into (text, page) pieces with sentence overlap.
+
+    A piece cites the page it starts on. That is at most a page out when pages
+    follow each other; across pages left out (`gaps`) it would name a page that
+    does not hold the text, so a piece ends there."""
     pieces = []
     cur, cur_page = [], None
     cur_len = 0
+    last = None
     for b in blocks:
+        if gaps and last is not None and b["page"] > last + 1 and cur:
+            pieces.append((" ".join(cur), cur_page))
+            cur, cur_page, cur_len = [], None, 0
+        last = b["page"]
         for s in _sentences(b["text"]):
             if cur_len + len(s) + 1 > (TARGET_HI if cur_len >= TARGET_LO else HARD_MAX):
                 if cur:
@@ -265,7 +279,8 @@ def _section_path(sec, open_titles):
 def chunk_document(sections, entry, tagger, printed=None):
     """sections -> list of chunk dicts in the backend schema. `printed` maps a PDF
     page to the page number printed on it (parse_pdf page_stats)."""
-    sections = merge_tiny_sections(sections)
+    gaps = bool(entry.get("pages"))
+    sections = merge_tiny_sections(sections, gaps)
     printed = printed or {}
     # Registered for long manuals only: a breadcrumb line opening every chunk,
     # so the embedding of "Check tightness of fasteners" knows it is the VCB in
@@ -293,7 +308,7 @@ def chunk_document(sections, entry, tagger, printed=None):
                 pieces.append((t, tb["page"], grp, tid))
         text_blocks = [b for b in sec["blocks"] if b["type"] == "text" and id(b) not in bound]
         pieces[:0] = [((f"{crumb}:\n{t}" if crumb else t), p, "", "")
-                      for t, p in _pack_text(text_blocks)]
+                      for t, p in _pack_text(text_blocks, gaps)]
         deduped = []
         for piece in pieces:
             key = piece[0].strip()

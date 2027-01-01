@@ -49,6 +49,9 @@ _DEFAULTS = {
     # page_range: (first, last) PDF pages, inclusive, when one PDF holds several
     # logical documents (Vol II: one entry per chapter). None = whole file.
     "page_range": None,
+    # pages: PDF pages to read inside that range, as numbers and (first, last)
+    # pairs, when the others hold nothing to search for. None = all of them.
+    "pages": None,
     # context_header: breadcrumb opening every chunk of a long manual, e.g.
     # "VBE Trainset V2 Manual Vol II › Ch.5 Maintenance – Doors". Changes chunk
     # text (so embeddings) — set only on documents ingested fresh.
@@ -1616,6 +1619,7 @@ REGISTRY = [
         "subsystem": 'interior fittings',
         "issue_date": '2024-01-12',
         "letter_no": "CAI A-2024/01",
+        "force_ocr": True,   # p.1-4 written out from the picture: the drawing number 890-6-4-007 and the category tick are drawn, not text
     },
     {
         "doc_id": "VB_CAI_Prefilter_2024",
@@ -1911,6 +1915,67 @@ REGISTRY = [
         # SME-confirmed 2026-11-20 (591/601 ± 3 were the manual's error).
         "supersedes": ["VB_Manual_V2_Vol2_Ch5_Bogie@p205"],
     },
+    # Volume III Part I: the bogie and coupler makers' own manuals bound in one
+    # file, one document each so a citation names the maker and its manual number.
+    # Ranges were read off each manual's cover page. The letter and date are the
+    # maker's; the Volume is in the source line.
+    # Left out: contents, drawing frames, revision and copyright pages. GMT's ten
+    # manuals share one text, so Bump Stop is read whole and the others only where
+    # they differ: dimensions, mounting, intervals, crack depth, disassembly.
+    # NOT registered: SMH Rail's wheel set manual (p.7-66). Limits on it are partly
+    # drawn as shapes, so its text layer says "3 mm" where the page prints 0.3 mm,
+    # and its own pages disagree (diameter difference in shop 0.5 and 0.3 mm). The
+    # wheel limits in force are in Correction Slip-1 and RDSO's letter of 29.01.2025.
+    *[{
+        "doc_id": f"VB_Manual_V2_Vol3_{key}",
+        "path": os.path.join("Vande Bharat", "Portal", "manuals",
+                             "2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"),
+        "doc_type": "oem_manual",
+        "title": title,
+        "source": f"{number}, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+        "system": "VB", "default_oem": None, "coach_type": ["Vande Bharat"],
+        "subsystem": subsystem, "issue_date": date, "revision": revision,
+        "letter_no": number, "page_range": span, "pages": pages,
+        "context_header": header,
+    } for key, title, header, subsystem, span, pages, number, date, revision in [
+        ("SKF_Bearing", "SKF: TBU Mounting Manual, Classic outboard applications (Vande Bharat axle bearings)",
+         "SKF TBU axle bearing mounting manual (Vande Bharat)", "bearings", (67, 125), [(71, 124)],
+         "SKF TBU Mounting Manual 2019-8", "2019-05-24", "2019-8"),
+        ("Timken_Bearing", "Timken: 130 mm AP2 Cartridge Journal Bearing, Installation, Removal and Maintenance (Vande Bharat)",
+         "Timken AP2 axle bearing manual (Vande Bharat)", "bearings", (126, 165),
+         # not its divider pages, which hold only a section title
+         [133, 135, 137, 140, (142, 145), 147, 148, 150, 151, 153, 154, (156, 158), (160, 165)],
+         "Timken A-74540", "2021-11-25", "New"),
+        *[(f"GMT_{k}", f"GMT: {name} Maintenance Manual, part no. {part} (Vande Bharat)",
+           f"GMT {name.lower()} manual (Vande Bharat)", sub, span, pg, f"WH_{part}", dt, "")
+          for k, name, part, sub, span, pg, dt in [
+              ("Air_Spring", "Air Spring System", "17305201", "air suspension", (166, 194), [(169, 192)], "2018-10-02"),
+              ("Bump_Stop", "Bump Stop Primary Suspension", "62049602", "bogie", (195, 213), [(198, 208)], "2020-07-01"),
+              ("Center_Pivot", "Center Pivot Bearing", "41057501", "bogie", (214, 232), [219, 221, 222, 224, 227], "2021-11-18"),
+              ("Lateral_Buffer", "Lateral Buffer", "62093601", "bogie", (233, 251), [238, 241, 243], "2021-11-18"),
+              ("Motor_Bush", "Motor Suspension Bush", "64064201", "bogie", (252, 270), [257, 259, 260, 262, 265], "2020-07-01"),
+              ("Motor_Pad", "Motor Suspension Pad", "63052101", "bogie", (271, 289), [276, 279, 281], "2020-07-01"),
+              ("Primary_Bush", "Primary Suspension Bush", "64064102", "bogie", (290, 308), [295, 297, 298, 300, 303], "2021-11-17"),
+              ("Spring_Pad", "Spring Pad", "62093401", "bogie", (309, 326), [314, 316, 318, 319], "2021-11-18"),
+              ("Stabilizer_Link", "Stabilizer Link", "65087601", "bogie", (327, 346), [332, 334, 335, 336, 338, 341], "2020-07-01"),
+              ("Traction_Rod", "Traction Rod", "65081502", "bogie", (347, 365), [(352, 355), 357, 358, 361], "2020-07-01"),
+          ]],
+        ("Koni_97", "Koni: Damper Performance Line type 97, Installation and Operation (Vande Bharat)",
+         "Koni type 97 damper manual (Vande Bharat)", "bogie", (366, 395), [(373, 395)], "Koni 0100 78 00 92", "", "B"),
+        ("Koni_02", "Koni: Damper Endurance Line type 02, Installation, Operation and Maintenance (Vande Bharat)",
+         "Koni type 02 damper manual (Vande Bharat)", "bogie", (396, 479), [(401, 479)], "Koni 0100 78 00 94", "", "-"),
+        ("Axtone_Spring", "Axtone: Primary Spring Maintenance Data Sheet (Vande Bharat)",
+         "Axtone primary spring data sheet (Vande Bharat)", "bogie", (480, 480), None,
+         "Axtone MT18Br2 001470-03", "2021-08-31", ""),
+        ("Dellner_Operating", "Dellner: Semi-Permanent Coupler, Operating Instruction (Vande Bharat)",
+         "Dellner semi-permanent coupler operation (Vande Bharat)", "", (481, 492), [(484, 489)], "Dellner 130173", "2018-01-31", "0"),
+        ("Dellner_Corrective", "Dellner: Semi-Permanent Coupler, Corrective Maintenance (Vande Bharat)",
+         "Dellner semi-permanent coupler repair (Vande Bharat)", "", (493, 513), [(497, 510)], "Dellner 130174", "2018-01-31", "0"),
+        # its introduction, torque table and safety section (p.518-522) repeat 130174
+        ("Dellner_Preventive", "Dellner: Semi-Permanent Coupler, Preventive Maintenance (Vande Bharat)",
+         "Dellner semi-permanent coupler maintenance (Vande Bharat)", "", (514, 531), [(523, 529)],
+         "Dellner 130175", "2018-01-31", "0"),
+    ]],
     {
         # Medha IM-430 Rev 0: one entry per trainset fault, with fault code, checks,
         # schematic and location. pp. 1-14 are covers, contents and group lists.

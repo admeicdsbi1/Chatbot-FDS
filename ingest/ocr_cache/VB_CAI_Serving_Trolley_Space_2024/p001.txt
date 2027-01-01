@@ -1,0 +1,22 @@
+INTEGRAL COACH FACTORY, CHENNAI - 600 038.
+No. ICF/QMS/MDM/File/F015, Office of the GM/ Mech. Designs, Date: 12.01.2024
+Coach Alteration Instruction
+
+| Sl. No. | Details | Remarks |
+| :--- | :--- | :--- |
+| 1 | CAI No. | A-2024/01 |
+| 2 | Group | 6-4 |
+| 3 | Description | Provision of space for parking of Serving Trolley Arrangement |
+| 4 | Drawing No. | 890-6-4-007, Alt 'f' & 890-6-4-011 alt-'b' |
+| 5 | Modification | AS PER TABLE-1 BELOW |
+| 6 | Reason for Modification | IRCTC Lr. No.2018/IRCTC/Dept./Catg./RB – Reference, Dt.20-04-2023 |
+| 7 | Coaches concerned | All coaches of Vande Bharat except DTC |
+| 8 | Implementation stage | Modification shall be implemented as and when convenient depending on the requirement. |
+| 9 | Category of CAI | B is ticked (of A and B) |
+
+A- Modifications shall be implemented immediately by user Rlys.
+B- Modifications shall be implemented by user Rlys as and when convenient.
+
+There is a regular request from IRCTC for providing Parking space for Serving Trolley so as to improve the Food Serving experience for Passengers and also to avoid congestion near the IC doors. Accordingly ICF has implemented the provision in the New Vande Bharat Trainsets to be turned out from January,2024. As there is a need to implement this in the existing trainsets, the modifications required to be carried out are given in this CAI. Zonal Railways based on the requirement may implement this at the earliest.
+
+The framework of existing and modified Pantry storage are given in next page.

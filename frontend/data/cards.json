@@ -5213,8 +5213,8 @@
     }
    ],
    "library": {
-    "documents": 14,
-    "passages": 306
+    "documents": 16,
+    "passages": 308
    }
   },
   "VB-4.14": {
@@ -9128,8 +9128,8 @@
     }
    ],
    "library": {
-    "documents": 14,
-    "passages": 64
+    "documents": 18,
+    "passages": 150
    }
   },
   "VB-5.10": {
@@ -9515,8 +9515,8 @@
     }
    ],
    "library": {
-    "documents": 14,
-    "passages": 83
+    "documents": 15,
+    "passages": 133
    }
   },
   "VB-5.5": {
@@ -9735,8 +9735,8 @@
     }
    ],
    "library": {
-    "documents": 19,
-    "passages": 99
+    "documents": 22,
+    "passages": 104
    }
   },
   "VB-2.3": {
@@ -10563,8 +10563,8 @@
    ],
    "safety": [],
    "library": {
-    "documents": 8,
-    "passages": 35
+    "documents": 11,
+    "passages": 70
    }
   },
   "VB-3.10": {

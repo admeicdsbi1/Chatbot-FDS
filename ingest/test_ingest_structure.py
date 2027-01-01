@@ -10,7 +10,7 @@ import re
 
 import pytest
 
-from chunker import (_columns_of, _split_table, merge_tiny_sections,
+from chunker import (_columns_of, _pack_text, _split_table, merge_tiny_sections,
                      _GROUP_ROW, TABLE_MAX)
 from parse_pdf import (_dup, _group_label, _marked_label, _repair_header,
                        _same_table, _header_quality, _is_running_row,
@@ -214,7 +214,7 @@ def test_columns_of_text_chunk_is_empty():
 
 # ---- VB manuals ingest (2026-10-08) ------------------------------------------
 from chunker import _section_path, _table_intros, chunk_document, INTRO_MAX
-from parse_pdf import _PRINTED_PAGE, page_span
+from parse_pdf import _PRINTED_PAGE, kept_pages, page_span
 
 TABLE = "|Schedule|Periodicity|\n|---|---|\n|Shop Schedule-1|18 months ± 45 days|"
 INTRO = "The Railway Board has issued the maintenance interval periodicity."
@@ -283,6 +283,28 @@ def test_page_span_defaults_to_whole_file_and_clamps():
     assert page_span({}, 28) == (1, 28)
     assert page_span({"page_range": (49, 172)}, 571) == (49, 172)
     assert page_span({"page_range": (0, 900)}, 571) == (1, 571)
+
+
+def test_kept_pages():
+    assert kept_pages({"page_range": (5, 8)}, 20) == [5, 6, 7, 8]
+    assert kept_pages({"page_range": (5, 12), "pages": [11, (6, 8)]}, 20) == [6, 7, 8, 11]
+    with pytest.raises(SystemExit):
+        kept_pages({"doc_id": "T", "page_range": (5, 8), "pages": [9]}, 20)
+
+
+def test_text_is_not_joined_across_pages_left_out():
+    """The 17 mm crack limit on p.224 was cited as p.222: p.223 is not read."""
+    a = {"type": "text", "text": "Pulling loads should be avoided in service at all times.", "page": 222}
+    b = {"type": "text", "text": "Replace the part when a crack depth >17 mm is reached.", "page": 224}
+    assert [p for _, p in _pack_text([a, b])] == [222]
+    assert [p for _, p in _pack_text([a, b], gaps=True)] == [222, 224]
+    host = {"section": "General", "section_num": "", "page_start": 222,
+            "blocks": [{"type": "text", "text": "x" * 400, "page": 222}]}
+    tiny = {"section": "Information", "section_num": "", "page_start": 222, "blocks": [dict(a)]}
+    far = {"section": "Replacement", "section_num": "", "page_start": 224,
+           "blocks": [{"type": "text", "text": "y" * 400, "page": 224}]}
+    out = merge_tiny_sections([host, tiny, far], gaps=True)
+    assert [{b["page"] for b in s["blocks"]} for s in out] == [{222}, {224}]
 
 
 def test_running_header_matches_across_spacing_variants():

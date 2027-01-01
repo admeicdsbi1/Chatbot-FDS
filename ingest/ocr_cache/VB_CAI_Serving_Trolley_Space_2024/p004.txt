@@ -1,0 +1,11 @@
+Table-1, Sl No 02 (ICF Drawing No - 890-6-4-007, Alt – f), continued
+Steps to be followed:
+1. Follow the initial steps (Step 1 to Step 6) given in Slno-1.
+2. Weld the cover sheet (890-6-4-007, alt 'f'- item 28) with square tube (890-6-4-011, Alt –b- item 9). Before doing weld process make hole on cover sheet for tower bolt arrangement.
+3. Weld the U channels (890-6-4-007, alt 'f'- item 22) along with rectangular tube (890-6-4-011, Alt –b- item 11).
+4. Take a Foldable Partition (890-6-4-007, alt 'f'- item 16), weld with square tube (890-6-4-011, Alt –b- item 10) as per drg.
+5. Make holes on square tube (890-6-4-011, Alt –b- item 2(middle)) for tower bolt arrangement.
+6. Lock the Foldable Partition with tower bolts.
+7. Insert Sliding rack (890-6-4-007, alt 'f'- item 15).
+
+Encls: Drawings. Signed T. DILIP KUMAR, Dy. CME/Design-II, 12.01.2024. Copy to: The General Manager/Mechanical, Mechanical Branch, HQ Office, all zonal railways.

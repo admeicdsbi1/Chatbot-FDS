@@ -2482,6 +2482,384 @@
   "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2024-10-09_Clarification_on_measurement_of_brake_caliper_mounting_surface_and_air.pdf"
  },
  {
+  "doc_id": "VB_Manual_V2_Vol3_SKF_Bearing",
+  "title": "SKF: TBU Mounting Manual, Classic outboard applications (Vande Bharat axle bearings)",
+  "doc_type": "oem_manual",
+  "letter_no": "SKF TBU Mounting Manual 2019-8",
+  "issue_date": "2019-05-24",
+  "revision": "2019-8",
+  "source": "SKF TBU Mounting Manual 2019-8, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   67,
+   125
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_Timken_Bearing",
+  "title": "Timken: 130 mm AP2 Cartridge Journal Bearing, Installation, Removal and Maintenance (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "Timken A-74540",
+  "issue_date": "2021-11-25",
+  "revision": "New",
+  "source": "Timken A-74540, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bearings",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   126,
+   165
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Air_Spring",
+  "title": "GMT: Air Spring System Maintenance Manual, part no. 17305201 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_17305201",
+  "issue_date": "2018-10-02",
+  "revision": "",
+  "source": "WH_17305201, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "air suspension",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   166,
+   194
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Bump_Stop",
+  "title": "GMT: Bump Stop Primary Suspension Maintenance Manual, part no. 62049602 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_62049602",
+  "issue_date": "2020-07-01",
+  "revision": "",
+  "source": "WH_62049602, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   195,
+   213
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Center_Pivot",
+  "title": "GMT: Center Pivot Bearing Maintenance Manual, part no. 41057501 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_41057501",
+  "issue_date": "2021-11-18",
+  "revision": "",
+  "source": "WH_41057501, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   214,
+   232
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Lateral_Buffer",
+  "title": "GMT: Lateral Buffer Maintenance Manual, part no. 62093601 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_62093601",
+  "issue_date": "2021-11-18",
+  "revision": "",
+  "source": "WH_62093601, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   233,
+   251
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Motor_Bush",
+  "title": "GMT: Motor Suspension Bush Maintenance Manual, part no. 64064201 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_64064201",
+  "issue_date": "2020-07-01",
+  "revision": "",
+  "source": "WH_64064201, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   252,
+   270
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Motor_Pad",
+  "title": "GMT: Motor Suspension Pad Maintenance Manual, part no. 63052101 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_63052101",
+  "issue_date": "2020-07-01",
+  "revision": "",
+  "source": "WH_63052101, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   271,
+   289
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Primary_Bush",
+  "title": "GMT: Primary Suspension Bush Maintenance Manual, part no. 64064102 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_64064102",
+  "issue_date": "2021-11-17",
+  "revision": "",
+  "source": "WH_64064102, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   290,
+   308
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Spring_Pad",
+  "title": "GMT: Spring Pad Maintenance Manual, part no. 62093401 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_62093401",
+  "issue_date": "2021-11-18",
+  "revision": "",
+  "source": "WH_62093401, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   309,
+   326
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Stabilizer_Link",
+  "title": "GMT: Stabilizer Link Maintenance Manual, part no. 65087601 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_65087601",
+  "issue_date": "2020-07-01",
+  "revision": "",
+  "source": "WH_65087601, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   327,
+   346
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_GMT_Traction_Rod",
+  "title": "GMT: Traction Rod Maintenance Manual, part no. 65081502 (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "WH_65081502",
+  "issue_date": "2020-07-01",
+  "revision": "",
+  "source": "WH_65081502, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   347,
+   365
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_Koni_97",
+  "title": "Koni: Damper Performance Line type 97, Installation and Operation (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "Koni 0100 78 00 92",
+  "issue_date": "",
+  "revision": "B",
+  "source": "Koni 0100 78 00 92, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   366,
+   395
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_Koni_02",
+  "title": "Koni: Damper Endurance Line type 02, Installation, Operation and Maintenance (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "Koni 0100 78 00 94",
+  "issue_date": "",
+  "revision": "-",
+  "source": "Koni 0100 78 00 94, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   396,
+   479
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_Axtone_Spring",
+  "title": "Axtone: Primary Spring Maintenance Data Sheet (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "Axtone MT18Br2 001470-03",
+  "issue_date": "2021-08-31",
+  "revision": "",
+  "source": "Axtone MT18Br2 001470-03, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "bogie",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   480,
+   480
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_Dellner_Operating",
+  "title": "Dellner: Semi-Permanent Coupler, Operating Instruction (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "Dellner 130173",
+  "issue_date": "2018-01-31",
+  "revision": "0",
+  "source": "Dellner 130173, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   481,
+   492
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_Dellner_Corrective",
+  "title": "Dellner: Semi-Permanent Coupler, Corrective Maintenance (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "Dellner 130174",
+  "issue_date": "2018-01-31",
+  "revision": "0",
+  "source": "Dellner 130174, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   493,
+   513
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
+  "doc_id": "VB_Manual_V2_Vol3_Dellner_Preventive",
+  "title": "Dellner: Semi-Permanent Coupler, Preventive Maintenance (Vande Bharat)",
+  "doc_type": "oem_manual",
+  "letter_no": "Dellner 130175",
+  "issue_date": "2018-01-31",
+  "revision": "0",
+  "source": "Dellner 130175, in IRCAMTECH/GWL/2022-23/T-18/MM/2.0 Vol III Part I, September 2022",
+  "coach_type": [
+   "Vande Bharat"
+  ],
+  "subsystem": "",
+  "oem": "",
+  "status": "",
+  "page_count": 531,
+  "page_range": [
+   514,
+   531
+  ],
+  "download_url": "https://pub-1bc96d55fb9449beb82e81b5c88871c2.r2.dev/Vande%20Bharat/Portal/manuals/2022-09-02_VB_Trainset_V2_Vol_3_Part_I_Bogie_Coupler.pdf"
+ },
+ {
   "doc_id": "VB_Troubleshooting_Manual_Vol1_2023",
   "title": "IRCAMTECH Troubleshooting Manual for Vande Bharat Trains, Vol-1 (propulsion, TCMS, HVAC and PIS faults; Medha IM-430 Rev 0)",
   "doc_type": "maintenance_manual",
