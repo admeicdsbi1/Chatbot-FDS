@@ -69,6 +69,7 @@
 
   function meshesFor(code, loc) {
     const id = ID_OF[code], all = [];
+    V.parts.filter(p => p.id === id).forEach(p => { if (p.bogieRoot && loc && (loc.axle || loc.side)) V.splitPlaces(p.g); });   // each axle and side apart, so one can be tinted
     V.parts.filter(p => p.id === id).forEach(p => p.g.traverse(o => { if (o.isMesh) all.push({ o, root: p.bogieRoot }); }));
     if (!loc || !all.some(m => m.root)) return all.map(m => m.o);
     const match = keys => all.filter(m => {
@@ -111,6 +112,7 @@
     tint.forEach((tone, o) => { if (ON_TOP[tone]) o.renderOrder = 0; });
     tint = new Map();
     const located = {};
+    (v.highlight || []).forEach(h => meshesFor(h.part_id, h.location || locationOf(h.part_id)));   // cut first: a cut replaces meshes
     (v.highlight || []).forEach(h => {
       const loc = h.location || locationOf(h.part_id);
       if (loc) located[h.part_id] = loc;

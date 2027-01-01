@@ -43,7 +43,7 @@ export default function LibraryPage() {
   // phone, which does not load it)
   useEffect(() => {
     if (!cases || screen.width < 900) return;
-    const made = ["coach.html?ui=min", "lib/three-r128.min.js", "coach/coach.js", "coach/data.js", "coach/data2.js", "viewer-bridge.js"].map((f) =>
+    const made = ["coach.html?ui=min", "lib/three-r128.min.js", "coach/coach.js", "coach/data.js", "coach/data2.js", "coach/coupler.js", "viewer-bridge.js"].map((f) =>
       document.head.appendChild(Object.assign(document.createElement("link"), { rel: "prefetch", href: `/viewer/${f}` })));
     return () => made.forEach((l) => l.remove());
   }, [!!cases]);   // eslint-disable-line react-hooks/exhaustive-deps

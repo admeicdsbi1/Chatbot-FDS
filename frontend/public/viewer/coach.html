@@ -64,6 +64,7 @@
       <div class="dk-h">Lights &amp; motion</div>
       <div class="seg" id="scene"><button data-sc="day" class="on">Day</button><button data-sc="night">Night</button></div>
       <div class="chips"><label><input type="checkbox" id="tLights" checked> Lights on</label><label id="lLead"><input type="checkbox" id="tLead" checked> Leading end</label><label id="lCone"><input type="checkbox" id="tCone"> Nose cone off</label></div>
+      <button class="wide" id="btnCbc">Front coupler: play coupling</button>
       <button class="wide" id="btnRun">&#9654; Run train (assembled view)</button>
       <div id="runctl"><div class="dk-h">Speed <span id="spv">90 km/h</span></div><input type="range" id="runSpeed" min="0" max="130" value="90"></div>
       <div class="dk-h">Layers <small>click: show/hide · ISO: isolate</small></div>
@@ -116,7 +117,7 @@
   <div class="mb"><div class="mcv"><canvas id="mgl"></canvas><canvas id="m2d"></canvas></div><div class="mi" id="mi"></div></div>
 </div></div>
 
-<script>if(!window.__NO3D)document.write('<script src="coach/data.js"><\/script><script src="coach/data2.js"><\/script><script src="coach/coach.js"><\/script>');</script>
+<script>if(!window.__NO3D)document.write('<script src="coach/data.js"><\/script><script src="coach/data2.js"><\/script><script src="coach/coach.js"><\/script><script src="coach/coupler.js"><\/script>');</script>
 <script src="viewer-bridge.js"></script><!-- NIDAAN: deep links, postMessage, highlight tones -->
 <script src="part-panel.js"></script><!-- NIDAAN: library references for the inspected part -->
 </body>

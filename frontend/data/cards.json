@@ -8885,8 +8885,8 @@
     }
    ],
    "library": {
-    "documents": 7,
-    "passages": 29
+    "documents": 6,
+    "passages": 22
    }
   },
   "VB-5.8": {
@@ -9128,8 +9128,8 @@
     }
    ],
    "library": {
-    "documents": 18,
-    "passages": 150
+    "documents": 11,
+    "passages": 27
    }
   },
   "VB-5.10": {

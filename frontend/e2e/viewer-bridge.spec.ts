@@ -108,10 +108,10 @@ test("steps through the sample case's views", async ({ page }) => {
     if (step.view.explode != null) expect(s.explode).toBeCloseTo(step.view.explode / 100);
     for (const h of step.view.highlight) expect(toneOf(s, h.part_id), `${step.id} ${h.part_id}`).toEqual([h.tone]);
 
-    // VB-5.8 is located at bogie 2, axle 3, left in the case: only that axle box (box + WSP sensor),
+    // VB-5.8 is located at bogie 2, axle 3, left in the case: only that axle box (one mesh per material),
     // i.e. the +x axle of the -x bogie (world x ~ -7.45 + 1.35), on the -z side.
     const box = s.tints.filter((t) => t.code === "VB-5.8");
-    expect(box.length, step.id).toBe(2);
+    expect(box.length, step.id).toBeGreaterThan(0);
     expect(s.camZ, `${step.id} camera looks from the L (-z) side`).toBeLessThan(0);
     for (const t of box) {
       expect(t.x).toBeGreaterThan(-6.3);
@@ -186,7 +186,9 @@ test("deep link sets coach, camera, layers, explode, look and highlights", async
   expect(s).toMatchObject({ type: "MC", pos: 4, preset: "bogie", mode: "xray", sel: "VB-5.8", visible: [5] });
   expect(s.explode).toBeCloseTo(0.6);
   expect(toneOf(s, "VB-5.8")).toEqual(["fault"]);
-  expect(s.tints.filter((t) => t.code === "VB-5.8").length).toBe(2);
+  const box = s.tints.filter((t) => t.code === "VB-5.8");   // B2-A3-L: that one axle box, none of the other three
+  expect(box.length).toBeGreaterThan(0);
+  for (const t of box) { expect(Math.abs(t.x + 6.1)).toBeLessThan(0.2); expect(t.z).toBeLessThan(-0.9); }
   expect(toneOf(s, "VB-5.7")).toEqual(["suspect"]);
   await page.screenshot({ path: path.join(SHOTS, "viewer-deeplink.png") });
 });
@@ -198,11 +200,12 @@ test("axle ends as in ICF drawing TS/MC-0-2-001 (V2 manual, Vol II, p. 201)", as
   const ends = (type: string) => page.evaluate((type) => {
     const V = (window as any).__coach;
     V.setCoach(type); V.state.explode = V.state.target = 0;
+    V.parts.filter((p: any) => p.bogieRoot).forEach((p: any) => V.splitPlaces(p.g));   // a joined part is cut into its places
     const at = (id: string) => [...new Set(V.parts.filter((p: any) => p.id === id).flatMap((p: any) => p.g.children.map((m: any) => {
       const bogie = p.bogieRoot.position.x > 0 ? 1 : 2, x = m.position.x, z = m.position.z;
-      return Math.abs(z) < .9 ? null : (bogie - 1) * 2 + (x > 0 ? 1 : 2) + (z < 0 ? "L" : "R");   // a cable is drawn from the origin
+      return Math.abs(z) < .9 ? null : (bogie - 1) * 2 + (x > 0 ? 1 : 2) + (z < 0 ? "L" : "R"); 
     }).filter(Boolean)))].sort();
-    return { earthing: at("earthing"), sensors: at("speed_sensor"), valves: V.parts.filter((p: any) => p.id === "height_valve").map((p: any) => p.g.children.length / 3) };
+    return { earthing: at("earthing"), sensors: at("speed_sensor"), valves: V.parts.filter((p: any) => p.id === "height_valve").map((p: any) => new Set(p.g.children.map((m: any) => m.position.toArray().join())).size) };
   }, type);
   const SENSORS = ["1R", "2R", "3L", "4L"];
   for (const t of ["MC", "NDTC"]) expect(await ends(t), t).toEqual({ earthing: ["2L", "3R"], sensors: SENSORS, valves: [2, 2] });

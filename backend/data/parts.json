@@ -589,7 +589,7 @@
  },
  {
   "part_id": "VB-5.2",
-  "name": "Centre pivot and traction link",
+  "name": "Traction centre and traction rods",
   "layer": 5,
   "coach_types": [
    "DTC",
@@ -597,12 +597,12 @@
    "TC",
    "NDTC"
   ],
-  "summary": "Transmits traction and braking force between the frame and the car body at the centre.",
+  "summary": "A cast block round the centre pivot, and two rods that tie it to the bogie frame.",
   "synonyms_en": [
-   "centre pivot",
-   "center pivot",
    "traction rod",
-   "traction centre"
+   "traction centre",
+   "traction center",
+   "traction link"
   ],
   "synonyms_hi": []
  },
@@ -695,8 +695,7 @@
   "synonyms_en": [
    "brake caliper",
    "caliper",
-   "calliper",
-   "brake pad"
+   "calliper"
   ],
   "synonyms_hi": []
  },
@@ -710,12 +709,9 @@
    "TC",
    "NDTC"
   ],
-  "summary": "Housings containing the axle bearings; they also carry speed sensors for wheel-slide protection.",
+  "summary": "The housing round the bearing at each end of an axle. It also carries the speed sensor or the earthing unit.",
   "synonyms_en": [
-   "axle box",
-   "CTRB",
-   "axle bearing",
-   "cartridge tapered roller bearing"
+   "axle box"
   ],
   "synonyms_hi": []
  },
@@ -756,7 +752,7 @@
  },
  {
   "part_id": "VB-5.11",
-  "name": "Yaw and vertical dampers",
+  "name": "Secondary vertical dampers",
   "layer": 5,
   "coach_types": [
    "DTC",
@@ -764,11 +760,10 @@
    "TC",
    "NDTC"
   ],
-  "summary": "Hydraulic dampers between bogie and body.",
+  "summary": "Oil dampers that calm the up-and-down movement of the coach body on its air springs.",
   "synonyms_en": [
-   "yaw damper",
    "secondary vertical damper",
-   "lateral damper"
+   "vertical damper"
   ],
   "synonyms_hi": []
  },
@@ -1398,7 +1393,6 @@
   "synonyms_en": [
    "axle speed sensor",
    "speed sensor",
-   "phonic wheel",
    "WSP"
   ],
   "synonyms_hi": []
@@ -1587,7 +1581,7 @@
  },
  {
   "part_id": "VB-5.23",
-  "name": "Anti-roll bar",
+  "name": "Stabiliser bar (anti-roll bar)",
   "layer": 5,
   "coach_types": [
    "DTC",
@@ -1595,10 +1589,13 @@
    "TC",
    "NDTC"
   ],
-  "summary": "A steel torsion bar across the bogie with a lever at each end connected to the body by short links.",
+  "summary": "A steel bar across the bogie with a lever at each end. Short links join the levers to the coach body.",
   "synonyms_en": [
    "anti roll bar",
-   "torsion bar"
+   "torsion bar",
+   "stabiliser bar",
+   "stabilizer bar",
+   "stabilizer"
   ],
   "synonyms_hi": []
  },
@@ -1612,8 +1609,9 @@
    "TC",
    "NDTC"
   ],
-  "summary": "Rubber blocks on the bogie frame that the body touches if it moves too far to the side.",
+  "summary": "Two rubber cones on the bogie frame, one each side of the traction centre.",
   "synonyms_en": [
+   "lateral bump stop",
    "bump stop"
   ],
   "synonyms_hi": []
@@ -1662,7 +1660,7 @@
    "TC",
    "NDTC"
   ],
-  "summary": "The box behind each coupler half that holds the energy absorber and bolts to the underframe.",
+  "summary": "The round housing at the coach end of each coupler half. It takes the push and pull between two coaches.",
   "synonyms_en": [
    "draft gear"
   ],
@@ -1775,7 +1773,7 @@
    "TC",
    "NDTC"
   ],
-  "summary": "A hydraulic damper fitted upright between the axlebox and the frame, in parallel with the primary coil springs.",
+  "summary": "A short oil damper beside each set of coil springs.",
   "synonyms_en": [
    "primary vertical damper",
    "primary damper"
@@ -1977,6 +1975,344 @@
   ],
   "summary": "A hand-operated switch on a mast that connects or isolates a section of overhead wire. The box on the mast is its operating handle.",
   "synonyms_en": [],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.35",
+  "name": "Yaw dampers",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A long damper that lies along each side of the bogie. It stops the bogie from wagging left and right as it runs.",
+  "synonyms_en": [
+   "yaw damper"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.36",
+  "name": "Lateral dampers",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Two dampers under the middle of the bogie that calm the sideways swing of the coach.",
+  "synonyms_en": [
+   "lateral damper"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.37",
+  "name": "Centre pivot and its bearing",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The post bolted under the coach body. It reaches down into the traction centre, with a rubber bearing round it.",
+  "synonyms_en": [
+   "centre pivot",
+   "center pivot",
+   "centre pivot bearing"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.38",
+  "name": "Control arms",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A cast arm that holds each axle box in place. One end is the axle box; the other is pinned to the bogie frame.",
+  "synonyms_en": [
+   "control arm"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.39",
+  "name": "Control arm bush",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The rubber and steel joint where the control arm is pinned to the bogie frame.",
+  "synonyms_en": [
+   "control arm bush",
+   "primary suspension bush"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.40",
+  "name": "Axle bearing (CTRB)",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The sealed roller bearing in each axle box. It lets the axle spin while it carries the coach.",
+  "synonyms_en": [
+   "CTRB",
+   "axle bearing",
+   "cartridge tapered roller bearing"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.41",
+  "name": "Primary spring pad and bump stop",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Rubber parts on top of the coil springs: a ring under the frame, and a small buffer in the middle of the coils.",
+  "synonyms_en": [
+   "primary spring pad",
+   "spring pad",
+   "primary bump stop"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.42",
+  "name": "Brake pads",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The friction blocks that press on both faces of the brake disc.",
+  "synonyms_en": [
+   "brake pad"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.43",
+  "name": "Parking brake unit",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A brake cylinder with a strong spring inside. It holds the parked train even when all the air has leaked away.",
+  "synonyms_en": [
+   "parking brake"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.44",
+  "name": "Phonic wheel",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A steel ring with teeth that turns with the axle.",
+  "synonyms_en": [
+   "phonic wheel"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.45",
+  "name": "Gearbox reaction rod",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "A rod that stops the gear case from turning round with the axle.",
+  "synonyms_en": [
+   "reaction rod"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.46",
+  "name": "Motor suspension bushes and pads",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "The rubber joints that hold the traction motor to the bogie frame.",
+  "synonyms_en": [
+   "motor suspension bush",
+   "motor suspension pad"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.47",
+  "name": "Motor and gearbox safety catches",
+  "layer": 5,
+  "coach_types": [
+   "MC"
+  ],
+  "summary": "Steel brackets on the frame, just below the motor and the gear case.",
+  "synonyms_en": [
+   "safety catch"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.48",
+  "name": "Stabiliser links",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Two upright rods that join the stabiliser bar to the coach body.",
+  "synonyms_en": [
+   "stabiliser link",
+   "stabilizer link"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.49",
+  "name": "Safety wire ropes",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Two steel ropes between the bogie and the coach body.",
+  "synonyms_en": [
+   "safety wire rope",
+   "safety cable"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-5.50",
+  "name": "Additional spring under the air spring",
+  "layer": 5,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A thick rubber spring that stands inside and under the air bellows.",
+  "synonyms_en": [
+   "additional spring",
+   "emergency spring"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.39",
+  "name": "Semi-permanent coupler: socket joints",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Two steel half-shells that clamp over the flanges of two tubes and hold them together.",
+  "synonyms_en": [
+   "socket joint"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.40",
+  "name": "Semi-permanent coupler: guide cone",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A short cone in the end of one tube. It leads the other tube to the exact centre.",
+  "synonyms_en": [
+   "guide cone"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.41",
+  "name": "Semi-permanent coupler: drawbar and rubber springs",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "The rubber springs inside the draft gear, one pack each side of a collar on the drawbar.",
+  "synonyms_en": [
+   "elastomer spring package"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.42",
+  "name": "Semi-permanent coupler: locking wedge",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "A wedge-shaped frame that locks the draft gear in its seat.",
+  "synonyms_en": [
+   "locking wedge"
+  ],
+  "synonyms_hi": []
+ },
+ {
+  "part_id": "VB-2.43",
+  "name": "Semi-permanent coupler: clamping device",
+  "layer": 2,
+  "coach_types": [
+   "DTC",
+   "MC",
+   "TC",
+   "NDTC"
+  ],
+  "summary": "Two side plates with clamping plates and bolts below. They hold the draft gear under the coach.",
+  "synonyms_en": [
+   "clamping device"
+  ],
   "synonyms_hi": []
  }
 ]
